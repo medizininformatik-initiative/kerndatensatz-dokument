@@ -34,6 +34,7 @@ package Fall #LightGreen {
 
 ' Klassen
 class Dokument <<DocumentReference>> {
+    + {field} Herkunftsprojekt: code [0..*]
     + {field} Erweiterung: Extension [0..*]
 '   + {field} Masteridentifikator: Identifier <back:#yellow>[0..1 / ISiK: 1..1]</back>
     + {field} Masteridentifikator: Identifier [0..1]
