@@ -19,16 +19,18 @@ zugrunde liegenden CodeSystems beschreibt die Seite
 
 > **Expansionen:** ValueSet-Expansionen dieses Leitfadens werden über einen
 > FHIR-Terminologieserver erzeugt — über SU-TermServ, sofern das
-> Client-Zertifikat konfiguriert ist, sonst über den öffentlichen HL7-Server
-> `tx.fhir.org` (dann expandieren einige KDS-spezifische ValueSets ggf. nicht
-> vollständig).
+> Client-Zertifikat konfiguriert ist, sonst über den öffentlichen Server von
+> HL7 Deutschland, `tx.fhir.de` (dann expandieren einige KDS-spezifische
+> ValueSets ggf. nicht vollständig).
 {: .ig-highlight .ig-highlight-blue}
 
-SNOMED-CT-Inhalte dieses Moduls verwenden die **International Edition,
-Version 20260701** (`http://snomed.info/sct/900000000000207008/version/20260701`)
-gemäß der MII Terminology Version Policy; die Festlegung ist im
-Expansion-Manifest (`Parameters/mii-param-dokument-manifest`) sowie in den
-ValueSet-Definitionen selbst verankert.
+SNOMED-CT-Inhalte dieses Moduls verwenden die **German Edition, Version
+20261115** (`http://snomed.info/sct/11000274103/version/20261115`), die vom BfArM
+herausgegebene nationale Edition von SNOMED CT für Deutschland; sie enthält die
+Inhalte der International Edition. Wie es die MII Terminology Version Policy
+verlangt, ist die Version fest; die Festlegung ist im Expansion-Manifest
+(`Parameters/mii-param-dokument-manifest`) sowie in den ValueSet-Definitionen
+selbst verankert.
 
 ---
 

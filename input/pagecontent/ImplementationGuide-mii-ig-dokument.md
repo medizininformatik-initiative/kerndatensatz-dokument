@@ -67,7 +67,7 @@ used for this IG are declared in
 (`parameters:`). This guide additionally pins its expansion parameters through
 a CRMI manifest: the resource
 [`Parameters/mii-param-dokument-manifest`](Parameters-mii-param-dokument-manifest.html)
-(SNOMED CT International Edition `20260701`), linked via
+(SNOMED CT German Edition `20261115`), linked via
 `cqf-expansionParameters` and made known to the publisher through
 `path-expansion-params` / `pin-manifest`. The
 [Metadata Overview](metadata.html) page has the details.
