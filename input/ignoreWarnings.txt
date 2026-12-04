@@ -3,15 +3,20 @@
 # (And include comments like this justifying why)
 # See https://github.com/FHIR/sample-ig/blob/master/input/ignoreWarnings.txt for examples
 #
-# The publisher cannot suppress ERRORs here; the four errors of a CI build are known and tracked:
-#   2x DocumentReference.context.event not in 'IHE XDS eventCodeList' — the IHE-D value set cannot be
-#      expanded (issue #33; watch the replacement package ihe-de.iti.xds-vs);
+# The publisher cannot suppress ERRORs here. A CI build against SU-TermServ has two known errors:
 #   1x hl7.fhir.uv.subscriptions-backport.r4#1.1.0 is for FHIR 4.0.0 — pulled in transitively by
 #      hl7.fhir.uv.crmi 2.0.0 (kept by decision D4);
 #   1x ImplementationGuide.dependsOn[2] URL shape — de.ihe-d.terminology ships no ImplementationGuide
 #      resource, so no canonical with '/ImplementationGuide/' exists for it.
-# A local build against Ontoserver shows eight more (MimeType inference for attachment.contentType);
-# they do not occur with SU-TermServ in CI.
+# A build that cannot resolve the DICOM value sets CID 29 and CID 4 shows two more errors:
+#   2x DocumentReference.context.event: E234 reported as not in 'IHE XDS eventCodeList' (issue #33;
+#      watch the replacement package ihe-de.iti.xds-vs), plus four warnings that the two value sets
+#      could not be found. IHEXDSeventCodeList includes them by their HTML page URLs. SU-TermServ and
+#      tx.fhir.org host both; tx.ontoserver.csiro.au and tx.fhir.de do not. A local
+#      input-cache/txcache that has recorded them as not found keeps the errors on any server until
+#      the folder is deleted.
+# Builds against tx.ontoserver.csiro.au (the CI fallback without the certificate, e.g. Dependabot
+# builds, and local builds) show eight more errors: MimeType inference for attachment.contentType.
 #
 # Messages are emitted in the guide's language (German for jurisdiction DE); patterns must match that text.
 #
