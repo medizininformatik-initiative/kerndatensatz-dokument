@@ -33,9 +33,9 @@ Expansion-Manifest (`Parameters/mii-param-dokument-manifest`) sowie in den
 ValueSet-Definitionen selbst verankert.
 
 Die Tabelle der Policy nennt für die Releases 2027 noch die International
-Edition 20260701. Dieses Modul weicht davon bewusst ab, weil deutsche Standorte
-die nationale Edition lizenzieren und einsetzen; die Anpassung der Policy
-verfolgt [Issue 97](https://github.com/medizininformatik-initiative/kerndatensatz-dokument/issues/97).
+Edition 20260701. Dieses Modul weicht davon bewusst ab: Die German Edition ist
+die nationale Edition, und der MII-Terminologieserver SU-TermServ stellt sie
+bereit; die Anpassung der Policy verfolgt [Issue 97](https://github.com/medizininformatik-initiative/kerndatensatz-dokument/issues/97).
 
 ---
 
