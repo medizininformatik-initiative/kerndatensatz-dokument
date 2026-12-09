@@ -48,7 +48,7 @@ No Expansion for this valueset (Unknown Code System)
   "title" : "MII VS Dokument Format Code",
   "status" : "active",
   "experimental" : false,
-  "date" : "2026-12-09T14:36:00+00:00",
+  "date" : "2026-12-09T15:06:07+00:00",
   "publisher" : "NUM-DIZ",
   "contact" : [{
     "name" : "NUM-DIZ",
