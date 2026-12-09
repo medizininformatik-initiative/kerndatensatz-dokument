@@ -27,6 +27,9 @@ The shipped file pins the **SNOMED CT German Edition `20261115`**
 line (`version: 2027.0.0-ballot.2` in `sushi-config.yaml`); the switch from the
 International Edition is tracked in
 [#70](https://github.com/medizininformatik-initiative/kerndatensatz-dokument/issues/70).
+The wiki table still lists the International Edition `20260701` for the 2027
+line; this module deviates from it deliberately until the table is updated
+([#97](https://github.com/medizininformatik-initiative/kerndatensatz-dokument/issues/97)).
 When your module moves to a later CalVer line, look the version up in the wiki
 table and update **both** pin sites:
 

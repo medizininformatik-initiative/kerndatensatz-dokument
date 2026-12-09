@@ -27,10 +27,15 @@ zugrunde liegenden CodeSystems beschreibt die Seite
 SNOMED-CT-Inhalte dieses Moduls verwenden die **German Edition, Version
 20261115** (`http://snomed.info/sct/11000274103/version/20261115`), die vom BfArM
 herausgegebene nationale Edition von SNOMED CT für Deutschland; sie enthält die
-Inhalte der International Edition. Wie es die MII Terminology Version Policy
-verlangt, ist die Version fest; die Festlegung ist im Expansion-Manifest
-(`Parameters/mii-param-dokument-manifest`) sowie in den ValueSet-Definitionen
-selbst verankert.
+Inhalte der International Edition. Die Version ist fest, wie es die MII
+Terminology Version Policy für ein Release verlangt; die Festlegung ist im
+Expansion-Manifest (`Parameters/mii-param-dokument-manifest`) sowie in den
+ValueSet-Definitionen selbst verankert.
+
+Die Tabelle der Policy nennt für die Releases 2027 noch die International
+Edition 20260701. Dieses Modul weicht davon bewusst ab, weil deutsche Standorte
+die nationale Edition lizenzieren und einsetzen; die Anpassung der Policy
+verfolgt [Issue 97](https://github.com/medizininformatik-initiative/kerndatensatz-dokument/issues/97).
 
 ---
 

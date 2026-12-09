@@ -25,8 +25,9 @@
 #      tx.fhir.org host both; tx.ontoserver.csiro.au and tx.fhir.de do not. A local
 #      input-cache/txcache that has recorded them as not found keeps the errors on any server until
 #      the folder is deleted.
-# Builds against tx.ontoserver.csiro.au (the CI fallback without the certificate, e.g. Dependabot
-# builds, and local builds) show eight more errors: MimeType inference for attachment.contentType.
+# CI builds without the certificate (e.g. Dependabot builds) fall back to tx.fhir.de and therefore
+# show the two E234 errors. Builds against tx.ontoserver.csiro.au showed eight more errors (MimeType
+# inference for attachment.contentType); whether tx.fhir.de shows them too has not been checked.
 
 # One line per resource: the resource name sits in the middle of the message, where % does not work.
 # The MII assigns no OIDs to its terminology resources; CDA/OID-based use is out of scope for this module.
