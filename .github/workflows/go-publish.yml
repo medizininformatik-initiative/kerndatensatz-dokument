@@ -30,7 +30,7 @@
 #   through a client-certificate nginx proxy when the repository secrets
 #   SU_TERMSERV_CLIENT_CERT / SU_TERMSERV_CLIENT_KEY /
 #   SU_TERMSERV_CLIENT_PASSWORD are configured, and otherwise falls back
-#   to https://tx.ontoserver.csiro.au/fhir with a workflow notice (the
+#   to https://tx.fhir.de/fhir (HL7 Deutschland) with a workflow notice (the
 #   build must not hard-fail without the certificate).
 #
 # Fixed versions: every action, tool, and support repository below is pinned
@@ -501,7 +501,8 @@ jobs:
           set -euo pipefail
           # Prefer the MII terminology server (SU-TermServ) through the
           # client-certificate nginx proxy; otherwise fall back to the public
-          # HL7 server. The build must not hard-fail without the certificate.
+          # server of HL7 Deutschland (tx.fhir.de). The build must not hard-fail
+          # without the certificate.
           if [[ -n "${SU_TERMSERV_CLIENT_CERT}" ]] && [[ -n "${SU_TERMSERV_CLIENT_KEY}" ]] && [[ -n "${SU_TERMSERV_CLIENT_PASSWORD}" ]]; then
             nginx_dir="${RUNNER_TEMP}/nginx"
             mkdir -p "${nginx_dir}/certs"
@@ -537,9 +538,9 @@ jobs:
             echo "tx_url=http://127.0.0.1:8090/fhir" >> "${GITHUB_OUTPUT}"
             echo "Terminology: SU-TermServ via client-certificate proxy" >> "${GITHUB_STEP_SUMMARY}"
           else
-            echo "::notice::SU-TermServ client-certificate secrets are not configured; falling back to https://tx.ontoserver.csiro.au/fhir. Some MII-specific value sets may not fully expand — review the QA report (QA note, not a failure)."
-            echo "tx_url=https://tx.ontoserver.csiro.au/fhir" >> "${GITHUB_OUTPUT}"
-            echo "Terminology: Ontoserver fallback (https://tx.ontoserver.csiro.au/fhir)" >> "${GITHUB_STEP_SUMMARY}"
+            echo "::notice::SU-TermServ client-certificate secrets are not configured; falling back to https://tx.fhir.de/fhir. Some MII-specific value sets may not fully expand — review the QA report (QA note, not a failure)."
+            echo "tx_url=https://tx.fhir.de/fhir" >> "${GITHUB_OUTPUT}"
+            echo "Terminology: tx.fhir.de fallback (https://tx.fhir.de/fhir)" >> "${GITHUB_STEP_SUMMARY}"
           fi
 
       - name: Seed the comparison cache (previous-version packages)

@@ -172,7 +172,7 @@ repository is:
 > **Terminology & release notes:** author the module's changelog in the IG's
 > release-notes page (`input/pagecontent/…`). Terminology is selected
 > automatically by the build (SU-TermServ when the client certificate secret is
-> present, else the Ontoserver fallback `https://tx.ontoserver.csiro.au/fhir`) — see
+> present, else the fallback `https://tx.fhir.de/fhir` of HL7 Deutschland) — see
 > [`docs/maintenance.md`](./maintenance.md) and the workflow header.
 
 ### 3–4. Open the release PR and pass validation — *human + automated*
