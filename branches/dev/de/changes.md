@@ -5,6 +5,8 @@
 
 ## Änderungshistorie
 
+Diese Seite enthält Übersetzungen aus der Originalsprache, in der der Leitfaden verfasst wurde. Informationen zu diesen Übersetzungen und Anweisungen zum Abgeben von Feedback zu den Übersetzungen finden Sie [hier](translationinfo.md).
+
 Diese Seite enthält einen Changelog mit Beschreibung der Änderungen zwischen Versionen.
 
 Sie hält die Änderungen zwischen den veröffentlichten Versionen des Moduls **Dokument** fest, die neueste Version zuerst, und folgt [Keep a Changelog](https://keepachangelog.com/de/1.1.0/) und dem KDS-CalVer-Schema, das die Seite [Versionierung](version-history.md) beschreibt.
