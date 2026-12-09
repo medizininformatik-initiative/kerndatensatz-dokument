@@ -363,16 +363,23 @@ zugrunde liegenden CodeSystems beschreibt die Seite
 <blockquote class="ig-highlight ig-highlight-blue">
   <p><strong>Expansionen:</strong> ValueSet-Expansionen dieses Leitfadens werden über einen
 FHIR-Terminologieserver erzeugt — über SU-TermServ, sofern das
-Client-Zertifikat konfiguriert ist, sonst über den öffentlichen HL7-Server
-<code class="language-plaintext highlighter-rouge">tx.fhir.org</code> (dann expandieren einige KDS-spezifische ValueSets ggf. nicht
-vollständig).</p>
+Client-Zertifikat konfiguriert ist, sonst über den öffentlichen Server von
+HL7 Deutschland, <code class="language-plaintext highlighter-rouge">tx.fhir.de</code> (dann expandieren einige KDS-spezifische
+ValueSets ggf. nicht vollständig).</p>
 </blockquote>
 
-<p>SNOMED-CT-Inhalte dieses Moduls verwenden die <strong>International Edition,
-Version 20260701</strong> (<code class="language-plaintext highlighter-rouge">http://snomed.info/sct/900000000000207008/version/20260701</code>)
-gemäß der MII Terminology Version Policy; die Festlegung ist im
+<p>SNOMED-CT-Inhalte dieses Moduls verwenden die <strong>German Edition, Version
+20261115</strong> (<code class="language-plaintext highlighter-rouge">http://snomed.info/sct/11000274103/version/20261115</code>), die vom BfArM
+herausgegebene nationale Edition von SNOMED CT für Deutschland; sie enthält die
+Inhalte der International Edition. Die Version ist fest, wie es die MII
+Terminology Version Policy für ein Release verlangt; die Festlegung ist im
 Expansion-Manifest (<code class="language-plaintext highlighter-rouge">Parameters/mii-param-dokument-manifest</code>) sowie in den
 ValueSet-Definitionen selbst verankert.</p>
+
+<p>Die Tabelle der Policy nennt für die Releases 2027 noch die International
+Edition 20260701. Dieses Modul weicht davon bewusst ab: Die German Edition ist
+die nationale Edition, und der MII-Terminologieserver SU-TermServ stellt sie
+bereit; die Anpassung der Policy verfolgt <a href="https://github.com/medizininformatik-initiative/kerndatensatz-dokument/issues/97">Issue 97</a>.</p>
 
 <hr />
 
@@ -568,7 +575,7 @@ gebunden.</p>
 
           IG © 2026+ <a style="color:var(--footer-hyperlink-text-color)" href="https://www.netzwerk-universitaetsmedizin.de">NUM-DIZ</a>.  
           Package de.medizininformatikinitiative.kerndatensatz.dokument#2027.0.0-ballot.2 basiert auf <a style="color: var(--footer-hyperlink-text-color)" href="http://hl7.org/fhir/R4/">FHIR 4.0.1</a>.
-          Erstellt <span title="Wed, Dec 9, 2026 21:39+0000">2026-12-09</span>
+          Erstellt <span title="Wed, Dec 9, 2026 22:01+0000">2026-12-09</span>
           <br/>
           <span style="color: var(--footer-highlight-text-color)">
             <!-- Branding override for the fhir2.base.template footer fragment.

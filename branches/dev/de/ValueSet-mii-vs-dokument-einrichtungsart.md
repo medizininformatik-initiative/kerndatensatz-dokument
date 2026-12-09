@@ -47,7 +47,7 @@ ValueSet zur Art der erzeugenden Einrichtung eines Dokuments
   "title" : "MII VS Dokument Einrichtungsart",
   "status" : "active",
   "experimental" : false,
-  "date" : "2026-12-09T21:39:30+00:00",
+  "date" : "2026-12-09T22:01:53+00:00",
   "publisher" : "NUM-DIZ",
   "contact" : [{
     "name" : "NUM-DIZ",
@@ -68,7 +68,7 @@ ValueSet zur Art der erzeugenden Einrichtung eines Dokuments
   "compose" : {
     "include" : [{
       "system" : "http://snomed.info/sct",
-      "version" : "http://snomed.info/sct/900000000000207008/version/20260701",
+      "version" : "http://snomed.info/sct/11000274103/version/20261115",
       "filter" : [{
         "property" : "concept",
         "op" : "descendent-of",
@@ -77,7 +77,7 @@ ValueSet zur Art der erzeugenden Einrichtung eines Dokuments
     },
     {
       "system" : "http://snomed.info/sct",
-      "version" : "http://snomed.info/sct/900000000000207008/version/20260701",
+      "version" : "http://snomed.info/sct/11000274103/version/20261115",
       "filter" : [{
         "property" : "concept",
         "op" : "descendent-of",
@@ -86,7 +86,7 @@ ValueSet zur Art der erzeugenden Einrichtung eines Dokuments
     },
     {
       "system" : "http://snomed.info/sct",
-      "version" : "http://snomed.info/sct/900000000000207008/version/20260701",
+      "version" : "http://snomed.info/sct/11000274103/version/20261115",
       "filter" : [{
         "property" : "concept",
         "op" : "descendent-of",

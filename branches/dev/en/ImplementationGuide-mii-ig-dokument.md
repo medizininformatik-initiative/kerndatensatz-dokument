@@ -94,7 +94,7 @@ This publication includes IP covered under the following statements.
 
 ### IG Parameter Settings and Expansion Parameters
 
-Expansion parameters are query parameters that can be passed to a `ValueSet` `$expand` operation to control how the ValueSet is expanded — that is, how the full list of codes is generated from the ValueSet definition. The [IG Parameters](https://hl7.org/fhir/tools/en/CodeSystem-ig-parameters.html) used for this IG are declared in [`sushi-config.yaml`](https://github.com/medizininformatik-initiative/kerndatensatz-dokument/blob/master/sushi-config.yaml) (`parameters:`). This guide additionally pins its expansion parameters through a CRMI manifest: the resource [`Parameters/mii-param-dokument-manifest`](Parameters-mii-param-dokument-manifest.md) (SNOMED CT International Edition `20260701`), linked via `cqf-expansionParameters` and made known to the publisher through `path-expansion-params` / `pin-manifest`. The [Metadata Overview](metadata.md) page has the details.
+Expansion parameters are query parameters that can be passed to a `ValueSet` `$expand` operation to control how the ValueSet is expanded — that is, how the full list of codes is generated from the ValueSet definition. The [IG Parameters](https://hl7.org/fhir/tools/en/CodeSystem-ig-parameters.html) used for this IG are declared in [`sushi-config.yaml`](https://github.com/medizininformatik-initiative/kerndatensatz-dokument/blob/master/sushi-config.yaml) (`parameters:`). This guide additionally pins its expansion parameters through a CRMI manifest: the resource [`Parameters/mii-param-dokument-manifest`](Parameters-mii-param-dokument-manifest.md) (SNOMED CT German Edition `20261115`), linked via `cqf-expansionParameters` and made known to the publisher through `path-expansion-params` / `pin-manifest`. The [Metadata Overview](metadata.md) page has the details.
 
 
 
@@ -1431,7 +1431,7 @@ Expansion parameters are query parameters that can be passed to a `ValueSet` `$e
         "reference" : "Parameters/mii-param-dokument-manifest"
       },
       "name" : "Expansion-Manifest",
-      "description" : "Expansions-Parameter des Moduls — pinnt die Editionen der verwendeten Codesysteme (SNOMED CT 20260701) für die ValueSet-Expansionen dieses Leitfadens.",
+      "description" : "Expansions-Parameter des Moduls — pinnt die Editionen der verwendeten Codesysteme (SNOMED CT German Edition 20261115) für die ValueSet-Expansionen dieses Leitfadens.",
       "exampleBoolean" : false
     },
     {
