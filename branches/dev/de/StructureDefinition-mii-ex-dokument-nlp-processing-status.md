@@ -39,6 +39,21 @@ Ein exemplarischer Anwendungsfall ist ein Dokument innerhalb eines Annotationspr
 
 Die NLP Extension lässt bewusst Freiheitsgrade bei der Dokumentation solcher Prozessketten. Es ist möglich, sämtliche Verarbeitungsschritte eines Dokuments abzubilden. Alternativ kann sich die Beschreibung auf ausgewählte, für den jeweiligen Anwendungsfall wesentliche Bearbeitungszustände beschränken, beispielsweise ausschließlich auf den finalen Status surrogated.
 
+### Mehrere Status
+
+Ein Dokument trägt oft mehrere Status zugleich, etwa `preprocessed` und `format-change` nach einer Formatwandlung. Das Informationsmodell erlaubt beliebig viele NLP-Verarbeitungsstatus je Dokument (`0..*`); sie lassen sich auf zwei gleichwertige Arten angeben:
+
+* als mehrere Codings einer Extension, wie in den [Beispielen](examples.md#beispielszenario-nlp-pipeline-amanda-alzheimer), oder
+* als mehrere Wiederholungen der Extension mit je einem Status.
+
+Alle Codings aller Wiederholungen beschreiben zusammen den erreichten Verarbeitungsstand des Dokuments; Empfänger werten alle aus. Ihre Reihenfolge trägt keine Bedeutung. Die Abfolge der Verarbeitungsschritte geben die Beziehungen zwischen den Dokumenten an (`relatesTo`).
+
+In FHIR stehen mehrere Codings eines `CodeableConcept` üblicherweise für dasselbe Konzept. In dieser Extension stehen sie für verschiedene, gemeinsam erreichte Status. Diese Form bleibt gültig, damit bereits nach dem Vorbild der Beispiele erzeugte Dokumente gültig bleiben.
+
+### Suche
+
+Der Suchparameter `nlp-processing-status` findet ein Dokument über jedes Coding jeder Wiederholung. Die Suche vergleicht Codes wörtlich, ohne die Hierarchie des CodeSystems: Eine Suche nach `annotated` findet nur Dokumente, die `annotated` selbst angeben. Einzelheiten und Beispiele stehen auf der Seite [Suchparameter](search-parameters.md).
+
 ### Inhalt
 
 Die technische Struktur dieser Extension — Differential, Key Elements, Snapshot sowie die XML- und JSON-Serialisierung — rendert der IG-Publisher unmittelbar unterhalb dieses Abschnitts auf dieser Artefakt-Seite. Dort stehen auch die Must-Support-Elemente mit ihren Kurzbeschreibungen und Hinweisen; Kanonische URL, Status, Version und Basisdefinition führt der Kopfbereich der Seite.
@@ -111,7 +126,7 @@ Diese Struktur ist abgeleitet von [Extension](http://hl7.org/fhir/R4/extensibili
   "name" : "MII_EX_Dokument_NLP_Processing_Status",
   "title" : "MII EX Dokument NLP Processing Status",
   "status" : "active",
-  "date" : "2026-12-09T15:06:07+00:00",
+  "date" : "2026-12-09T21:39:30+00:00",
   "publisher" : "NUM-DIZ",
   "contact" : [{
     "name" : "NUM-DIZ",
@@ -158,8 +173,34 @@ Diese Struktur ist abgeleitet von [Extension](http://hl7.org/fhir/R4/extensibili
     {
       "id" : "Extension.value[x]",
       "path" : "Extension.value[x]",
-      "short" : "NLP Processing Status",
-      "definition" : "Status der NLP-Verarbeitung des referenzierten Dokuments",
+      "short" : "NLP-Verarbeitungsstatus",
+      "_short" : {
+        "extension" : [{
+          "extension" : [{
+            "url" : "lang",
+            "valueCode" : "en"
+          },
+          {
+            "url" : "content",
+            "valueString" : "NLP processing status"
+          }],
+          "url" : "http://hl7.org/fhir/StructureDefinition/translation"
+        }]
+      },
+      "definition" : "Erreichter Status der NLP-Verarbeitung des referenzierten Dokuments. Die Angabe ist verpflichtend [MUST].",
+      "_definition" : {
+        "extension" : [{
+          "extension" : [{
+            "url" : "lang",
+            "valueCode" : "en"
+          },
+          {
+            "url" : "content",
+            "valueString" : "Status of the NLP processing the referenced document has reached [MUST]."
+          }],
+          "url" : "http://hl7.org/fhir/StructureDefinition/translation"
+        }]
+      },
       "min" : 1,
       "type" : [{
         "code" : "CodeableConcept"
@@ -169,6 +210,48 @@ Diese Struktur ist abgeleitet von [Extension](http://hl7.org/fhir/R4/extensibili
     {
       "id" : "Extension.value[x].coding",
       "path" : "Extension.value[x].coding",
+      "short" : "Erreichter Verarbeitungsstatus",
+      "_short" : {
+        "extension" : [{
+          "extension" : [{
+            "url" : "lang",
+            "valueCode" : "en"
+          },
+          {
+            "url" : "content",
+            "valueString" : "Reached processing status"
+          }],
+          "url" : "http://hl7.org/fhir/StructureDefinition/translation"
+        }]
+      },
+      "definition" : "Code eines erreichten Verarbeitungsstatus. Mindestens ein Code ist verpflichtend [MUST].",
+      "_definition" : {
+        "extension" : [{
+          "extension" : [{
+            "url" : "lang",
+            "valueCode" : "en"
+          },
+          {
+            "url" : "content",
+            "valueString" : "Code of a reached processing status. At least one code is required [MUST]."
+          }],
+          "url" : "http://hl7.org/fhir/StructureDefinition/translation"
+        }]
+      },
+      "comment" : "Mehrere Codings geben gemeinsam erreichte Status an, z. B. `annotated` und `deid`; anders als sonst bei CodeableConcept sind sie keine alternativen Kodierungen desselben Konzepts. Jeder Status kann ebenso als eigene Wiederholung der Extension angegeben werden. Empfänger werten alle Codings aller Wiederholungen aus; die Reihenfolge trägt keine Bedeutung.",
+      "_comment" : {
+        "extension" : [{
+          "extension" : [{
+            "url" : "lang",
+            "valueCode" : "en"
+          },
+          {
+            "url" : "content",
+            "valueString" : "Several codings state statuses reached together, e.g. `annotated` and `deid`; unlike other uses of CodeableConcept they are not alternative codings of the same concept. Each status may equally be given as its own repetition of the extension. Receivers evaluate all codings of all repetitions; their order carries no meaning."
+          }],
+          "url" : "http://hl7.org/fhir/StructureDefinition/translation"
+        }]
+      },
       "min" : 1,
       "mustSupport" : true,
       "binding" : {
