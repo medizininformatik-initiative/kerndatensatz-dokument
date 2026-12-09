@@ -249,7 +249,7 @@ This material derives from the HL7 Terminology (THO). THO is copyright &copy;198
 
           IG &copy; 2026+ NUM-DIZ.  
           Package de.medizininformatikinitiative.kerndatensatz.dokument#2027.0.0-ballot.2 based on FHIR 4.0.1.
-          Generated 2026-12-04
+          Generated 2026-12-09
           
           
             
@@ -277,7 +277,7 @@ This material derives from the HL7 Terminology (THO). THO is copyright &copy;198
 
           IG &copy; 2026+ NUM-DIZ.  
           Package de.medizininformatikinitiative.kerndatensatz.dokument#2027.0.0-ballot.2 basiert auf FHIR 4.0.1.
-          Erstellt 2026-12-04
+          Erstellt 2026-12-09
           
           
             
@@ -519,7 +519,7 @@ Konformität<b class="caret"> </b>          </a>
 .  
           Package de.medizininformatikinitiative.kerndatensatz.dokument#2027.0.0-ballot.2 basiert auf           <a style="color: var(--footer-hyperlink-text-color)" href="http://hl7.org/fhir/R4/">FHIR 4.0.1</a>
 .
-          Erstellt           <span title="Fri, Dec 4, 2026 12:18+0000">2026-12-04</span>
+          Erstellt           <span title="Wed, Dec 9, 2026 21:53+0000">2026-12-09</span>
 
                     <br/>
 
@@ -10570,8 +10570,14 @@ Dieses Werk ist lizenziert unter der
           <a href="https://art-decor.org/ad/#/mide-/datasets/dataset/2.16.840.1.113883.3.1937.777.24.1.1/2018-06-05T12:44:12/concept/2.16.840.1.113883.3.1937.777.24.2.3740/2024-06-07T10:17:01">art-decor.org</a>
         </td>
         <td>
-Die offiziell beschlossene Version des Informationsmodells befinden sich auf           <a href="https://art-decor.org/ad/#/mide-/datasets/dataset/2.16.840.1.113883.3.1937.777.24.1.1/2018-06-05T12:44:12/concept/2.16.840.1.113883.3.1937.777.24.2.3740/2024-06-07T10:17:01">ART DECOR</a>
-. Zur Vereinheitlichung der Repräsentation wurde das Informationsmodell zusätzlich als FHIR Logical Model abgebildet:
+Das Logical Model übernimmt die Datenelemente des Informationsmodells mit ihren Datentypen und Kardinalitäten. Der abstrakte           <em>Anhang</em>
+ des Informationsmodells ist entweder           <em>Binärdaten</em>
+ oder           <em>Verweis</em>
+; das Logical Model bildet das als genau eines von           <code class="language-plaintext highlighter-rouge">Daten</code>
+ und           <code class="language-plaintext highlighter-rouge">DokumentenUrl</code>
+ ab (Constraint           <code class="language-plaintext highlighter-rouge">mii-iv-dokument-anhang</code>
+). Für jedes Element des Logical Models existiert ein 1:1 Mapping auf ein Element der FHIR-Ressource (siehe unten). Der Datensatz des Moduls ist außerdem in           <a href="https://art-decor.org/ad/#/mide-/datasets/dataset/2.16.840.1.113883.3.1937.777.24.1.1/2018-06-05T12:44:12/concept/2.16.840.1.113883.3.1937.777.24.2.3740/2024-06-07T10:17:01">ART DECOR</a>
+ hinterlegt; wo er vom Informationsmodell abweicht, gilt das Informationsmodell.
         </td>
       </tr>
       <tr>
@@ -10803,6 +10809,21 @@ Wrappers. Er erscheint zudem bislang als Vorabversion
           <a href="de/value-sets.html">web</a>
         </td>
         <td>
+          <a href="https://github.com/medizininformatik-initiative/kerndatensatz-dokument/issues/97">github.com</a>
+        </td>
+        <td>
+Die Tabelle der Policy nennt für die Releases 2027 noch die International
+Edition 20260701. Dieses Modul weicht davon bewusst ab: Die German Edition ist
+die nationale Edition, und der MII-Terminologieserver SU-TermServ stellt sie
+bereit; die Anpassung der Policy verfolgt           <a href="https://github.com/medizininformatik-initiative/kerndatensatz-dokument/issues/97">Issue 97</a>
+.
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <a href="de/value-sets.html">web</a>
+        </td>
+        <td>
           <a href="https://wiki.hl7.de/index.php?title=Ihevs:DocumentEntry.typeCode">wiki.hl7.de</a>
         </td>
         <td>
@@ -11001,7 +11022,7 @@ Conformance<b class="caret"> </b>          </a>
 .  
           Package de.medizininformatikinitiative.kerndatensatz.dokument#2027.0.0-ballot.2 based on           <a style="color: var(--footer-hyperlink-text-color)" href="http://hl7.org/fhir/R4/">FHIR 4.0.1</a>
 .
-          Generated           <span title="Fri, Dec 4, 2026 12:18+0000">2026-12-04</span>
+          Generated           <span title="Wed, Dec 9, 2026 21:53+0000">2026-12-09</span>
 
                     <br/>
 
@@ -11603,8 +11624,14 @@ This work is licensed under the
           <a href="https://art-decor.org/ad/#/mide-/datasets/dataset/2.16.840.1.113883.3.1937.777.24.1.1/2018-06-05T12:44:12/concept/2.16.840.1.113883.3.1937.777.24.2.3740/2024-06-07T10:17:01">art-decor.org</a>
         </td>
         <td>
-The officially adopted version of the information model is located on           <a href="https://art-decor.org/ad/#/mide-/datasets/dataset/2.16.840.1.113883.3.1937.777.24.1.1/2018-06-05T12:44:12/concept/2.16.840.1.113883.3.1937.777.24.2.3740/2024-06-07T10:17:01">ART DECOR</a>
-. To unify the representation, the information model was additionally mapped as a FHIR Logical Model:
+The logical model takes over the data elements of the information model with their data types and cardinalities. The abstract           <em>Anhang</em>
+ (attachment) of the information model is either           <em>Binärdaten</em>
+ (binary data) or           <em>Verweis</em>
+ (reference); the logical model represents this as exactly one of           <code class="language-plaintext highlighter-rouge">Daten</code>
+ and           <code class="language-plaintext highlighter-rouge">DokumentenUrl</code>
+ (constraint           <code class="language-plaintext highlighter-rouge">mii-iv-dokument-anhang</code>
+). For every element of the logical model there is a 1:1 mapping onto an element of the FHIR resource (see below). The dataset of the module is also recorded in           <a href="https://art-decor.org/ad/#/mide-/datasets/dataset/2.16.840.1.113883.3.1937.777.24.1.1/2018-06-05T12:44:12/concept/2.16.840.1.113883.3.1937.777.24.2.3740/2024-06-07T10:17:01">ART DECOR</a>
+; where it differs from the information model, the information model applies.
         </td>
       </tr>
       <tr>
@@ -11823,6 +11850,22 @@ also that it is published as a pre-release
           <a rel="noopener" href="https://github.com/medizininformatik-initiative/mii-fhir-validator/releases" target="_blank">
 (<code>0.0.1-alpha</code> at the time of writing)
           </a>
+.
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <a href="en/value-sets.html">web</a>
+        </td>
+        <td>
+          <a href="https://github.com/medizininformatik-initiative/kerndatensatz-dokument/issues/97">github.com</a>
+        </td>
+        <td>
+The policy's table still lists the International Edition 20260701 for the 2027
+releases. This module deviates from it deliberately: the German Edition is the
+national edition, and the MII terminology server SU-TermServ provides it; the
+update of the policy is tracked in
+          <a href="https://github.com/medizininformatik-initiative/kerndatensatz-dokument/issues/97">issue 97</a>
 .
         </td>
       </tr>

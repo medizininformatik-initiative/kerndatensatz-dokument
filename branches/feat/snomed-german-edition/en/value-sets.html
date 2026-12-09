@@ -365,10 +365,16 @@ some KDS-specific ValueSets may not expand completely).</p>
 <p>SNOMED CT content of this module uses the <strong>German Edition, version
 20261115</strong> (<code class="language-plaintext highlighter-rouge">http://snomed.info/sct/11000274103/version/20261115</code>), the national
 edition of SNOMED CT for Germany published by BfArM; it contains the content of
-the International Edition. As the MII Terminology Version Policy requires, the
-version is fixed; the pin is anchored in the expansion manifest
+the International Edition. The version is fixed, as the MII Terminology Version
+Policy requires for a release; the pin is anchored in the expansion manifest
 (<code class="language-plaintext highlighter-rouge">Parameters/mii-param-dokument-manifest</code>) and in the ValueSet definitions
 themselves.</p>
+
+<p>The policy's table still lists the International Edition 20260701 for the 2027
+releases. This module deviates from it deliberately: the German Edition is the
+national edition, and the MII terminology server SU-TermServ provides it; the
+update of the policy is tracked in
+<a href="https://github.com/medizininformatik-initiative/kerndatensatz-dokument/issues/97">issue 97</a>.</p>
 
 <hr />
 
@@ -563,7 +569,7 @@ it is bound by the extension
 
           IG © 2026+ <a style="color:var(--footer-hyperlink-text-color)" href="https://www.netzwerk-universitaetsmedizin.de">NUM-DIZ</a>.  
           Package de.medizininformatikinitiative.kerndatensatz.dokument#2027.0.0-ballot.2 based on <a style="color: var(--footer-hyperlink-text-color)" href="http://hl7.org/fhir/R4/">FHIR 4.0.1</a>.
-          Generated <span title="Fri, Dec 4, 2026 12:18+0000">2026-12-04</span>
+          Generated <span title="Wed, Dec 9, 2026 21:53+0000">2026-12-09</span>
           <br/>
           <span style="color: var(--footer-highlight-text-color)">
             <!-- Branding override for the fhir2.base.template footer fragment.

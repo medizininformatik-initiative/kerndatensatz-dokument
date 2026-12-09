@@ -9,7 +9,9 @@ This page describes the ValueSets of the **Dokument** module. For general guidan
 
 > **Expansions:** ValueSet expansions in this guide are produced by a FHIR terminology server — SU-TermServ if the client certificate is configured, otherwise the public server of HL7 Deutschland, `tx.fhir.de` (in which case some KDS-specific ValueSets may not expand completely).
 
-SNOMED CT content of this module uses the **German Edition, version 20261115** (`http://snomed.info/sct/11000274103/version/20261115`), the national edition of SNOMED CT for Germany published by BfArM; it contains the content of the International Edition. As the MII Terminology Version Policy requires, the version is fixed; the pin is anchored in the expansion manifest (`Parameters/mii-param-dokument-manifest`) and in the ValueSet definitions themselves.
+SNOMED CT content of this module uses the **German Edition, version 20261115** (`http://snomed.info/sct/11000274103/version/20261115`), the national edition of SNOMED CT for Germany published by BfArM; it contains the content of the International Edition. The version is fixed, as the MII Terminology Version Policy requires for a release; the pin is anchored in the expansion manifest (`Parameters/mii-param-dokument-manifest`) and in the ValueSet definitions themselves.
+
+The policy's table still lists the International Edition 20260701 for the 2027 releases. This module deviates from it deliberately: the German Edition is the national edition, and the MII terminology server SU-TermServ provides it; the update of the policy is tracked in [issue 97](https://github.com/medizininformatik-initiative/kerndatensatz-dokument/issues/97).
 
 -------
 
