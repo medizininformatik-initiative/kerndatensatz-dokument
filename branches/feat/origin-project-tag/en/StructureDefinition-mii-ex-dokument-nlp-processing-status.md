@@ -119,7 +119,7 @@ Simple Extension with the type CodeableConcept: Status der NLP-Verarbeitung des 
   "name" : "MII_EX_Dokument_NLP_Processing_Status",
   "title" : "MII EX Dokument NLP Processing Status",
   "status" : "active",
-  "date" : "2026-12-10T09:47:23+00:00",
+  "date" : "2026-12-10T10:04:04+00:00",
   "publisher" : "NUM-DIZ",
   "contact" : [{
     "name" : "NUM-DIZ",

@@ -47,7 +47,7 @@ ValueSet zur Art der erzeugenden Einrichtung eines Dokuments
   "title" : "MII VS Dokument Einrichtungsart",
   "status" : "active",
   "experimental" : false,
-  "date" : "2026-12-10T09:47:23+00:00",
+  "date" : "2026-12-10T10:04:04+00:00",
   "publisher" : "NUM-DIZ",
   "contact" : [{
     "name" : "NUM-DIZ",

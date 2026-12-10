@@ -40,7 +40,7 @@ Dieses CodeSystem wird in der Definition der folgenden ValueSets referenziert:
   "title" : "MII CS Meta Projekt",
   "status" : "active",
   "experimental" : false,
-  "date" : "2026-12-10T09:47:23+00:00",
+  "date" : "2026-12-10T10:04:04+00:00",
   "publisher" : "NUM-DIZ",
   "contact" : [{
     "name" : "NUM-DIZ",
@@ -63,12 +63,38 @@ Dieses CodeSystem wird in der Definition der folgenden ValueSets referenziert:
   "concept" : [{
     "code" : "ACRIBIS",
     "display" : "ACRIBiS",
-    "definition" : "Personalisierte Risikobewertungen für Herz-Kreislauferkrankungen"
+    "definition" : "Personalisierte Risikobewertungen für Herz-Kreislauferkrankungen",
+    "_definition" : {
+      "extension" : [{
+        "extension" : [{
+          "url" : "lang",
+          "valueCode" : "en"
+        },
+        {
+          "url" : "content",
+          "valueString" : "Advancing Cardiovascular Risk Identification with Structured Clinical Documentation and Biosignal Derived Phenotypes Synthesis"
+        }],
+        "url" : "http://hl7.org/fhir/StructureDefinition/translation"
+      }]
+    }
   },
   {
     "code" : "CALM-QE",
     "display" : "CALM-QE",
-    "definition" : "Asthma und COPD besser diagnostizieren und individuell behandeln"
+    "definition" : "Asthma und COPD besser diagnostizieren und individuell behandeln",
+    "_definition" : {
+      "extension" : [{
+        "extension" : [{
+          "url" : "lang",
+          "valueCode" : "en"
+        },
+        {
+          "url" : "content",
+          "valueString" : "COPD and Asthma: longitudinal and cross-sectoral Real-World data for machine learning application for quality improvement and knowledge acquisition"
+        }],
+        "url" : "http://hl7.org/fhir/StructureDefinition/translation"
+      }]
+    }
   },
   {
     "code" : "EYEMATICS",
@@ -127,7 +153,20 @@ Dieses CodeSystem wird in der Definition der folgenden ValueSets referenziert:
   {
     "code" : "PM4ONCO",
     "display" : "PM⁴Onco",
-    "definition" : "Personalized Medicine for Oncology"
+    "definition" : "Personalized Medicine for Oncology",
+    "_definition" : {
+      "extension" : [{
+        "extension" : [{
+          "url" : "lang",
+          "valueCode" : "en"
+        },
+        {
+          "url" : "content",
+          "valueString" : "Personalized Medicine for Oncology"
+        }],
+        "url" : "http://hl7.org/fhir/StructureDefinition/translation"
+      }]
+    }
   },
   {
     "code" : "RISK-PRINCIPE",
@@ -150,7 +189,20 @@ Dieses CodeSystem wird in der Definition der folgenden ValueSets referenziert:
   {
     "code" : "SOMNOLINK",
     "display" : "Somnolink",
-    "definition" : "Diagnose, Behandlung und Therapietreue bei obstruktiver Schlafapnoe verbessern"
+    "definition" : "Diagnose, Behandlung und Therapietreue bei obstruktiver Schlafapnoe verbessern",
+    "_definition" : {
+      "extension" : [{
+        "extension" : [{
+          "url" : "lang",
+          "valueCode" : "en"
+        },
+        {
+          "url" : "content",
+          "valueString" : "Connected sleep data and decision support along the patient path for better care of Obstructive Sleep Apnea"
+        }],
+        "url" : "http://hl7.org/fhir/StructureDefinition/translation"
+      }]
+    }
   },
   {
     "code" : "GEMTEX",
@@ -173,12 +225,38 @@ Dieses CodeSystem wird in der Definition der folgenden ValueSets referenziert:
   {
     "code" : "PRIVATEAIM",
     "display" : "PrivateAIM",
-    "definition" : "Sichere verteilte Auswertung medizinischer Daten"
+    "definition" : "Sichere verteilte Auswertung medizinischer Daten",
+    "_definition" : {
+      "extension" : [{
+        "extension" : [{
+          "url" : "lang",
+          "valueCode" : "en"
+        },
+        {
+          "url" : "content",
+          "valueString" : "Privacy-Preserving Analytics in Medicine"
+        }],
+        "url" : "http://hl7.org/fhir/StructureDefinition/translation"
+      }]
+    }
   },
   {
     "code" : "OMI",
     "display" : "OMI",
-    "definition" : "Open Medical Inference"
+    "definition" : "Open Medical Inference",
+    "_definition" : {
+      "extension" : [{
+        "extension" : [{
+          "url" : "lang",
+          "valueCode" : "en"
+        },
+        {
+          "url" : "content",
+          "valueString" : "Open Medical Inference"
+        }],
+        "url" : "http://hl7.org/fhir/StructureDefinition/translation"
+      }]
+    }
   },
   {
     "code" : "BASETRACE",
@@ -201,7 +279,20 @@ Dieses CodeSystem wird in der Definition der folgenden ValueSets referenziert:
   {
     "code" : "DSF",
     "display" : "DSF",
-    "definition" : "Data Sharing Framework Community"
+    "definition" : "Data Sharing Framework Community",
+    "_definition" : {
+      "extension" : [{
+        "extension" : [{
+          "url" : "lang",
+          "valueCode" : "en"
+        },
+        {
+          "url" : "content",
+          "valueString" : "Data Sharing Framework Community"
+        }],
+        "url" : "http://hl7.org/fhir/StructureDefinition/translation"
+      }]
+    }
   },
   {
     "code" : "EVA4MII",
@@ -314,7 +405,20 @@ Dieses CodeSystem wird in der Definition der folgenden ValueSets referenziert:
   {
     "code" : "CAEHR",
     "display" : "CAEHR",
-    "definition" : "Digitaler FortschrittsHub CAEHR"
+    "definition" : "Digitaler FortschrittsHub CAEHR",
+    "_definition" : {
+      "extension" : [{
+        "extension" : [{
+          "url" : "lang",
+          "valueCode" : "en"
+        },
+        {
+          "url" : "content",
+          "valueString" : "CArdiovascular diseases – Enhancing Healthcare through cross-sectoral Routine data integration"
+        }],
+        "url" : "http://hl7.org/fhir/StructureDefinition/translation"
+      }]
+    }
   },
   {
     "code" : "CARE-ECOHUB",
@@ -324,47 +428,164 @@ Dieses CodeSystem wird in der Definition der folgenden ValueSets referenziert:
   {
     "code" : "DECIDE",
     "display" : "DECIDE",
-    "definition" : "Digitaler FortschrittsHub DECIDE"
+    "definition" : "Digitaler FortschrittsHub DECIDE",
+    "_definition" : {
+      "extension" : [{
+        "extension" : [{
+          "url" : "lang",
+          "valueCode" : "en"
+        },
+        {
+          "url" : "content",
+          "valueString" : "Decentralized digital Environment for Consultation, data Integration, Decision-making and patient Empowerment"
+        }],
+        "url" : "http://hl7.org/fhir/StructureDefinition/translation"
+      }]
+    }
   },
   {
     "code" : "DISTANCE-PRO",
     "display" : "DISTANCE:PRO",
-    "definition" : "Digitaler FortschrittsHub DISTANCE:PRO"
+    "definition" : "Digitaler FortschrittsHub DISTANCE:PRO",
+    "_definition" : {
+      "extension" : [{
+        "extension" : [{
+          "url" : "lang",
+          "valueCode" : "en"
+        },
+        {
+          "url" : "content",
+          "valueString" : "Digital Smart Hub for Advanced Connected Care Professional"
+        }],
+        "url" : "http://hl7.org/fhir/StructureDefinition/translation"
+      }]
+    }
   },
   {
     "code" : "LEMEDART",
     "display" : "LeMeDaRT",
-    "definition" : "Digitaler FortschrittsHub LeMeDaRT"
+    "definition" : "Digitaler FortschrittsHub LeMeDaRT",
+    "_definition" : {
+      "extension" : [{
+        "extension" : [{
+          "url" : "lang",
+          "valueCode" : "en"
+        },
+        {
+          "url" : "content",
+          "valueString" : "Lean Medical Data: the right data at the right time"
+        }],
+        "url" : "http://hl7.org/fhir/StructureDefinition/translation"
+      }]
+    }
   },
   {
     "code" : "MIDIA-HUB",
     "display" : "MIDIA-Hub",
-    "definition" : "Digitaler FortschrittsHub MIDIA-Hub"
+    "definition" : "Digitaler FortschrittsHub MIDIA-Hub",
+    "_definition" : {
+      "extension" : [{
+        "extension" : [{
+          "url" : "lang",
+          "valueCode" : "en"
+        },
+        {
+          "url" : "content",
+          "valueString" : "MIRACUM DIFUTURE Alignment Hub"
+        }],
+        "url" : "http://hl7.org/fhir/StructureDefinition/translation"
+      }]
+    }
   },
   {
     "code" : "MIHUB",
     "display" : "MiHUB",
-    "definition" : "Digitaler FortschrittsHub MiHUB"
+    "definition" : "Digitaler FortschrittsHub MiHUB",
+    "_definition" : {
+      "extension" : [{
+        "extension" : [{
+          "url" : "lang",
+          "valueCode" : "en"
+        },
+        {
+          "url" : "content",
+          "valueString" : "Medical Informatics Hub"
+        }],
+        "url" : "http://hl7.org/fhir/StructureDefinition/translation"
+      }]
+    }
   },
   {
     "code" : "CODEX",
     "display" : "CODEX",
-    "definition" : "COVID-19 Data Exchange Platform"
+    "definition" : "COVID-19 Data Exchange Platform",
+    "_definition" : {
+      "extension" : [{
+        "extension" : [{
+          "url" : "lang",
+          "valueCode" : "en"
+        },
+        {
+          "url" : "content",
+          "valueString" : "COVID-19 Data Exchange Platform"
+        }],
+        "url" : "http://hl7.org/fhir/StructureDefinition/translation"
+      }]
+    }
   },
   {
     "code" : "ABIDE-MI",
     "display" : "ABIDE_MI",
-    "definition" : "Aligning Biobanking and DIC Efficiently"
+    "definition" : "Aligning Biobanking and DIC Efficiently",
+    "_definition" : {
+      "extension" : [{
+        "extension" : [{
+          "url" : "lang",
+          "valueCode" : "en"
+        },
+        {
+          "url" : "content",
+          "valueString" : "Aligning Biobanking and DIC Efficiently"
+        }],
+        "url" : "http://hl7.org/fhir/StructureDefinition/translation"
+      }]
+    }
   },
   {
     "code" : "CORD-MI",
     "display" : "CORD-MI",
-    "definition" : "Collaboration on Rare Diseases"
+    "definition" : "Collaboration on Rare Diseases",
+    "_definition" : {
+      "extension" : [{
+        "extension" : [{
+          "url" : "lang",
+          "valueCode" : "en"
+        },
+        {
+          "url" : "content",
+          "valueString" : "Collaboration on Rare Diseases"
+        }],
+        "url" : "http://hl7.org/fhir/StructureDefinition/translation"
+      }]
+    }
   },
   {
     "code" : "POLAR-MI",
     "display" : "POLAR_MI",
-    "definition" : "POLypharmazie, Arzneimittelwechselwirkungen und Risiken"
+    "definition" : "POLypharmazie, Arzneimittelwechselwirkungen und Risiken",
+    "_definition" : {
+      "extension" : [{
+        "extension" : [{
+          "url" : "lang",
+          "valueCode" : "en"
+        },
+        {
+          "url" : "content",
+          "valueString" : "POLypharmacy, Drug interActions, Risks"
+        }],
+        "url" : "http://hl7.org/fhir/StructureDefinition/translation"
+      }]
+    }
   }]
 }
 
