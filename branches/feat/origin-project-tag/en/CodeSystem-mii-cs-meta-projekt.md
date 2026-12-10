@@ -40,7 +40,7 @@ This Code system is referenced in the definition of the following value sets:
   "title" : "MII CS Meta Projekt",
   "status" : "active",
   "experimental" : false,
-  "date" : "2026-12-10T09:36:37+00:00",
+  "date" : "2026-12-10T09:47:23+00:00",
   "publisher" : "NUM-DIZ",
   "contact" : [{
     "name" : "NUM-DIZ",
@@ -127,10 +127,7 @@ This Code system is referenced in the definition of the following value sets:
   {
     "code" : "PM4ONCO",
     "display" : "PM⁴Onco",
-    "definition" : "Personalized Medicine for Oncology",
-    "designation" : [{
-      "value" : "PM4Onco"
-    }]
+    "definition" : "Personalized Medicine for Oncology"
   },
   {
     "code" : "RISK-PRINCIPE",
