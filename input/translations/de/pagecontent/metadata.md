@@ -86,7 +86,7 @@ gesetzt und landen in der erzeugten `ImplementationGuide`-Ressource.
 | [Resource Approval Date](http://hl7.org/fhir/extensions/5.2.0/StructureDefinition-resource-approvalDate.html) | Lebenszyklus; Veröffentlichung; Governance | `ImplementationGuide.extension` (`2026-09-01`) | Hält fest, wann der Herausgeber den Inhalt offiziell zur Nutzung freigegeben hat. |
 | [Resource Effective Period](http://hl7.org/fhir/extensions/5.2.0/StructureDefinition-resource-effectivePeriod.html) | Lebenszyklus; Veröffentlichung; Implementierung | `ImplementationGuide.extension` (Beginn `2027`) | Hält fest, für welchen Zeitraum der Inhalt gelten soll oder gegolten hat. |
 | [Artifact Author](http://hl7.org/fhir/extensions/5.2.0/StructureDefinition-artifact-author.html)<br/>[Artifact Editor](http://hl7.org/fhir/extensions/5.2.0/StructureDefinition-artifact-editor.html)<br/>[Artifact Reviewer](http://hl7.org/fhir/extensions/5.2.0/StructureDefinition-artifact-reviewer.html)<br/>[Artifact Endorser](http://hl7.org/fhir/extensions/5.2.0/StructureDefinition-artifact-endorser.html) | Veröffentlichung; Governance; Provenienz | `ImplementationGuide.extension` | Hält Autorenschaft, die für die innere Stimmigkeit verantwortliche Redaktion, die Reviewer und die offiziell befürwortenden Gremien fest. Bei einem KDS-Modul sind Redaktion, Reviewer und befürwortende Gremien die Governance-Gremien des Kerndatensatz-Prozesses. |
-| [CQF Expansion Parameters](http://hl7.org/fhir/extensions/5.2.0/StructureDefinition-cqf-expansionParameters.html)<br/>[CRMI Manifest Parameters](https://hl7.org/fhir/uv/crmi/STU2/en/StructureDefinition-crmi-manifestparameters.html) | Versions-Manifest; Paketierung; Verteilung | `ImplementationGuide.extension` → [`Parameters/mii-param-dokument-manifest`](Parameters-mii-param-dokument-manifest.html); dazu die Publisher-Parameter `path-expansion-params` und `pin-manifest` | Pinnt die Terminologie-Expansion des Builds (SNOMED CT International Edition `20260701`; `artifact-version-policy-codes` `3.0.0`) und macht die verwendeten Parameter an einer stabilen Stelle einsehbar. |
+| [CQF Expansion Parameters](http://hl7.org/fhir/extensions/5.2.0/StructureDefinition-cqf-expansionParameters.html)<br/>[CRMI Manifest Parameters](https://hl7.org/fhir/uv/crmi/STU2/en/StructureDefinition-crmi-manifestparameters.html) | Versions-Manifest; Paketierung; Verteilung | `ImplementationGuide.extension` → [`Parameters/mii-param-dokument-manifest`](Parameters-mii-param-dokument-manifest.html); dazu die Publisher-Parameter `path-expansion-params` und `pin-manifest` | Pinnt die Terminologie-Expansion des Builds (SNOMED CT German Edition `20261115`; `artifact-version-policy-codes` `3.0.0`) und macht die verwendeten Parameter an einer stabilen Stelle einsehbar. |
 
 Von diesem Leitfaden nicht genutzt:
 
@@ -156,7 +156,7 @@ Paket-Pinnung einsehbar sind.
 
 > **Dieses Modul pinnt seine Expansions-Parameter.** Sie stehen in
 > [`Parameters/mii-param-dokument-manifest`](Parameters-mii-param-dokument-manifest.html):
-> SNOMED CT International Edition `20260701` und
+> SNOMED CT German Edition `20261115` und
 > `artifact-version-policy-codes` `3.0.0`.
 {: .ig-highlight .ig-highlight-grey}
 

@@ -1,7 +1,8 @@
 # Secrets & variables — enabling the gated features
 
 This module builds and previews **without any secrets** (it falls back to the
-public HL7 terminology server; announcements skip cleanly). This page lists the
+public terminology server of HL7 Deutschland, `tx.fhir.de`; announcements skip
+cleanly). This page lists the
 optional secrets that turn on the human-gated features, with the exact commands.
 The workflows are already wired — adding the secret is the only step. Replace
 `<owner>/<module-repo>` with this repository.
@@ -13,19 +14,19 @@ gh variable set NAME --repo <owner>/<module-repo> --body "value"
 
 ## SU-TermServ terminology server (optional)
 
-The IG build/preview and `go-publish` resolve terminology against the public HL7
-server `tx.ontoserver.csiro.au` by default. To use the **MII SU-TermServ**
+The IG build/preview and `go-publish` resolve terminology against the public
+server of HL7 Deutschland, `tx.fhir.de`, by default. To use the **MII SU-TermServ**
 (`ontoserver.mii-termserv.de`), which fully expands MII value sets (SNOMED CT,
 ICD-10-GM, OPS, …), supply the client certificate. It is client-certificate-gated
 and granted only to entities in Germany.
 
-> **Why Ontoserver and not the HL7 server:** this module pins the SNOMED CT
-> International Edition `20260701` per the MII Terminology Version Policy.
-> `tx.fhir.org` does not carry that edition, so the four SNOMED value sets
-> cannot expand there and the rendered guide loses their code tables.
-> Ontoserver carries it. SU-TermServ stays the first choice — it is the only
-> server with the MII-specific value sets — and Ontoserver is the fallback
-> that keeps the rendering useful when the certificate is absent.
+> **Why `tx.fhir.de`:** this module pins the SNOMED CT German Edition
+> `20261115`. `tx.fhir.de` is the server registered for the German Edition and
+> carries that version; `tx.ontoserver.csiro.au`, the former fallback, does
+> not. On a server without it the four SNOMED value sets cannot expand and the
+> rendered guide loses their code tables. SU-TermServ stays the first choice —
+> it is the only server with the MII-specific value sets — and `tx.fhir.de` is
+> the fallback that keeps the rendering useful when the certificate is absent.
 
 Store the certificate **once**, under `SU_TERMSERV_CLIENT_CERT`,
 `SU_TERMSERV_CLIENT_KEY` and `SU_TERMSERV_CLIENT_PASSWORD`. The two files are
@@ -44,7 +45,7 @@ all four — you never store the certificate twice.
 The build workflows pass `-fhir-settings .github/fhir-settings.json` to the
 IG Publisher: it allowlists the proxy's plain-HTTP private-network address
 (`http://127.0.0.1:8090/fhir`), which the publisher's SSRF hardening (2.3.1+)
-would otherwise refuse. The file has no effect on the Ontoserver fallback.
+would otherwise refuse. The file has no effect on the `tx.fhir.de` fallback.
 
 SU-TermServ authenticates clients with **mutual TLS**. Verified against the live
 server (`openssl s_client` to `ontoserver.mii-termserv.de:443`):
@@ -133,7 +134,7 @@ Three traps that each cost a failed CI run — all handled by the helper script:
 
 Re-run the helper with the new certificate — `gh secret set` overwrites. To turn
 the integration off again, delete the three secrets; the preview and publish
-builds fall back to `tx.ontoserver.csiro.au` on the next run with a `::notice`, and the
+builds fall back to `tx.fhir.de` on the next run with a `::notice`, and the
 HL7 Java validator job **skips** (its upstream workflow has no fallback —
 without the certificate it would fail, not fall back). Note the expiry date: an expired
 certificate fails the handshake, so rotate before `notAfter`.
@@ -183,9 +184,9 @@ Both gates are *wired and fall back safely*, but until the credential exists the
 summary of the terminology step. Enabled and working writes
 `Terminology: SU-TermServ via client-certificate proxy`
 to the step summary, followed by a green build; not configured writes
-`Terminology: Ontoserver fallback (https://tx.ontoserver.csiro.au/fhir)` there, plus a `::notice`
+`Terminology: tx.fhir.de fallback (https://tx.fhir.de/fhir)` there, plus a `::notice`
 in the log — `ig-publisher.yml` words it
-`No SU-TermServ client certificate configured — falling back to https://tx.ontoserver.csiro.au/fhir`,
+`No SU-TermServ client certificate configured — falling back to https://tx.fhir.de/fhir`,
 while `module-release.yml` and `go-publish.yml` word the same notice
 `SU-TermServ client-certificate secrets are not configured; falling back to …`.
 If the proxy fails to start, the step fails loudly rather than silently
