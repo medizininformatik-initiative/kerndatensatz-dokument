@@ -98,5 +98,5 @@ Dies sind Ressourcen, die in diesem Implementierungsleitfaden verwendet werden, 
 
 | | |
 | :--- | :--- |
-| [ Expansion-Manifest  ](Parameters-mii-param-dokument-manifest.md) | Expansions-Parameter des Moduls — pinnt die Editionen der verwendeten Codesysteme (SNOMED CT 20260701) für die ValueSet-Expansionen dieses Leitfadens. |
+| [ Expansion-Manifest  ](Parameters-mii-param-dokument-manifest.md) | Expansions-Parameter des Moduls — pinnt die Editionen der verwendeten Codesysteme (SNOMED CT German Edition 20261115) für die ValueSet-Expansionen dieses Leitfadens. |
 

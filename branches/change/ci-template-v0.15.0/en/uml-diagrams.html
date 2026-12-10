@@ -177,7 +177,7 @@
 
 
 
-  Germany
+  <img alt="Germany flag" src="assets/images/deu.svg" height="16" title="Germany"/>
 
 
             </span>
@@ -338,16 +338,16 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
 <!-- markdownlint-disable MD041 -->
 <!-- English default page: input/pagecontent/uml-diagrams.md. -->
 
-<p>To illustrate the information model, the following diagram was created in the Unified Modeling Language (UML). This makes it possible to better represent the domain concepts, their relationships, and the connection to other MII KDS modules.</p>
+<p>The information model of the module is specified in the following diagram in the Unified Modeling Language (UML). It shows the domain concepts, their relationships and the connection to other MII KDS modules. The information model was decided by the MII National Steering Committee (NSG); the <a href="logical-models.html">logical model</a> and the FHIR profiles implement it.</p>
 
-<p>A <em>Dokument</em> (document) is used to describe the metadata of a clinical document, or an image, audio, or video file. A <em>Dokument</em> is typically created in a clinical <em>Kontext</em> (context) (<code class="language-plaintext highlighter-rouge">context</code>). In addition, depending on the scenario, a <em>Dokument</em> can be related (<code class="language-plaintext highlighter-rouge">relatesTo</code>) in a specific way to one or more other <em>Dokumente</em>. One or more <em>Anhänge</em> (attachments) (<code class="language-plaintext highlighter-rouge">attachment</code>) are used to specify details about the storage location and format of the clinical document, or the image, audio, or video file.</p>
+<p>A <em>Dokument</em> (document) is used to describe the metadata of a clinical document, or an image, audio, or video file. A <em>Dokument</em> is typically created in a clinical <em>Kontext</em> (context) (<code class="language-plaintext highlighter-rouge">context</code>). In addition, depending on the scenario, a <em>Dokument</em> can be related (<code class="language-plaintext highlighter-rouge">relatesTo</code>) in a specific way to one or more other <em>Dokumente</em>. One or more <em>Anhänge</em> (attachments) (<code class="language-plaintext highlighter-rouge">attachment</code>) are used to specify details about the storage location and format of the clinical document, or the image, audio, or video file; each <em>Anhang</em> is either <em>Binärdaten</em> (binary data) or a <em>Verweis</em> (reference). In an NLP pipeline, one or more <em>NLP Processing Status</em> entries (<code class="language-plaintext highlighter-rouge">nlp-processing-status</code>) describe the processing state a <em>Dokument</em> has reached.</p>
 
 <p>Depending on the scenario, a <em>Dokument</em> can have a reference to a patient (<code class="language-plaintext highlighter-rouge">subject</code>) (<a href="https://simplifier.net/packages/de.medizininformatikinitiative.kerndatensatz.base">MII KDS module Person</a>). The patient reference can be established using identifying attributes, or on a pseudonymous or anonymous basis. Similarly, a clinical <em>Kontext</em> (context) can be used to establish the reference to the specific case/encounter (<code class="language-plaintext highlighter-rouge">encounter</code>) (<a href="https://simplifier.net/packages/de.medizininformatikinitiative.kerndatensatz.base">MII KDS module Fall</a>).</p>
 
 <p>Since the KDS release 2026, the modules Person and Fall have been folded into
 the base module (package <code class="language-plaintext highlighter-rouge">de.medizininformatikinitiative.kerndatensatz.base</code>);
 the canonical URLs of the referenced profiles are unchanged. The diagram shows
-the state approved by the NSG.</p>
+the state decided by the NSG.</p>
 
 <p><a href="Informationsmodell.svg"><img src="Informationsmodell.svg" alt="UML diagram of the information model for the Dokument module" /></a></p>
 
@@ -376,7 +376,7 @@ the state approved by the NSG.</p>
 
           IG © 2026+ <a style="color:var(--footer-hyperlink-text-color)" href="https://www.netzwerk-universitaetsmedizin.de">NUM-DIZ</a>.  
           Package de.medizininformatikinitiative.kerndatensatz.dokument#2027.0.0-ballot.2 based on <a style="color: var(--footer-hyperlink-text-color)" href="http://hl7.org/fhir/R4/">FHIR 4.0.1</a>.
-          Generated <span title="Fri, Nov 27, 2026 14:08+0000">2026-11-27</span>
+          Generated <span title="Thu, Dec 10, 2026 10:45+0000">2026-12-10</span>
           <br/>
           <span style="color: var(--footer-highlight-text-color)">
             <!-- Branding override for the fhir2.base.template footer fragment.

@@ -97,7 +97,7 @@ This publication includes IP covered under the following statements.
 
 ### IG-Parametereinstellungen und Expansionsparameter
 
-Expansionsparameter sind Query-Parameter, die an eine `ValueSet`- `$expand`-Operation übergeben werden können, um zu steuern, wie das ValueSet expandiert wird — also wie die vollständige Liste der Codes aus der ValueSet-Definition erzeugt wird. Die für diesen IG verwendeten [IG-Parameter](https://hl7.org/fhir/tools/en/CodeSystem-ig-parameters.html) sind in [`sushi-config.yaml`](https://github.com/medizininformatik-initiative/kerndatensatz-dokument/blob/master/sushi-config.yaml) (`parameters:`) deklariert. Dieser Leitfaden pinnt seine Expansionsparameter zusätzlich über ein CRMI-Manifest: die Ressource [`Parameters/mii-param-dokument-manifest`](Parameters-mii-param-dokument-manifest.md) (SNOMED CT International Edition `20260701`), verlinkt über `cqf-expansionParameters` und dem Publisher über `path-expansion-params` / `pin-manifest` bekannt gemacht. Einzelheiten beschreibt die Seite [Metadaten-Übersicht](metadata.md).
+Expansionsparameter sind Query-Parameter, die an eine `ValueSet`- `$expand`-Operation übergeben werden können, um zu steuern, wie das ValueSet expandiert wird — also wie die vollständige Liste der Codes aus der ValueSet-Definition erzeugt wird. Die für diesen IG verwendeten [IG-Parameter](https://hl7.org/fhir/tools/en/CodeSystem-ig-parameters.html) sind in [`sushi-config.yaml`](https://github.com/medizininformatik-initiative/kerndatensatz-dokument/blob/master/sushi-config.yaml) (`parameters:`) deklariert. Dieser Leitfaden pinnt seine Expansionsparameter zusätzlich über ein CRMI-Manifest: die Ressource [`Parameters/mii-param-dokument-manifest`](Parameters-mii-param-dokument-manifest.md) (SNOMED CT German Edition `20261115`), verlinkt über `cqf-expansionParameters` und dem Publisher über `path-expansion-params` / `pin-manifest` bekannt gemacht. Einzelheiten beschreibt die Seite [Metadaten-Übersicht](metadata.md).
 
 
 
@@ -928,7 +928,7 @@ Expansionsparameter sind Query-Parameter, die an eine `ValueSet`- `$expand`-Oper
         "reference" : "Parameters/mii-param-dokument-manifest"
       },
       "name" : "Expansion-Manifest",
-      "description" : "Expansions-Parameter des Moduls — pinnt die Editionen der verwendeten Codesysteme (SNOMED CT 20260701) für die ValueSet-Expansionen dieses Leitfadens.",
+      "description" : "Expansions-Parameter des Moduls — pinnt die Editionen der verwendeten Codesysteme (SNOMED CT German Edition 20261115) für die ValueSet-Expansionen dieses Leitfadens.",
       "exampleBoolean" : false
     },
     {

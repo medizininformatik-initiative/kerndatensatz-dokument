@@ -177,7 +177,7 @@
 
 
 
-  Germany
+  <img alt="Germany Flagge" src="assets/images/deu.svg" height="16" title="Germany"/>
 
 
             </span>
@@ -341,16 +341,16 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
 <!-- German translation of the English default page input/pagecontent/uml-diagrams.md.
      Keep structure, headings and links 1:1 with the source; translate only the text. -->
 
-<p>Zur Veranschaulichung des Informationsmodells wurde das nachfolgende Diagramm in der Unified Modeling Language (UML) erstellt. Dadurch lassen sich die Fachkonzepte, deren Zusammenhänge sowie der Bezug zu weiteren MII KDS-Modulen besser darstellen.</p>
+<p>Das Informationsmodell des Moduls ist im nachfolgenden Diagramm in der Unified Modeling Language (UML) festgelegt. Es zeigt die Fachkonzepte, deren Zusammenhänge sowie den Bezug zu weiteren MII KDS-Modulen. Das Informationsmodell ist vom Nationalen Steuerungsgremium (NSG) der MII beschlossen; das <a href="logical-models.html">Logical Model</a> und die FHIR-Profile setzen es um.</p>
 
-<p>Mit einem <em>Dokument</em> lassen sich die Metadaten zu einem klinischen Dokument, einer Bild-, Audio- oder Videodatei beschreiben. Ein <em>Dokument</em> wird in der Regel in einem klinischen <em>Kontext</em> (<code class="language-plaintext highlighter-rouge">context</code>) erzeugt. Darüber hinaus kann ein <em>Dokument</em> auf eine bestimmte Art und Weise in Beziehung (<code class="language-plaintext highlighter-rouge">relatesTo</code>) zu einem oder mehreren anderen <em>Dokumenten</em> stehen, abhängig vom jeweiligen Szenario. Über einen oder mehrere <em>Anhänge</em> (<code class="language-plaintext highlighter-rouge">attachment</code>) lassen sich Details zum Speicherort und -format des klinischen Dokuments, der Bild-, Audio- oder Videodatei festlegen.</p>
+<p>Mit einem <em>Dokument</em> lassen sich die Metadaten zu einem klinischen Dokument, einer Bild-, Audio- oder Videodatei beschreiben. Ein <em>Dokument</em> wird in der Regel in einem klinischen <em>Kontext</em> (<code class="language-plaintext highlighter-rouge">context</code>) erzeugt. Darüber hinaus kann ein <em>Dokument</em> auf eine bestimmte Art und Weise in Beziehung (<code class="language-plaintext highlighter-rouge">relatesTo</code>) zu einem oder mehreren anderen <em>Dokumenten</em> stehen, abhängig vom jeweiligen Szenario. Über einen oder mehrere <em>Anhänge</em> (<code class="language-plaintext highlighter-rouge">attachment</code>) lassen sich Details zum Speicherort und -format des klinischen Dokuments, der Bild-, Audio- oder Videodatei festlegen; jeder <em>Anhang</em> ist entweder <em>Binärdaten</em> oder ein <em>Verweis</em>. In einer NLP-Pipeline beschreiben ein oder mehrere <em>NLP Processing Status</em> (<code class="language-plaintext highlighter-rouge">nlp-processing-status</code>) den erreichten Verarbeitungsstand eines <em>Dokuments</em>.</p>
 
 <p>Ein <em>Dokument</em> kann in Abhängigkeit vom Szenario einen Patientenbezug (<code class="language-plaintext highlighter-rouge">subject</code>) (<a href="https://simplifier.net/packages/de.medizininformatikinitiative.kerndatensatz.base">MII KDS-Modul Person</a>) aufweisen. Der Patientenbezug kann anhand identifizierender Eigenschaften, pseudonym oder anonym erfolgen. Analog lässt sich über einen klinischen <em>Kontext</em> der Bezug zum konkreten Fall (<code class="language-plaintext highlighter-rouge">encounter</code>) (<a href="https://simplifier.net/packages/de.medizininformatikinitiative.kerndatensatz.base">MII KDS-Modul Fall</a>) herstellen.</p>
 
 <p>Die Module Person und Fall sind seit dem KDS-Release 2026 im Basismodul
 (Package <code class="language-plaintext highlighter-rouge">de.medizininformatikinitiative.kerndatensatz.base</code>) aufgegangen; die
 Canonical-URLs der referenzierten Profile sind unverändert. Das Diagramm zeigt
-den von der NSG freigegebenen Stand.</p>
+den vom NSG beschlossenen Stand.</p>
 
 <p><a href="Informationsmodell.svg"><img src="Informationsmodell.svg" alt="UML-Diagramm des Informationsmodells zum Modul Dokument" /></a></p>
 
@@ -379,7 +379,7 @@ den von der NSG freigegebenen Stand.</p>
 
           IG © 2026+ <a style="color:var(--footer-hyperlink-text-color)" href="https://www.netzwerk-universitaetsmedizin.de">NUM-DIZ</a>.  
           Package de.medizininformatikinitiative.kerndatensatz.dokument#2027.0.0-ballot.2 basiert auf <a style="color: var(--footer-hyperlink-text-color)" href="http://hl7.org/fhir/R4/">FHIR 4.0.1</a>.
-          Erstellt <span title="Fri, Nov 27, 2026 14:08+0000">2026-11-27</span>
+          Erstellt <span title="Thu, Dec 10, 2026 10:45+0000">2026-12-10</span>
           <br/>
           <span style="color: var(--footer-highlight-text-color)">
             <!-- Branding override for the fhir2.base.template footer fragment.

@@ -9,7 +9,7 @@
 | | |
 | :--- | :--- |
 | *Official URL*:https://www.medizininformatik-initiative.de/fhir/ext/modul-dokument/StructureDefinition/mii-ex-dokument-nlp-processing-status | *Version*:2027.0.0-ballot.2 |
-| Active as of 2026-11-27 | *Computable Name*:MII_EX_Dokument_NLP_Processing_Status |
+| Active as of 2026-12-10 | *Computable Name*:MII_EX_Dokument_NLP_Processing_Status |
 
 Status der NLP-Verarbeitung des referenzierten Dokuments
 
@@ -34,6 +34,21 @@ An exemplary use case is a document within an annotation project that has alread
 * irreversible replacement of all identifying annotations by surrogates (`surrogated`)
 
 The NLP extension deliberately leaves degrees of freedom in documenting such process chains. It is possible to represent every processing step of a document. Alternatively, the description may be limited to selected processing states that are essential for the respective use case, for example exclusively to the final status surrogated.
+
+### Several statuses
+
+A document often carries several statuses at once, for example `preprocessed` and `format-change` after a format conversion. The information model allows any number of NLP processing statuses per document (`0..*`); there are two equivalent ways to record them:
+
+* as several codings of one extension, as in the [examples](examples.md#example-scenario-amanda-alzheimer-nlp-pipeline), or
+* as several repetitions of the extension, one status each.
+
+All codings of all repetitions together describe the processing state the document has reached; receivers evaluate all of them. Their order carries no meaning. The order of the processing steps is expressed by the relations between the documents (`relatesTo`).
+
+In FHIR, several codings of one `CodeableConcept` usually represent the same concept. In this extension they stand for different statuses reached together. This form stays valid so that documents already produced following the examples remain valid.
+
+### Searching
+
+The search parameter `nlp-processing-status` finds a document by every coding of every repetition. The search compares codes literally, without the hierarchy of the code system: a search for `annotated` only finds documents that record `annotated` itself. Details and examples are on the [Search Parameters](search-parameters.md) page.
 
 ### Content
 
@@ -75,7 +90,7 @@ Other representations of profile: [CSV](../StructureDefinition-mii-ex-dokument-n
   "name" : "MII_EX_Dokument_NLP_Processing_Status",
   "title" : "MII EX Dokument NLP Processing Status",
   "status" : "active",
-  "date" : "2026-11-27T14:08:57+00:00",
+  "date" : "2026-12-10T10:45:18+00:00",
   "publisher" : "NUM-DIZ",
   "contact" : [{
     "name" : "NUM-DIZ",
@@ -122,8 +137,34 @@ Other representations of profile: [CSV](../StructureDefinition-mii-ex-dokument-n
     {
       "id" : "Extension.value[x]",
       "path" : "Extension.value[x]",
-      "short" : "NLP Processing Status",
-      "definition" : "Status der NLP-Verarbeitung des referenzierten Dokuments",
+      "short" : "NLP-Verarbeitungsstatus",
+      "_short" : {
+        "extension" : [{
+          "extension" : [{
+            "url" : "lang",
+            "valueCode" : "en"
+          },
+          {
+            "url" : "content",
+            "valueString" : "NLP processing status"
+          }],
+          "url" : "http://hl7.org/fhir/StructureDefinition/translation"
+        }]
+      },
+      "definition" : "Erreichter Status der NLP-Verarbeitung des referenzierten Dokuments. Die Angabe ist verpflichtend [MUST].",
+      "_definition" : {
+        "extension" : [{
+          "extension" : [{
+            "url" : "lang",
+            "valueCode" : "en"
+          },
+          {
+            "url" : "content",
+            "valueString" : "Status of the NLP processing the referenced document has reached [MUST]."
+          }],
+          "url" : "http://hl7.org/fhir/StructureDefinition/translation"
+        }]
+      },
       "min" : 1,
       "type" : [{
         "code" : "CodeableConcept"
@@ -133,6 +174,48 @@ Other representations of profile: [CSV](../StructureDefinition-mii-ex-dokument-n
     {
       "id" : "Extension.value[x].coding",
       "path" : "Extension.value[x].coding",
+      "short" : "Erreichter Verarbeitungsstatus",
+      "_short" : {
+        "extension" : [{
+          "extension" : [{
+            "url" : "lang",
+            "valueCode" : "en"
+          },
+          {
+            "url" : "content",
+            "valueString" : "Reached processing status"
+          }],
+          "url" : "http://hl7.org/fhir/StructureDefinition/translation"
+        }]
+      },
+      "definition" : "Code eines erreichten Verarbeitungsstatus. Mindestens ein Code ist verpflichtend [MUST].",
+      "_definition" : {
+        "extension" : [{
+          "extension" : [{
+            "url" : "lang",
+            "valueCode" : "en"
+          },
+          {
+            "url" : "content",
+            "valueString" : "Code of a reached processing status. At least one code is required [MUST]."
+          }],
+          "url" : "http://hl7.org/fhir/StructureDefinition/translation"
+        }]
+      },
+      "comment" : "Mehrere Codings geben gemeinsam erreichte Status an, z. B. `annotated` und `deid`; anders als sonst bei CodeableConcept sind sie keine alternativen Kodierungen desselben Konzepts. Jeder Status kann ebenso als eigene Wiederholung der Extension angegeben werden. Empfänger werten alle Codings aller Wiederholungen aus; die Reihenfolge trägt keine Bedeutung.",
+      "_comment" : {
+        "extension" : [{
+          "extension" : [{
+            "url" : "lang",
+            "valueCode" : "en"
+          },
+          {
+            "url" : "content",
+            "valueString" : "Several codings state statuses reached together, e.g. `annotated` and `deid`; unlike other uses of CodeableConcept they are not alternative codings of the same concept. Each status may equally be given as its own repetition of the extension. Receivers evaluate all codings of all repetitions; their order carries no meaning."
+          }],
+          "url" : "http://hl7.org/fhir/StructureDefinition/translation"
+        }]
+      },
       "min" : 1,
       "mustSupport" : true,
       "binding" : {
