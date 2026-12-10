@@ -34,7 +34,6 @@ Description: "Projekte der Medizininformatik-Initiative. Enthalten sind die auf 
   * ^definition.extension.extension[1].url = "content"
   * ^definition.extension.extension[1].valueString = "Patient-Centered Outcomes Research within the Medical Informatics Initiative (MII)"
 * #PM4ONCO "PM⁴Onco" "Personalized Medicine for Oncology"
-  * ^designation.value = "PM4Onco"
 * #RISK-PRINCIPE "RISK PRINCIPE" "Risikovorhersage zu spezifischer Infektionsprävention und -kontrolle"
   * ^definition.extension.url = "http://hl7.org/fhir/StructureDefinition/translation"
   * ^definition.extension.extension[0].url = "lang"
