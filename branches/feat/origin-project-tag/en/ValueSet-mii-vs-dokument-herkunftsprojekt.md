@@ -1,0 +1,73 @@
+# MII VS Dokument Herkunftsprojekt - MII IG Dokument v2027.0.0-ballot.2
+
+* [**Table of Contents**](toc.md)
+* [**Artifacts Summary**](artifacts.md)
+* **MII VS Dokument Herkunftsprojekt**
+
+## ValueSet: MII VS Dokument Herkunftsprojekt 
+
+| | |
+| :--- | :--- |
+| *Official URL*:https://www.medizininformatik-initiative.de/fhir/ext/modul-dokument/ValueSet/mii-vs-dokument-herkunftsprojekt | *Version*:2027.0.0-ballot.2 |
+| Active as of 2026-12-10 | *Computable Name*:MII_VS_Dokument_Herkunftsprojekt |
+
+ 
+Projekte, die als Herkunftsprojekt einer Dokumentenressource angegeben werden können 
+
+ **References** 
+
+* [MII PR Dokument Dokument](StructureDefinition-mii-pr-dokument-dokument.md)
+
+### Logical Definition (CLD)
+
+ 
+
+### Expansion
+
+-------
+
+ [Description of the above table(s)](http://build.fhir.org/ig/FHIR/ig-guidance/readingIgs.html#terminology). 
+
+
+
+## Resource Content
+
+```json
+{
+  "resourceType" : "ValueSet",
+  "id" : "mii-vs-dokument-herkunftsprojekt",
+  "meta" : {
+    "profile" : ["http://hl7.org/fhir/StructureDefinition/shareablevalueset"]
+  },
+  "language" : "de",
+  "url" : "https://www.medizininformatik-initiative.de/fhir/ext/modul-dokument/ValueSet/mii-vs-dokument-herkunftsprojekt",
+  "version" : "2027.0.0-ballot.2",
+  "name" : "MII_VS_Dokument_Herkunftsprojekt",
+  "title" : "MII VS Dokument Herkunftsprojekt",
+  "status" : "active",
+  "experimental" : false,
+  "date" : "2026-12-10T09:36:37+00:00",
+  "publisher" : "NUM-DIZ",
+  "contact" : [{
+    "name" : "NUM-DIZ",
+    "telecom" : [{
+      "system" : "url",
+      "value" : "https://www.netzwerk-universitaetsmedizin.de"
+    }]
+  }],
+  "description" : "Projekte, die als Herkunftsprojekt einer Dokumentenressource angegeben werden können",
+  "jurisdiction" : [{
+    "coding" : [{
+      "system" : "urn:iso:std:iso:3166",
+      "code" : "DE",
+      "display" : "Germany"
+    }]
+  }],
+  "compose" : {
+    "include" : [{
+      "system" : "https://www.medizininformatik-initiative.de/fhir/modul-meta/CodeSystem/mii-cs-meta-projekt"
+    }]
+  }
+}
+
+```
