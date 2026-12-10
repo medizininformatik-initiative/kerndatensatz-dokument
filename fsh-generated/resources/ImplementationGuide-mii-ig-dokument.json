@@ -335,6 +335,14 @@
       },
       {
         "reference": {
+          "reference": "CodeSystem/mii-cs-meta-projekt"
+        },
+        "name": "MII CS Meta Projekt",
+        "description": "Projekte der Medizininformatik-Initiative. Enthalten sind die auf der MII-Website unter „Use Cases und Projekte“ geführten konsortienübergreifenden Projekte (Stand 09.12.2026); Konsortien, konsortienspezifische Use Cases und Nachwuchsgruppen sind nicht enthalten. Weitere Projekte werden bei Bedarf mit einer neuen Version ergänzt. Codes bleiben nach dem Ende eines Projekts gültig. Der Code ist das Akronym in Großbuchstaben (A-Z, 0-9, Bindestrich), die Definition der offizielle Projekttitel.",
+        "exampleBoolean": false
+      },
+      {
+        "reference": {
           "reference": "StructureDefinition/mii-ex-dokument-nlp-processing-status"
         },
         "name": "MII EX Dokument NLP Processing Status",
@@ -379,6 +387,14 @@
         },
         "name": "MII VS Dokument Format Code",
         "description": "ValueSet zum (komplexen) Format Code eines Dokuments",
+        "exampleBoolean": false
+      },
+      {
+        "reference": {
+          "reference": "ValueSet/mii-vs-dokument-herkunftsprojekt"
+        },
+        "name": "MII VS Dokument Herkunftsprojekt",
+        "description": "Projekte, die als Herkunftsprojekt einer Dokumentenressource angegeben werden können",
         "exampleBoolean": false
       },
       {
@@ -573,6 +589,10 @@
       {
         "code": "special-url",
         "value": "http://unstats.un.org/unsd/methods/m49/m49.htm"
+      },
+      {
+        "code": "special-url",
+        "value": "https://www.medizininformatik-initiative.de/fhir/modul-meta/CodeSystem/mii-cs-meta-projekt"
       },
       {
         "code": "path-resource",

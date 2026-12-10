@@ -4,6 +4,7 @@ Id: mii-map-dokument
 Title: "MII MAP Dokument"
 Description: "MII Mappings KDS-Modul Dokument"
 * Dokument                              ->  "DocumentReference"
+  * Herkunftsprojekt                    ->  "DocumentReference.meta.tag:herkunftsprojekt"
   * Erweiterung                         ->  "DocumentReference.extension"
   * Masteridentifikator                 ->  "DocumentReference.masterIdentifier"
   * Businessidentifikator               ->  "DocumentReference.identifier"

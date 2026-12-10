@@ -66,6 +66,41 @@ Personenbezogene Dokumente werden einer Person (Profile Patient bzw. PatientPseu
 
 Wir empfehlen den auch in ISiK verwendeten [DVMD KDL-Standard](https://simplifier.net/kdl) für die präzise Typbeschreibung (`type`) sowie die [IHE XDS Class-Codes](https://art-decor.org/art-decor/decor-valuesets--ihede-?id=1.2.276.0.76.11.32&effectiveDate=2018-07-13T13:23:15&language=de-DE) für die gröbere Dokumentkategorie (`category`) zu verwenden. [IHE XDS Type- und Class-Codes können eindeutig aus KDL hergeleitet werden.](https://simplifier.net/packages/dvmd.kdl.r4/2026.0.0) Weitere Kodierungen wie Hauscodes, SNOMED CT oder LOINC sind optional möglich.
 
+### Herkunftsprojekt
+
+Projekte wie die Methodenplattform GeMTeX bauen aus Texten der
+Patientenversorgung Dokumentenarchive und Korpora auf, einschließlich der
+Zwischenergebnisse einer NLP-Pipeline. Ein Standort kann das MII-Projekt angeben,
+in dessen Rahmen eine Dokumentenressource erzeugt oder aufbereitet wurde: ihr
+Herkunftsprojekt. Gemeint ist weder das Datennutzungsprojekt, für das Daten
+bereitgestellt werden, noch ein Förderkennzeichen.
+
+- **Element.** Das Profil bietet den optionalen Slice
+  `meta.tag:herkunftsprojekt`. Er ist kein Must-Support-Element. Ein Dokument, das
+  zu mehreren Projekten gehört, trägt mehrere Tags, und Tags anderer Systeme
+  bleiben erlaubt.
+- **Codes.** Der Slice ist (extensible) an
+  [MII VS Dokument Herkunftsprojekt](ValueSet-mii-vs-dokument-herkunftsprojekt.html)
+  gebunden, mit den Codes aus
+  [MII CS Meta Projekt](CodeSystem-mii-cs-meta-projekt.html). Steht ein Projekt in
+  der Liste, wird sein Code verwendet. Für ein noch nicht geführtes Projekt gibt
+  es in diesem CodeSystem keinen gültigen Code; bis es aufgenommen ist, kann ein
+  Standort es mit einem Tag eines eigenen Systems kennzeichnen, der dann
+  außerhalb des Slices liegt.
+- **Suche.** Die Dokumente eines Projekts findet der Standard-Suchparameter
+  `_tag`. Der Code ist case-sensitiv, und das Zeichen `|` wird als `%7C`
+  gesendet:
+
+  `GET [base]/DocumentReference?_tag=https://www.medizininformatik-initiative.de/fhir/modul-meta/CodeSystem/mii-cs-meta-projekt|GEMTEX`
+- **Grenzen.** Ein Tag gehört nicht zum versionierten Inhalt einer Ressource:
+  Server und Übertragungsschritte können ihn ändern oder entfernen. Wo die
+  Herkunft nachvollziehbar belegt sein muss, ist eine `Provenance`-Ressource der
+  bessere Ort.
+
+Das Attribut *Herkunftsprojekt* ist eine vorgeschlagene Ergänzung des
+Informationsmodells, über die das NSG noch nicht entschieden hat
+([Issue 75](https://github.com/medizininformatik-initiative/kerndatensatz-dokument/issues/75)).
+
 ---
 
 Die feldweise Gegenüberstellung zu ISiK Dokumentenaustausch, KBV MIO Basis und

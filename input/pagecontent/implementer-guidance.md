@@ -63,6 +63,35 @@ Person-related documents are assigned to a person (the base module's Patient / P
 
 We recommend the [DVMD KDL standard](https://simplifier.net/kdl), which is also used in ISiK, for the precise type description (`type`), as well as the [IHE XDS class codes](https://art-decor.org/art-decor/decor-valuesets--ihede-?id=1.2.276.0.76.11.32&effectiveDate=2018-07-13T13:23:15&language=de-DE) for the coarser document category (`category`). [IHE XDS type and class codes can be derived unambiguously from KDL.](https://simplifier.net/packages/dvmd.kdl.r4/2026.0.0) Further codings such as in-house codes, SNOMED CT or LOINC are optionally possible.
 
+### Origin project
+
+Projects such as the method platform GeMTeX build document archives and corpora
+from texts of patient care, including the intermediate results of an NLP
+pipeline. A site can state the MII project in which a document resource was
+created or prepared, its origin project (*Herkunftsprojekt*). This is not the
+data-use project for which data are provided, and not a funding code.
+
+- **Element.** The profile offers the optional slice `meta.tag:herkunftsprojekt`.
+  It is not a Must Support element. A document that belongs to several projects
+  carries several tags, and tags of other systems stay allowed.
+- **Codes.** The slice is bound (extensible) to
+  [MII VS Dokument Herkunftsprojekt](ValueSet-mii-vs-dokument-herkunftsprojekt.html)
+  with the codes of [MII CS Meta Projekt](CodeSystem-mii-cs-meta-projekt.html). If
+  a project is in the list, its code is used. A project that is not yet listed
+  has no valid code in this CodeSystem; until it is added, a site can mark it
+  with a tag of its own system, which then lies outside the slice.
+- **Search.** The documents of a project are found with the standard search
+  parameter `_tag`. The code is case-sensitive, and the `|` is sent as `%7C`:
+
+  `GET [base]/DocumentReference?_tag=https://www.medizininformatik-initiative.de/fhir/modul-meta/CodeSystem/mii-cs-meta-projekt|GEMTEX`
+- **Limits.** A tag is not part of the versioned content of a resource: servers
+  and transfer steps may change or drop it. Where the origin has to be
+  auditable, a `Provenance` resource is the better place.
+
+The attribute *Herkunftsprojekt* is a proposed addition to the information model
+that the NSG has not decided yet
+([issue 75](https://github.com/medizininformatik-initiative/kerndatensatz-dokument/issues/75)).
+
 ---
 
 The field-by-field comparison with ISiK document exchange, KBV MIO Basis and

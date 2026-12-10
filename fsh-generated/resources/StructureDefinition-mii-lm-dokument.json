@@ -59,6 +59,25 @@
         ]
       },
       {
+        "id": "mii-lm-dokument.Dokument.Herkunftsprojekt",
+        "path": "mii-lm-dokument.Dokument.Herkunftsprojekt",
+        "short": "Herkunftsprojekt",
+        "definition": "MII-Projekt, in dessen Rahmen die Dokumentenressource erzeugt oder aufbereitet wurde",
+        "min": 0,
+        "max": "*",
+        "type": [
+          {
+            "code": "code"
+          }
+        ],
+        "mapping": [
+          {
+            "identity": "mii-map-dokument",
+            "map": "DocumentReference.meta.tag:herkunftsprojekt"
+          }
+        ]
+      },
+      {
         "id": "mii-lm-dokument.Dokument.Erweiterung",
         "path": "mii-lm-dokument.Dokument.Erweiterung",
         "short": "Erweiterungen des Dokuments",

@@ -23,14 +23,14 @@ beschreibt die Seite [ValueSets](value-sets.html).
 > [https://mii-termserv.de/](https://mii-termserv.de/).
 {: .ig-highlight .ig-highlight-blue}
 
-Der folgende Abschnitt beschreibt das modul-eigene CodeSystem; Lizenzhinweise zu externen Terminologien stehen bei den jeweiligen Herausgebern (siehe [Urheberrecht und Lizenz](index.html#urheberrecht-und-lizenz)).
+Die folgenden Abschnitte beschreiben die in diesem Modul definierten CodeSystems; Lizenzhinweise zu externen Terminologien stehen bei den jeweiligen Herausgebern (siehe [Urheberrecht und Lizenz](index.html#urheberrecht-und-lizenz)).
 
 ---
 
 Modul-eigene CodeSystems, beim Build aus dem Paket gelesen (Beschreibung in der Quellsprache der Ressource):
 
 {% sql {
- "query" : "select distinct c.Name, r.Web, c.Status, c.Description from CodeSystemList c join Resources r on r.Key = c.ResourceKey where c.ViewType = 1 and c.Url like 'https://www.medizininformatik-initiative.de/fhir/ext/modul-dokument/%' order by c.Name",
+ "query" : "select distinct c.Name, r.Web, c.Status, c.Description from CodeSystemList c join Resources r on r.Key = c.ResourceKey where c.ViewType = 1 and (c.Url like 'https://www.medizininformatik-initiative.de/fhir/ext/modul-dokument/%' or c.Url = 'https://www.medizininformatik-initiative.de/fhir/modul-meta/CodeSystem/mii-cs-meta-projekt') order by c.Name",
  "class" : "grid sql-table",
  "columns" : [
   { "title" : "CodeSystem", "type" : "link", "source" : "Name", "target" : "Web" },
@@ -49,6 +49,31 @@ zeigt die folgende Übersicht; das zugehörige ValueSet ist
 [NLP Processing Status](StructureDefinition-mii-ex-dokument-nlp-processing-status.html)).
 
 {% include CodeSystem-mii-cs-dokument-nlp-processing-status-content-de.xhtml %}
+
+### Projekte der MII
+
+Das CodeSystem [MII CS Meta Projekt](CodeSystem-mii-cs-meta-projekt.html) führt
+Projekte der Medizininformatik-Initiative. Das Profil nutzt es, um das
+Herkunftsprojekt eines Dokuments anzugeben (siehe
+[Herkunftsprojekt](implementer-guidance.html#herkunftsprojekt)); das zugehörige
+ValueSet ist
+[MII VS Dokument Herkunftsprojekt](ValueSet-mii-vs-dokument-herkunftsprojekt.html).
+
+- **Umfang.** Enthalten sind die konsortienübergreifenden Projekte, die die
+  MII-Website unter „Use Cases und Projekte“ führt (Stand 9. Dezember 2026).
+  Konsortien, konsortienspezifische Use Cases und Nachwuchsgruppen sind nicht
+  enthalten. Weitere Projekte kommen mit einer neuen Version hinzu; ein Code
+  bleibt gültig, wenn sein Projekt beendet ist.
+- **Codes.** Ein Code ist das Akronym des Projekts in Großbuchstaben, nur mit den
+  Buchstaben A–Z, den Ziffern 0–9 und dem Bindestrich. Der Anzeigename behält die
+  Schreibweise der MII-Website, und die Definition ist der offizielle
+  Projekttitel.
+- **Ort.** Das CodeSystem ist vorerst in diesem Modul definiert und soll in das
+  Modul Meta umziehen. Es trägt schon seine künftige Canonical-URL
+  (`https://www.medizininformatik-initiative.de/fhir/modul-meta/CodeSystem/mii-cs-meta-projekt`),
+  damit sich das System gespeicherter Tags beim Umzug nicht ändert.
+
+{% include CodeSystem-mii-cs-meta-projekt-content-de.xhtml %}
 
 Die in diesem Modul definierten sowie die aus anderen Spezifikationen verwendeten
 ValueSets beschreibt die Seite [ValueSets](value-sets.html).

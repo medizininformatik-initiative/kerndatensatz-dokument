@@ -7,7 +7,7 @@
      Der IG-Publisher listet die ValueSets auf den Artefakt-Seiten automatisch;
      hier stehen die MII-Hinweise dazu sowie die Abschnitte zu den definierten
      und den verwendeten ValueSets (von code-systems.md hierher verschoben).
-     Inline gerendert werden nur die beiden kleinen modul-eigenen ValueSets,
+     Inline gerendert werden nur die drei kleinen modul-eigenen ValueSets,
      und zwar als Content Logical Definition (-cld) statt als Expansion, weil
      Expansionen vom Terminologieserver der Build-Umgebung abhängen. -->
 
@@ -121,6 +121,17 @@ zusammen; es wird von der Extension
 gebunden.
 
 {% include ValueSet-mii-vs-dokument-nlp-processing-status-cld-de.xhtml %}
+
+#### Herkunftsprojekt
+
+Das ValueSet
+[MII VS Dokument Herkunftsprojekt](ValueSet-mii-vs-dokument-herkunftsprojekt.html)
+enthält alle Codes des CodeSystems
+[MII CS Meta Projekt](CodeSystem-mii-cs-meta-projekt.html). Das Profil bindet es
+(extensible) an den optionalen Slice `meta.tag:herkunftsprojekt` (siehe
+[Herkunftsprojekt](implementer-guidance.html#herkunftsprojekt)).
+
+{% include ValueSet-mii-vs-dokument-herkunftsprojekt-cld-de.xhtml %}
 
 ---
 
