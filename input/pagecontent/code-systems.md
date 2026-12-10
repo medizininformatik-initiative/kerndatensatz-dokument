@@ -21,7 +21,7 @@ The following sections describe the CodeSystems defined in this module; license 
 
 ---
 
-The module's own CodeSystems, read from the package at build time (description in the resource's source language):
+The CodeSystems defined in this module, read from the package at build time (description in the resource's source language):
 
 {% sql {
  "query" : "select distinct c.Name, r.Web, c.Status, c.Description from CodeSystemList c join Resources r on r.Key = c.ResourceKey where c.ViewType = 1 and (c.Url like 'https://www.medizininformatik-initiative.de/fhir/ext/modul-dokument/%' or c.Url = 'https://www.medizininformatik-initiative.de/fhir/modul-meta/CodeSystem/mii-cs-meta-projekt') order by c.Name",
@@ -64,7 +64,8 @@ ValueSet is
 - **Home.** The CodeSystem is defined in this module for now and is meant to move
   to the Meta module. It already carries its future canonical URL
   (`https://www.medizininformatik-initiative.de/fhir/modul-meta/CodeSystem/mii-cs-meta-projekt`),
-  so that the system of stored tags does not change at the move.
+  so that the system of stored tags does not change at the move. This module's
+  copy is removed when the Meta module publishes the CodeSystem.
 
 {% include CodeSystem-mii-cs-meta-projekt-content-en.xhtml %}
 

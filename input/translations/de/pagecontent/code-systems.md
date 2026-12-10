@@ -27,7 +27,7 @@ Die folgenden Abschnitte beschreiben die in diesem Modul definierten CodeSystems
 
 ---
 
-Modul-eigene CodeSystems, beim Build aus dem Paket gelesen (Beschreibung in der Quellsprache der Ressource):
+In diesem Modul definierte CodeSystems, beim Build aus dem Paket gelesen (Beschreibung in der Quellsprache der Ressource):
 
 {% sql {
  "query" : "select distinct c.Name, r.Web, c.Status, c.Description from CodeSystemList c join Resources r on r.Key = c.ResourceKey where c.ViewType = 1 and (c.Url like 'https://www.medizininformatik-initiative.de/fhir/ext/modul-dokument/%' or c.Url = 'https://www.medizininformatik-initiative.de/fhir/modul-meta/CodeSystem/mii-cs-meta-projekt') order by c.Name",
@@ -71,7 +71,8 @@ ValueSet ist
 - **Ort.** Das CodeSystem ist vorerst in diesem Modul definiert und soll in das
   Modul Meta umziehen. Es trägt schon seine künftige Canonical-URL
   (`https://www.medizininformatik-initiative.de/fhir/modul-meta/CodeSystem/mii-cs-meta-projekt`),
-  damit sich das System gespeicherter Tags beim Umzug nicht ändert.
+  damit sich das System gespeicherter Tags beim Umzug nicht ändert. Die Kopie in
+  diesem Modul entfällt, sobald das Modul Meta das CodeSystem veröffentlicht.
 
 {% include CodeSystem-mii-cs-meta-projekt-content-de.xhtml %}
 

@@ -87,15 +87,19 @@ bereitgestellt werden, noch ein Förderkennzeichen.
   es in diesem CodeSystem keinen gültigen Code; bis es aufgenommen ist, kann ein
   Standort es mit einem Tag eines eigenen Systems kennzeichnen, der dann
   außerhalb des Slices liegt.
-- **Suche.** Die Dokumente eines Projekts findet der Standard-Suchparameter
-  `_tag`. Der Code ist case-sensitiv, und das Zeichen `|` wird als `%7C`
-  gesendet:
+- **Suche.** Unterstützt der Server den Standard-Suchparameter `_tag`, lassen
+  sich die Dokumente eines Projekts damit finden; `_tag` gehört nicht zum
+  CapabilityStatement dieses Moduls. Beim Code wird zwischen Groß- und
+  Kleinschreibung unterschieden, und das Zeichen `|` wird als `%7C` gesendet
+  (hier unkodiert dargestellt):
 
   `GET [base]/DocumentReference?_tag=https://www.medizininformatik-initiative.de/fhir/modul-meta/CodeSystem/mii-cs-meta-projekt|GEMTEX`
-- **Grenzen.** Ein Tag gehört nicht zum versionierten Inhalt einer Ressource:
-  Server und Übertragungsschritte können ihn ändern oder entfernen. Wo die
-  Herkunft nachvollziehbar belegt sein muss, ist eine `Provenance`-Ressource der
-  bessere Ort.
+- **Grenzen.** Tags sind Metadaten: Sie lassen sich ohne neue Ressourcenversion
+  ändern, und Server oder Übertragungsschritte können sie ändern oder entfernen.
+  Wo die Herkunft nachvollziehbar belegt sein muss, ist eine
+  `Provenance`-Ressource der bessere Ort.
+- **Beispiel.** Das Klartext-Dokument der NLP-Pipeline trägt den Tag:
+  [DocumentReference AmandaAlzheimerKlartextDokument](DocumentReference-AmandaAlzheimerKlartextDokument.html).
 
 Das Attribut *Herkunftsprojekt* ist eine vorgeschlagene Ergänzung des
 Informationsmodells, über die das NSG noch nicht entschieden hat

@@ -69,7 +69,8 @@ Projects such as the method platform GeMTeX build document archives and corpora
 from texts of patient care, including the intermediate results of an NLP
 pipeline. A site can state the MII project in which a document resource was
 created or prepared, its origin project (*Herkunftsprojekt*). This is not the
-data-use project for which data are provided, and not a funding code.
+data-use project for which data are provided, and not a funding reference
+number (Förderkennzeichen).
 
 - **Element.** The profile offers the optional slice `meta.tag:herkunftsprojekt`.
   It is not a Must Support element. A document that belongs to several projects
@@ -80,16 +81,20 @@ data-use project for which data are provided, and not a funding code.
   a project is in the list, its code is used. A project that is not yet listed
   has no valid code in this CodeSystem; until it is added, a site can mark it
   with a tag of its own system, which then lies outside the slice.
-- **Search.** The documents of a project are found with the standard search
-  parameter `_tag`. The code is case-sensitive, and the `|` is sent as `%7C`:
+- **Search.** Where the server supports the standard search parameter `_tag`,
+  the documents of a project are found with it; `_tag` is not part of this
+  module's CapabilityStatement. The code is case-sensitive, and the `|` is sent
+  as `%7C` (shown unencoded here):
 
   `GET [base]/DocumentReference?_tag=https://www.medizininformatik-initiative.de/fhir/modul-meta/CodeSystem/mii-cs-meta-projekt|GEMTEX`
-- **Limits.** A tag is not part of the versioned content of a resource: servers
-  and transfer steps may change or drop it. Where the origin has to be
-  auditable, a `Provenance` resource is the better place.
+- **Limits.** Tags are metadata: they can be changed without a new resource
+  version, and servers and transfer steps may change or drop them. Where the
+  origin has to be auditable, a `Provenance` resource is the better place.
+- **Example.** The plain-text document of the NLP pipeline carries the tag:
+  [DocumentReference AmandaAlzheimerKlartextDokument](DocumentReference-AmandaAlzheimerKlartextDokument.html).
 
 The attribute *Herkunftsprojekt* is a proposed addition to the information model
-that the NSG has not decided yet
+on which the NSG has not yet decided
 ([issue 75](https://github.com/medizininformatik-initiative/kerndatensatz-dokument/issues/75)).
 
 ---
