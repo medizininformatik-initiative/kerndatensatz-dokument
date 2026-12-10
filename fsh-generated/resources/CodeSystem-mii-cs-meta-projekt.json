@@ -11,12 +11,46 @@
     {
       "code": "ACRIBIS",
       "display": "ACRIBiS",
-      "definition": "Personalisierte Risikobewertungen für Herz-Kreislauferkrankungen"
+      "definition": "Personalisierte Risikobewertungen für Herz-Kreislauferkrankungen",
+      "_definition": {
+        "extension": [
+          {
+            "url": "http://hl7.org/fhir/StructureDefinition/translation",
+            "extension": [
+              {
+                "url": "lang",
+                "valueCode": "en"
+              },
+              {
+                "url": "content",
+                "valueString": "Advancing Cardiovascular Risk Identification with Structured Clinical Documentation and Biosignal Derived Phenotypes Synthesis"
+              }
+            ]
+          }
+        ]
+      }
     },
     {
       "code": "CALM-QE",
       "display": "CALM-QE",
-      "definition": "Asthma und COPD besser diagnostizieren und individuell behandeln"
+      "definition": "Asthma und COPD besser diagnostizieren und individuell behandeln",
+      "_definition": {
+        "extension": [
+          {
+            "url": "http://hl7.org/fhir/StructureDefinition/translation",
+            "extension": [
+              {
+                "url": "lang",
+                "valueCode": "en"
+              },
+              {
+                "url": "content",
+                "valueString": "COPD and Asthma: longitudinal and cross-sectoral Real-World data for machine learning application for quality improvement and knowledge acquisition"
+              }
+            ]
+          }
+        ]
+      }
     },
     {
       "code": "EYEMATICS",
@@ -87,7 +121,24 @@
     {
       "code": "PM4ONCO",
       "display": "PM⁴Onco",
-      "definition": "Personalized Medicine for Oncology"
+      "definition": "Personalized Medicine for Oncology",
+      "_definition": {
+        "extension": [
+          {
+            "url": "http://hl7.org/fhir/StructureDefinition/translation",
+            "extension": [
+              {
+                "url": "lang",
+                "valueCode": "en"
+              },
+              {
+                "url": "content",
+                "valueString": "Personalized Medicine for Oncology"
+              }
+            ]
+          }
+        ]
+      }
     },
     {
       "code": "RISK-PRINCIPE",
@@ -114,7 +165,24 @@
     {
       "code": "SOMNOLINK",
       "display": "Somnolink",
-      "definition": "Diagnose, Behandlung und Therapietreue bei obstruktiver Schlafapnoe verbessern"
+      "definition": "Diagnose, Behandlung und Therapietreue bei obstruktiver Schlafapnoe verbessern",
+      "_definition": {
+        "extension": [
+          {
+            "url": "http://hl7.org/fhir/StructureDefinition/translation",
+            "extension": [
+              {
+                "url": "lang",
+                "valueCode": "en"
+              },
+              {
+                "url": "content",
+                "valueString": "Connected sleep data and decision support along the patient path for better care of Obstructive Sleep Apnea"
+              }
+            ]
+          }
+        ]
+      }
     },
     {
       "code": "GEMTEX",
@@ -141,12 +209,46 @@
     {
       "code": "PRIVATEAIM",
       "display": "PrivateAIM",
-      "definition": "Sichere verteilte Auswertung medizinischer Daten"
+      "definition": "Sichere verteilte Auswertung medizinischer Daten",
+      "_definition": {
+        "extension": [
+          {
+            "url": "http://hl7.org/fhir/StructureDefinition/translation",
+            "extension": [
+              {
+                "url": "lang",
+                "valueCode": "en"
+              },
+              {
+                "url": "content",
+                "valueString": "Privacy-Preserving Analytics in Medicine"
+              }
+            ]
+          }
+        ]
+      }
     },
     {
       "code": "OMI",
       "display": "OMI",
-      "definition": "Open Medical Inference"
+      "definition": "Open Medical Inference",
+      "_definition": {
+        "extension": [
+          {
+            "url": "http://hl7.org/fhir/StructureDefinition/translation",
+            "extension": [
+              {
+                "url": "lang",
+                "valueCode": "en"
+              },
+              {
+                "url": "content",
+                "valueString": "Open Medical Inference"
+              }
+            ]
+          }
+        ]
+      }
     },
     {
       "code": "BASETRACE",
@@ -173,7 +275,24 @@
     {
       "code": "DSF",
       "display": "DSF",
-      "definition": "Data Sharing Framework Community"
+      "definition": "Data Sharing Framework Community",
+      "_definition": {
+        "extension": [
+          {
+            "url": "http://hl7.org/fhir/StructureDefinition/translation",
+            "extension": [
+              {
+                "url": "lang",
+                "valueCode": "en"
+              },
+              {
+                "url": "content",
+                "valueString": "Data Sharing Framework Community"
+              }
+            ]
+          }
+        ]
+      }
     },
     {
       "code": "EVA4MII",
@@ -310,7 +429,24 @@
     {
       "code": "CAEHR",
       "display": "CAEHR",
-      "definition": "Digitaler FortschrittsHub CAEHR"
+      "definition": "Digitaler FortschrittsHub CAEHR",
+      "_definition": {
+        "extension": [
+          {
+            "url": "http://hl7.org/fhir/StructureDefinition/translation",
+            "extension": [
+              {
+                "url": "lang",
+                "valueCode": "en"
+              },
+              {
+                "url": "content",
+                "valueString": "CArdiovascular diseases – Enhancing Healthcare through cross-sectoral Routine data integration"
+              }
+            ]
+          }
+        ]
+      }
     },
     {
       "code": "CARE-ECOHUB",
@@ -320,47 +456,200 @@
     {
       "code": "DECIDE",
       "display": "DECIDE",
-      "definition": "Digitaler FortschrittsHub DECIDE"
+      "definition": "Digitaler FortschrittsHub DECIDE",
+      "_definition": {
+        "extension": [
+          {
+            "url": "http://hl7.org/fhir/StructureDefinition/translation",
+            "extension": [
+              {
+                "url": "lang",
+                "valueCode": "en"
+              },
+              {
+                "url": "content",
+                "valueString": "Decentralized digital Environment for Consultation, data Integration, Decision-making and patient Empowerment"
+              }
+            ]
+          }
+        ]
+      }
     },
     {
       "code": "DISTANCE-PRO",
       "display": "DISTANCE:PRO",
-      "definition": "Digitaler FortschrittsHub DISTANCE:PRO"
+      "definition": "Digitaler FortschrittsHub DISTANCE:PRO",
+      "_definition": {
+        "extension": [
+          {
+            "url": "http://hl7.org/fhir/StructureDefinition/translation",
+            "extension": [
+              {
+                "url": "lang",
+                "valueCode": "en"
+              },
+              {
+                "url": "content",
+                "valueString": "Digital Smart Hub for Advanced Connected Care Professional"
+              }
+            ]
+          }
+        ]
+      }
     },
     {
       "code": "LEMEDART",
       "display": "LeMeDaRT",
-      "definition": "Digitaler FortschrittsHub LeMeDaRT"
+      "definition": "Digitaler FortschrittsHub LeMeDaRT",
+      "_definition": {
+        "extension": [
+          {
+            "url": "http://hl7.org/fhir/StructureDefinition/translation",
+            "extension": [
+              {
+                "url": "lang",
+                "valueCode": "en"
+              },
+              {
+                "url": "content",
+                "valueString": "Lean Medical Data: the right data at the right time"
+              }
+            ]
+          }
+        ]
+      }
     },
     {
       "code": "MIDIA-HUB",
       "display": "MIDIA-Hub",
-      "definition": "Digitaler FortschrittsHub MIDIA-Hub"
+      "definition": "Digitaler FortschrittsHub MIDIA-Hub",
+      "_definition": {
+        "extension": [
+          {
+            "url": "http://hl7.org/fhir/StructureDefinition/translation",
+            "extension": [
+              {
+                "url": "lang",
+                "valueCode": "en"
+              },
+              {
+                "url": "content",
+                "valueString": "MIRACUM DIFUTURE Alignment Hub"
+              }
+            ]
+          }
+        ]
+      }
     },
     {
       "code": "MIHUB",
       "display": "MiHUB",
-      "definition": "Digitaler FortschrittsHub MiHUB"
+      "definition": "Digitaler FortschrittsHub MiHUB",
+      "_definition": {
+        "extension": [
+          {
+            "url": "http://hl7.org/fhir/StructureDefinition/translation",
+            "extension": [
+              {
+                "url": "lang",
+                "valueCode": "en"
+              },
+              {
+                "url": "content",
+                "valueString": "Medical Informatics Hub"
+              }
+            ]
+          }
+        ]
+      }
     },
     {
       "code": "CODEX",
       "display": "CODEX",
-      "definition": "COVID-19 Data Exchange Platform"
+      "definition": "COVID-19 Data Exchange Platform",
+      "_definition": {
+        "extension": [
+          {
+            "url": "http://hl7.org/fhir/StructureDefinition/translation",
+            "extension": [
+              {
+                "url": "lang",
+                "valueCode": "en"
+              },
+              {
+                "url": "content",
+                "valueString": "COVID-19 Data Exchange Platform"
+              }
+            ]
+          }
+        ]
+      }
     },
     {
       "code": "ABIDE-MI",
       "display": "ABIDE_MI",
-      "definition": "Aligning Biobanking and DIC Efficiently"
+      "definition": "Aligning Biobanking and DIC Efficiently",
+      "_definition": {
+        "extension": [
+          {
+            "url": "http://hl7.org/fhir/StructureDefinition/translation",
+            "extension": [
+              {
+                "url": "lang",
+                "valueCode": "en"
+              },
+              {
+                "url": "content",
+                "valueString": "Aligning Biobanking and DIC Efficiently"
+              }
+            ]
+          }
+        ]
+      }
     },
     {
       "code": "CORD-MI",
       "display": "CORD-MI",
-      "definition": "Collaboration on Rare Diseases"
+      "definition": "Collaboration on Rare Diseases",
+      "_definition": {
+        "extension": [
+          {
+            "url": "http://hl7.org/fhir/StructureDefinition/translation",
+            "extension": [
+              {
+                "url": "lang",
+                "valueCode": "en"
+              },
+              {
+                "url": "content",
+                "valueString": "Collaboration on Rare Diseases"
+              }
+            ]
+          }
+        ]
+      }
     },
     {
       "code": "POLAR-MI",
       "display": "POLAR_MI",
-      "definition": "POLypharmazie, Arzneimittelwechselwirkungen und Risiken"
+      "definition": "POLypharmazie, Arzneimittelwechselwirkungen und Risiken",
+      "_definition": {
+        "extension": [
+          {
+            "url": "http://hl7.org/fhir/StructureDefinition/translation",
+            "extension": [
+              {
+                "url": "lang",
+                "valueCode": "en"
+              },
+              {
+                "url": "content",
+                "valueString": "POLypharmacy, Drug interActions, Risks"
+              }
+            ]
+          }
+        ]
+      }
     }
   ],
   "version": "2027.0.0-ballot.2",

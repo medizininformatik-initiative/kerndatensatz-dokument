@@ -2,8 +2,9 @@
 // the Meta module (kerndatensatz-meta); it already carries its future canonical there, so that the system
 // of stored tags does not change at the move (listed under special-url in sushi-config.yaml).
 // Codes: the acronym in upper case, A-Z, 0-9 and hyphen only. Display: the spelling of the MII website.
-// Definition: the official project title from the MII website, with the English title as translation
-// where the website gives one.
+// Definition: the official project title from the MII website. English text as translation: the English
+// title of the MII website, otherwise the official English long name from the MII pages or the project's
+// own pages (CALM-QE: only found on a partner organisation's page). Care:ecoHUB has no English name.
 // Source: https://www.medizininformatik-initiative.de/de/use-cases-und-projekte (retrieved 2026-12-09)
 CodeSystem: MII_CS_Meta_Projekt
 Id: mii-cs-meta-projekt
@@ -14,7 +15,17 @@ Description: "Projekte der Medizininformatik-Initiative. Enthalten sind die auf 
 
 // Klinische Use Cases
 * #ACRIBIS "ACRIBiS" "Personalisierte Risikobewertungen für Herz-Kreislauferkrankungen"
+  * ^definition.extension.url = "http://hl7.org/fhir/StructureDefinition/translation"
+  * ^definition.extension.extension[0].url = "lang"
+  * ^definition.extension.extension[0].valueCode = #en
+  * ^definition.extension.extension[1].url = "content"
+  * ^definition.extension.extension[1].valueString = "Advancing Cardiovascular Risk Identification with Structured Clinical Documentation and Biosignal Derived Phenotypes Synthesis"
 * #CALM-QE "CALM-QE" "Asthma und COPD besser diagnostizieren und individuell behandeln"
+  * ^definition.extension.url = "http://hl7.org/fhir/StructureDefinition/translation"
+  * ^definition.extension.extension[0].url = "lang"
+  * ^definition.extension.extension[0].valueCode = #en
+  * ^definition.extension.extension[1].url = "content"
+  * ^definition.extension.extension[1].valueString = "COPD and Asthma: longitudinal and cross-sectoral Real-World data for machine learning application for quality improvement and knowledge acquisition"
 * #EYEMATICS "EyeMatics" "„Behandlung“ von Augenerkrankungen mit interoperabler medizinischer Informatik"
   * ^definition.extension.url = "http://hl7.org/fhir/StructureDefinition/translation"
   * ^definition.extension.extension[0].url = "lang"
@@ -34,6 +45,11 @@ Description: "Projekte der Medizininformatik-Initiative. Enthalten sind die auf 
   * ^definition.extension.extension[1].url = "content"
   * ^definition.extension.extension[1].valueString = "Patient-Centered Outcomes Research within the Medical Informatics Initiative (MII)"
 * #PM4ONCO "PM⁴Onco" "Personalized Medicine for Oncology"
+  * ^definition.extension.url = "http://hl7.org/fhir/StructureDefinition/translation"
+  * ^definition.extension.extension[0].url = "lang"
+  * ^definition.extension.extension[0].valueCode = #en
+  * ^definition.extension.extension[1].url = "content"
+  * ^definition.extension.extension[1].valueString = "Personalized Medicine for Oncology"
 * #RISK-PRINCIPE "RISK PRINCIPE" "Risikovorhersage zu spezifischer Infektionsprävention und -kontrolle"
   * ^definition.extension.url = "http://hl7.org/fhir/StructureDefinition/translation"
   * ^definition.extension.extension[0].url = "lang"
@@ -41,6 +57,11 @@ Description: "Projekte der Medizininformatik-Initiative. Enthalten sind die auf 
   * ^definition.extension.extension[1].url = "content"
   * ^definition.extension.extension[1].valueString = "Risk prediction for infection control and treatment in hospitals"
 * #SOMNOLINK "Somnolink" "Diagnose, Behandlung und Therapietreue bei obstruktiver Schlafapnoe verbessern"
+  * ^definition.extension.url = "http://hl7.org/fhir/StructureDefinition/translation"
+  * ^definition.extension.extension[0].url = "lang"
+  * ^definition.extension.extension[0].valueCode = #en
+  * ^definition.extension.extension[1].url = "content"
+  * ^definition.extension.extension[1].valueString = "Connected sleep data and decision support along the patient path for better care of Obstructive Sleep Apnea"
 
 // Methodenplattformen
 * #GEMTEX "GeMTeX" "Medizinische Texte für die Forschung automatisiert erschließen"
@@ -50,7 +71,17 @@ Description: "Projekte der Medizininformatik-Initiative. Enthalten sind die auf 
   * ^definition.extension.extension[1].url = "content"
   * ^definition.extension.extension[1].valueString = "Automated indexing of medical texts for research"
 * #PRIVATEAIM "PrivateAIM" "Sichere verteilte Auswertung medizinischer Daten"
+  * ^definition.extension.url = "http://hl7.org/fhir/StructureDefinition/translation"
+  * ^definition.extension.extension[0].url = "lang"
+  * ^definition.extension.extension[0].valueCode = #en
+  * ^definition.extension.extension[1].url = "content"
+  * ^definition.extension.extension[1].valueString = "Privacy-Preserving Analytics in Medicine"
 * #OMI "OMI" "Open Medical Inference"
+  * ^definition.extension.url = "http://hl7.org/fhir/StructureDefinition/translation"
+  * ^definition.extension.extension[0].url = "lang"
+  * ^definition.extension.extension[0].valueCode = #en
+  * ^definition.extension.extension[1].url = "content"
+  * ^definition.extension.extension[1].valueString = "Open Medical Inference"
 
 // Strukturprojekte
 * #BASETRACE "baseTraCE" "Basisdienstleistungen für die Aus- und Weiterbildung innerhalb der MII"
@@ -60,6 +91,11 @@ Description: "Projekte der Medizininformatik-Initiative. Enthalten sind die auf 
   * ^definition.extension.extension[1].url = "content"
   * ^definition.extension.extension[1].valueString = "Basic services for the training and further education within the MII"
 * #DSF "DSF" "Data Sharing Framework Community"
+  * ^definition.extension.url = "http://hl7.org/fhir/StructureDefinition/translation"
+  * ^definition.extension.extension[0].url = "lang"
+  * ^definition.extension.extension[0].valueCode = #en
+  * ^definition.extension.extension[1].url = "content"
+  * ^definition.extension.extension[1].valueString = "Data Sharing Framework Community"
 * #EVA4MII "EVA4MII" "Evaluationsforschung auf der Grundlage von Daten aus der klinischen Routineversorgung"
   * ^definition.extension.url = "http://hl7.org/fhir/StructureDefinition/translation"
   * ^definition.extension.extension[0].url = "lang"
@@ -99,15 +135,65 @@ Description: "Projekte der Medizininformatik-Initiative. Enthalten sind die auf 
 
 // Digitale FortschrittsHubs Gesundheit
 * #CAEHR "CAEHR" "Digitaler FortschrittsHub CAEHR"
+  * ^definition.extension.url = "http://hl7.org/fhir/StructureDefinition/translation"
+  * ^definition.extension.extension[0].url = "lang"
+  * ^definition.extension.extension[0].valueCode = #en
+  * ^definition.extension.extension[1].url = "content"
+  * ^definition.extension.extension[1].valueString = "CArdiovascular diseases – Enhancing Healthcare through cross-sectoral Routine data integration"
 * #CARE-ECOHUB "Care:ecoHUB" "Digitaler FortschrittsHub Care:ecoHUB"
 * #DECIDE "DECIDE" "Digitaler FortschrittsHub DECIDE"
+  * ^definition.extension.url = "http://hl7.org/fhir/StructureDefinition/translation"
+  * ^definition.extension.extension[0].url = "lang"
+  * ^definition.extension.extension[0].valueCode = #en
+  * ^definition.extension.extension[1].url = "content"
+  * ^definition.extension.extension[1].valueString = "Decentralized digital Environment for Consultation, data Integration, Decision-making and patient Empowerment"
 * #DISTANCE-PRO "DISTANCE:PRO" "Digitaler FortschrittsHub DISTANCE:PRO"
+  * ^definition.extension.url = "http://hl7.org/fhir/StructureDefinition/translation"
+  * ^definition.extension.extension[0].url = "lang"
+  * ^definition.extension.extension[0].valueCode = #en
+  * ^definition.extension.extension[1].url = "content"
+  * ^definition.extension.extension[1].valueString = "Digital Smart Hub for Advanced Connected Care Professional"
 * #LEMEDART "LeMeDaRT" "Digitaler FortschrittsHub LeMeDaRT"
+  * ^definition.extension.url = "http://hl7.org/fhir/StructureDefinition/translation"
+  * ^definition.extension.extension[0].url = "lang"
+  * ^definition.extension.extension[0].valueCode = #en
+  * ^definition.extension.extension[1].url = "content"
+  * ^definition.extension.extension[1].valueString = "Lean Medical Data: the right data at the right time"
 * #MIDIA-HUB "MIDIA-Hub" "Digitaler FortschrittsHub MIDIA-Hub"
+  * ^definition.extension.url = "http://hl7.org/fhir/StructureDefinition/translation"
+  * ^definition.extension.extension[0].url = "lang"
+  * ^definition.extension.extension[0].valueCode = #en
+  * ^definition.extension.extension[1].url = "content"
+  * ^definition.extension.extension[1].valueString = "MIRACUM DIFUTURE Alignment Hub"
 * #MIHUB "MiHUB" "Digitaler FortschrittsHub MiHUB"
+  * ^definition.extension.url = "http://hl7.org/fhir/StructureDefinition/translation"
+  * ^definition.extension.extension[0].url = "lang"
+  * ^definition.extension.extension[0].valueCode = #en
+  * ^definition.extension.extension[1].url = "content"
+  * ^definition.extension.extension[1].valueString = "Medical Informatics Hub"
 
 // Konsortienübergreifende Verbundvorhaben der Aufbauphase
 * #CODEX "CODEX" "COVID-19 Data Exchange Platform"
+  * ^definition.extension.url = "http://hl7.org/fhir/StructureDefinition/translation"
+  * ^definition.extension.extension[0].url = "lang"
+  * ^definition.extension.extension[0].valueCode = #en
+  * ^definition.extension.extension[1].url = "content"
+  * ^definition.extension.extension[1].valueString = "COVID-19 Data Exchange Platform"
 * #ABIDE-MI "ABIDE_MI" "Aligning Biobanking and DIC Efficiently"
+  * ^definition.extension.url = "http://hl7.org/fhir/StructureDefinition/translation"
+  * ^definition.extension.extension[0].url = "lang"
+  * ^definition.extension.extension[0].valueCode = #en
+  * ^definition.extension.extension[1].url = "content"
+  * ^definition.extension.extension[1].valueString = "Aligning Biobanking and DIC Efficiently"
 * #CORD-MI "CORD-MI" "Collaboration on Rare Diseases"
+  * ^definition.extension.url = "http://hl7.org/fhir/StructureDefinition/translation"
+  * ^definition.extension.extension[0].url = "lang"
+  * ^definition.extension.extension[0].valueCode = #en
+  * ^definition.extension.extension[1].url = "content"
+  * ^definition.extension.extension[1].valueString = "Collaboration on Rare Diseases"
 * #POLAR-MI "POLAR_MI" "POLypharmazie, Arzneimittelwechselwirkungen und Risiken"
+  * ^definition.extension.url = "http://hl7.org/fhir/StructureDefinition/translation"
+  * ^definition.extension.extension[0].url = "lang"
+  * ^definition.extension.extension[0].valueCode = #en
+  * ^definition.extension.extension[1].url = "content"
+  * ^definition.extension.extension[1].valueString = "POLypharmacy, Drug interActions, Risks"
