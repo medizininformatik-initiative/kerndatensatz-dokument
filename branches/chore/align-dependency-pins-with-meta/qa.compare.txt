@@ -1,7 +1,7 @@
 MII_IG_Dokument : Validation Results
 =========================================
 
-err = 2, warn = 46, info = 455
+err = 2, warn = 43, info = 455
 $--
 Generated $--. FHIR version $-- for de.medizininformatikinitiative.kerndatensatz.dokument#$-- (canonical = https://www.medizininformatik-initiative.de/fhir/ext/modul-dokument)
  Build Errors : 1 / 3 / 0
@@ -24,11 +24,11 @@ Generated $--. FHIR version $-- for de.medizininformatikinitiative.kerndatensatz
  /home/runner/work/kerndatensatz-dokument/kerndatensatz-dokument/fsh-generated/resources/ValueSet-mii-vs-dokument-fachgebiet : 0 / 2 / 5
  /home/runner/work/kerndatensatz-dokument/kerndatensatz-dokument/fsh-generated/resources/ValueSet-mii-vs-dokument-format-code : 0 / 5 / 6
  /home/runner/work/kerndatensatz-dokument/kerndatensatz-dokument/fsh-generated/resources/ValueSet-mii-vs-dokument-nlp-processing-status : 0 / 2 / 6
- /home/runner/work/kerndatensatz-dokument/kerndatensatz-dokument/fsh-generated/resources/ValueSet-mii-vs-dokument-sct-dokument-kategorie : 0 / 5 / 4
- /home/runner/work/kerndatensatz-dokument/kerndatensatz-dokument/fsh-generated/resources/ValueSet-mii-vs-dokument-sct-dokument-typ : 0 / 5 / 4
+ /home/runner/work/kerndatensatz-dokument/kerndatensatz-dokument/fsh-generated/resources/ValueSet-mii-vs-dokument-sct-dokument-kategorie : 0 / 2 / 4
+ /home/runner/work/kerndatensatz-dokument/kerndatensatz-dokument/fsh-generated/resources/ValueSet-mii-vs-dokument-sct-dokument-typ : 0 / 2 / 4
  /home/runner/work/kerndatensatz-dokument/kerndatensatz-dokument/input/resources/CodeSystem-iso3166-2-fragment : 0 / 1 / 1
  /home/runner/work/kerndatensatz-dokument/kerndatensatz-dokument/input/resources/CodeSystem-unsd-m49-fragment : 0 / 1 / 2
- /home/runner/work/kerndatensatz-dokument/kerndatensatz-dokument/input/resources/Parameters-expansion-manifest : 0 / 1 / 1
+ /home/runner/work/kerndatensatz-dokument/kerndatensatz-dokument/input/resources/Parameters-expansion-manifest : 0 / 0 / 2
 </table>
 == n/a ==
 ERROR: ImplementationGuide/mii-ig-dokument: This IG is for FHIR version 4.0.1, while the package 'hl7.fhir.uv.subscriptions-backport.r4#1.1.0' is for FHIR version 4.0.0
@@ -533,11 +533,12 @@ INFORMATION: ValueSet.compose.include[1].valueSet[0]: Pinned the version of http
 INFORMATION: ValueSet/mii-vs-dokument-format-code: ValueSet.language: Reference to draft ValueSet http://hl7.org/fhir/ValueSet/languages|4.0.1
 INFORMATION: ValueSet/mii-vs-dokument-format-code: ValueSet.language: Reference to trial-use ValueSet http://hl7.org/fhir/ValueSet/languages|4.0.1
 WARNING: ValueSet/mii-vs-dokument-format-code: ValueSet: Resource has a language (de), and the XHTML has a lang (en), but they differ
-WARNING: ValueSet.where(id = 'mii-vs-dokument-format-code'): Unable to expand included value set 'http://ihe-d.de/ValueSets/IHEXDSformatCodeDE': Unable to expand included value set 'http://ihe-d.de/ValueSets/IHEXDSformatCodeINTL': Error from http://127.0.0.1:8090/fhir: Error: [b44a408e-853a-447b-b5a7-2ae90ebf0acb]: A usable code system with URL urn:dicom:uid could not be resolved.
-Information: X-Request-Id: a9c3ac6a-ba34-44cc-89d2-165dc4012d61 (and Error from http://127.0.0.1:8090/fhir: Error: [4f99ea37-e422-4913-8c89-3510d456d2c3]: A usable code system with URL urn:dicom:uid could not be resolved.
-Information: X-Request-Id: 297660e2-5654-4d5b-bbe1-668a06f18bcc)
-WARNING: ValueSet.where(id = 'mii-vs-dokument-format-code'): Unable to expand included value set 'http://ihe-d.de/ValueSets/IHEXDSformatCodeDE': Unable to expand included value set 'http://ihe-d.de/ValueSets/IHEXDSformatCodeINTL': Error from http://127.0.0.1:8090/fhir: Error: [b44a408e-853a-447b-b5a7-2ae90ebf0acb]: A usable code system with URL urn:dicom:uid could not be resolved.
-Information: X-Request-Id: a9c3ac6a-ba34-44cc-89d2-165dc4012d61 (and Error from http://127.0.0.1:8090/fhir: )
+WARNING: ValueSet.where(id = 'mii-vs-dokument-format-code'): Unable to expand included value set 'http://ihe-d.de/ValueSets/IHEXDSformatCodeDE': Unable to expand included value set 'http://ihe-d.de/ValueSets/IHEXDSformatCodeINTL': Error from http://127.0.0.1:8090/fhir: Error: [f0af3641-c542-4317-bb85-2e18eb061418]: A usable code system with URL urn:dicom:uid could not be resolved.
+Information: X-Request-Id: 92aa9a00-6d87-489d-a70c-36402be4d881 (and Error from http://127.0.0.1:8090/fhir: Error: [8b87c961-5c26-442f-aca8-91d7e40d9360]: A usable code system with URL urn:dicom:uid could not be resolved.
+Information: X-Request-Id: 4b2e33a1-0e4d-47d0-9a89-708a26286791)
+WARNING: ValueSet.where(id = 'mii-vs-dokument-format-code'): Unable to expand included value set 'http://ihe-d.de/ValueSets/IHEXDSformatCodeDE': Unable to expand included value set 'http://ihe-d.de/ValueSets/IHEXDSformatCodeINTL': Error from http://127.0.0.1:8090/fhir: Error: [f0af3641-c542-4317-bb85-2e18eb061418]: A usable code system with URL urn:dicom:uid could not be resolved.
+Information: X-Request-Id: 92aa9a00-6d87-489d-a70c-36402be4d881 (and Error from http://127.0.0.1:8090/fhir: Error: [900a3365-538d-44f6-9139-28c1db1eb935]: A usable code system with URL urn:dicom:uid could not be resolved.
+Information: X-Request-Id: 635669be-4a74-4b1e-b2f0-7e9b802e48bc)
 == fsh-generated/resources/ValueSet-mii-vs-dokument-nlp-processing-status.json ==
 INFORMATION: ValueSet.compose.include[0]: Pinned the version of https://www.medizininformatik-initiative.de/fhir/ext/modul-dokument/CodeSystem/mii-cs-dokument-nlp-processing-status to 2027.0.0-ballot.2
 INFORMATION: ValueSet.meta.profile[0]: Pinned the version of http://hl7.org/fhir/StructureDefinition/shareablevalueset to 4.0.2
@@ -549,15 +550,12 @@ INFORMATION: ValueSet.meta.profile[0]: Pinned the version of http://hl7.org/fhir
 INFORMATION: ValueSet/mii-vs-dokument-sct-dokument-kategorie: ValueSet.language: Reference to draft ValueSet http://hl7.org/fhir/ValueSet/languages|4.0.1
 INFORMATION: ValueSet/mii-vs-dokument-sct-dokument-kategorie: ValueSet.language: Reference to trial-use ValueSet http://hl7.org/fhir/ValueSet/languages|4.0.1
 WARNING: ValueSet/mii-vs-dokument-sct-dokument-kategorie: ValueSet: Resource has a language (de), and the XHTML has a lang (en), but they differ
-WARNING: ValueSet.where(id = 'mii-vs-dokument-sct-dokument-kategorie'): Error from http://127.0.0.1:8090/fhir: 
 == fsh-generated/resources/ValueSet-mii-vs-dokument-sct-dokument-typ.json ==
 INFORMATION: ValueSet.meta.profile[0]: Pinned the version of http://hl7.org/fhir/StructureDefinition/shareablevalueset to 4.0.2
 INFORMATION: ValueSet/mii-vs-dokument-sct-dokument-typ: ValueSet.language: Reference to draft ValueSet http://hl7.org/fhir/ValueSet/languages|4.0.1
 INFORMATION: ValueSet/mii-vs-dokument-sct-dokument-typ: ValueSet.language: Reference to trial-use ValueSet http://hl7.org/fhir/ValueSet/languages|4.0.1
 WARNING: ValueSet/mii-vs-dokument-sct-dokument-typ: ValueSet: Resource has a language (de), and the XHTML has a lang (en), but they differ
-WARNING: ValueSet.where(id = 'mii-vs-dokument-sct-dokument-typ'): Error from http://127.0.0.1:8090/fhir: 
 == input/resources/CodeSystem-iso3166-2-fragment.json ==
 == input/resources/CodeSystem-unsd-m49-fragment.json ==
 INFORMATION: CodeSystem/unsd-m49-fragment: CodeSystem.property[0]: This property has only a code ('class') and not a URI, so it has no clearly defined meaning in the terminology ecosystem
 == input/resources/Parameters-expansion-manifest.json ==
-WARNING: Parameters/mii-param-dokument-manifest: Parameters.meta.profile[0]: There are multiple different potential matches for the url 'http://hl7.org/fhir/uv/crmi/StructureDefinition/crmi-manifestparameters'. It might be a good idea to fix to the correct version to reduce the likelihood of a wrong version being selected by an implementation/implementer, or use the [IG Parameter `pin-canonicals`](https://hl7.org/fhir/tools/CodeSystem-ig-parameters.html). Using version '3.0.0-ballot', found versions: 2.0.0 (from hl7.fhir.uv.crmi#2.0.0), 3.0.0-ballot (from hl7.fhir.uv.crmi#3.0.0-ballot). Suggested fix: change the canonical reference from 'http://hl7.org/fhir/uv/crmi/StructureDefinition/crmi-manifestparameters' to 'http://hl7.org/fhir/uv/crmi/StructureDefinition/crmi-manifestparameters|3.0.0-ballot'

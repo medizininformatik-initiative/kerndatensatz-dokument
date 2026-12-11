@@ -47,7 +47,7 @@ ValueSet zum erzeugenden Fachgebiet eines Dokuments
   "title" : "MII VS Dokument Fachgebiet",
   "status" : "active",
   "experimental" : false,
-  "date" : "2026-12-11T10:12:31+00:00",
+  "date" : "2026-12-11T10:32:39+00:00",
   "publisher" : "NUM-DIZ",
   "contact" : [{
     "name" : "NUM-DIZ",

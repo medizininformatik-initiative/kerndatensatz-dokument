@@ -25,8 +25,6 @@ SNOMED CT ValueSet zum Typ eines Dokuments
 
 ### Expansion
 
-No Expansion for this valueset (Unknown Code System)
-
 -------
 
  [Description of the above table(s)](http://build.fhir.org/ig/FHIR/ig-guidance/readingIgs.html#terminology). 
@@ -49,7 +47,7 @@ No Expansion for this valueset (Unknown Code System)
   "title" : "MII VS Dokument SCT Dokument Typ",
   "status" : "active",
   "experimental" : false,
-  "date" : "2026-12-11T10:12:31+00:00",
+  "date" : "2026-12-11T10:32:39+00:00",
   "publisher" : "NUM-DIZ",
   "contact" : [{
     "name" : "NUM-DIZ",
