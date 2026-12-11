@@ -255,3 +255,19 @@ Description: "Klinisches Dokument mit zugehörigen Metadaten"
 * extension contains MII_EX_Dokument_NLP_Processing_Status named nlp-processing-status 0..* MS
 * insert CommentedDescription(extension[nlp-processing-status], NLP-Verarbeitungsstatus, Erreichter Status der NLP-Verarbeitung des Dokuments. Die Angabe ist optional [MAY]; sie kann wiederholt werden., Alle Codings aller Wiederholungen beschreiben zusammen den erreichten Verarbeitungsstand; ihre Reihenfolge trägt keine Bedeutung.)
 * insert CommentedDescriptionIntl(extension[nlp-processing-status], en, NLP processing status, Status of the NLP processing the document has reached [MAY]; it may repeat., All codings of all repetitions together describe the processing state reached; their order carries no meaning.)
+
+// Herkunftsprojekt (information model: Dokument 0..* Herkunftsprojekt, issue #75). Optional slice on
+// meta.tag; the slicing is open, so tags of other systems stay allowed and existing resources stay valid.
+// Bound required: the slice fixes the system and the CodeSystem is complete, so a code outside the list
+// is invalid under any binding strength; a project that is not listed yet is tagged with a system of its
+// own, outside the slice (same pattern as type.coding[SCT] and category.coding[SCT]).
+* meta.tag ^slicing.discriminator.type = #value
+* meta.tag ^slicing.discriminator.path = "system"
+* meta.tag ^slicing.rules = #open
+* meta.tag contains herkunftsprojekt 0..*
+* insert Description(meta.tag[herkunftsprojekt], Herkunftsprojekt, Projekt\, in dessen Rahmen die Dokumentenressource erzeugt oder aufbereitet wurde\, unabhängig von der fördernden Initiative. Nicht gemeint ist das Datennutzungsprojekt\, für das Daten bereitgestellt werden. Die Angabe ist optional [MAY].)
+* insert DescriptionIntl(meta.tag[herkunftsprojekt], en, Origin project, Project in which the document resource was created or prepared. The project may belong to any funding initiative. This is not the data-use project for which data are provided. The element is optional [MAY].)
+* meta.tag[herkunftsprojekt] from $mii-vs-dokument-herkunftsprojekt (required)
+* meta.tag[herkunftsprojekt].system 1..1
+* meta.tag[herkunftsprojekt].system = $mii-cs-meta-herkunftsprojekt
+* meta.tag[herkunftsprojekt].code 1..1

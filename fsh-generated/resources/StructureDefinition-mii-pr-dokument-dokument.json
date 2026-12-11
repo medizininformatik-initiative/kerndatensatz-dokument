@@ -37,6 +37,77 @@
         "mustSupport": true
       },
       {
+        "id": "DocumentReference.meta.tag",
+        "path": "DocumentReference.meta.tag",
+        "slicing": {
+          "discriminator": [
+            {
+              "type": "value",
+              "path": "system"
+            }
+          ],
+          "rules": "open"
+        }
+      },
+      {
+        "id": "DocumentReference.meta.tag:herkunftsprojekt",
+        "path": "DocumentReference.meta.tag",
+        "sliceName": "herkunftsprojekt",
+        "short": "Herkunftsprojekt",
+        "_short": {
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/translation",
+              "extension": [
+                {
+                  "url": "lang",
+                  "valueCode": "en"
+                },
+                {
+                  "url": "content",
+                  "valueString": "Origin project"
+                }
+              ]
+            }
+          ]
+        },
+        "definition": "Projekt, in dessen Rahmen die Dokumentenressource erzeugt oder aufbereitet wurde, unabhängig von der fördernden Initiative. Nicht gemeint ist das Datennutzungsprojekt, für das Daten bereitgestellt werden. Die Angabe ist optional [MAY].",
+        "_definition": {
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/translation",
+              "extension": [
+                {
+                  "url": "lang",
+                  "valueCode": "en"
+                },
+                {
+                  "url": "content",
+                  "valueString": "Project in which the document resource was created or prepared. The project may belong to any funding initiative. This is not the data-use project for which data are provided. The element is optional [MAY]."
+                }
+              ]
+            }
+          ]
+        },
+        "min": 0,
+        "max": "*",
+        "binding": {
+          "strength": "required",
+          "valueSet": "https://www.medizininformatik-initiative.de/fhir/ext/modul-dokument/ValueSet/mii-vs-dokument-herkunftsprojekt"
+        }
+      },
+      {
+        "id": "DocumentReference.meta.tag:herkunftsprojekt.system",
+        "path": "DocumentReference.meta.tag.system",
+        "min": 1,
+        "patternUri": "https://www.medizininformatik-initiative.de/fhir/modul-meta/CodeSystem/mii-cs-meta-herkunftsprojekt"
+      },
+      {
+        "id": "DocumentReference.meta.tag:herkunftsprojekt.code",
+        "path": "DocumentReference.meta.tag.code",
+        "min": 1
+      },
+      {
         "id": "DocumentReference.extension:nlp-processing-status",
         "path": "DocumentReference.extension",
         "sliceName": "nlp-processing-status",

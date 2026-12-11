@@ -66,6 +66,53 @@ Personenbezogene Dokumente werden einer Person (Profile Patient bzw. PatientPseu
 
 Wir empfehlen den auch in ISiK verwendeten [DVMD KDL-Standard](https://simplifier.net/kdl) für die präzise Typbeschreibung (`type`) sowie die [IHE XDS Class-Codes](https://art-decor.org/art-decor/decor-valuesets--ihede-?id=1.2.276.0.76.11.32&effectiveDate=2018-07-13T13:23:15&language=de-DE) für die gröbere Dokumentkategorie (`category`) zu verwenden. [IHE XDS Type- und Class-Codes können eindeutig aus KDL hergeleitet werden.](https://simplifier.net/packages/dvmd.kdl.r4/2026.0.0) Weitere Kodierungen wie Hauscodes, SNOMED CT oder LOINC sind optional möglich.
 
+### Herkunftsprojekt
+
+Projekte wie die Methodenplattform GeMTeX bauen aus Texten der
+Patientenversorgung Dokumentenarchive und Korpora auf, einschließlich der
+Zwischenergebnisse einer NLP-Pipeline. Ein Standort kann das Projekt angeben, in
+dessen Rahmen eine Dokumentenressource erzeugt oder aufbereitet wurde: ihr
+Herkunftsprojekt, unabhängig von der Initiative, die das Projekt fördert.
+Gemeint ist weder das Datennutzungsprojekt, für das Daten bereitgestellt werden,
+noch ein Förderkennzeichen.
+
+- **Element.** Das Profil bietet den optionalen Slice
+  `meta.tag:herkunftsprojekt`. Er ist kein Must-Support-Element. Ein Dokument, das
+  zu mehreren Projekten gehört, trägt mehrere Tags, und Tags anderer Systeme
+  bleiben erlaubt.
+- **Codes.** Der Slice ist (required) an
+  [MII VS Dokument Herkunftsprojekt](ValueSet-mii-vs-dokument-herkunftsprojekt.html)
+  gebunden, mit den Codes aus
+  [MII CS Meta Herkunftsprojekt](CodeSystem-mii-cs-meta-herkunftsprojekt.html).
+  Steht ein Projekt in der Liste, wird sein Code verwendet. Der Code bleibt
+  bestehen, wenn das Projekt umbenannt wird, in eine neue Förderphase geht oder
+  die Initiative wechselt. Für ein noch nicht geführtes Projekt gibt es in
+  diesem CodeSystem keinen gültigen Code; bis es aufgenommen ist, kann ein
+  Standort es mit einem Tag eines eigenen Systems kennzeichnen, der dann
+  außerhalb des Slices liegt. Sobald eine veröffentlichte Version des
+  CodeSystems das Projekt führt, ergänzt der Standort den Tag mit dem Code des
+  Projekts und kann den Tag des eigenen Systems entfernen.
+- **Suche.** Unterstützt der Server den Standard-Suchparameter `_tag`, lassen
+  sich die Dokumente eines Projekts damit finden; `_tag` gehört nicht zum
+  CapabilityStatement dieses Moduls. Beim Code wird zwischen Groß- und
+  Kleinschreibung unterschieden, und das Zeichen `|` wird als `%7C` gesendet
+  (hier unkodiert dargestellt):
+
+  `GET [base]/DocumentReference?_tag=https://www.medizininformatik-initiative.de/fhir/modul-meta/CodeSystem/mii-cs-meta-herkunftsprojekt|GEMTEX`
+- **Grenzen.** Tags sind Metadaten: Sie lassen sich ohne neue Ressourcenversion
+  ändern, und Server oder Übertragungsschritte können sie ändern oder entfernen.
+  Wo die Herkunft nachvollziehbar belegt sein muss, ist eine
+  `Provenance`-Ressource der bessere Ort.
+- **Provenance-Konzept.** Der Tag ist das erste Referenzbeispiel für das
+  Provenance-Konzept der Taskforce Metadaten, das Aussagen über eine Ressource
+  als Tags aus zentral gepflegten Vokabularen festhält.
+- **Beispiel.** Das Klartext-Dokument der NLP-Pipeline trägt den Tag:
+  [DocumentReference AmandaAlzheimerKlartextDokument](DocumentReference-AmandaAlzheimerKlartextDokument.html).
+
+Das Attribut *Herkunftsprojekt* ist eine vorgeschlagene Ergänzung des
+Informationsmodells. Es ist beim NSG eingereicht; der Beschluss steht aus
+([Issue 75](https://github.com/medizininformatik-initiative/kerndatensatz-dokument/issues/75)).
+
 ---
 
 Die feldweise Gegenüberstellung zu ISiK Dokumentenaustausch, KBV MIO Basis und

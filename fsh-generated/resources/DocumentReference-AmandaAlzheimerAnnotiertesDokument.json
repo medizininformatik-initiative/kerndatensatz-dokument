@@ -2,6 +2,12 @@
   "resourceType": "DocumentReference",
   "id": "AmandaAlzheimerAnnotiertesDokument",
   "meta": {
+    "tag": [
+      {
+        "system": "https://www.medizininformatik-initiative.de/fhir/modul-meta/CodeSystem/mii-cs-meta-herkunftsprojekt",
+        "code": "GEMTEX"
+      }
+    ],
     "profile": [
       "https://www.medizininformatik-initiative.de/fhir/ext/modul-dokument/StructureDefinition/mii-pr-dokument-dokument"
     ]

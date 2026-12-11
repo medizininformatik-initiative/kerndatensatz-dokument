@@ -63,6 +63,48 @@ Person-related documents are assigned to a person (the base module's Patient / P
 
 We recommend the [DVMD KDL standard](https://simplifier.net/kdl), which is also used in ISiK, for the precise type description (`type`), as well as the [IHE XDS class codes](https://art-decor.org/art-decor/decor-valuesets--ihede-?id=1.2.276.0.76.11.32&effectiveDate=2018-07-13T13:23:15&language=de-DE) for the coarser document category (`category`). [IHE XDS type and class codes can be derived unambiguously from KDL.](https://simplifier.net/packages/dvmd.kdl.r4/2026.0.0) Further codings such as in-house codes, SNOMED CT or LOINC are optionally possible.
 
+### Origin project
+
+Projects such as the method platform GeMTeX build document archives and corpora
+from texts of patient care, including the intermediate results of an NLP
+pipeline. A site can state the project in which a document resource was created
+or prepared, its origin project (*Herkunftsprojekt*), whichever initiative funds
+the project. This is not the data-use project for which data are provided, and
+not a funding reference number (Förderkennzeichen).
+
+- **Element.** The profile offers the optional slice `meta.tag:herkunftsprojekt`.
+  It is not a Must Support element. A document that belongs to several projects
+  carries several tags, and tags of other systems stay allowed.
+- **Codes.** The slice is bound (required) to
+  [MII VS Dokument Herkunftsprojekt](ValueSet-mii-vs-dokument-herkunftsprojekt.html)
+  with the codes of
+  [MII CS Meta Herkunftsprojekt](CodeSystem-mii-cs-meta-herkunftsprojekt.html).
+  If a project is in the list, its code is used. The code stays the same when
+  the project is renamed, enters a new funding phase or moves to another
+  initiative. A project that is not yet listed has no valid code in this
+  CodeSystem; until it is added, a site can mark it with a tag of its own
+  system, which then lies outside the slice. Once a published version of the
+  CodeSystem lists the project, the site adds the tag with the project's code
+  and can remove the tag of its own system.
+- **Search.** Where the server supports the standard search parameter `_tag`,
+  the documents of a project are found with it; `_tag` is not part of this
+  module's CapabilityStatement. The code is case-sensitive, and the `|` is sent
+  as `%7C` (shown unencoded here):
+
+  `GET [base]/DocumentReference?_tag=https://www.medizininformatik-initiative.de/fhir/modul-meta/CodeSystem/mii-cs-meta-herkunftsprojekt|GEMTEX`
+- **Limits.** Tags are metadata: they can be changed without a new resource
+  version, and servers and transfer steps may change or drop them. Where the
+  origin has to be auditable, a `Provenance` resource is the better place.
+- **Provenance concept.** The tag is the first reference example of the
+  provenance concept of the Taskforce Metadaten, which records statements about
+  a resource as tags from centrally maintained vocabularies.
+- **Example.** The plain-text document of the NLP pipeline carries the tag:
+  [DocumentReference AmandaAlzheimerKlartextDokument](DocumentReference-AmandaAlzheimerKlartextDokument.html).
+
+The attribute *Herkunftsprojekt* is a proposed addition to the information
+model. It has been submitted to the NSG; the decision is pending
+([issue 75](https://github.com/medizininformatik-initiative/kerndatensatz-dokument/issues/75)).
+
 ---
 
 The field-by-field comparison with ISiK document exchange, KBV MIO Basis and

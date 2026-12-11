@@ -5,6 +5,7 @@ Title: "MII LM Dokument"
 Description: "MII Logical Model KDS-Modul Dokument"
 * insert LM_Header($mii-lm-dokument)
 * Dokument                              1..1    BackboneElement     "Dokument"                          "Klinisches Dokument inkl. Metadaten, Inhalt, Erzeugungskontext und Beziehungen"
+  * Herkunftsprojekt                    0..*    code                "Herkunftsprojekt"                  "Projekt, in dessen Rahmen die Dokumentenressource erzeugt oder aufbereitet wurde, unabhängig von der fördernden Initiative"
   * Erweiterung                         0..*    Extension           "Erweiterungen des Dokuments"       "Zusätzliche Angaben zum Dokument, die über die Basisressource hinausgehen, z. B. der NLP-Verarbeitungsstatus"
   * Masteridentifikator                 0..1    Identifier          "Versionsspezifische Kennung"       "Versionsspezifische eindeutige Kennung, die dem Dokument durch die Dokumentenquelle zugewiesen wurde"
   * Businessidentifikator               0..1    Identifier          "Versionsunabhängige Kennung"       "Andere versionsunabhängige Kennung, die dem Dokument (z.B. durch weitere dokumentenverarbeitende Systeme) zugewiesen wurde"

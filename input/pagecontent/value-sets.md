@@ -4,7 +4,7 @@
      "Terminology Version Policy". The IG Publisher lists the ValueSets on the
      artifact pages automatically; this page carries the MII notes on them plus
      the sections on the defined and the used ValueSets (moved here from
-     code-systems.md). Only the two small module-owned ValueSets are rendered
+     code-systems.md). Only the three small module-owned ValueSets are rendered
      inline, and as a content logical definition (-cld) rather than as an
      expansion, because expansions depend on the build environment's
      terminology server. -->
@@ -117,6 +117,17 @@ it is bound by the extension
 [NLP Processing Status](StructureDefinition-mii-ex-dokument-nlp-processing-status.html).
 
 {% include ValueSet-mii-vs-dokument-nlp-processing-status-cld-en.xhtml %}
+
+#### Origin project
+
+The ValueSet
+[MII VS Dokument Herkunftsprojekt](ValueSet-mii-vs-dokument-herkunftsprojekt.html)
+includes all codes of the CodeSystem
+[MII CS Meta Herkunftsprojekt](CodeSystem-mii-cs-meta-herkunftsprojekt.html). The profile binds it
+(required) to the optional slice `meta.tag:herkunftsprojekt` (see
+[Origin project](implementer-guidance.html#origin-project)).
+
+{% include ValueSet-mii-vs-dokument-herkunftsprojekt-cld-en.xhtml %}
 
 ---
 
