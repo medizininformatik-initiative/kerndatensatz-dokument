@@ -59,8 +59,11 @@ extension:
     valueCodeableConcept:
       coding:
         - system: http://terminology.hl7.org/CodeSystem/artifact-version-policy-codes
-          # version pinned: 'package' exists in CS 3.0.0 (the expansion-manifest pin);
-          # the validator otherwise resolves 5.2.0, which lacks it (CI fix 2026-08-30)
+          # version pinned: 'package' exists in the THO copy of this CS (3.0.0, the
+          # expansion-manifest pin), not in the copy of hl7.fhir.uv.extensions.r4
+          # 5.2.0 (version 5.2.0), which the validator resolved before (CI fix
+          # 2026-08-30). Extensions 5.4.1 ships no copy, but the Meta and Base
+          # packages still depend on 5.2.0, so the pin stays.
           version: "3.0.0"
           code: package
           display: Package
@@ -125,9 +128,12 @@ extension:
       coding:
         - system: http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl
           code: C19498
-# Source dependency pins carried UNCHANGED (owner decision D6 "transfer");
-# hl7.fhir.uv.crmi + hl7.fhir.uv.xver-r5.r4 added as TEMPLATE MACHINERY
-# (CRMI meta.profile claims + template rulesets require them — Gate-A note).
+# Source dependency pins carried UNCHANGED at migration (owner decision D6
+# "transfer"); hl7.fhir.uv.crmi + hl7.fhir.uv.xver-r5.r4 added as TEMPLATE
+# MACHINERY (CRMI meta.profile claims + template rulesets require them — Gate-A note).
+# hl7.fhir.uv.crmi, hl7.terminology.r4 and hl7.fhir.uv.extensions.r4 follow the
+# Meta module's pins (TF KDS circular of 2026-12-10); this supersedes the
+# crmi 2.0.0 of decision D-4 (migration-log/migration-report.md).
 # The commented-out ihe-de.iti.xds-vs block is the E234 successor package
 # (0 releases yet — monitored in issue #33); switch when it publishes.
 dependencies:
@@ -137,10 +143,10 @@ dependencies:
   de.medizininformatikinitiative.kerndatensatz.base: 2027.0.0-ballot
   de.medizininformatikinitiative.kerndatensatz.meta: 2027.0.0-ballot
   dvmd.kdl.r4: 2026.0.0
-  hl7.fhir.uv.extensions.r4: 5.2.0
-  hl7.terminology.r4: 7.1.0
+  hl7.fhir.uv.extensions.r4: 5.4.1
+  hl7.terminology.r4: 7.5.0
   ihe.formatcode.fhir: 1.4.0
-  hl7.fhir.uv.crmi: 2.0.0
+  hl7.fhir.uv.crmi: 3.0.0-ballot
   hl7.fhir.uv.xver-r5.r4: 0.1.0
   #ihe-de.iti.xds-vs.r4:
   #  id: ihe-de.iti.xds-vs
