@@ -133,7 +133,9 @@ extension:
 # MACHINERY (CRMI meta.profile claims + template rulesets require them — Gate-A note).
 # hl7.fhir.uv.crmi, hl7.terminology.r4 and hl7.fhir.uv.extensions.r4 follow the
 # Meta module's pins (TF KDS circular of 2026-12-10); this supersedes the
-# crmi 2.0.0 of decision D-4 (migration-log/migration-report.md).
+# crmi 2.0.0 of decision D-4 (migration-log/migration-report.md). The crmi
+# version also sits in the meta.profile of
+# input/resources/Parameters-expansion-manifest.json; move both together.
 # The commented-out ihe-de.iti.xds-vs block is the E234 successor package
 # (0 releases yet — monitored in issue #33); switch when it publishes.
 dependencies:
