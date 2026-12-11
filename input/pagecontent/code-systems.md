@@ -66,7 +66,8 @@ ValueSet is
   new funding phase or moves to another initiative, so documents tagged before
   the change are still found with the same code. Earlier and other short names
   are kept as designations, for example *MiHUBx*, the name of *MiHUB* until
-  2025. An independent follow-up project gets a code of its own.
+  2025. A follow-up project that is listed as a project of its own beside its
+  predecessor gets a code of its own, for example *INTERPOLAR* after *POLAR_MI*.
 - **Home.** The CodeSystem is defined in this module for now and is meant to move
   to the Meta module. It already carries its future canonical URL
   (`https://www.medizininformatik-initiative.de/fhir/modul-meta/CodeSystem/mii-cs-meta-herkunftsprojekt`),

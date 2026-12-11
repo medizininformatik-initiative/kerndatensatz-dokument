@@ -3,8 +3,10 @@
 // already carries its future canonical there, so that the system of stored tags does not change at the
 // move (listed under special-url in sushi-config.yaml).
 // Codes: the acronym in upper case, A-Z, 0-9 and hyphen only. A code stays when its project is renamed,
-// enters a new funding phase or moves to another initiative; an independent follow-up project gets a
-// code of its own. Display: the current spelling of the project name.
+// enters a new funding phase or moves to another initiative (a Digital Hub in its second funding phase is
+// the same project: MiHUBx -> MiHUB, DISTANCE -> DISTANCE:PRO). A follow-up project that is listed as a
+// project of its own beside its predecessor gets a code of its own (INTERPOLAR after POLAR_MI).
+// Display: the current spelling of the project name.
 // Designations (use: SNOMED CT 900000000000013009 |Synonym|, no language): other short names under
 // which a project was or is listed, such as the name of an earlier funding phase or the spelling of a
 // register; the source of each is given in a comment above the concept.
@@ -16,7 +18,7 @@
 CodeSystem: MII_CS_Meta_Herkunftsprojekt
 Id: mii-cs-meta-herkunftsprojekt
 Title: "MII CS Meta Herkunftsprojekt"
-Description: "Herkunftsprojekte: Projekte, in deren Rahmen Ressourcen erzeugt oder aufbereitet werden, unabhängig von der fördernden Initiative. Den Erstbestand bilden die konsortienübergreifenden Projekte, wie sie die Website der Medizininformatik-Initiative unter „Use Cases und Projekte“ führte (Stand 09.12.2026); Konsortien, konsortienspezifische Use Cases und Nachwuchsgruppen sind nicht enthalten. Weitere Projekte, auch anderer Initiativen, werden bei Bedarf mit einer neuen Version ergänzt. Der Code ist das Akronym in Großbuchstaben (A-Z, 0-9, Bindestrich), die Definition der offizielle Projekttitel. Ein Code bleibt bestehen, wenn sein Projekt umbenannt wird, in eine neue Förderphase geht oder die Initiative wechselt; frühere und abweichende Kurznamen stehen als Designation. Ein eigenständiges Folgeprojekt erhält einen eigenen Code. Codes bleiben nach dem Ende eines Projekts gültig."
+Description: "Herkunftsprojekte: Projekte, in deren Rahmen Ressourcen erzeugt oder aufbereitet werden, unabhängig von der fördernden Initiative. Den Erstbestand bilden die konsortienübergreifenden Projekte, wie sie die Website der Medizininformatik-Initiative unter „Use Cases und Projekte“ führte (Stand 09.12.2026); Konsortien, konsortienspezifische Use Cases und Nachwuchsgruppen sind nicht enthalten. Weitere Projekte, auch anderer Initiativen, werden bei Bedarf mit einer neuen Version ergänzt. Der Code ist das Akronym in Großbuchstaben (A-Z, 0-9, Bindestrich), die Definition der offizielle Projekttitel. Ein Code bleibt bestehen, wenn sein Projekt umbenannt wird, in eine neue Förderphase geht oder die Initiative wechselt; frühere und abweichende Kurznamen stehen als Designation. Ein Folgeprojekt, das als eigenes Projekt neben seinem Vorgänger geführt wird, erhält einen eigenen Code. Codes bleiben nach dem Ende eines Projekts gültig."
 * insert CS_Header($mii-cs-meta-herkunftsprojekt)
 
 
@@ -51,7 +53,11 @@ Description: "Herkunftsprojekte: Projekte, in deren Rahmen Ressourcen erzeugt od
   * ^definition.extension.extension[0].valueCode = #en
   * ^definition.extension.extension[1].url = "content"
   * ^definition.extension.extension[1].valueString = "Patient-Centered Outcomes Research within the Medical Informatics Initiative (MII)"
+// Designation PM4Onco: the spelling with a plain 4 on the project website and in the Förderkatalog (FKZ 01ZZ2322A-Y)
+// (https://pm4onco.de/, retrieved 2026-12-11)
 * #PM4ONCO "PM⁴Onco" "Personalized Medicine for Oncology"
+  * ^designation.use = $SCT#900000000000013009 "Synonym"
+  * ^designation.value = "PM4Onco"
   * ^definition.extension.url = "http://hl7.org/fhir/StructureDefinition/translation"
   * ^definition.extension.extension[0].url = "lang"
   * ^definition.extension.extension[0].valueCode = #en
@@ -154,7 +160,12 @@ Description: "Herkunftsprojekte: Projekte, in deren Rahmen Ressourcen erzeugt od
   * ^definition.extension.extension[0].valueCode = #en
   * ^definition.extension.extension[1].url = "content"
   * ^definition.extension.extension[1].valueString = "Decentralized digital Environment for Consultation, data Integration, Decision-making and patient Empowerment"
+// Designation DISTANCE: the hub in the first funding phase (2021-2025), called the predecessor project by the MII;
+// the second funding phase of a hub stays the same project, as for MiHUBx -> MiHUB
+// (https://www.medizininformatik-initiative.de/de/digitaler-fortschrittshub-distancepro, retrieved 2026-12-11)
 * #DISTANCE-PRO "DISTANCE:PRO" "Digitaler FortschrittsHub DISTANCE:PRO"
+  * ^designation.use = $SCT#900000000000013009 "Synonym"
+  * ^designation.value = "DISTANCE"
   * ^definition.extension.url = "http://hl7.org/fhir/StructureDefinition/translation"
   * ^definition.extension.extension[0].url = "lang"
   * ^definition.extension.extension[0].valueCode = #en
@@ -202,7 +213,11 @@ Description: "Herkunftsprojekte: Projekte, in deren Rahmen Ressourcen erzeugt od
   * ^definition.extension.extension[0].valueCode = #en
   * ^definition.extension.extension[1].url = "content"
   * ^definition.extension.extension[1].valueString = "Collaboration on Rare Diseases"
+// Designation POLAR: the short name the MII uses, e.g. "das POLAR-Folgeprojekt INTERPOLAR"; INTERPOLAR has a code of its own
+// (https://www.medizininformatik-initiative.de/de/medikationsprobleme-verringern, 2023-01-26)
 * #POLAR-MI "POLAR_MI" "POLypharmazie, Arzneimittelwechselwirkungen und Risiken"
+  * ^designation.use = $SCT#900000000000013009 "Synonym"
+  * ^designation.value = "POLAR"
   * ^definition.extension.url = "http://hl7.org/fhir/StructureDefinition/translation"
   * ^definition.extension.extension[0].url = "lang"
   * ^definition.extension.extension[0].valueCode = #en
