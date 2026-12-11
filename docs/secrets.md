@@ -45,7 +45,14 @@ all four — you never store the certificate twice.
 The build workflows pass `-fhir-settings .github/fhir-settings.json` to the
 IG Publisher: it allowlists the proxy's plain-HTTP private-network address
 (`http://127.0.0.1:8090/fhir`), which the publisher's SSRF hardening (2.3.1+)
-would otherwise refuse. The file has no effect on the `tx.fhir.de` fallback.
+would otherwise refuse. The allowlist has no effect on the `tx.fhir.de` fallback.
+The same file lists the MII IG template under `trustedTemplates`; IG Publisher
+3.0.5 and later stop on a template with scripts that is not listed there. The
+second entry, `#ig-template`, would trust a local template folder, which this
+repository does not have; it only mirrors the settings of the module template.
+`go-publish.yml` builds a tag whose settings file can be older than the
+publisher it runs, so it adds the proxy and the template trust when the tag's
+file lacks them and passes the result to both publisher runs.
 
 SU-TermServ authenticates clients with **mutual TLS**. Verified against the live
 server (`openssl s_client` to `ontoserver.mii-termserv.de:443`):
