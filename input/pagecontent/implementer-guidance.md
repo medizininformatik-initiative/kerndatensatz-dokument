@@ -67,18 +67,21 @@ We recommend the [DVMD KDL standard](https://simplifier.net/kdl), which is also 
 
 Projects such as the method platform GeMTeX build document archives and corpora
 from texts of patient care, including the intermediate results of an NLP
-pipeline. A site can state the MII project in which a document resource was
-created or prepared, its origin project (*Herkunftsprojekt*). This is not the
-data-use project for which data are provided, and not a funding reference
-number (Förderkennzeichen).
+pipeline. A site can state the project in which a document resource was created
+or prepared, its origin project (*Herkunftsprojekt*), whichever initiative funds
+the project. This is not the data-use project for which data are provided, and
+not a funding reference number (Förderkennzeichen).
 
 - **Element.** The profile offers the optional slice `meta.tag:herkunftsprojekt`.
   It is not a Must Support element. A document that belongs to several projects
   carries several tags, and tags of other systems stay allowed.
 - **Codes.** The slice is bound (extensible) to
   [MII VS Dokument Herkunftsprojekt](ValueSet-mii-vs-dokument-herkunftsprojekt.html)
-  with the codes of [MII CS Meta Projekt](CodeSystem-mii-cs-meta-projekt.html). If
-  a project is in the list, its code is used. A project that is not yet listed
+  with the codes of
+  [MII CS Meta Herkunftsprojekt](CodeSystem-mii-cs-meta-herkunftsprojekt.html).
+  If a project is in the list, its code is used. The code stays the same when
+  the project is renamed, enters a new funding phase or moves to another
+  initiative. A project that is not yet listed
   has no valid code in this CodeSystem; until it is added, a site can mark it
   with a tag of its own system, which then lies outside the slice.
 - **Search.** Where the server supports the standard search parameter `_tag`,
@@ -86,7 +89,7 @@ number (Förderkennzeichen).
   module's CapabilityStatement. The code is case-sensitive, and the `|` is sent
   as `%7C` (shown unencoded here):
 
-  `GET [base]/DocumentReference?_tag=https://www.medizininformatik-initiative.de/fhir/modul-meta/CodeSystem/mii-cs-meta-projekt|GEMTEX`
+  `GET [base]/DocumentReference?_tag=https://www.medizininformatik-initiative.de/fhir/modul-meta/CodeSystem/mii-cs-meta-herkunftsprojekt|GEMTEX`
 - **Limits.** Tags are metadata: they can be changed without a new resource
   version, and servers and transfer steps may change or drop them. Where the
   origin has to be auditable, a `Provenance` resource is the better place.

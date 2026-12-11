@@ -7,7 +7,7 @@
 [AmandaAlzheimerKlartextDokument]: DocumentReference-AmandaAlzheimerKlartextDokument.html
 [mii-cps-dokument-capabilitystatement]: CapabilityStatement-mii-cps-dokument-capabilitystatement.html
 [MII_CS_Dokument_NLP_Processing_Status]: CodeSystem-mii-cs-dokument-nlp-processing-status.html
-[MII_CS_Meta_Projekt]: CodeSystem-mii-cs-meta-projekt.html
+[MII_CS_Meta_Herkunftsprojekt]: CodeSystem-mii-cs-meta-herkunftsprojekt.html
 [MII_EX_Dokument_NLP_Processing_Status]: StructureDefinition-mii-ex-dokument-nlp-processing-status.html
 [MII_LM_Dokument]: StructureDefinition-mii-lm-dokument.html
 [MII_PR_Dokument_Dokument]: StructureDefinition-mii-pr-dokument-dokument.html

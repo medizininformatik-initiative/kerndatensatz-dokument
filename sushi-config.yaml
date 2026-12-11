@@ -204,14 +204,14 @@ pages:
 parameters:
   # Canonical URLs defined by this IG that do not start with its canonical: the two
   # remaining build-terminology fragments (see input/resources/README.md) and the
-  # CodeSystem MII CS Meta Projekt. That CodeSystem is defined here for now and is
+  # CodeSystem MII CS Meta Herkunftsprojekt. That CodeSystem is defined here for now and is
   # meant to move to the Meta module; it already carries its future canonical, so
   # that the system of stored tags does not change. When Meta ships it, remove the
   # resource and this entry in the same release.
   special-url:
     - urn:iso:std:iso:3166:-2
     - http://unstats.un.org/unsd/methods/m49/m49.htm
-    - https://www.medizininformatik-initiative.de/fhir/modul-meta/CodeSystem/mii-cs-meta-projekt
+    - https://www.medizininformatik-initiative.de/fhir/modul-meta/CodeSystem/mii-cs-meta-herkunftsprojekt
   path-resource:
     - input/predefined-resources
   path-pages:

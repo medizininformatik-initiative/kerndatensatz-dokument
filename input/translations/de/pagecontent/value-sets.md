@@ -127,7 +127,7 @@ gebunden.
 Das ValueSet
 [MII VS Dokument Herkunftsprojekt](ValueSet-mii-vs-dokument-herkunftsprojekt.html)
 enthält alle Codes des CodeSystems
-[MII CS Meta Projekt](CodeSystem-mii-cs-meta-projekt.html). Das Profil bindet es
+[MII CS Meta Herkunftsprojekt](CodeSystem-mii-cs-meta-herkunftsprojekt.html). Das Profil bindet es
 (extensible) an den optionalen Slice `meta.tag:herkunftsprojekt` (siehe
 [Herkunftsprojekt](implementer-guidance.html#herkunftsprojekt)).
 

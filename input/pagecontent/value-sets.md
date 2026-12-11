@@ -123,7 +123,7 @@ it is bound by the extension
 The ValueSet
 [MII VS Dokument Herkunftsprojekt](ValueSet-mii-vs-dokument-herkunftsprojekt.html)
 includes all codes of the CodeSystem
-[MII CS Meta Projekt](CodeSystem-mii-cs-meta-projekt.html). The profile binds it
+[MII CS Meta Herkunftsprojekt](CodeSystem-mii-cs-meta-herkunftsprojekt.html). The profile binds it
 (extensible) to the optional slice `meta.tag:herkunftsprojekt` (see
 [Origin project](implementer-guidance.html#origin-project)).
 

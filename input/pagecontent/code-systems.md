@@ -24,7 +24,7 @@ The following sections describe the CodeSystems defined in this module; license 
 The CodeSystems defined in this module, read from the package at build time (description in the resource's source language):
 
 {% sql {
- "query" : "select distinct c.Name, r.Web, c.Status, c.Description from CodeSystemList c join Resources r on r.Key = c.ResourceKey where c.ViewType = 1 and (c.Url like 'https://www.medizininformatik-initiative.de/fhir/ext/modul-dokument/%' or c.Url = 'https://www.medizininformatik-initiative.de/fhir/modul-meta/CodeSystem/mii-cs-meta-projekt') order by c.Name",
+ "query" : "select distinct c.Name, r.Web, c.Status, c.Description from CodeSystemList c join Resources r on r.Key = c.ResourceKey where c.ViewType = 1 and (c.Url like 'https://www.medizininformatik-initiative.de/fhir/ext/modul-dokument/%' or c.Url = 'https://www.medizininformatik-initiative.de/fhir/modul-meta/CodeSystem/mii-cs-meta-herkunftsprojekt') order by c.Name",
  "class" : "grid sql-table",
  "columns" : [
   { "title" : "CodeSystem", "type" : "link", "source" : "Name", "target" : "Web" },
@@ -44,30 +44,36 @@ are shown below; the corresponding ValueSet is
 
 {% include CodeSystem-mii-cs-dokument-nlp-processing-status-content-en.xhtml %}
 
-### Projects of the MII
+### Origin projects
 
-The CodeSystem [MII CS Meta Projekt](CodeSystem-mii-cs-meta-projekt.html) lists
-projects of the Medical Informatics Initiative. The profile uses it to name the
-origin project of a document (see
+The CodeSystem
+[MII CS Meta Herkunftsprojekt](CodeSystem-mii-cs-meta-herkunftsprojekt.html)
+lists projects in which resources are created or prepared, whichever initiative
+funds them. The profile uses it to name the origin project of a document (see
 [Origin project](implementer-guidance.html#origin-project)); the corresponding
 ValueSet is
 [MII VS Dokument Herkunftsprojekt](ValueSet-mii-vs-dokument-herkunftsprojekt.html).
 
-- **Scope.** It contains the cross-consortium projects listed on the MII website
-  under "Use Cases und Projekte" (as of 9 December 2026). Consortia,
-  consortium-specific use cases and junior research groups are not included.
-  Further projects are added with a new version; a code stays valid after its
-  project has ended.
+- **Scope.** The list starts with the cross-consortium projects that the website
+  of the Medical Informatics Initiative listed under "Use Cases und Projekte" on
+  9 December 2026. Consortia, consortium-specific use cases and junior research
+  groups are not included. Further projects, also of other initiatives, are
+  added with a new version; a code stays valid after its project has ended.
 - **Codes.** A code is the project acronym in upper case, with the letters A–Z,
-  the digits 0–9 and the hyphen only. The display keeps the spelling of the MII
-  website, and the definition is the official project title.
+  the digits 0–9 and the hyphen only. The display is the current spelling of the
+  project name, and the definition is the official project title.
+- **Stable codes.** A code stays the same when its project is renamed, enters a
+  new funding phase or moves to another initiative, so documents tagged before
+  the change are still found with the same code. Earlier and other short names
+  are kept as designations, for example *MiHUBx*, the name of *MiHUB* until
+  2025. An independent follow-up project gets a code of its own.
 - **Home.** The CodeSystem is defined in this module for now and is meant to move
   to the Meta module. It already carries its future canonical URL
-  (`https://www.medizininformatik-initiative.de/fhir/modul-meta/CodeSystem/mii-cs-meta-projekt`),
+  (`https://www.medizininformatik-initiative.de/fhir/modul-meta/CodeSystem/mii-cs-meta-herkunftsprojekt`),
   so that the system of stored tags does not change at the move. This module's
   copy is removed when the Meta module publishes the CodeSystem.
 
-{% include CodeSystem-mii-cs-meta-projekt-content-en.xhtml %}
+{% include CodeSystem-mii-cs-meta-herkunftsprojekt-content-en.xhtml %}
 
 The ValueSets defined in this module, and those used from other specifications,
 are described on the [Value Sets](value-sets.html) page.

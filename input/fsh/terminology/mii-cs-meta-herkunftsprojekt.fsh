@@ -1,16 +1,23 @@
-// Projects of the Medical Informatics Initiative. Defined in this module for now and meant to move to
-// the Meta module (kerndatensatz-meta); it already carries its future canonical there, so that the system
-// of stored tags does not change at the move (listed under special-url in sushi-config.yaml).
-// Codes: the acronym in upper case, A-Z, 0-9 and hyphen only. Display: the spelling of the MII website.
-// Definition: the official project title from the MII website. English text as translation: the English
-// title of the MII website, otherwise the official English long name from the MII pages or the project's
-// own pages (CALM-QE: only found on a partner organisation's page). Care:ecoHUB has no English name.
-// Source: https://www.medizininformatik-initiative.de/de/use-cases-und-projekte (retrieved 2026-12-09)
-CodeSystem: MII_CS_Meta_Projekt
-Id: mii-cs-meta-projekt
-Title: "MII CS Meta Projekt"
-Description: "Projekte der Medizininformatik-Initiative. Enthalten sind die auf der MII-Website unter „Use Cases und Projekte“ geführten konsortienübergreifenden Projekte (Stand 09.12.2026); Konsortien, konsortienspezifische Use Cases und Nachwuchsgruppen sind nicht enthalten. Weitere Projekte werden bei Bedarf mit einer neuen Version ergänzt. Codes bleiben nach dem Ende eines Projekts gültig. Der Code ist das Akronym in Großbuchstaben (A-Z, 0-9, Bindestrich), die Definition der offizielle Projekttitel."
-* insert CS_Header($mii-cs-meta-projekt)
+// Origin projects: projects in which resources are created or prepared, whichever initiative funds
+// them. Defined in this module for now and meant to move to the Meta module (kerndatensatz-meta); it
+// already carries its future canonical there, so that the system of stored tags does not change at the
+// move (listed under special-url in sushi-config.yaml).
+// Codes: the acronym in upper case, A-Z, 0-9 and hyphen only. A code stays when its project is renamed,
+// enters a new funding phase or moves to another initiative; an independent follow-up project gets a
+// code of its own. Display: the current spelling of the project name.
+// Designations (use: SNOMED CT 900000000000013009 |Synonym|, no language): other short names under
+// which a project was or is listed, such as the name of an earlier funding phase or the spelling of a
+// register; the source of each is given in a comment above the concept.
+// Definition: the official project title. English text as translation: the English title of the MII
+// website, otherwise the official English long name from the MII pages or the project's own pages
+// (CALM-QE: only found on a partner organisation's page). Care:ecoHUB has no English name.
+// Source of the first content: https://www.medizininformatik-initiative.de/de/use-cases-und-projekte
+// (retrieved 2026-12-09)
+CodeSystem: MII_CS_Meta_Herkunftsprojekt
+Id: mii-cs-meta-herkunftsprojekt
+Title: "MII CS Meta Herkunftsprojekt"
+Description: "Herkunftsprojekte: Projekte, in deren Rahmen Ressourcen erzeugt oder aufbereitet werden, unabhängig von der fördernden Initiative. Den Erstbestand bilden die konsortienübergreifenden Projekte, wie sie die Website der Medizininformatik-Initiative unter „Use Cases und Projekte“ führte (Stand 09.12.2026); Konsortien, konsortienspezifische Use Cases und Nachwuchsgruppen sind nicht enthalten. Weitere Projekte, auch anderer Initiativen, werden bei Bedarf mit einer neuen Version ergänzt. Der Code ist das Akronym in Großbuchstaben (A-Z, 0-9, Bindestrich), die Definition der offizielle Projekttitel. Ein Code bleibt bestehen, wenn sein Projekt umbenannt wird, in eine neue Förderphase geht oder die Initiative wechselt; frühere und abweichende Kurznamen stehen als Designation. Ein eigenständiges Folgeprojekt erhält einen eigenen Code. Codes bleiben nach dem Ende eines Projekts gültig."
+* insert CS_Header($mii-cs-meta-herkunftsprojekt)
 
 
 // Klinische Use Cases
@@ -165,7 +172,11 @@ Description: "Projekte der Medizininformatik-Initiative. Enthalten sind die auf 
   * ^definition.extension.extension[0].valueCode = #en
   * ^definition.extension.extension[1].url = "content"
   * ^definition.extension.extension[1].valueString = "MIRACUM DIFUTURE Alignment Hub"
+// Designation MiHUBx: the name of the hub until 2025; renamed MiHUB for the second funding phase from 2026
+// (https://www.miracum.org/2025/10/28/start-in-die-neue-foerderphase-mihubx-wird-zu-mihub/, 2025-10-28)
 * #MIHUB "MiHUB" "Digitaler FortschrittsHub MiHUB"
+  * ^designation.use = $SCT#900000000000013009 "Synonym"
+  * ^designation.value = "MiHUBx"
   * ^definition.extension.url = "http://hl7.org/fhir/StructureDefinition/translation"
   * ^definition.extension.extension[0].url = "lang"
   * ^definition.extension.extension[0].valueCode = #en

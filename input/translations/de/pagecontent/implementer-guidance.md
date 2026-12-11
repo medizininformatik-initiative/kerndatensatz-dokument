@@ -70,10 +70,11 @@ Wir empfehlen den auch in ISiK verwendeten [DVMD KDL-Standard](https://simplifie
 
 Projekte wie die Methodenplattform GeMTeX bauen aus Texten der
 Patientenversorgung Dokumentenarchive und Korpora auf, einschließlich der
-Zwischenergebnisse einer NLP-Pipeline. Ein Standort kann das MII-Projekt angeben,
-in dessen Rahmen eine Dokumentenressource erzeugt oder aufbereitet wurde: ihr
-Herkunftsprojekt. Gemeint ist weder das Datennutzungsprojekt, für das Daten
-bereitgestellt werden, noch ein Förderkennzeichen.
+Zwischenergebnisse einer NLP-Pipeline. Ein Standort kann das Projekt angeben, in
+dessen Rahmen eine Dokumentenressource erzeugt oder aufbereitet wurde: ihr
+Herkunftsprojekt, unabhängig von der Initiative, die das Projekt fördert.
+Gemeint ist weder das Datennutzungsprojekt, für das Daten bereitgestellt werden,
+noch ein Förderkennzeichen.
 
 - **Element.** Das Profil bietet den optionalen Slice
   `meta.tag:herkunftsprojekt`. Er ist kein Must-Support-Element. Ein Dokument, das
@@ -82,8 +83,10 @@ bereitgestellt werden, noch ein Förderkennzeichen.
 - **Codes.** Der Slice ist (extensible) an
   [MII VS Dokument Herkunftsprojekt](ValueSet-mii-vs-dokument-herkunftsprojekt.html)
   gebunden, mit den Codes aus
-  [MII CS Meta Projekt](CodeSystem-mii-cs-meta-projekt.html). Steht ein Projekt in
-  der Liste, wird sein Code verwendet. Für ein noch nicht geführtes Projekt gibt
+  [MII CS Meta Herkunftsprojekt](CodeSystem-mii-cs-meta-herkunftsprojekt.html).
+  Steht ein Projekt in der Liste, wird sein Code verwendet. Der Code bleibt
+  bestehen, wenn das Projekt umbenannt wird, in eine neue Förderphase geht oder
+  die Initiative wechselt. Für ein noch nicht geführtes Projekt gibt
   es in diesem CodeSystem keinen gültigen Code; bis es aufgenommen ist, kann ein
   Standort es mit einem Tag eines eigenen Systems kennzeichnen, der dann
   außerhalb des Slices liegt.
@@ -93,7 +96,7 @@ bereitgestellt werden, noch ein Förderkennzeichen.
   Kleinschreibung unterschieden, und das Zeichen `|` wird als `%7C` gesendet
   (hier unkodiert dargestellt):
 
-  `GET [base]/DocumentReference?_tag=https://www.medizininformatik-initiative.de/fhir/modul-meta/CodeSystem/mii-cs-meta-projekt|GEMTEX`
+  `GET [base]/DocumentReference?_tag=https://www.medizininformatik-initiative.de/fhir/modul-meta/CodeSystem/mii-cs-meta-herkunftsprojekt|GEMTEX`
 - **Grenzen.** Tags sind Metadaten: Sie lassen sich ohne neue Ressourcenversion
   ändern, und Server oder Übertragungsschritte können sie ändern oder entfernen.
   Wo die Herkunft nachvollziehbar belegt sein muss, ist eine

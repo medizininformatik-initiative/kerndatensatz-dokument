@@ -262,9 +262,9 @@ Description: "Klinisches Dokument mit zugehörigen Metadaten"
 * meta.tag ^slicing.discriminator.path = "system"
 * meta.tag ^slicing.rules = #open
 * meta.tag contains herkunftsprojekt 0..*
-* insert Description(meta.tag[herkunftsprojekt], Herkunftsprojekt, MII-Projekt\, in dessen Rahmen die Dokumentenressource erzeugt oder aufbereitet wurde. Nicht gemeint ist das Datennutzungsprojekt\, für das Daten bereitgestellt werden. Die Angabe ist optional [MAY].)
-* insert DescriptionIntl(meta.tag[herkunftsprojekt], en, Origin project, MII project in which the document resource was created or prepared. This is not the data-use project for which data are provided. The element is optional [MAY].)
+* insert Description(meta.tag[herkunftsprojekt], Herkunftsprojekt, Projekt\, in dessen Rahmen die Dokumentenressource erzeugt oder aufbereitet wurde\, unabhängig von der fördernden Initiative. Nicht gemeint ist das Datennutzungsprojekt\, für das Daten bereitgestellt werden. Die Angabe ist optional [MAY].)
+* insert DescriptionIntl(meta.tag[herkunftsprojekt], en, Origin project, Project in which the document resource was created or prepared. The project may belong to any funding initiative. This is not the data-use project for which data are provided. The element is optional [MAY].)
 * meta.tag[herkunftsprojekt] from $mii-vs-dokument-herkunftsprojekt (extensible)
 * meta.tag[herkunftsprojekt].system 1..1
-* meta.tag[herkunftsprojekt].system = $mii-cs-meta-projekt
+* meta.tag[herkunftsprojekt].system = $mii-cs-meta-herkunftsprojekt
 * meta.tag[herkunftsprojekt].code 1..1
