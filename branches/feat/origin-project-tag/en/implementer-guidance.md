@@ -72,9 +72,10 @@ Projects such as the method platform GeMTeX build document archives and corpora 
 
   `GET [base]/DocumentReference?_tag=https://www.medizininformatik-initiative.de/fhir/modul-meta/CodeSystem/mii-cs-meta-herkunftsprojekt|GEMTEX`
 * **Limits.** Tags are metadata: they can be changed without a new resource version, and servers and transfer steps may change or drop them. Where the origin has to be auditable, a `Provenance` resource is the better place.
+* **Provenance concept.** The tag is the first reference example of the provenance concept of the Taskforce Metadaten, which records statements about a resource as tags from centrally maintained vocabularies.
 * **Example.** The plain-text document of the NLP pipeline carries the tag: [DocumentReference AmandaAlzheimerKlartextDokument](DocumentReference-AmandaAlzheimerKlartextDokument.md).
 
-The attribute **Herkunftsprojekt** is a proposed addition to the information model on which the NSG has not yet decided ([issue 75](https://github.com/medizininformatik-initiative/kerndatensatz-dokument/issues/75)).
+The attribute **Herkunftsprojekt** is a proposed addition to the information model. It has been submitted to the NSG; the decision is pending ([issue 75](https://github.com/medizininformatik-initiative/kerndatensatz-dokument/issues/75)).
 
 -------
 

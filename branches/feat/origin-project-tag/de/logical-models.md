@@ -13,7 +13,7 @@ Das vom Nationalen Steuerungsgremium (NSG) der MII beschlossene Informationsmode
 
 [MII LM Dokument](StructureDefinition-mii-lm-dokument.md)
 
-Das Element **Herkunftsprojekt** ist die Ausnahme: Es ist eine vorgeschlagene Ergänzung, über die das NSG noch nicht entschieden hat; das Diagramm zeigt es deshalb nicht (siehe [Herkunftsprojekt](implementer-guidance.md#herkunftsprojekt)).
+Das Element **Herkunftsprojekt** ist die Ausnahme: Es ist eine vorgeschlagene Ergänzung, die beim NSG eingereicht, aber noch nicht beschlossen ist; das Diagramm zeigt es deshalb nicht (siehe [Herkunftsprojekt](implementer-guidance.md#herkunftsprojekt)).
 
 ### Elementverzeichnis
 

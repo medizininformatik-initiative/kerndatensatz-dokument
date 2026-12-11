@@ -46,7 +46,7 @@ Projekte, die als Herkunftsprojekt einer Dokumentenressource angegeben werden k√
   "title" : "MII VS Dokument Herkunftsprojekt",
   "status" : "active",
   "experimental" : false,
-  "date" : "2026-12-11T16:18:58+00:00",
+  "date" : "2026-12-11T17:03:43+00:00",
   "publisher" : "NUM-DIZ",
   "contact" : [{
     "name" : "NUM-DIZ",

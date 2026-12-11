@@ -34,7 +34,7 @@ The CodeSystem [MII CS Meta Herkunftsprojekt](CodeSystem-mii-cs-meta-herkunftspr
 * **Stable codes.** A code stays the same when its project is renamed, enters a new funding phase or moves to another initiative, so documents tagged before the change are still found with the same code. Earlier and other short names are kept as designations, for example **MiHUBx**, the name of **MiHUB** until 
 1. A follow-up project that is listed as a project of its own beside its predecessor gets a code of its own, for example**INTERPOLAR**after**POLAR_MI**.
  
-* **Home.** The CodeSystem is defined in this module for now and is meant to move to the Meta module. It already carries its future canonical URL (`https://www.medizininformatik-initiative.de/fhir/modul-meta/CodeSystem/mii-cs-meta-herkunftsprojekt`), so that the system of stored tags does not change at the move. This module's copy is removed when the Meta module publishes the CodeSystem.
+* **Home.** The CodeSystem is defined in this module for now and is meant to move to the Meta module. Maintenance and move are agreed with the Taskforce Metadaten; the move follows after the joint KDS release 2027. It already carries its future canonical URL (`https://www.medizininformatik-initiative.de/fhir/modul-meta/CodeSystem/mii-cs-meta-herkunftsprojekt`), so that the system of stored tags does not change at the move. This module's copy is removed when the Meta module publishes the CodeSystem.
 
 The ValueSets defined in this module, and those used from other specifications, are described on the [Value Sets](value-sets.md) page.
 
