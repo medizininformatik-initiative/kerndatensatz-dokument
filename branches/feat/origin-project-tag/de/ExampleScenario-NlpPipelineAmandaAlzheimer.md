@@ -9,7 +9,7 @@
 | | |
 | :--- | :--- |
 | *Offizielle URL*:https://www.medizininformatik-initiative.de/fhir/ext/modul-dokument/ExampleScenario/NlpPipelineAmandaAlzheimer | *Version*:2027.0.0-ballot.2 |
-| Draft Stand: 2026-12-10 | *Maschinenlesbarer Name*:NlpPipelineAmandaAlzheimer |
+| Draft Stand: 2026-12-11 | *Maschinenlesbarer Name*:NlpPipelineAmandaAlzheimer |
 
 Das Szenario beschreibt die NLP-Verarbeitungskette des Beispiels „Amanda Alzheimer“; die Beispielinstanzen selbst, das Ablaufdiagramm und die Erläuterung der `relatesTo`-Beziehungen stehen auf der Seite [Beispiele](examples.md#beispielszenario-nlp-pipeline-amanda-alzheimer).
 
@@ -33,7 +33,7 @@ Das Szenario beschreibt die NLP-Verarbeitungskette des Beispiels „Amanda Alzhe
   "version" : "2027.0.0-ballot.2",
   "name" : "NlpPipelineAmandaAlzheimer",
   "status" : "draft",
-  "date" : "2026-12-10T10:04:04+00:00",
+  "date" : "2026-12-11T16:18:58+00:00",
   "publisher" : "NUM-DIZ",
   "contact" : [{
     "name" : "NUM-DIZ",

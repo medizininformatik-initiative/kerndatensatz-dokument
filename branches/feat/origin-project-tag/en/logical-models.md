@@ -28,7 +28,7 @@ The IG Publisher does not render this element-to-resource mapping on the Logical
 | | | |
 | :--- | :--- | :--- |
 | Dokument | DocumentReference | Klinisches Dokument inkl. Metadaten, Inhalt, Erzeugungskontext und Beziehungen |
-| Dokument.Herkunftsprojekt | DocumentReference.meta.tag:herkunftsprojekt | MII-Projekt, in dessen Rahmen die Dokumentenressource erzeugt oder aufbereitet wurde |
+| Dokument.Herkunftsprojekt | DocumentReference.meta.tag:herkunftsprojekt | Projekt, in dessen Rahmen die Dokumentenressource erzeugt oder aufbereitet wurde, unabhängig von der fördernden Initiative |
 | Dokument.Erweiterung | DocumentReference.extension | Zusätzliche Angaben zum Dokument, die über die Basisressource hinausgehen, z. B. der NLP-Verarbeitungsstatus |
 | Dokument.Masteridentifikator | DocumentReference.masterIdentifier | Versionsspezifische eindeutige Kennung, die dem Dokument durch die Dokumentenquelle zugewiesen wurde |
 | Dokument.Businessidentifikator | DocumentReference.identifier | Andere versionsunabhängige Kennung, die dem Dokument (z.B. durch weitere dokumentenverarbeitende Systeme) zugewiesen wurde |

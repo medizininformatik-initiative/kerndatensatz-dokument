@@ -1,26 +1,26 @@
-# MII CS Meta Projekt - MII IG Dokument v2027.0.0-ballot.2
+# MII CS Meta Herkunftsprojekt - MII IG Dokument v2027.0.0-ballot.2
 
 * [**Table of Contents**](toc.md)
-* [**Artefaktübersicht**](artifacts.md)
-* **MII CS Meta Projekt**
+* [**Artifacts Summary**](artifacts.md)
+* **MII CS Meta Herkunftsprojekt**
 
-## CodeSystem: MII CS Meta Projekt 
+## CodeSystem: MII CS Meta Herkunftsprojekt 
 
 | | |
 | :--- | :--- |
-| *Offizielle URL*:https://www.medizininformatik-initiative.de/fhir/modul-meta/CodeSystem/mii-cs-meta-projekt | *Version*:2027.0.0-ballot.2 |
-| Active Stand: 2026-12-10 | *Maschinenlesbarer Name*:MII_CS_Meta_Projekt |
+| *Official URL*:https://www.medizininformatik-initiative.de/fhir/modul-meta/CodeSystem/mii-cs-meta-herkunftsprojekt | *Version*:2027.0.0-ballot.2 |
+| Active as of 2026-12-11 | *Computable Name*:MII_CS_Meta_Herkunftsprojekt |
 
  
-Projekte der Medizininformatik-Initiative. Enthalten sind die auf der MII-Website unter „Use Cases und Projekte“ geführten konsortienübergreifenden Projekte (Stand 09.12.2026); Konsortien, konsortienspezifische Use Cases und Nachwuchsgruppen sind nicht enthalten. Weitere Projekte werden bei Bedarf mit einer neuen Version ergänzt. Codes bleiben nach dem Ende eines Projekts gültig. Der Code ist das Akronym in Großbuchstaben (A-Z, 0-9, Bindestrich), die Definition der offizielle Projekttitel. 
+Herkunftsprojekte: Projekte, in deren Rahmen Ressourcen erzeugt oder aufbereitet werden, unabhängig von der fördernden Initiative. Den Erstbestand bilden die konsortienübergreifenden Projekte, wie sie die Website der Medizininformatik-Initiative unter „Use Cases und Projekte“ führte (Stand 09.12.2026); Konsortien, konsortienspezifische Use Cases und Nachwuchsgruppen sind nicht enthalten. Weitere Projekte, auch anderer Initiativen, werden bei Bedarf mit einer neuen Version ergänzt. Der Code ist das Akronym in Großbuchstaben (A-Z, 0-9, Bindestrich), die Definition der offizielle Projekttitel. Ein Code bleibt bestehen, wenn sein Projekt umbenannt wird, in eine neue Förderphase geht oder die Initiative wechselt; frühere und abweichende Kurznamen stehen als Designation. Ein Folgeprojekt, das als eigenes Projekt neben seinem Vorgänger geführt wird, erhält einen eigenen Code. Codes bleiben nach dem Ende eines Projekts gültig. 
 
-Dieses CodeSystem wird in der Definition der folgenden ValueSets referenziert:
+This Code system is referenced in the definition of the following value sets:
 
 * [MII VS Dokument Herkunftsprojekt](ValueSet-mii-vs-dokument-herkunftsprojekt.md)
 
 -------
 
- [Beschreibung der obigen Tabelle(n)](http://build.fhir.org/ig/FHIR/ig-guidance/readingIgs.html#terminology). 
+ [Description of the above table(s)](http://build.fhir.org/ig/FHIR/ig-guidance/readingIgs.html#terminology). 
 
 
 
@@ -29,18 +29,18 @@ Dieses CodeSystem wird in der Definition der folgenden ValueSets referenziert:
 ```json
 {
   "resourceType" : "CodeSystem",
-  "id" : "mii-cs-meta-projekt",
+  "id" : "mii-cs-meta-herkunftsprojekt",
   "meta" : {
     "profile" : ["http://hl7.org/fhir/StructureDefinition/shareablecodesystem"]
   },
   "language" : "de",
-  "url" : "https://www.medizininformatik-initiative.de/fhir/modul-meta/CodeSystem/mii-cs-meta-projekt",
+  "url" : "https://www.medizininformatik-initiative.de/fhir/modul-meta/CodeSystem/mii-cs-meta-herkunftsprojekt",
   "version" : "2027.0.0-ballot.2",
-  "name" : "MII_CS_Meta_Projekt",
-  "title" : "MII CS Meta Projekt",
+  "name" : "MII_CS_Meta_Herkunftsprojekt",
+  "title" : "MII CS Meta Herkunftsprojekt",
   "status" : "active",
   "experimental" : false,
-  "date" : "2026-12-10T10:04:04+00:00",
+  "date" : "2026-12-11T16:18:58+00:00",
   "publisher" : "NUM-DIZ",
   "contact" : [{
     "name" : "NUM-DIZ",
@@ -49,7 +49,7 @@ Dieses CodeSystem wird in der Definition der folgenden ValueSets referenziert:
       "value" : "https://www.netzwerk-universitaetsmedizin.de"
     }]
   }],
-  "description" : "Projekte der Medizininformatik-Initiative. Enthalten sind die auf der MII-Website unter „Use Cases und Projekte“ geführten konsortienübergreifenden Projekte (Stand 09.12.2026); Konsortien, konsortienspezifische Use Cases und Nachwuchsgruppen sind nicht enthalten. Weitere Projekte werden bei Bedarf mit einer neuen Version ergänzt. Codes bleiben nach dem Ende eines Projekts gültig. Der Code ist das Akronym in Großbuchstaben (A-Z, 0-9, Bindestrich), die Definition der offizielle Projekttitel.",
+  "description" : "Herkunftsprojekte: Projekte, in deren Rahmen Ressourcen erzeugt oder aufbereitet werden, unabhängig von der fördernden Initiative. Den Erstbestand bilden die konsortienübergreifenden Projekte, wie sie die Website der Medizininformatik-Initiative unter „Use Cases und Projekte“ führte (Stand 09.12.2026); Konsortien, konsortienspezifische Use Cases und Nachwuchsgruppen sind nicht enthalten. Weitere Projekte, auch anderer Initiativen, werden bei Bedarf mit einer neuen Version ergänzt. Der Code ist das Akronym in Großbuchstaben (A-Z, 0-9, Bindestrich), die Definition der offizielle Projekttitel. Ein Code bleibt bestehen, wenn sein Projekt umbenannt wird, in eine neue Förderphase geht oder die Initiative wechselt; frühere und abweichende Kurznamen stehen als Designation. Ein Folgeprojekt, das als eigenes Projekt neben seinem Vorgänger geführt wird, erhält einen eigenen Code. Codes bleiben nach dem Ende eines Projekts gültig.",
   "jurisdiction" : [{
     "coding" : [{
       "system" : "urn:iso:std:iso:3166",
@@ -166,7 +166,15 @@ Dieses CodeSystem wird in der Definition der folgenden ValueSets referenziert:
         }],
         "url" : "http://hl7.org/fhir/StructureDefinition/translation"
       }]
-    }
+    },
+    "designation" : [{
+      "use" : {
+        "system" : "http://snomed.info/sct",
+        "code" : "900000000000013009",
+        "display" : "Synonym"
+      },
+      "value" : "PM4Onco"
+    }]
   },
   {
     "code" : "RISK-PRINCIPE",
@@ -459,7 +467,15 @@ Dieses CodeSystem wird in der Definition der folgenden ValueSets referenziert:
         }],
         "url" : "http://hl7.org/fhir/StructureDefinition/translation"
       }]
-    }
+    },
+    "designation" : [{
+      "use" : {
+        "system" : "http://snomed.info/sct",
+        "code" : "900000000000013009",
+        "display" : "Synonym"
+      },
+      "value" : "DISTANCE"
+    }]
   },
   {
     "code" : "LEMEDART",
@@ -513,7 +529,15 @@ Dieses CodeSystem wird in der Definition der folgenden ValueSets referenziert:
         }],
         "url" : "http://hl7.org/fhir/StructureDefinition/translation"
       }]
-    }
+    },
+    "designation" : [{
+      "use" : {
+        "system" : "http://snomed.info/sct",
+        "code" : "900000000000013009",
+        "display" : "Synonym"
+      },
+      "value" : "MiHUBx"
+    }]
   },
   {
     "code" : "CODEX",
@@ -585,7 +609,15 @@ Dieses CodeSystem wird in der Definition der folgenden ValueSets referenziert:
         }],
         "url" : "http://hl7.org/fhir/StructureDefinition/translation"
       }]
-    }
+    },
+    "designation" : [{
+      "use" : {
+        "system" : "http://snomed.info/sct",
+        "code" : "900000000000013009",
+        "display" : "Synonym"
+      },
+      "value" : "POLAR"
+    }]
   }]
 }
 

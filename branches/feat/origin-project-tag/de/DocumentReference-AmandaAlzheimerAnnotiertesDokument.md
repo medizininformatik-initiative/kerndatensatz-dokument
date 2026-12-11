@@ -14,7 +14,7 @@
 
 Profile: [MII PR Dokument Dokument](StructureDefinition-mii-pr-dokument-dokument.md)
 
-Tag: [GeMTeX (Details: MII CS Meta Projekt code GEMTEX = 'GeMTeX')](CodeSystem-mii-cs-meta-projekt.md)
+Tag: [GeMTeX (Details: MII CS Meta Herkunftsprojekt code GEMTEX = 'GeMTeX')](CodeSystem-mii-cs-meta-herkunftsprojekt.md)
 
 **MII EX Dokument NLP Processing Status**: Annotiertes Dokument
 
@@ -57,7 +57,7 @@ Tag: [GeMTeX (Details: MII CS Meta Projekt code GEMTEX = 'GeMTeX')](CodeSystem-m
   "meta" : {
     "profile" : ["https://www.medizininformatik-initiative.de/fhir/ext/modul-dokument/StructureDefinition/mii-pr-dokument-dokument"],
     "tag" : [{
-      "system" : "https://www.medizininformatik-initiative.de/fhir/modul-meta/CodeSystem/mii-cs-meta-projekt",
+      "system" : "https://www.medizininformatik-initiative.de/fhir/modul-meta/CodeSystem/mii-cs-meta-herkunftsprojekt",
       "code" : "GEMTEX"
     }]
   },

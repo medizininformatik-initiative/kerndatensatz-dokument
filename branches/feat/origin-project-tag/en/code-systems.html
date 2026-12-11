@@ -334,7 +334,7 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
 <div class="markdown-toc">
 <ul id="markdown-toc">
   <li><a href="#classification-of-nlp-processing-results" id="markdown-toc-classification-of-nlp-processing-results">Classification of NLP processing results</a></li>
-  <li><a href="#projects-of-the-mii" id="markdown-toc-projects-of-the-mii">Projects of the MII</a></li>
+  <li><a href="#origin-projects" id="markdown-toc-origin-projects">Origin projects</a></li>
 </ul>
 
 </div>
@@ -366,7 +366,7 @@ central KDS terminology service (SU-TermServ):
 <p>The CodeSystems defined in this module, read from the package at build time (description in the resource's source language):</p>
 
 <table class="grid sql-table"><tr><td style="background-color: #eeeeee">CodeSystem</td><td style="background-color: #eeeeee">Status</td><td style="background-color: #eeeeee">Description</td></tr><tr><td><a href="CodeSystem-mii-cs-dokument-nlp-processing-status.html">MII_CS_Dokument_NLP_Processing_Status</a></td><td>active</td><td><div><p>Status der NLP-Verarbeitung des referenzierten Dokuments</p>
-</div></td></tr><tr><td><a href="CodeSystem-mii-cs-meta-projekt.html">MII_CS_Meta_Projekt</a></td><td>active</td><td><div><p>Projekte der Medizininformatik-Initiative. Enthalten sind die auf der MII-Website unter „Use Cases und Projekte“ geführten konsortienübergreifenden Projekte (Stand 09.12.2026); Konsortien, konsortienspezifische Use Cases und Nachwuchsgruppen sind nicht enthalten. Weitere Projekte werden bei Bedarf mit einer neuen Version ergänzt. Codes bleiben nach dem Ende eines Projekts gültig. Der Code ist das Akronym in Großbuchstaben (A-Z, 0-9, Bindestrich), die Definition der offizielle Projekttitel.</p>
+</div></td></tr><tr><td><a href="CodeSystem-mii-cs-meta-herkunftsprojekt.html">MII_CS_Meta_Herkunftsprojekt</a></td><td>active</td><td><div><p>Herkunftsprojekte: Projekte, in deren Rahmen Ressourcen erzeugt oder aufbereitet werden, unabhängig von der fördernden Initiative. Den Erstbestand bilden die konsortienübergreifenden Projekte, wie sie die Website der Medizininformatik-Initiative unter „Use Cases und Projekte“ führte (Stand 09.12.2026); Konsortien, konsortienspezifische Use Cases und Nachwuchsgruppen sind nicht enthalten. Weitere Projekte, auch anderer Initiativen, werden bei Bedarf mit einer neuen Version ergänzt. Der Code ist das Akronym in Großbuchstaben (A-Z, 0-9, Bindestrich), die Definition der offizielle Projekttitel. Ein Code bleibt bestehen, wenn sein Projekt umbenannt wird, in eine neue Förderphase geht oder die Initiative wechselt; frühere und abweichende Kurznamen stehen als Designation. Ein Folgeprojekt, das als eigenes Projekt neben seinem Vorgänger geführt wird, erhält einen eigenen Code. Codes bleiben nach dem Ende eines Projekts gültig.</p>
 </div></td></tr></table>
 
 <h3 id="classification-of-nlp-processing-results">Classification of NLP processing results</h3>
@@ -427,122 +427,132 @@ are shown below; the corresponding ValueSet is
 <td>Ausgewählte Informationen des Dokuments wurden mit neuen Informationen ersetzt. In aller Regel im Zuge einer Pseudonymisierung. Zuvor annotierte Personal Identifier Konzepte werden beispielsweise durch fiktive Konzepte ersetzt.</td>
 <td>Surrogated document</td></tr></table></div>
 
-<h3 id="projects-of-the-mii">Projects of the MII</h3>
+<h3 id="origin-projects">Origin projects</h3>
 
-<p>The CodeSystem <a href="CodeSystem-mii-cs-meta-projekt.html">MII CS Meta Projekt</a> lists
-projects of the Medical Informatics Initiative. The profile uses it to name the
-origin project of a document (see
+<p>The CodeSystem
+<a href="CodeSystem-mii-cs-meta-herkunftsprojekt.html">MII CS Meta Herkunftsprojekt</a>
+lists projects in which resources are created or prepared, whichever initiative
+funds them. The profile uses it to name the origin project of a document (see
 <a href="implementer-guidance.html#origin-project">Origin project</a>); the corresponding
 ValueSet is
 <a href="ValueSet-mii-vs-dokument-herkunftsprojekt.html">MII VS Dokument Herkunftsprojekt</a>.</p>
 
 <ul>
-  <li><strong>Scope.</strong> It contains the cross-consortium projects listed on the MII website
-under "Use Cases und Projekte" (as of 9 December 2026). Consortia,
-consortium-specific use cases and junior research groups are not included.
-Further projects are added with a new version; a code stays valid after its
-project has ended.</li>
+  <li><strong>Scope.</strong> The list starts with the cross-consortium projects that the website
+of the Medical Informatics Initiative listed under "Use Cases und Projekte" on
+9 December 2026. Consortia, consortium-specific use cases and junior research
+groups are not included. Further projects, also of other initiatives, are
+added with a new version; a code stays valid after its project has ended.</li>
   <li><strong>Codes.</strong> A code is the project acronym in upper case, with the letters A–Z,
-the digits 0–9 and the hyphen only. The display keeps the spelling of the MII
-website, and the definition is the official project title.</li>
+the digits 0–9 and the hyphen only. The display is the current spelling of the
+project name, and the definition is the official project title.</li>
+  <li><strong>Stable codes.</strong> A code stays the same when its project is renamed, enters a
+new funding phase or moves to another initiative, so documents tagged before
+the change are still found with the same code. Earlier and other short names
+are kept as designations, for example <em>MiHUBx</em>, the name of <em>MiHUB</em> until
+    <ol>
+      <li>A follow-up project that is listed as a project of its own beside its
+predecessor gets a code of its own, for example <em>INTERPOLAR</em> after <em>POLAR_MI</em>.</li>
+    </ol>
+  </li>
   <li><strong>Home.</strong> The CodeSystem is defined in this module for now and is meant to move
 to the Meta module. It already carries its future canonical URL
-(<code class="language-plaintext highlighter-rouge">https://www.medizininformatik-initiative.de/fhir/modul-meta/CodeSystem/mii-cs-meta-projekt</code>),
+(<code class="language-plaintext highlighter-rouge">https://www.medizininformatik-initiative.de/fhir/modul-meta/CodeSystem/mii-cs-meta-herkunftsprojekt</code>),
 so that the system of stored tags does not change at the move. This module's
 copy is removed when the Meta module publishes the CodeSystem.</li>
 </ul>
 
-<div xmlns="http://www.w3.org/1999/xhtml" xml:lang="de" lang="de" data-fhir="generated"><p class="res-header-id"></p><a name="mii-cs-meta-projekt"> </a><a name="hcmii-cs-meta-projekt"> </a>
-<div style="display: inline-block; background-color: #d9e0e7; padding: 6px; margin: 4px; border: 1px solid #8da1b4; border-radius: 5px; line-height: 60%"><p style="margin-bottom: 0px">Language: de</p><p style="margin-bottom: 0px">Profile: <a href="http://hl7.org/fhir/uv/crmi/STU2/StructureDefinition-shareablecodesystem.html">Shareable CodeSystem</a></p></div><p>This case-sensitive code system <code>https://www.medizininformatik-initiative.de/fhir/modul-meta/CodeSystem/mii-cs-meta-projekt</code> defines the following codes:</p>
+<div xmlns="http://www.w3.org/1999/xhtml" xml:lang="de" lang="de" data-fhir="generated"><p class="res-header-id"></p><a name="mii-cs-meta-herkunftsprojekt"> </a><a name="hcmii-cs-meta-herkunftsprojekt"> </a>
+<div style="display: inline-block; background-color: #d9e0e7; padding: 6px; margin: 4px; border: 1px solid #8da1b4; border-radius: 5px; line-height: 60%"><p style="margin-bottom: 0px">Language: de</p><p style="margin-bottom: 0px">Profile: <a href="http://hl7.org/fhir/uv/crmi/STU2/StructureDefinition-shareablecodesystem.html">Shareable CodeSystem</a></p></div><p>This case-sensitive code system <code>https://www.medizininformatik-initiative.de/fhir/modul-meta/CodeSystem/mii-cs-meta-herkunftsprojekt</code> defines the following codes:</p>
 <table class="codes" data-fhir="generated"><tr><td style="white-space:nowrap"><b>Code</b></td><td><b>Display</b></td><td><b>Definition</b></td></tr>
-<tr><td style="white-space:nowrap">ACRIBIS<a name="mii-cs-meta-projekt-ACRIBIS"> </a></td>
+<tr><td style="white-space:nowrap">ACRIBIS<a name="mii-cs-meta-herkunftsprojekt-ACRIBIS"> </a></td>
 <td>ACRIBiS</td>
 <td>Advancing Cardiovascular Risk Identification with Structured Clinical Documentation and Biosignal Derived Phenotypes Synthesis</td></tr>
-<tr><td style="white-space:nowrap">CALM-QE<a name="mii-cs-meta-projekt-CALM-QE"> </a></td>
+<tr><td style="white-space:nowrap">CALM-QE<a name="mii-cs-meta-herkunftsprojekt-CALM-QE"> </a></td>
 <td>CALM-QE</td>
 <td>COPD and Asthma: longitudinal and cross-sectoral Real-World data for machine learning application for quality improvement and knowledge acquisition</td></tr>
-<tr><td style="white-space:nowrap">EYEMATICS<a name="mii-cs-meta-projekt-EYEMATICS"> </a></td>
+<tr><td style="white-space:nowrap">EYEMATICS<a name="mii-cs-meta-herkunftsprojekt-EYEMATICS"> </a></td>
 <td>EyeMatics</td>
 <td>"Treatment" of eye diseases with interoperable medical informatics</td></tr>
-<tr><td style="white-space:nowrap">INTERPOLAR<a name="mii-cs-meta-projekt-INTERPOLAR"> </a></td>
+<tr><td style="white-space:nowrap">INTERPOLAR<a name="mii-cs-meta-herkunftsprojekt-INTERPOLAR"> </a></td>
 <td>INTERPOLAR</td>
 <td>Reducing medication related problems and drug interactions</td></tr>
-<tr><td style="white-space:nowrap">PCOR-MII<a name="mii-cs-meta-projekt-PCOR-MII"> </a></td>
+<tr><td style="white-space:nowrap">PCOR-MII<a name="mii-cs-meta-herkunftsprojekt-PCOR-MII"> </a></td>
 <td>PCOR-MII</td>
 <td>Patient-Centered Outcomes Research within the Medical Informatics Initiative (MII)</td></tr>
-<tr><td style="white-space:nowrap">PM4ONCO<a name="mii-cs-meta-projekt-PM4ONCO"> </a></td>
+<tr><td style="white-space:nowrap">PM4ONCO<a name="mii-cs-meta-herkunftsprojekt-PM4ONCO"> </a></td>
 <td>PM⁴Onco</td>
 <td>Personalized Medicine for Oncology</td></tr>
-<tr><td style="white-space:nowrap">RISK-PRINCIPE<a name="mii-cs-meta-projekt-RISK-PRINCIPE"> </a></td>
+<tr><td style="white-space:nowrap">RISK-PRINCIPE<a name="mii-cs-meta-herkunftsprojekt-RISK-PRINCIPE"> </a></td>
 <td>RISK PRINCIPE</td>
 <td>Risk prediction for infection control and treatment in hospitals</td></tr>
-<tr><td style="white-space:nowrap">SOMNOLINK<a name="mii-cs-meta-projekt-SOMNOLINK"> </a></td>
+<tr><td style="white-space:nowrap">SOMNOLINK<a name="mii-cs-meta-herkunftsprojekt-SOMNOLINK"> </a></td>
 <td>Somnolink</td>
 <td>Connected sleep data and decision support along the patient path for better care of Obstructive Sleep Apnea</td></tr>
-<tr><td style="white-space:nowrap">GEMTEX<a name="mii-cs-meta-projekt-GEMTEX"> </a></td>
+<tr><td style="white-space:nowrap">GEMTEX<a name="mii-cs-meta-herkunftsprojekt-GEMTEX"> </a></td>
 <td>GeMTeX</td>
 <td>Automated indexing of medical texts for research</td></tr>
-<tr><td style="white-space:nowrap">PRIVATEAIM<a name="mii-cs-meta-projekt-PRIVATEAIM"> </a></td>
+<tr><td style="white-space:nowrap">PRIVATEAIM<a name="mii-cs-meta-herkunftsprojekt-PRIVATEAIM"> </a></td>
 <td>PrivateAIM</td>
 <td>Privacy-Preserving Analytics in Medicine</td></tr>
-<tr><td style="white-space:nowrap">OMI<a name="mii-cs-meta-projekt-OMI"> </a></td>
+<tr><td style="white-space:nowrap">OMI<a name="mii-cs-meta-herkunftsprojekt-OMI"> </a></td>
 <td>OMI</td>
 <td>Open Medical Inference</td></tr>
-<tr><td style="white-space:nowrap">BASETRACE<a name="mii-cs-meta-projekt-BASETRACE"> </a></td>
+<tr><td style="white-space:nowrap">BASETRACE<a name="mii-cs-meta-herkunftsprojekt-BASETRACE"> </a></td>
 <td>baseTraCE</td>
 <td>Basic services for the training and further education within the MII</td></tr>
-<tr><td style="white-space:nowrap">DSF<a name="mii-cs-meta-projekt-DSF"> </a></td>
+<tr><td style="white-space:nowrap">DSF<a name="mii-cs-meta-herkunftsprojekt-DSF"> </a></td>
 <td>DSF</td>
 <td>Data Sharing Framework Community</td></tr>
-<tr><td style="white-space:nowrap">EVA4MII<a name="mii-cs-meta-projekt-EVA4MII"> </a></td>
+<tr><td style="white-space:nowrap">EVA4MII<a name="mii-cs-meta-herkunftsprojekt-EVA4MII"> </a></td>
 <td>EVA4MII</td>
 <td>Evaluation research on the basis of data from routine clinical care</td></tr>
-<tr><td style="white-space:nowrap">FDPG-PLUS<a name="mii-cs-meta-projekt-FDPG-PLUS"> </a></td>
+<tr><td style="white-space:nowrap">FDPG-PLUS<a name="mii-cs-meta-herkunftsprojekt-FDPG-PLUS"> </a></td>
 <td>FDPG plus</td>
 <td>Extension of the MII's German Portal for Medical Research Data</td></tr>
-<tr><td style="white-space:nowrap">FIT4TRANSLATION<a name="mii-cs-meta-projekt-FIT4TRANSLATION"> </a></td>
+<tr><td style="white-space:nowrap">FIT4TRANSLATION<a name="mii-cs-meta-herkunftsprojekt-FIT4TRANSLATION"> </a></td>
 <td>fit4translation</td>
 <td>Enhancing expertise and support in the development of medical software under the regulatory framework of the MDR and IVDR in the academic environment</td></tr>
-<tr><td style="white-space:nowrap">MII-NUM<a name="mii-cs-meta-projekt-MII-NUM"> </a></td>
+<tr><td style="white-space:nowrap">MII-NUM<a name="mii-cs-meta-herkunftsprojekt-MII-NUM"> </a></td>
 <td>MII_NUM</td>
 <td>Cooperation between MII and NUM</td></tr>
-<tr><td style="white-space:nowrap">SU-TERMSERV<a name="mii-cs-meta-projekt-SU-TERMSERV"> </a></td>
+<tr><td style="white-space:nowrap">SU-TERMSERV<a name="mii-cs-meta-herkunftsprojekt-SU-TERMSERV"> </a></td>
 <td>SU-TermServ</td>
 <td>Service Unit 'Terminological Services' for MII and NUM</td></tr>
-<tr><td style="white-space:nowrap">TRANSIT<a name="mii-cs-meta-projekt-TRANSIT"> </a></td>
+<tr><td style="white-space:nowrap">TRANSIT<a name="mii-cs-meta-herkunftsprojekt-TRANSIT"> </a></td>
 <td>TRANSIT</td>
 <td>Data Management Unit</td></tr>
-<tr><td style="white-space:nowrap">CAEHR<a name="mii-cs-meta-projekt-CAEHR"> </a></td>
+<tr><td style="white-space:nowrap">CAEHR<a name="mii-cs-meta-herkunftsprojekt-CAEHR"> </a></td>
 <td>CAEHR</td>
 <td>CArdiovascular diseases – Enhancing Healthcare through cross-sectoral Routine data integration</td></tr>
-<tr><td style="white-space:nowrap">CARE-ECOHUB<a name="mii-cs-meta-projekt-CARE-ECOHUB"> </a></td>
+<tr><td style="white-space:nowrap">CARE-ECOHUB<a name="mii-cs-meta-herkunftsprojekt-CARE-ECOHUB"> </a></td>
 <td>Care:ecoHUB</td>
 <td>Digitaler FortschrittsHub Care:ecoHUB</td></tr>
-<tr><td style="white-space:nowrap">DECIDE<a name="mii-cs-meta-projekt-DECIDE"> </a></td>
+<tr><td style="white-space:nowrap">DECIDE<a name="mii-cs-meta-herkunftsprojekt-DECIDE"> </a></td>
 <td>DECIDE</td>
 <td>Decentralized digital Environment for Consultation, data Integration, Decision-making and patient Empowerment</td></tr>
-<tr><td style="white-space:nowrap">DISTANCE-PRO<a name="mii-cs-meta-projekt-DISTANCE-PRO"> </a></td>
+<tr><td style="white-space:nowrap">DISTANCE-PRO<a name="mii-cs-meta-herkunftsprojekt-DISTANCE-PRO"> </a></td>
 <td>DISTANCE:PRO</td>
 <td>Digital Smart Hub for Advanced Connected Care Professional</td></tr>
-<tr><td style="white-space:nowrap">LEMEDART<a name="mii-cs-meta-projekt-LEMEDART"> </a></td>
+<tr><td style="white-space:nowrap">LEMEDART<a name="mii-cs-meta-herkunftsprojekt-LEMEDART"> </a></td>
 <td>LeMeDaRT</td>
 <td>Lean Medical Data: the right data at the right time</td></tr>
-<tr><td style="white-space:nowrap">MIDIA-HUB<a name="mii-cs-meta-projekt-MIDIA-HUB"> </a></td>
+<tr><td style="white-space:nowrap">MIDIA-HUB<a name="mii-cs-meta-herkunftsprojekt-MIDIA-HUB"> </a></td>
 <td>MIDIA-Hub</td>
 <td>MIRACUM DIFUTURE Alignment Hub</td></tr>
-<tr><td style="white-space:nowrap">MIHUB<a name="mii-cs-meta-projekt-MIHUB"> </a></td>
+<tr><td style="white-space:nowrap">MIHUB<a name="mii-cs-meta-herkunftsprojekt-MIHUB"> </a></td>
 <td>MiHUB</td>
 <td>Medical Informatics Hub</td></tr>
-<tr><td style="white-space:nowrap">CODEX<a name="mii-cs-meta-projekt-CODEX"> </a></td>
+<tr><td style="white-space:nowrap">CODEX<a name="mii-cs-meta-herkunftsprojekt-CODEX"> </a></td>
 <td>CODEX</td>
 <td>COVID-19 Data Exchange Platform</td></tr>
-<tr><td style="white-space:nowrap">ABIDE-MI<a name="mii-cs-meta-projekt-ABIDE-MI"> </a></td>
+<tr><td style="white-space:nowrap">ABIDE-MI<a name="mii-cs-meta-herkunftsprojekt-ABIDE-MI"> </a></td>
 <td>ABIDE_MI</td>
 <td>Aligning Biobanking and DIC Efficiently</td></tr>
-<tr><td style="white-space:nowrap">CORD-MI<a name="mii-cs-meta-projekt-CORD-MI"> </a></td>
+<tr><td style="white-space:nowrap">CORD-MI<a name="mii-cs-meta-herkunftsprojekt-CORD-MI"> </a></td>
 <td>CORD-MI</td>
 <td>Collaboration on Rare Diseases</td></tr>
-<tr><td style="white-space:nowrap">POLAR-MI<a name="mii-cs-meta-projekt-POLAR-MI"> </a></td>
+<tr><td style="white-space:nowrap">POLAR-MI<a name="mii-cs-meta-herkunftsprojekt-POLAR-MI"> </a></td>
 <td>POLAR_MI</td>
 <td>POLypharmacy, Drug interActions, Risks</td></tr></table></div>
 
@@ -574,7 +584,7 @@ are described on the <a href="value-sets.html">Value Sets</a> page.</p>
 
           IG © 2026+ <a style="color:var(--footer-hyperlink-text-color)" href="https://www.netzwerk-universitaetsmedizin.de">NUM-DIZ</a>.  
           Package de.medizininformatikinitiative.kerndatensatz.dokument#2027.0.0-ballot.2 based on <a style="color: var(--footer-hyperlink-text-color)" href="http://hl7.org/fhir/R4/">FHIR 4.0.1</a>.
-          Generated <span title="Thu, Dec 10, 2026 10:04+0000">2026-12-10</span>
+          Generated <span title="Fri, Dec 11, 2026 16:18+0000">2026-12-11</span>
           <br/>
           <span style="color: var(--footer-highlight-text-color)">
             <!-- Branding override for the fhir2.base.template footer fragment.

@@ -13,7 +13,7 @@ Weitere Repräsentationen des Profils: [CSV](../StructureDefinition-mii-pr-dokum
 | | |
 | :--- | :--- |
 | *Offizielle URL*:https://www.medizininformatik-initiative.de/fhir/ext/modul-dokument/StructureDefinition/mii-pr-dokument-dokument | *Version*:2027.0.0-ballot.2 |
-| Active Stand: 2026-12-10 | *Maschinenlesbarer Name*:MII_PR_Dokument_Dokument |
+| Active Stand: 2026-12-11 | *Maschinenlesbarer Name*:MII_PR_Dokument_Dokument |
 
  
 Klinisches Dokument mit zugehörigen Metadaten 
@@ -161,7 +161,7 @@ Diese Struktur ist abgeleitet von [DocumentReference](http://hl7.org/fhir/R4/doc
   "name" : "MII_PR_Dokument_Dokument",
   "title" : "MII PR Dokument Dokument",
   "status" : "active",
-  "date" : "2026-12-10T10:04:04+00:00",
+  "date" : "2026-12-11T16:18:58+00:00",
   "publisher" : "NUM-DIZ",
   "contact" : [{
     "name" : "NUM-DIZ",
@@ -253,7 +253,7 @@ Diese Struktur ist abgeleitet von [DocumentReference](http://hl7.org/fhir/R4/doc
           "url" : "http://hl7.org/fhir/StructureDefinition/translation"
         }]
       },
-      "definition" : "MII-Projekt, in dessen Rahmen die Dokumentenressource erzeugt oder aufbereitet wurde. Nicht gemeint ist das Datennutzungsprojekt, für das Daten bereitgestellt werden. Die Angabe ist optional [MAY].",
+      "definition" : "Projekt, in dessen Rahmen die Dokumentenressource erzeugt oder aufbereitet wurde, unabhängig von der fördernden Initiative. Nicht gemeint ist das Datennutzungsprojekt, für das Daten bereitgestellt werden. Die Angabe ist optional [MAY].",
       "_definition" : {
         "extension" : [{
           "extension" : [{
@@ -262,7 +262,7 @@ Diese Struktur ist abgeleitet von [DocumentReference](http://hl7.org/fhir/R4/doc
           },
           {
             "url" : "content",
-            "valueString" : "MII project in which the document resource was created or prepared. This is not the data-use project for which data are provided. The element is optional [MAY]."
+            "valueString" : "Project in which the document resource was created or prepared. The project may belong to any funding initiative. This is not the data-use project for which data are provided. The element is optional [MAY]."
           }],
           "url" : "http://hl7.org/fhir/StructureDefinition/translation"
         }]
@@ -278,7 +278,7 @@ Diese Struktur ist abgeleitet von [DocumentReference](http://hl7.org/fhir/R4/doc
       "id" : "DocumentReference.meta.tag:herkunftsprojekt.system",
       "path" : "DocumentReference.meta.tag.system",
       "min" : 1,
-      "patternUri" : "https://www.medizininformatik-initiative.de/fhir/modul-meta/CodeSystem/mii-cs-meta-projekt"
+      "patternUri" : "https://www.medizininformatik-initiative.de/fhir/modul-meta/CodeSystem/mii-cs-meta-herkunftsprojekt"
     },
     {
       "id" : "DocumentReference.meta.tag:herkunftsprojekt.code",

@@ -1,13 +1,13 @@
 MII_IG_Dokument : Validation Results
 =========================================
 
-err = 2, warn = 45, info = 472
+err = 2, warn = 47, info = 472
 $--
 Generated $--. FHIR version $-- for de.medizininformatikinitiative.kerndatensatz.dokument#$-- (canonical = https://www.medizininformatik-initiative.de/fhir/ext/modul-dokument)
  Build Errors : 1 / 3 / 0
  /home/runner/work/kerndatensatz-dokument/kerndatensatz-dokument/fsh-generated/resources/CapabilityStatement-mii-cps-dokument-capabilitystatement : 0 / 2 / 27
  /home/runner/work/kerndatensatz-dokument/kerndatensatz-dokument/fsh-generated/resources/CodeSystem-mii-cs-dokument-nlp-processing-status : 0 / 2 / 22
- /home/runner/work/kerndatensatz-dokument/kerndatensatz-dokument/fsh-generated/resources/CodeSystem-mii-cs-meta-projekt : 0 / 2 / 4
+ /home/runner/work/kerndatensatz-dokument/kerndatensatz-dokument/fsh-generated/resources/CodeSystem-mii-cs-meta-herkunftsprojekt : 0 / 2 / 4
  /home/runner/work/kerndatensatz-dokument/kerndatensatz-dokument/fsh-generated/resources/DocumentReference-AmandaAlzheimerAnnotiertesDokument : 0 / 1 / 6
  /home/runner/work/kerndatensatz-dokument/kerndatensatz-dokument/fsh-generated/resources/DocumentReference-AmandaAlzheimerDeIdentifiziertesDokument : 0 / 1 / 6
  /home/runner/work/kerndatensatz-dokument/kerndatensatz-dokument/fsh-generated/resources/DocumentReference-AmandaAlzheimerKlartextDokument : 0 / 1 / 6
@@ -16,7 +16,7 @@ Generated $--. FHIR version $-- for de.medizininformatikinitiative.kerndatensatz
  /home/runner/work/kerndatensatz-dokument/kerndatensatz-dokument/fsh-generated/resources/Encounter-AmandaAlzheimerEinrichtungskontakt : 0 / 2 / 2
  /home/runner/work/kerndatensatz-dokument/kerndatensatz-dokument/fsh-generated/resources/Encounter-AmandaAlzheimerVersorgungsstellenKontakt : 0 / 2 / 2
  /home/runner/work/kerndatensatz-dokument/kerndatensatz-dokument/fsh-generated/resources/ExampleScenario-NlpPipelineAmandaAlzheimer : 0 / 1 / 2
- /home/runner/work/kerndatensatz-dokument/kerndatensatz-dokument/fsh-generated/resources/ImplementationGuide-mii-ig-dokument : 1 / 12 / 48
+ /home/runner/work/kerndatensatz-dokument/kerndatensatz-dokument/fsh-generated/resources/ImplementationGuide-mii-ig-dokument : 1 / 14 / 48
  /home/runner/work/kerndatensatz-dokument/kerndatensatz-dokument/fsh-generated/resources/Patient-AmandaAlzheimer : 0 / 2 / 1
  /home/runner/work/kerndatensatz-dokument/kerndatensatz-dokument/fsh-generated/resources/StructureDefinition-mii-ex-dokument-nlp-processing-status : 0 / 0 / 21
  /home/runner/work/kerndatensatz-dokument/kerndatensatz-dokument/fsh-generated/resources/StructureDefinition-mii-lm-dokument : 0 / 77 / 33
@@ -89,11 +89,11 @@ INFORMATION: CodeSystem/mii-cs-dokument-nlp-processing-status: CodeSystem.concep
 INFORMATION: CodeSystem/mii-cs-dokument-nlp-processing-status: CodeSystem.concept[3].designation[0].language: Reference to draft ValueSet http://hl7.org/fhir/ValueSet/languages|4.0.1
 INFORMATION: CodeSystem/mii-cs-dokument-nlp-processing-status: CodeSystem.concept[3].designation[0].language: Reference to trial-use ValueSet http://hl7.org/fhir/ValueSet/languages|4.0.1
 WARNING: CodeSystem/mii-cs-dokument-nlp-processing-status: CodeSystem: Resource has a language (de), and the XHTML has a lang (en), but they differ
-== fsh-generated/resources/CodeSystem-mii-cs-meta-projekt.json ==
+== fsh-generated/resources/CodeSystem-mii-cs-meta-herkunftsprojekt.json ==
 INFORMATION: CodeSystem.meta.profile[0]: Pinned the version of http://hl7.org/fhir/StructureDefinition/shareablecodesystem to 4.0.2
-INFORMATION: CodeSystem/mii-cs-meta-projekt: CodeSystem.language: Reference to draft ValueSet http://hl7.org/fhir/ValueSet/languages|4.0.1
-INFORMATION: CodeSystem/mii-cs-meta-projekt: CodeSystem.language: Reference to trial-use ValueSet http://hl7.org/fhir/ValueSet/languages|4.0.1
-WARNING: CodeSystem/mii-cs-meta-projekt: CodeSystem: Resource has a language (de), and the XHTML has a lang (en), but they differ
+INFORMATION: CodeSystem/mii-cs-meta-herkunftsprojekt: CodeSystem.language: Reference to draft ValueSet http://hl7.org/fhir/ValueSet/languages|4.0.1
+INFORMATION: CodeSystem/mii-cs-meta-herkunftsprojekt: CodeSystem.language: Reference to trial-use ValueSet http://hl7.org/fhir/ValueSet/languages|4.0.1
+WARNING: CodeSystem/mii-cs-meta-herkunftsprojekt: CodeSystem: Resource has a language (de), and the XHTML has a lang (en), but they differ
 == fsh-generated/resources/DocumentReference-AmandaAlzheimerAnnotiertesDokument.json ==
 INFORMATION: DocumentReference/AmandaAlzheimerAnnotiertesDokument: DocumentReference.type.coding[0].display: There are no valid display names found for the code http://dvmd.de/fhir/CodeSystem/kdl#AD010110 for language(s) 'en'. The display is 'Ärztlicher Verlaufsbericht' which is a valid display for the default language
 INFORMATION: DocumentReference/AmandaAlzheimerAnnotiertesDokument: DocumentReference.type: None of the codings provided are in the value set 'Document Type Value Set' (http://hl7.org/fhir/ValueSet/c80-doc-typecodes|4.0.1), and a coding is recommended to come from this value set (codes = http://dvmd.de/fhir/CodeSystem/kdl#AD010110, http://ihe-d.de/CodeSystems/IHEXDStypeCode#BERI)
@@ -154,6 +154,8 @@ WARNING: ImplementationGuide/mii-ig-dokument: ImplementationGuide.dependsOn[0]: 
 WARNING: ImplementationGuide/mii-ig-dokument: ImplementationGuide.dependsOn[1]: The canonical URL http://fhir.org/packages/de.gematik.isik/ImplementationGuide/de.gematik.isik doesn't point to an actual ImplementationGuide resource
 ERROR: ImplementationGuide/mii-ig-dokument: ImplementationGuide.dependsOn[2]: The URL should refer directly to the ImplementationGuide resource (e.g. include '/ImplementationGuide/')
 WARNING: ImplementationGuide/mii-ig-dokument: ImplementationGuide.dependsOn[2]: The canonical URL http://fhir.de/packages/de.ihe-d.terminology doesn't point to an actual ImplementationGuide resource
+WARNING: ImplementationGuide/mii-ig-dokument: ImplementationGuide.dependsOn[3]: The ImplementationGuide uses package de.medizininformatikinitiative.kerndatensatz.base#2027.0.0-ballot released on 2026-09-10, but the most recent appropriate version is 2026.0.1. This reference is getting old and the more recent version should be considered
+WARNING: ImplementationGuide/mii-ig-dokument: ImplementationGuide.dependsOn[4]: The ImplementationGuide uses package de.medizininformatikinitiative.kerndatensatz.meta#2027.0.0-ballot released on 2026-09-10, but the most recent appropriate version is 2026.0.0. This reference is getting old and the more recent version should be considered
 WARNING: ImplementationGuide/mii-ig-dokument: ImplementationGuide.dependsOn[5]: The canonical URL http://fhir.org/packages/dvmd.kdl.r4/ImplementationGuide/dvmd.kdl.r4 doesn't point to an actual ImplementationGuide resource
 WARNING: ImplementationGuide/mii-ig-dokument: ImplementationGuide.dependsOn[6]: The ImplementationGuide uses package hl7.fhir.uv.extensions.r4#5.2.0 released on 2025-02-10, but the most recent appropriate version is 5.4.1. This reference is getting old and the more recent version should be considered
 WARNING: ImplementationGuide/mii-ig-dokument: ImplementationGuide.dependsOn[7]: The ImplementationGuide uses package hl7.terminology.r4#7.1.0 released on 2026-03-08, but the most recent appropriate version is 7.5.0. This reference is getting old and the more recent version should be considered
@@ -550,14 +552,14 @@ INFORMATION: ValueSet.compose.include[1].valueSet[0]: Pinned the version of http
 INFORMATION: ValueSet/mii-vs-dokument-format-code: ValueSet.language: Reference to draft ValueSet http://hl7.org/fhir/ValueSet/languages|4.0.1
 INFORMATION: ValueSet/mii-vs-dokument-format-code: ValueSet.language: Reference to trial-use ValueSet http://hl7.org/fhir/ValueSet/languages|4.0.1
 WARNING: ValueSet/mii-vs-dokument-format-code: ValueSet: Resource has a language (de), and the XHTML has a lang (en), but they differ
-WARNING: ValueSet.where(id = 'mii-vs-dokument-format-code'): Unable to expand included value set 'http://ihe-d.de/ValueSets/IHEXDSformatCodeDE': Unable to expand included value set 'http://ihe-d.de/ValueSets/IHEXDSformatCodeINTL': Error from http://127.0.0.1:8090/fhir: Error: [a27c0826-9ac4-4e61-9b34-e9868a1d1d26]: A usable code system with URL urn:dicom:uid could not be resolved.
-Information: X-Request-Id: 274f4677-d397-40b2-9504-556c8a6c4b1b (and Error from http://127.0.0.1:8090/fhir: Error: [c51aab99-6a7b-43a5-83df-d5d3435aadac]: A usable code system with URL urn:dicom:uid could not be resolved.
-Information: X-Request-Id: b271c384-f576-4a51-ba69-fd84a6d25edf)
-WARNING: ValueSet.where(id = 'mii-vs-dokument-format-code'): Unable to expand included value set 'http://ihe-d.de/ValueSets/IHEXDSformatCodeDE': Unable to expand included value set 'http://ihe-d.de/ValueSets/IHEXDSformatCodeINTL': Error from http://127.0.0.1:8090/fhir: Error: [a27c0826-9ac4-4e61-9b34-e9868a1d1d26]: A usable code system with URL urn:dicom:uid could not be resolved.
-Information: X-Request-Id: 274f4677-d397-40b2-9504-556c8a6c4b1b (and Error from http://127.0.0.1:8090/fhir: Error: [d0b15c10-0d00-4872-a2d6-50dd1bf36b59]: A usable code system with URL urn:dicom:uid could not be resolved.
-Information: X-Request-Id: 795eb507-6353-4001-858d-609b4becaeb1)
+WARNING: ValueSet.where(id = 'mii-vs-dokument-format-code'): Unable to expand included value set 'http://ihe-d.de/ValueSets/IHEXDSformatCodeDE': Unable to expand included value set 'http://ihe-d.de/ValueSets/IHEXDSformatCodeINTL': Error from http://127.0.0.1:8090/fhir: Error: [b5c3522a-1f06-4f63-a6e7-07a5f11c729b]: A usable code system with URL urn:dicom:uid could not be resolved.
+Information: X-Request-Id: 12b50719-6053-469e-aaa2-2acb99d9969b (and Error from http://127.0.0.1:8090/fhir: Error: [7bce7b74-678f-4a54-9899-9b1bde777865]: A usable code system with URL urn:dicom:uid could not be resolved.
+Information: X-Request-Id: bb2bdd8a-4399-4198-adbb-5dcf95acb896)
+WARNING: ValueSet.where(id = 'mii-vs-dokument-format-code'): Unable to expand included value set 'http://ihe-d.de/ValueSets/IHEXDSformatCodeDE': Unable to expand included value set 'http://ihe-d.de/ValueSets/IHEXDSformatCodeINTL': Error from http://127.0.0.1:8090/fhir: Error: [b5c3522a-1f06-4f63-a6e7-07a5f11c729b]: A usable code system with URL urn:dicom:uid could not be resolved.
+Information: X-Request-Id: 12b50719-6053-469e-aaa2-2acb99d9969b (and Error from http://127.0.0.1:8090/fhir: Error: [7deba3a2-d6f5-48eb-9111-5cdcc708eace]: A usable code system with URL urn:dicom:uid could not be resolved.
+Information: X-Request-Id: d01ff426-eee7-4577-88e9-07dc4eacc736)
 == fsh-generated/resources/ValueSet-mii-vs-dokument-herkunftsprojekt.json ==
-INFORMATION: ValueSet.compose.include[0]: Pinned the version of https://www.medizininformatik-initiative.de/fhir/modul-meta/CodeSystem/mii-cs-meta-projekt to 2027.0.0-ballot.2
+INFORMATION: ValueSet.compose.include[0]: Pinned the version of https://www.medizininformatik-initiative.de/fhir/modul-meta/CodeSystem/mii-cs-meta-herkunftsprojekt to 2027.0.0-ballot.2
 INFORMATION: ValueSet.meta.profile[0]: Pinned the version of http://hl7.org/fhir/StructureDefinition/shareablevalueset to 4.0.2
 INFORMATION: ValueSet/mii-vs-dokument-herkunftsprojekt: ValueSet.language: Reference to draft ValueSet http://hl7.org/fhir/ValueSet/languages|4.0.1
 INFORMATION: ValueSet/mii-vs-dokument-herkunftsprojekt: ValueSet.language: Reference to trial-use ValueSet http://hl7.org/fhir/ValueSet/languages|4.0.1

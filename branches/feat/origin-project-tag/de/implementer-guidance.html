@@ -463,10 +463,11 @@ den vom NSG freigegebenen Stand.</p>
 
 <p>Projekte wie die Methodenplattform GeMTeX bauen aus Texten der
 Patientenversorgung Dokumentenarchive und Korpora auf, einschließlich der
-Zwischenergebnisse einer NLP-Pipeline. Ein Standort kann das MII-Projekt angeben,
-in dessen Rahmen eine Dokumentenressource erzeugt oder aufbereitet wurde: ihr
-Herkunftsprojekt. Gemeint ist weder das Datennutzungsprojekt, für das Daten
-bereitgestellt werden, noch ein Förderkennzeichen.</p>
+Zwischenergebnisse einer NLP-Pipeline. Ein Standort kann das Projekt angeben, in
+dessen Rahmen eine Dokumentenressource erzeugt oder aufbereitet wurde: ihr
+Herkunftsprojekt, unabhängig von der Initiative, die das Projekt fördert.
+Gemeint ist weder das Datennutzungsprojekt, für das Daten bereitgestellt werden,
+noch ein Förderkennzeichen.</p>
 
 <ul>
   <li><strong>Element.</strong> Das Profil bietet den optionalen Slice
@@ -476,8 +477,10 @@ bleiben erlaubt.</li>
   <li><strong>Codes.</strong> Der Slice ist (extensible) an
 <a href="ValueSet-mii-vs-dokument-herkunftsprojekt.html">MII VS Dokument Herkunftsprojekt</a>
 gebunden, mit den Codes aus
-<a href="CodeSystem-mii-cs-meta-projekt.html">MII CS Meta Projekt</a>. Steht ein Projekt in
-der Liste, wird sein Code verwendet. Für ein noch nicht geführtes Projekt gibt
+<a href="CodeSystem-mii-cs-meta-herkunftsprojekt.html">MII CS Meta Herkunftsprojekt</a>.
+Steht ein Projekt in der Liste, wird sein Code verwendet. Der Code bleibt
+bestehen, wenn das Projekt umbenannt wird, in eine neue Förderphase geht oder
+die Initiative wechselt. Für ein noch nicht geführtes Projekt gibt
 es in diesem CodeSystem keinen gültigen Code; bis es aufgenommen ist, kann ein
 Standort es mit einem Tag eines eigenen Systems kennzeichnen, der dann
 außerhalb des Slices liegt.</li>
@@ -488,7 +491,7 @@ CapabilityStatement dieses Moduls. Beim Code wird zwischen Groß- und
 Kleinschreibung unterschieden, und das Zeichen <code class="language-plaintext highlighter-rouge">|</code> wird als <code class="language-plaintext highlighter-rouge">%7C</code> gesendet
 (hier unkodiert dargestellt):</p>
 
-    <p><code class="language-plaintext highlighter-rouge">GET [base]/DocumentReference?_tag=https://www.medizininformatik-initiative.de/fhir/modul-meta/CodeSystem/mii-cs-meta-projekt|GEMTEX</code></p>
+    <p><code class="language-plaintext highlighter-rouge">GET [base]/DocumentReference?_tag=https://www.medizininformatik-initiative.de/fhir/modul-meta/CodeSystem/mii-cs-meta-herkunftsprojekt|GEMTEX</code></p>
   </li>
   <li><strong>Grenzen.</strong> Tags sind Metadaten: Sie lassen sich ohne neue Ressourcenversion
 ändern, und Server oder Übertragungsschritte können sie ändern oder entfernen.
@@ -537,7 +540,7 @@ sie gelten für dieses Modul unverändert.</p>
 
           IG © 2026+ <a style="color:var(--footer-hyperlink-text-color)" href="https://www.netzwerk-universitaetsmedizin.de">NUM-DIZ</a>.  
           Package de.medizininformatikinitiative.kerndatensatz.dokument#2027.0.0-ballot.2 basiert auf <a style="color: var(--footer-hyperlink-text-color)" href="http://hl7.org/fhir/R4/">FHIR 4.0.1</a>.
-          Erstellt <span title="Thu, Dec 10, 2026 10:04+0000">2026-12-10</span>
+          Erstellt <span title="Fri, Dec 11, 2026 16:18+0000">2026-12-11</span>
           <br/>
           <span style="color: var(--footer-highlight-text-color)">
             <!-- Branding override for the fhir2.base.template footer fragment.

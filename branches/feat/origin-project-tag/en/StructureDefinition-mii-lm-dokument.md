@@ -13,7 +13,7 @@ Other representations of profile: [CSV](../StructureDefinition-mii-lm-dokument.c
 | | |
 | :--- | :--- |
 | *Official URL*:https://www.medizininformatik-initiative.de/fhir/ext/modul-dokument/StructureDefinition/mii-lm-dokument | *Version*:2027.0.0-ballot.2 |
-| Active as of 2026-12-10 | *Computable Name*:MII_LM_Dokument |
+| Active as of 2026-12-11 | *Computable Name*:MII_LM_Dokument |
 
  
 MII Logical Model KDS-Modul Dokument 
@@ -73,7 +73,7 @@ Mandatory: 0 element(6 nested mandatory elements)
   "name" : "MII_LM_Dokument",
   "title" : "MII LM Dokument",
   "status" : "active",
-  "date" : "2026-12-10T10:04:04+00:00",
+  "date" : "2026-12-11T16:18:58+00:00",
   "publisher" : "NUM-DIZ",
   "contact" : [{
     "name" : "NUM-DIZ",
@@ -127,7 +127,7 @@ Mandatory: 0 element(6 nested mandatory elements)
       "id" : "mii-lm-dokument.Dokument.Herkunftsprojekt",
       "path" : "mii-lm-dokument.Dokument.Herkunftsprojekt",
       "short" : "Herkunftsprojekt",
-      "definition" : "MII-Projekt, in dessen Rahmen die Dokumentenressource erzeugt oder aufbereitet wurde",
+      "definition" : "Projekt, in dessen Rahmen die Dokumentenressource erzeugt oder aufbereitet wurde, unabhängig von der fördernden Initiative",
       "min" : 0,
       "max" : "*",
       "type" : [{

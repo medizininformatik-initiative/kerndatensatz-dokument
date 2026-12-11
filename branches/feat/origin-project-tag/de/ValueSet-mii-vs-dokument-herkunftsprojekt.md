@@ -9,7 +9,7 @@
 | | |
 | :--- | :--- |
 | *Offizielle URL*:https://www.medizininformatik-initiative.de/fhir/ext/modul-dokument/ValueSet/mii-vs-dokument-herkunftsprojekt | *Version*:2027.0.0-ballot.2 |
-| Active Stand: 2026-12-10 | *Maschinenlesbarer Name*:MII_VS_Dokument_Herkunftsprojekt |
+| Active Stand: 2026-12-11 | *Maschinenlesbarer Name*:MII_VS_Dokument_Herkunftsprojekt |
 
  
 Projekte, die als Herkunftsprojekt einer Dokumentenressource angegeben werden k√∂nnen 
@@ -46,7 +46,7 @@ Projekte, die als Herkunftsprojekt einer Dokumentenressource angegeben werden k√
   "title" : "MII VS Dokument Herkunftsprojekt",
   "status" : "active",
   "experimental" : false,
-  "date" : "2026-12-10T10:04:04+00:00",
+  "date" : "2026-12-11T16:18:58+00:00",
   "publisher" : "NUM-DIZ",
   "contact" : [{
     "name" : "NUM-DIZ",
@@ -65,7 +65,7 @@ Projekte, die als Herkunftsprojekt einer Dokumentenressource angegeben werden k√
   }],
   "compose" : {
     "include" : [{
-      "system" : "https://www.medizininformatik-initiative.de/fhir/modul-meta/CodeSystem/mii-cs-meta-projekt"
+      "system" : "https://www.medizininformatik-initiative.de/fhir/modul-meta/CodeSystem/mii-cs-meta-herkunftsprojekt"
     }]
   }
 }
