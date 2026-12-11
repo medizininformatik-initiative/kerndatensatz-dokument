@@ -69,7 +69,9 @@ ValueSet is
   2025. A follow-up project that is listed as a project of its own beside its
   predecessor gets a code of its own, for example *INTERPOLAR* after *POLAR_MI*.
 - **Home.** The CodeSystem is defined in this module for now and is meant to move
-  to the Meta module. It already carries its future canonical URL
+  to the Meta module. Maintenance and move are agreed with the Taskforce
+  Metadaten; the move follows after the joint KDS release 2027. It already
+  carries its future canonical URL
   (`https://www.medizininformatik-initiative.de/fhir/modul-meta/CodeSystem/mii-cs-meta-herkunftsprojekt`),
   so that the system of stored tags does not change at the move. This module's
   copy is removed when the Meta module publishes the CodeSystem.

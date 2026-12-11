@@ -6,7 +6,7 @@ The information model decided by the MII National Steering Committee (NSG) is sh
 
 [MII LM Dokument](StructureDefinition-mii-lm-dokument.html)
 
-The element *Herkunftsprojekt* is the exception: it is a proposed addition on which the NSG has not yet decided, so the diagram does not show it (see [Origin project](implementer-guidance.html#origin-project)).
+The element *Herkunftsprojekt* is the exception: it is a proposed addition that has been submitted to the NSG but not yet decided, so the diagram does not show it (see [Origin project](implementer-guidance.html#origin-project)).
 
 ### Element dictionary
 

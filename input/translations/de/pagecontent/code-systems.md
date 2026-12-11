@@ -79,7 +79,9 @@ ValueSet ist
   Projekt neben seinem Vorgänger geführt wird, erhält einen eigenen Code, zum
   Beispiel *INTERPOLAR* nach *POLAR_MI*.
 - **Ort.** Das CodeSystem ist vorerst in diesem Modul definiert und soll in das
-  Modul Meta umziehen. Es trägt schon seine künftige Canonical-URL
+  Modul Meta umziehen. Pflege und Umzug sind mit der Taskforce Metadaten
+  abgestimmt; der Umzug folgt nach dem Gesamtrelease 2027. Es trägt schon seine
+  künftige Canonical-URL
   (`https://www.medizininformatik-initiative.de/fhir/modul-meta/CodeSystem/mii-cs-meta-herkunftsprojekt`),
   damit sich das System gespeicherter Tags beim Umzug nicht ändert. Die Kopie in
   diesem Modul entfällt, sobald das Modul Meta das CodeSystem veröffentlicht.

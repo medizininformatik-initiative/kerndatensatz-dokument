@@ -1,5 +1,6 @@
 // Origin projects: projects in which resources are created or prepared, whichever initiative funds
-// them. Defined in this module for now and meant to move to the Meta module (kerndatensatz-meta); it
+// them. Defined in this module for now and meant to move to the Meta module (kerndatensatz-meta) after the
+// joint KDS release 2027, as agreed with the Taskforce Metadaten; it
 // already carries its future canonical there, so that the system of stored tags does not change at the
 // move (listed under special-url in sushi-config.yaml).
 // Codes: the acronym in upper case, A-Z, 0-9 and hyphen only. A code stays when its project is renamed,
