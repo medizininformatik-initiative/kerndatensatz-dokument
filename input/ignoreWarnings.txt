@@ -9,7 +9,9 @@
 # - The last "# " line before a pattern is shown as its reason in the QA report, so end each group's
 #   comment with a one-line justification.
 # - A pattern matches a message case-insensitively, either exactly or with % at its start and/or end
-#   (not in the middle).
+#   (%...% matches anywhere in the message; a % in the middle is taken literally).
+# - IG Publisher versions word some messages differently (3.0.x appends " at <element>" to constraint
+#   failures and links another OID guide): end a pattern with % before the part that varies.
 # - The publisher in CI emits these messages in English; copy a message from qa.txt, without the
 #   "<resource>: <location>: " prefix.
 
@@ -18,6 +20,11 @@
 #      hl7.fhir.uv.crmi 2.0.0 (kept by decision D4);
 #   1x ImplementationGuide.dependsOn[2] URL shape — de.ihe-d.terminology ships no ImplementationGuide
 #      resource, so no canonical with '/ImplementationGuide/' exists for it.
+# IG Publisher 3.0.x adds two errors to every build: 2x "The page skips a heading level" on
+#   ExampleScenario-NlpPipelineAmandaAlzheimer.html (de and en). The MII IG template's
+#   layouts/layout-examplescenario.html puts <h4> headings directly under the page's <h2>. Unlike
+#   errors on a resource, such build-wide errors (qa.txt section "n/a") could be suppressed here;
+#   these two are not, because the fix belongs in ig-template-mii-kds.
 # A build that cannot resolve the DICOM value sets CID 29 and CID 4 shows two more errors:
 #   2x DocumentReference.context.event: E234 reported as not in 'IHE XDS eventCodeList' (issue #33;
 #      watch the replacement package ihe-de.iti.xds-vs), plus four warnings that the two value sets
@@ -29,18 +36,20 @@
 # show the two E234 errors. Builds against tx.ontoserver.csiro.au showed eight more errors (MimeType
 # inference for attachment.contentType); whether tx.fhir.de shows them too has not been checked.
 
-# One line per resource: the resource name sits in the middle of the message, where % does not work.
+# One line per resource, on purpose: a %...% pattern would also hide the warning for a CodeSystem or
+# ValueSet added later. Each line ends in % after "CDA usage": the hint that follows differs between
+# IG Publisher up to 2.3.4 (fhir-tools-ig link) and from 2.3.5 on (ig-guidance/oids.html).
 # The MII assigns no OIDs to its terminology resources; CDA/OID-based use is out of scope for this module.
-The resource CodeSystem/mii-cs-dokument-nlp-processing-status should have an OID assigned to cater for possible use with OID based terminology systems e.g. CDA usage (OIDs are easy to assign - see https://build.fhir.org/ig/FHIR/fhir-tools-ig/CodeSystem-ig-parameters.html#ig-parameters-auto-oid-root)
-The resource ValueSet/mii-vs-dokument-einrichtungsart should have an OID assigned to cater for possible use with OID based terminology systems e.g. CDA usage (OIDs are easy to assign - see https://build.fhir.org/ig/FHIR/fhir-tools-ig/CodeSystem-ig-parameters.html#ig-parameters-auto-oid-root)
-The resource ValueSet/mii-vs-dokument-fachgebiet should have an OID assigned to cater for possible use with OID based terminology systems e.g. CDA usage (OIDs are easy to assign - see https://build.fhir.org/ig/FHIR/fhir-tools-ig/CodeSystem-ig-parameters.html#ig-parameters-auto-oid-root)
-The resource ValueSet/mii-vs-dokument-format-code should have an OID assigned to cater for possible use with OID based terminology systems e.g. CDA usage (OIDs are easy to assign - see https://build.fhir.org/ig/FHIR/fhir-tools-ig/CodeSystem-ig-parameters.html#ig-parameters-auto-oid-root)
-The resource ValueSet/mii-vs-dokument-nlp-processing-status should have an OID assigned to cater for possible use with OID based terminology systems e.g. CDA usage (OIDs are easy to assign - see https://build.fhir.org/ig/FHIR/fhir-tools-ig/CodeSystem-ig-parameters.html#ig-parameters-auto-oid-root)
-The resource ValueSet/mii-vs-dokument-sct-dokument-kategorie should have an OID assigned to cater for possible use with OID based terminology systems e.g. CDA usage (OIDs are easy to assign - see https://build.fhir.org/ig/FHIR/fhir-tools-ig/CodeSystem-ig-parameters.html#ig-parameters-auto-oid-root)
-The resource ValueSet/mii-vs-dokument-sct-dokument-typ should have an OID assigned to cater for possible use with OID based terminology systems e.g. CDA usage (OIDs are easy to assign - see https://build.fhir.org/ig/FHIR/fhir-tools-ig/CodeSystem-ig-parameters.html#ig-parameters-auto-oid-root)
+The resource CodeSystem/mii-cs-dokument-nlp-processing-status should have an OID assigned to cater for possible use with OID based terminology systems e.g. CDA usage%
+The resource ValueSet/mii-vs-dokument-einrichtungsart should have an OID assigned to cater for possible use with OID based terminology systems e.g. CDA usage%
+The resource ValueSet/mii-vs-dokument-fachgebiet should have an OID assigned to cater for possible use with OID based terminology systems e.g. CDA usage%
+The resource ValueSet/mii-vs-dokument-format-code should have an OID assigned to cater for possible use with OID based terminology systems e.g. CDA usage%
+The resource ValueSet/mii-vs-dokument-nlp-processing-status should have an OID assigned to cater for possible use with OID based terminology systems e.g. CDA usage%
+The resource ValueSet/mii-vs-dokument-sct-dokument-kategorie should have an OID assigned to cater for possible use with OID based terminology systems e.g. CDA usage%
+The resource ValueSet/mii-vs-dokument-sct-dokument-typ should have an OID assigned to cater for possible use with OID based terminology systems e.g. CDA usage%
 # The two build-terminology fragments (input/resources/README.md) carry no OIDs either.
-The resource CodeSystem/iso3166-2-fragment should have an OID assigned to cater for possible use with OID based terminology systems e.g. CDA usage (OIDs are easy to assign - see https://build.fhir.org/ig/FHIR/fhir-tools-ig/CodeSystem-ig-parameters.html#ig-parameters-auto-oid-root)
-The resource CodeSystem/unsd-m49-fragment should have an OID assigned to cater for possible use with OID based terminology systems e.g. CDA usage (OIDs are easy to assign - see https://build.fhir.org/ig/FHIR/fhir-tools-ig/CodeSystem-ig-parameters.html#ig-parameters-auto-oid-root)
+The resource CodeSystem/iso3166-2-fragment should have an OID assigned to cater for possible use with OID based terminology systems e.g. CDA usage%
+The resource CodeSystem/unsd-m49-fragment should have an OID assigned to cater for possible use with OID based terminology systems e.g. CDA usage%
 
 # Synthetic example identifier namespaces of the fictitious 'Universitätsklinikum Musterstadt' (Encounter and Patient identifier.system).
 No definition could be found for URL value 'http://uk-musterstadt.de/fid'
@@ -51,6 +60,8 @@ No definition could be found for URL value 'https://uk-musterstadt.de/pid'
 # are the capitalised German names of the information model decided by the NSG, which the logical model
 # has to follow. eld-20 is a warning for code generators, not a conformance rule, and FHIR exempts logical
 # models from this naming convention ("logical models are not required to do so", R4 ElementDefinition).
-# The pattern applies to the whole guide; only the logical model raises eld-20. Labor and Mikrobiologie suppress it with the same line.
+# The pattern applies to the whole guide; only the logical model raises eld-20. Labor and Mikrobiologie
+# use the same line without the trailing %; that form no longer matches under 3.0.x.
+# The trailing % keeps the line working with IG Publisher 3.0.x, which appends " at <element>".
 # Logical model element names follow the NSG information model; FHIR does not require logical models to meet the eld-20 naming convention.
-Constraint failed: eld-20: 'Element names should be simple alphanumerics with a max of 64 characters, or code generation tools may be broken (path.matches('[A-Za-z][A-Za-z0-9]*(\\.[a-z][A-Za-z0-9]*(\\[x])?)*'))'
+Constraint failed: eld-20: 'Element names should be simple alphanumerics with a max of 64 characters, or code generation tools may be broken (path.matches('[A-Za-z][A-Za-z0-9]*(\\.[a-z][A-Za-z0-9]*(\\[x])?)*'))'%

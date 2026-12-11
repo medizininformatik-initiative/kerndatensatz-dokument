@@ -73,7 +73,7 @@ The template repo releases with **SemVer** (`vMAJOR.MINOR.PATCH`) — *not* CalV
 
    ```bash
    sushi .
-   java -Xmx6g -jar publisher.jar -ig ig.ini
+   java -Xmx6g -jar publisher.jar -ig ig.ini -fhir-settings .github/fhir-settings.json
    cp output/qa.json /tmp/qa-before.json
    jq '{errs, warnings, hints}' output/qa.json   # note these counts
    ```
@@ -94,6 +94,12 @@ The template repo releases with **SemVer** (`vMAJOR.MINOR.PATCH`) — *not* CalV
    Remove the now-stale bring-up comment block above the `template =` line while
    you are there.
 
+   Then add the package id without its version
+   (`de.medizininformatikinitiative.template`) to `trustedTemplates` in
+   `.github/fhir-settings.json`. IG Publisher 3.0.5 and later trust a template by
+   the part of the `template =` value before the `#`; with only the repository
+   URL listed, the rebuild stops at the template trust check.
+
    > **On the `#`:** in a package reference `id#version` the `#` separates the
    > version. A *leading* `#` would instead mean "a local template folder" —
    > this repository has none, and must not grow one.
@@ -102,7 +108,7 @@ The template repo releases with **SemVer** (`vMAJOR.MINOR.PATCH`) — *not* CalV
 
    ```bash
    sushi .
-   java -Xmx6g -jar publisher.jar -ig ig.ini
+   java -Xmx6g -jar publisher.jar -ig ig.ini -fhir-settings .github/fhir-settings.json
    ```
 
    The Publisher now downloads `de.medizininformatikinitiative.template#0.1.0`
@@ -122,7 +128,8 @@ The template repo releases with **SemVer** (`vMAJOR.MINOR.PATCH`) — *not* CalV
    Open `output/index.html` (or the branch preview the CI publishes) and eyeball
    the header/footer against the baseline build.
 
-5. **Open a PR to `dev`** with the `ig.ini` change. The `IG build and preview`
+5. **Open a PR to `dev`** with the `ig.ini` and `.github/fhir-settings.json`
+   changes. The `IG build and preview`
    workflow rebuilds and posts the preview
    URL; the convention check confirms `template = de.medizininformatikinitiative.template#0.1.0`
    is a valid pinned reference. Merge once green.
@@ -130,6 +137,8 @@ The template repo releases with **SemVer** (`vMAJOR.MINOR.PATCH`) — *not* CalV
 ## Expected result
 
 - `ig.ini` references `de.medizininformatikinitiative.template#x.y.z`.
+- `.github/fhir-settings.json` lists `de.medizininformatikinitiative.template`
+  under `trustedTemplates`.
 - The rebuilt IG looks identical to the baseline build (same branding, same
   pages), and the QA error/warning counts did not increase.
 - The convention check passes (`M7 no floating pins` shows the pinned template
