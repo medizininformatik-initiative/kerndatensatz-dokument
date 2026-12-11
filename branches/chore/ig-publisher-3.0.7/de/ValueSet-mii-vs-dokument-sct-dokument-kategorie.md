@@ -47,7 +47,7 @@ SNOMED CT ValueSet zur Kategorie (oder Klasse) eines Dokuments
   "title" : "MII VS Dokument SCT Dokument Kategorie",
   "status" : "active",
   "experimental" : false,
-  "date" : "2026-12-11T13:46:11+00:00",
+  "date" : "2026-12-11T14:39:32+00:00",
   "publisher" : "NUM-DIZ",
   "contact" : [{
     "name" : "NUM-DIZ",
