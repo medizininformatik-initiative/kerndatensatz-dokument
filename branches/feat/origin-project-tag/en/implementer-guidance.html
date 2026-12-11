@@ -467,15 +467,17 @@ not a funding reference number (Förderkennzeichen).</p>
   <li><strong>Element.</strong> The profile offers the optional slice <code class="language-plaintext highlighter-rouge">meta.tag:herkunftsprojekt</code>.
 It is not a Must Support element. A document that belongs to several projects
 carries several tags, and tags of other systems stay allowed.</li>
-  <li><strong>Codes.</strong> The slice is bound (extensible) to
+  <li><strong>Codes.</strong> The slice is bound (required) to
 <a href="ValueSet-mii-vs-dokument-herkunftsprojekt.html">MII VS Dokument Herkunftsprojekt</a>
 with the codes of
 <a href="CodeSystem-mii-cs-meta-herkunftsprojekt.html">MII CS Meta Herkunftsprojekt</a>.
 If a project is in the list, its code is used. The code stays the same when
 the project is renamed, enters a new funding phase or moves to another
-initiative. A project that is not yet listed
-has no valid code in this CodeSystem; until it is added, a site can mark it
-with a tag of its own system, which then lies outside the slice.</li>
+initiative. A project that is not yet listed has no valid code in this
+CodeSystem; until it is added, a site can mark it with a tag of its own
+system, which then lies outside the slice. Once a published version of the
+CodeSystem lists the project, the site adds the tag with the project's code
+and can remove the tag of its own system.</li>
   <li>
     <p><strong>Search.</strong> Where the server supports the standard search parameter <code class="language-plaintext highlighter-rouge">_tag</code>,
 the documents of a project are found with it; <code class="language-plaintext highlighter-rouge">_tag</code> is not part of this
@@ -533,7 +535,7 @@ they apply to this module unchanged.</p>
 
           IG © 2026+ <a style="color:var(--footer-hyperlink-text-color)" href="https://www.netzwerk-universitaetsmedizin.de">NUM-DIZ</a>.  
           Package de.medizininformatikinitiative.kerndatensatz.dokument#2027.0.0-ballot.2 based on <a style="color: var(--footer-hyperlink-text-color)" href="http://hl7.org/fhir/R4/">FHIR 4.0.1</a>.
-          Generated <span title="Fri, Dec 11, 2026 17:03+0000">2026-12-11</span>
+          Generated <span title="Fri, Dec 11, 2026 17:50+0000">2026-12-11</span>
           <br/>
           <span style="color: var(--footer-highlight-text-color)">
             <!-- Branding override for the fhir2.base.template footer fragment.

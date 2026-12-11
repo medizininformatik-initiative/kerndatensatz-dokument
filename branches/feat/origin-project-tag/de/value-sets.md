@@ -97,7 +97,7 @@ Das ValueSet [MII VS Dokument NLP Processing Status](ValueSet-mii-vs-dokument-nl
 
 #### Herkunftsprojekt
 
-Das ValueSet [MII VS Dokument Herkunftsprojekt](ValueSet-mii-vs-dokument-herkunftsprojekt.md) enthält alle Codes des CodeSystems [MII CS Meta Herkunftsprojekt](CodeSystem-mii-cs-meta-herkunftsprojekt.md). Das Profil bindet es (extensible) an den optionalen Slice `meta.tag:herkunftsprojekt` (siehe [Herkunftsprojekt](implementer-guidance.md#herkunftsprojekt)).
+Das ValueSet [MII VS Dokument Herkunftsprojekt](ValueSet-mii-vs-dokument-herkunftsprojekt.md) enthält alle Codes des CodeSystems [MII CS Meta Herkunftsprojekt](CodeSystem-mii-cs-meta-herkunftsprojekt.md). Das Profil bindet es (required) an den optionalen Slice `meta.tag:herkunftsprojekt` (siehe [Herkunftsprojekt](implementer-guidance.md#herkunftsprojekt)).
 
 ### Logical Definition (CLD)
 
