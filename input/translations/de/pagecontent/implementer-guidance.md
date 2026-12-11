@@ -80,16 +80,18 @@ noch ein Förderkennzeichen.
   `meta.tag:herkunftsprojekt`. Er ist kein Must-Support-Element. Ein Dokument, das
   zu mehreren Projekten gehört, trägt mehrere Tags, und Tags anderer Systeme
   bleiben erlaubt.
-- **Codes.** Der Slice ist (extensible) an
+- **Codes.** Der Slice ist (required) an
   [MII VS Dokument Herkunftsprojekt](ValueSet-mii-vs-dokument-herkunftsprojekt.html)
   gebunden, mit den Codes aus
   [MII CS Meta Herkunftsprojekt](CodeSystem-mii-cs-meta-herkunftsprojekt.html).
   Steht ein Projekt in der Liste, wird sein Code verwendet. Der Code bleibt
   bestehen, wenn das Projekt umbenannt wird, in eine neue Förderphase geht oder
-  die Initiative wechselt. Für ein noch nicht geführtes Projekt gibt
-  es in diesem CodeSystem keinen gültigen Code; bis es aufgenommen ist, kann ein
+  die Initiative wechselt. Für ein noch nicht geführtes Projekt gibt es in
+  diesem CodeSystem keinen gültigen Code; bis es aufgenommen ist, kann ein
   Standort es mit einem Tag eines eigenen Systems kennzeichnen, der dann
-  außerhalb des Slices liegt.
+  außerhalb des Slices liegt. Sobald eine veröffentlichte Version des
+  CodeSystems das Projekt führt, ergänzt der Standort den Tag mit dem Code des
+  Projekts und kann den Tag des eigenen Systems entfernen.
 - **Suche.** Unterstützt der Server den Standard-Suchparameter `_tag`, lassen
   sich die Dokumente eines Projekts damit finden; `_tag` gehört nicht zum
   CapabilityStatement dieses Moduls. Beim Code wird zwischen Groß- und

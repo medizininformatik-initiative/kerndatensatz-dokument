@@ -75,15 +75,17 @@ not a funding reference number (Förderkennzeichen).
 - **Element.** The profile offers the optional slice `meta.tag:herkunftsprojekt`.
   It is not a Must Support element. A document that belongs to several projects
   carries several tags, and tags of other systems stay allowed.
-- **Codes.** The slice is bound (extensible) to
+- **Codes.** The slice is bound (required) to
   [MII VS Dokument Herkunftsprojekt](ValueSet-mii-vs-dokument-herkunftsprojekt.html)
   with the codes of
   [MII CS Meta Herkunftsprojekt](CodeSystem-mii-cs-meta-herkunftsprojekt.html).
   If a project is in the list, its code is used. The code stays the same when
   the project is renamed, enters a new funding phase or moves to another
-  initiative. A project that is not yet listed
-  has no valid code in this CodeSystem; until it is added, a site can mark it
-  with a tag of its own system, which then lies outside the slice.
+  initiative. A project that is not yet listed has no valid code in this
+  CodeSystem; until it is added, a site can mark it with a tag of its own
+  system, which then lies outside the slice. Once a published version of the
+  CodeSystem lists the project, the site adds the tag with the project's code
+  and can remove the tag of its own system.
 - **Search.** Where the server supports the standard search parameter `_tag`,
   the documents of a project are found with it; `_tag` is not part of this
   module's CapabilityStatement. The code is case-sensitive, and the `|` is sent
