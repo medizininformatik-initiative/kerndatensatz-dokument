@@ -6,9 +6,9 @@ Usage: #example
 * meta.profile = "https://www.medizininformatik-initiative.de/fhir/ext/modul-dokument/StructureDefinition/mii-pr-dokument-dokument"
 * status = #current
 * docStatus = #final
-* type.coding[+] = $dvmd-kdl#AD010110 "Ärztlicher Verlaufsbericht"
+* type.coding[+] = $dvmd-kdl|2026.0.0#AD010116 "Verlegungsbericht" // KDL sets versionNeeded; keep in step with dvmd.kdl.r4 in sushi-config.yaml
 * type.coding[+] = $ihe-xds-type-code#BERI "Arztberichte"
-* type.text = "Durchgangsarztbericht"
+* type.text = "Verlegungsbericht"
 * category.coding = $ihe-xds-class-code#BRI "Brief"
 * category.text = "Brief"
 * securityLabel.coding = $v3-confidentiality#L "low"
