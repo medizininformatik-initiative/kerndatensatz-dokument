@@ -73,7 +73,7 @@ Mandatory: 0 element(6 nested mandatory elements)
   "name" : "MII_LM_Dokument",
   "title" : "MII LM Dokument",
   "status" : "active",
-  "date" : "2026-12-12T21:35:35+00:00",
+  "date" : "2026-12-12T22:02:49+00:00",
   "publisher" : "NUM-DIZ",
   "contact" : [{
     "name" : "NUM-DIZ",
