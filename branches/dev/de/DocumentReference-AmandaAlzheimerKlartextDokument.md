@@ -12,13 +12,13 @@
 
 -------
 
-Profile: [MII PR Dokument Dokument](StructureDefinition-mii-pr-dokument-dokument.md)
+Profil: [MII PR Dokument Dokument](StructureDefinition-mii-pr-dokument-dokument.md)
 
 **MII EX Dokument NLP Processing Status**: Vorverarbeitetes Dokument
 
-**masterIdentifier**: [Uniform Resource Identifier (URI)](http://terminology.hl7.org/7.1.0/NamingSystem-uri.html)/urn:oid:1.2.840.113556.1.8000.2554.58783.21864.3474.19410.44358.58254.41281.46340
+**masterIdentifier**: [Uniform Resource Identifier (URI)](http://terminology.hl7.org/7.5.0/NamingSystem-uri.html)/urn:oid:1.2.840.113556.1.8000.2554.58783.21864.3474.19410.44358.58254.41281.46340
 
-**identifier**: [Uniform Resource Identifier (URI)](http://terminology.hl7.org/7.1.0/NamingSystem-uri.html)/urn:uuid:0c287d32-01e3-4d87-9953-9fcc9404eb21 (use: official, )
+**identifier**: [Uniform Resource Identifier (URI)](http://terminology.hl7.org/7.5.0/NamingSystem-uri.html)/urn:uuid:0c287d32-01e3-4d87-9953-9fcc9404eb21 (use: official)
 
 **status**: Current
 
@@ -28,14 +28,14 @@ Profile: [MII PR Dokument Dokument](StructureDefinition-mii-pr-dokument-dokument
 
 **category**: Brief
 
-**subject**: [Alzheimer Amanda (official) Female, DoB Unknown ( Krankenaktennummer (use: usual, ))](Patient-AmandaAlzheimer.md)
+**subject**: [Alzheimer Amanda (official) Female, DoB Unknown ( Krankenaktennummer: 123456 (use: usual))](Patient-AmandaAlzheimer.md)
 
 ### RelatesTos
 
 | | | |
 | :--- | :--- | :--- |
 | - | **Code** | **Target** |
-| * | Transforms | [DocumentReference: extension = Original; masterIdentifier = OID:1.2.840.113556.1.8000.2554.58783.21864.3474.19410.44358.58254.41281.46341; identifier = UUID:4f8a2e7c-5b3d-4a12-9f87-3c2e9a1d5f04 (use: official, ); status = current; docStatus = final; type = Ärztlicher Verlaufsbericht; category = Brief; securityLabel = normal](DocumentReference-AmandaAlzheimerOriginalDokument.md) |
+| * | Transforms | [DocumentReference: extension = Original; masterIdentifier = OID:1.2.840.113556.1.8000.2554.58783.21864.3474.19410.44358.58254.41281.46341; identifier = UUID:4f8a2e7c-5b3d-4a12-9f87-3c2e9a1d5f04 (use: official); status = current; docStatus = final; type = Durchgangsarztbericht; category = Brief; securityLabel = normal](DocumentReference-AmandaAlzheimerOriginalDokument.md) |
 
 **securityLabel**: normal
 
@@ -55,7 +55,7 @@ Profile: [MII PR Dokument Dokument](StructureDefinition-mii-pr-dokument-dokument
 | | | | | | |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | - | **Encounter** | **Event** | **Period** | **FacilityType** | **PracticeSetting** |
-| * | [Encounter: identifier = Fallnummer; status = finished; class = inpatient encounter (ActCode#IMP); type = Einrichtungskontakt; period = 2028-01-24 00:00:00+0100 --> 2028-02-06 00:00:00+0100](Encounter-AmandaAlzheimerEinrichtungskontakt.md) | Entlassung zur nachstationären Behandlung | 2028-01-24 --> 2028-02-06 | Krankenhaus | Interdisziplinäre Zusammenarbeit |
+| * | [Encounter: identifier = Fallnummer: 123456; status = finished; class = inpatient encounter (ActCode#IMP); type = Einrichtungskontakt; period = 2028-01-24 00:00:00+0100 --> 2028-02-06 00:00:00+0100](Encounter-AmandaAlzheimerEinrichtungskontakt.md) | Entlassung zur nachstationären Behandlung | 2028-01-24 --> 2028-02-06 | Krankenhaus | Interdisziplinäre Zusammenarbeit |
 
 
 

@@ -14,7 +14,7 @@
 
 Profile: [MII PR Person Patient](https://medizininformatik-initiative.github.io/kerndatensatz-basis/2027.0.0-ballot/StructureDefinition-mii-pr-person-patient.html)
 
-Alzheimer Amanda (official) Female, DoB Unknown ( Medical record number (use: usual, ))
+Alzheimer Amanda (official) Female, DoB Unknown ( Medical record number: 123456 (use: usual))
 
 -------
 

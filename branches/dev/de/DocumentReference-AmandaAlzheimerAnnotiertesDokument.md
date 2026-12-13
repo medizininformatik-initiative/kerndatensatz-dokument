@@ -12,7 +12,7 @@
 
 -------
 
-Profile: [MII PR Dokument Dokument](StructureDefinition-mii-pr-dokument-dokument.md)
+Profil: [MII PR Dokument Dokument](StructureDefinition-mii-pr-dokument-dokument.md)
 
 **MII EX Dokument NLP Processing Status**: Annotiertes Dokument
 
@@ -29,7 +29,7 @@ Profile: [MII PR Dokument Dokument](StructureDefinition-mii-pr-dokument-dokument
 | | | |
 | :--- | :--- | :--- |
 | - | **Code** | **Target** |
-| * | Appends | [DocumentReference: extension = Vorverarbeitetes Dokument; status = current; docStatus = final; type = Ärztlicher Verlaufsbericht; category = Brief; securityLabel = low](DocumentReference-AmandaAlzheimerDeIdentifiziertesDokument.md) |
+| * | Appends | [DocumentReference: extension = Vorverarbeitetes Dokument; status = current; docStatus = final; type = Durchgangsarztbericht; category = Brief; securityLabel = low](DocumentReference-AmandaAlzheimerDeIdentifiziertesDokument.md) |
 
 **securityLabel**: low
 

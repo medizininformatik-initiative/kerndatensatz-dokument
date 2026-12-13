@@ -12,7 +12,7 @@
 
 -------
 
-Profile: [MII PR Fall Kontakt mit einer Gesundheitseinrichtung](https://medizininformatik-initiative.github.io/kerndatensatz-basis/2027.0.0-ballot/StructureDefinition-mii-pr-fall-kontakt-gesundheitseinrichtung.html)
+Profil: [MII PR Fall Kontakt mit einer Gesundheitseinrichtung](https://medizininformatik-initiative.github.io/kerndatensatz-basis/2027.0.0-ballot/StructureDefinition-mii-pr-fall-kontakt-gesundheitseinrichtung.html)
 
 **identifier**: Fallnummer/123456
 
@@ -22,11 +22,11 @@ Profile: [MII PR Fall Kontakt mit einer Gesundheitseinrichtung](https://medizini
 
 **type**: Versorgungsstellenkontakt
 
-**subject**: [Alzheimer Amanda (official) Female, DoB Unknown ( Krankenaktennummer (use: usual, ))](Patient-AmandaAlzheimer.md)
+**subject**: [Alzheimer Amanda (official) Female, DoB Unknown ( Krankenaktennummer: 123456 (use: usual))](Patient-AmandaAlzheimer.md)
 
 **period**: 2028-01-24 00:00:00+0100 --> 2028-02-06 00:00:00+0100
 
-**partOf**: [Encounter: identifier = Fallnummer; status = finished; class = inpatient encounter (ActCode#IMP); type = Abteilungskontakt; serviceType = Rheumatologie; period = 2028-01-24 00:00:00+0100 --> 2028-02-06 00:00:00+0100](Encounter-AmandaAlzheimerAbteilungskontakt.md)
+**partOf**: [Encounter: identifier = Fallnummer: 123456; status = finished; class = inpatient encounter (ActCode#IMP); type = Abteilungskontakt; serviceType = Rheumatologie; period = 2028-01-24 00:00:00+0100 --> 2028-02-06 00:00:00+0100](Encounter-AmandaAlzheimerAbteilungskontakt.md)
 
 
 

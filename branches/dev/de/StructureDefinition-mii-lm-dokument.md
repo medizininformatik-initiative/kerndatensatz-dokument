@@ -4,10 +4,6 @@
 * [**Artefaktübersicht**](artifacts.md)
 * **MII LM Dokument**
 
- 
-
-Weitere Repräsentationen des Profils: [CSV](../StructureDefinition-mii-lm-dokument.csv), [Excel](../StructureDefinition-mii-lm-dokument.xlsx) 
-
 ## Logisches Modell: MII LM Dokument 
 
 | | |
@@ -44,10 +40,6 @@ Diese Struktur ist abgeleitet von [Element](http://hl7.org/fhir/R4/datatypes.htm
 
 Diese Struktur ist abgeleitet von [Element](http://hl7.org/fhir/R4/datatypes.html#Element) 
 
-** Summary **
-
-Mandatory: 0 element(6 nested mandatory elements)
-
  **Schlüsselelemente-Ansicht** 
 
 #### Constraints
@@ -62,11 +54,12 @@ Diese Struktur ist abgeleitet von [Element](http://hl7.org/fhir/R4/datatypes.htm
 
 #### Constraints
 
-** Summary **
-
-Mandatory: 0 element(6 nested mandatory elements)
-
 Diese Struktur ist abgeleitet von [Element](http://hl7.org/fhir/R4/datatypes.html#Element) 
+
+ 
+
+Weitere Repräsentationen des Profils: [CSV](../StructureDefinition-mii-lm-dokument.csv), [Excel](../StructureDefinition-mii-lm-dokument.xlsx) 
+
 
 
 ## Resource Content
@@ -80,7 +73,7 @@ Diese Struktur ist abgeleitet von [Element](http://hl7.org/fhir/R4/datatypes.htm
   "name" : "MII_LM_Dokument",
   "title" : "MII LM Dokument",
   "status" : "active",
-  "date" : "2026-12-13T06:07:27+00:00",
+  "date" : "2026-12-13T06:21:37+00:00",
   "publisher" : "NUM-DIZ",
   "contact" : [{
     "name" : "NUM-DIZ",

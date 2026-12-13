@@ -29,7 +29,7 @@ Profile: [MII PR Dokument Dokument](StructureDefinition-mii-pr-dokument-dokument
 | | | |
 | :--- | :--- | :--- |
 | - | **Code** | **Target** |
-| * | Appends | [DocumentReference: extension = Preprocessed document; status = current; docStatus = final; type = Ärztlicher Verlaufsbericht; category = Brief; securityLabel = low](DocumentReference-AmandaAlzheimerDeIdentifiziertesDokument.md) |
+| * | Appends | [DocumentReference: extension = Preprocessed document; status = current; docStatus = final; type = Durchgangsarztbericht; category = Brief; securityLabel = low](DocumentReference-AmandaAlzheimerDeIdentifiziertesDokument.md) |
 
 **securityLabel**: low
 

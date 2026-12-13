@@ -24,11 +24,11 @@ Profile: [MII PR Fall Kontakt mit einer Gesundheitseinrichtung](https://medizini
 
 **serviceType**: Rheumatologie
 
-**subject**: [Alzheimer Amanda (official) Female, DoB Unknown ( Medical record number (use: usual, ))](Patient-AmandaAlzheimer.md)
+**subject**: [Alzheimer Amanda (official) Female, DoB Unknown ( Medical record number: 123456 (use: usual))](Patient-AmandaAlzheimer.md)
 
 **period**: 2028-01-24 00:00:00+0100 --> 2028-02-06 00:00:00+0100
 
-**partOf**: [Encounter: identifier = Visit number; status = finished; class = inpatient encounter (ActCode#IMP); type = Einrichtungskontakt; period = 2028-01-24 00:00:00+0100 --> 2028-02-06 00:00:00+0100](Encounter-AmandaAlzheimerEinrichtungskontakt.md)
+**partOf**: [Encounter: identifier = Visit number: 123456; status = finished; class = inpatient encounter (ActCode#IMP); type = Einrichtungskontakt; period = 2028-01-24 00:00:00+0100 --> 2028-02-06 00:00:00+0100](Encounter-AmandaAlzheimerEinrichtungskontakt.md)
 
 
 
