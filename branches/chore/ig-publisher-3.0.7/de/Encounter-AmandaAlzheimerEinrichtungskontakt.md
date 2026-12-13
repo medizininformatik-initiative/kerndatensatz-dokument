@@ -18,7 +18,7 @@ Profil: [MII PR Fall Kontakt mit einer Gesundheitseinrichtung](https://medizinin
 
 **status**: Finished
 
-**class**: [ActCode: IMP](http://terminology.hl7.org/7.2.0/CodeSystem-v3-ActCode.html#v3-ActCode-IMP) (inpatient encounter)
+**class**: [ActCode: IMP](http://terminology.hl7.org/7.5.0/CodeSystem-v3-ActCode.html#v3-ActCode-IMP) (inpatient encounter)
 
 **type**: Einrichtungskontakt
 

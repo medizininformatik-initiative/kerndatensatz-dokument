@@ -207,7 +207,7 @@ This material derives from the HL7 Terminology (THO). THO is copyright &copy;198
             <ul>
 
               <li>
-                <a href="http://terminology.hl7.org/7.2.0/CodeSystem-v2-0203.html">identifierType</a>
+                <a href="http://terminology.hl7.org/7.5.0/CodeSystem-v2-0203.html">identifierType</a>
 :                 <a href="Encounter-AmandaAlzheimerAbteilungskontakt.html">Encounter/AmandaAlzheimerAbteilungskontakt</a>
 ,                 <a href="Encounter-AmandaAlzheimerEinrichtungskontakt.html">Encounter/AmandaAlzheimerEinrichtungskontakt</a>
 ,                 <a href="Encounter-AmandaAlzheimerVersorgungsstellenKontakt.html">Encounter/AmandaAlzheimerVersorgungsstellenKontakt</a>
@@ -215,14 +215,14 @@ This material derives from the HL7 Terminology (THO). THO is copyright &copy;198
               </li>
 
               <li>
-                <a href="http://terminology.hl7.org/7.2.0/CodeSystem-v3-ActCode.html">ActCode</a>
+                <a href="http://terminology.hl7.org/7.5.0/CodeSystem-v3-ActCode.html">ActCode</a>
 :                 <a href="Encounter-AmandaAlzheimerAbteilungskontakt.html">Encounter/AmandaAlzheimerAbteilungskontakt</a>
 ,                 <a href="Encounter-AmandaAlzheimerEinrichtungskontakt.html">Encounter/AmandaAlzheimerEinrichtungskontakt</a>
  and                 <a href="Encounter-AmandaAlzheimerVersorgungsstellenKontakt.html">Encounter/AmandaAlzheimerVersorgungsstellenKontakt</a>
               </li>
 
               <li>
-                <a href="http://terminology.hl7.org/7.2.0/CodeSystem-v3-Confidentiality.html">Confidentiality</a>
+                <a href="http://terminology.hl7.org/7.5.0/CodeSystem-v3-Confidentiality.html">Confidentiality</a>
 :                 <a href="DocumentReference-AmandaAlzheimerAnnotiertesDokument.html">DocumentReference/AmandaAlzheimerAnnotiertesDokument</a>
 ,                 <a href="DocumentReference-AmandaAlzheimerDeIdentifiziertesDokument.html">DocumentReference/AmandaAlzheimerDeIdentifiziertesDokument</a>
 ,                 <a href="DocumentReference-AmandaAlzheimerKlartextDokument.html">DocumentReference/AmandaAlzheimerKlartextDokument</a>
@@ -250,7 +250,7 @@ This material derives from the HL7 Terminology (THO). THO is copyright &copy;198
 
           IG &copy; 2026+ NUM-DIZ.  
           Package de.medizininformatikinitiative.kerndatensatz.dokument#2027.0.0-ballot.2 based on FHIR 4.0.1.
-          Generated 2026-12-11
+          Generated 2026-12-13
           
           
             
@@ -278,7 +278,7 @@ This material derives from the HL7 Terminology (THO). THO is copyright &copy;198
 
           IG &copy; 2026+ NUM-DIZ.  
           Package de.medizininformatikinitiative.kerndatensatz.dokument#2027.0.0-ballot.2 basiert auf FHIR 4.0.1.
-          Erstellt 2026-12-11
+          Erstellt 2026-12-13
           
           
             
@@ -308,7 +308,7 @@ This material derives from the HL7 Terminology (THO). THO is copyright &copy;198
 )
       </li>
       <li>
-  // e462db58-1e64-4792-b662-f122d0c98c43
+  // 03784b2f-ac3a-4b1f-b8aa-3416cbf6512d
 if (typeof htColToggle === 'undefined') {
   window.htColApply = function(k, show) {
     document.querySelectorAll('[data-col="'+k+'"]').forEach(function(c) { c.style.display = show ? '' : 'none'; });
@@ -542,7 +542,7 @@ Konformität<b class="caret"> </b>          </a>
 .  
           Package de.medizininformatikinitiative.kerndatensatz.dokument#2027.0.0-ballot.2 basiert auf           <a style="color: var(--footer-hyperlink-text-color)" href="http://hl7.org/fhir/R4/">FHIR 4.0.1</a>
 .
-          Erstellt           <span title="Fri, Dec 11, 2026 15:37+0000">2026-12-11</span>
+          Erstellt           <span title="Sun, Dec 13, 2026 06:14+0000">2026-12-13</span>
 
                     <br/>
 
@@ -10666,9 +10666,9 @@ bereit.
           <a href="https://github.com/medizininformatik-initiative/kerndatensatz-basis">github.com</a>
         </td>
         <td>
-Veröffentlicht ein Modul CodeSystem-Supplements, ist zu beachten: Das
-CRMI-Profil           <em>ShareableCodeSystem</em>
- verlangt           <code class="language-plaintext highlighter-rouge">CodeSystem.caseSensitive</code>
+Veröffentlicht ein Modul CodeSystem-Supplements, ist zu beachten: Das Profil
+          <em>ShareableCodeSystem</em>
+ von CRMI 2.0.0 verlangt           <code class="language-plaintext highlighter-rouge">CodeSystem.caseSensitive</code>
 , während
 die FHIR-Validierung warnt, dass ein Supplement           <code class="language-plaintext highlighter-rouge">caseSensitive</code>
  nicht erneut
@@ -10677,7 +10677,16 @@ angeben sollte, weil das dem ergänzten CodeSystem widersprechen könnte.
 
 beansprucht deshalb bei Supplements nur das           <em>Publishable</em>
 -CRMI-Profil und lässt
-das Shareable-Profil weg.
+das Shareable-Profil weg. CRMI 3.0.0-ballot, von dem dieser Leitfaden abhängt,
+löst den Konflikt auf: Sein           <em>ShareableCodeSystem</em>
+ verbietet           <code class="language-plaintext highlighter-rouge">caseSensitive</code>
+ bei
+Supplements (          <code class="language-plaintext highlighter-rouge">scs-3</code>
+) und verlangt es bei jedem anderen CodeSystem (          <code class="language-plaintext highlighter-rouge">scs-4</code>
+);
+ein Supplement kann damit beide Profile beanspruchen, ohne           <code class="language-plaintext highlighter-rouge">caseSensitive</code>
+ zu
+wiederholen.
         </td>
       </tr>
       <tr>
@@ -11058,7 +11067,7 @@ Conformance<b class="caret"> </b>          </a>
 .  
           Package de.medizininformatikinitiative.kerndatensatz.dokument#2027.0.0-ballot.2 based on           <a style="color: var(--footer-hyperlink-text-color)" href="http://hl7.org/fhir/R4/">FHIR 4.0.1</a>
 .
-          Generated           <span title="Fri, Dec 11, 2026 15:37+0000">2026-12-11</span>
+          Generated           <span title="Sun, Dec 13, 2026 06:14+0000">2026-12-13</span>
 
                     <br/>
 
@@ -11719,9 +11728,9 @@ carry them; the CodeSystems and ValueSets claim the HL7 base profiles
           <a href="https://github.com/medizininformatik-initiative/kerndatensatz-basis">github.com</a>
         </td>
         <td>
-Where a module publishes CodeSystem supplements, note that the CRMI
-          <em>ShareableCodeSystem</em>
- profile requires           <code class="language-plaintext highlighter-rouge">CodeSystem.caseSensitive</code>
+Where a module publishes CodeSystem supplements, note that the           <em>ShareableCodeSystem</em>
+
+profile of CRMI 2.0.0 requires           <code class="language-plaintext highlighter-rouge">CodeSystem.caseSensitive</code>
 , while FHIR
 validation warns that a supplement should not restate           <code class="language-plaintext highlighter-rouge">caseSensitive</code>
  because
@@ -11730,7 +11739,15 @@ that could contradict the supplemented code system.
 
 therefore claims only the           <em>publishable</em>
  CRMI profile on supplements and omits
-the shareable one.
+the shareable one. CRMI 3.0.0-ballot, which this guide depends on, resolves the
+conflict: its           <em>ShareableCodeSystem</em>
+ forbids           <code class="language-plaintext highlighter-rouge">caseSensitive</code>
+ on supplements
+(          <code class="language-plaintext highlighter-rouge">scs-3</code>
+) and requires it on every other code system (          <code class="language-plaintext highlighter-rouge">scs-4</code>
+), so a
+supplement can claim both profiles without restating           <code class="language-plaintext highlighter-rouge">caseSensitive</code>
+.
         </td>
       </tr>
       <tr>
