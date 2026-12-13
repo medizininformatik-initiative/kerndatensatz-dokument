@@ -14,8 +14,8 @@
 #   "<resource>: <location>: " prefix.
 
 # The publisher cannot suppress ERRORs here. A CI build against SU-TermServ has two known errors:
-#   1x hl7.fhir.uv.subscriptions-backport.r4#1.1.0 is for FHIR 4.0.0 — pulled in transitively by
-#      hl7.fhir.uv.crmi 2.0.0 (kept by decision D4);
+#   1x hl7.fhir.uv.subscriptions-backport.r4#1.1.0 is for FHIR 4.0.0 — a direct dependency of
+#      de.gematik.isik 6.0.0 (hl7.fhir.uv.crmi 2.0.0 and 3.0.0-ballot do not depend on it);
 #   1x ImplementationGuide.dependsOn[2] URL shape — de.ihe-d.terminology ships no ImplementationGuide
 #      resource, so no canonical with '/ImplementationGuide/' exists for it.
 # A build that cannot resolve the DICOM value sets CID 29 and CID 4 shows two more errors:
