@@ -18,7 +18,7 @@ auffindbar, bewertbar, validierbar, zitierbar, steuerbar und
 wiederverwendbar sind — für Menschen wie für Software.
 
 Das Metadatenmodell folgt dem
-[Canonical Resource Management Infrastructure Implementation Guide](https://hl7.org/fhir/uv/crmi/STU2/en/index.html)
+[Canonical Resource Management Infrastructure Implementation Guide](https://hl7.org/fhir/uv/crmi/3.0.0-202701-ballot/en/index.html)
 (CRMI). CRMI beschreibt, wie Wissensartefakte über ihren gesamten
 Lebenszyklus hinweg konsistent ausgetauscht werden — von der Autorenschaft über
 Veröffentlichung und Verteilung bis zur Implementierung. Dieser Leitfaden
@@ -53,13 +53,13 @@ die für die Veröffentlichung eines KDS-Moduls unmittelbar nützlich sind.
 
 | CRMI-Bereich | In diesem Leitfaden genutzt | Zweck |
 | --- | --- | --- |
-| [Artefakt-Lebenszyklus](https://hl7.org/fhir/uv/crmi/STU2/en/artifact-lifecycle.html) | Shareable- und Publishable-ImplementationGuide-Profile; `status`; `version`; `resource-approvalDate`; `resource-effectivePeriod`; Beitragenden-Extensions | Verortet die Artefakte in Autorenschaft, Release, Veröffentlichung und Pflege. |
-| [Versions-Manifest](https://hl7.org/fhir/uv/crmi/STU2/en/version-manifest.html) | `package-source`; kanonische Versions-Pinnung (`pin-canonicals: pin-all`); `CRMIManifestParameters` (`Parameters/mii-param-dokument-manifest`) + `cqf-expansionParameters` | Ermöglicht reproduzierbare Terminologie-Expansion und stabile Auflösung kanonischer Versionen. |
-| [Artefakt-Konventionen](https://hl7.org/fhir/uv/crmi/STU2/en/artifact-conventions.html) | Kanonische URLs; Gleichlauf von Paket- und Ressourcen-Version; `artifact-versionAlgorithm`; `artifact-versionPolicy` | Richtet den Leitfaden an den Konventionen für kanonische Ressourcen aus. |
-| [Paketierung](https://hl7.org/fhir/uv/crmi/STU2/en/packaging.html) | FHIR-Paket; `ImplementationGuide.packageId`; Paketversion; `package-source` | Verbindet die Artefakte mit dem Paket, in dem sie erstellt, getestet, veröffentlicht und verteilt werden. |
-| [Veröffentlichung](https://hl7.org/fhir/uv/crmi/STU2/en/publishing.html) | Publishable-Profil; Beitragenden-Extensions; `resource-approvalDate`; `resource-effectivePeriod`; `artifact-purpose`; `artifact-usage` (`artifact-relatedArtifact`: in diesem Modul nicht genutzt) | Ergänzt Vertrauen, Governance, Veröffentlichungskontext und lesbare Zweckangaben. |
-| [Verteilung](https://hl7.org/fhir/uv/crmi/STU2/en/distribution.html) | Veröffentlichte Seiten; JSON-/XML-Ressourcen; Paket-Download | Unterstützt Abruf und Werkzeugnutzung im FHIR-Publikations-Ökosystem. CRMI-Repository-Operationen sind nicht umgesetzt. |
-| [Signierung](https://hl7.org/fhir/uv/crmi/STU2/en/artifact-signing.html) | Nicht umgesetzt | Mögliche künftige Erweiterung für Integrität, Authentizität und Nachweisbarkeit veröffentlichter Artefakte. |
+| [Artefakt-Lebenszyklus](https://hl7.org/fhir/uv/crmi/3.0.0-202701-ballot/en/artifact-lifecycle.html) | Shareable- und Publishable-ImplementationGuide-Profile; `status`; `version`; `resource-approvalDate`; `resource-effectivePeriod`; Beitragenden-Extensions | Verortet die Artefakte in Autorenschaft, Release, Veröffentlichung und Pflege. |
+| [Versions-Manifest](https://hl7.org/fhir/uv/crmi/3.0.0-202701-ballot/en/version-manifest.html) | `package-source`; kanonische Versions-Pinnung (`pin-canonicals: pin-all`); `CRMIManifestParameters` (`Parameters/mii-param-dokument-manifest`) + `cqf-expansionParameters` | Ermöglicht reproduzierbare Terminologie-Expansion und stabile Auflösung kanonischer Versionen. |
+| [Artefakt-Konventionen](https://hl7.org/fhir/uv/crmi/3.0.0-202701-ballot/en/artifact-conventions.html) | Kanonische URLs; Gleichlauf von Paket- und Ressourcen-Version; `artifact-versionAlgorithm`; `artifact-versionPolicy` | Richtet den Leitfaden an den Konventionen für kanonische Ressourcen aus. |
+| [Paketierung](https://hl7.org/fhir/uv/crmi/3.0.0-202701-ballot/en/packaging.html) | FHIR-Paket; `ImplementationGuide.packageId`; Paketversion; `package-source` | Verbindet die Artefakte mit dem Paket, in dem sie erstellt, getestet, veröffentlicht und verteilt werden. |
+| [Veröffentlichung](https://hl7.org/fhir/uv/crmi/3.0.0-202701-ballot/en/publishing.html) | Publishable-Profil; Beitragenden-Extensions; `resource-approvalDate`; `resource-effectivePeriod`; `artifact-purpose`; `artifact-usage` (`artifact-relatedArtifact`: in diesem Modul nicht genutzt) | Ergänzt Vertrauen, Governance, Veröffentlichungskontext und lesbare Zweckangaben. |
+| [Verteilung](https://hl7.org/fhir/uv/crmi/3.0.0-202701-ballot/en/distribution.html) | Veröffentlichte Seiten; JSON-/XML-Ressourcen; Paket-Download | Unterstützt Abruf und Werkzeugnutzung im FHIR-Publikations-Ökosystem. CRMI-Repository-Operationen sind nicht umgesetzt. |
+| [Signierung](https://hl7.org/fhir/uv/crmi/3.0.0-202701-ballot/en/artifact-signing.html) | Nicht umgesetzt | Mögliche künftige Erweiterung für Integrität, Authentizität und Nachweisbarkeit veröffentlichter Artefakte. |
 
 Dieser Leitfaden definiert keine `CRMIManifestLibrary`, keine
 CRMI-Repository-Operationen wie `$package` oder `$data-requirements`, keine
@@ -75,22 +75,22 @@ gesetzt und landen in der erzeugten `ImplementationGuide`-Ressource.
 
 | Metadaten-Artefakt | CRMI-Bereich | Ort in diesem Leitfaden | Rolle im Artefaktmanagement |
 | --- | --- | --- | --- |
-| [CRMI Shareable ImplementationGuide](https://hl7.org/fhir/uv/crmi/STU2/en/StructureDefinition-crmi-shareableimplementationguide.html)<br/>[CRMI Publishable ImplementationGuide](https://hl7.org/fhir/uv/crmi/STU2/en/StructureDefinition-crmi-publishableimplementationguide.html)<br/>[CRMI ImplementationGuide](https://hl7.org/fhir/uv/crmi/STU2/en/StructureDefinition-crmi-implementationguide.html) | Lebenszyklus; Veröffentlichung; Paketierung | `ImplementationGuide.meta.profile` | Erzwingt den Mindestsatz an ImplementationGuide-Metadaten und ergänzt die Metadaten, die nach der Veröffentlichung für Verteilung, Repository-Aufnahme, Nutzung und Implementierung nötig sind. |
-| [CQF Knowledge Capability](http://hl7.org/fhir/extensions/5.2.0/StructureDefinition-cqf-knowledgeCapability.html) | Lebenszyklus; Artefakt-Konventionen | `ImplementationGuide.extension` (`shareable`, `publishable`) | Deklariert die Wissens-Fähigkeit des Artefakts bei Ressourcen ohne eigenes `knowledgeCapability`-Element. |
-| [Artifact Purpose](http://hl7.org/fhir/extensions/5.2.0/StructureDefinition-artifact-purpose.html) | Veröffentlichung; Verteilung | `ImplementationGuide.extension` | Benennt, warum das Artefakt gebraucht wird und warum es so gestaltet ist. |
-| [Artifact Usage](http://hl7.org/fhir/extensions/5.2.0/StructureDefinition-artifact-usage.html) | Veröffentlichung; Implementierung | `ImplementationGuide.extension` | Benennt, wie das Artefakt innerhalb der MII-Kerndatensatz-Spezifikation zu nutzen ist. |
-| [Artifact Topic](http://hl7.org/fhir/extensions/5.2.0/StructureDefinition-artifact-topic.html) | Veröffentlichung; Verteilung | `ImplementationGuide.extension`, codiert mit dem NCI-Thesaurus | Ergänzt inhaltliche Themen für Filterung, Suche und Gruppierung. |
-| [Artifact Version Algorithm](http://hl7.org/fhir/extensions/5.2.0/StructureDefinition-artifact-versionAlgorithm.html) | Artefakt-Konventionen; Versionierung | `ImplementationGuide.extension` (`semver`) | Deklariert, wie Versionen verglichen werden, um die aktuellere zu bestimmen. |
-| [Artifact Version Policy](http://hl7.org/fhir/extensions/5.2.0/StructureDefinition-artifact-versionPolicy.html) | Lebenszyklus; Versionierung | `ImplementationGuide.extension` (`package`) | Deklariert, dass Artefakt-Versionen mit der Paketversion geführt werden — ein Release kann ein Artefakt hochzählen, dessen Inhalt sich nicht geändert hat. |
-| [Package Source](http://hl7.org/fhir/extensions/5.2.0/StructureDefinition-package-source.html) | Versions-Manifest; Paketierung; Verteilung | `ImplementationGuide.extension` (packageId, version, uri) | Deklariert das Paket, in dem ein Artefakt definiert ist, damit Auswertungsumgebungen Namensräume und Abhängigkeiten im vorgesehenen Kontext auflösen. |
-| [Resource Approval Date](http://hl7.org/fhir/extensions/5.2.0/StructureDefinition-resource-approvalDate.html) | Lebenszyklus; Veröffentlichung; Governance | `ImplementationGuide.extension` (`2026-09-01`) | Hält fest, wann der Herausgeber den Inhalt offiziell zur Nutzung freigegeben hat. |
-| [Resource Effective Period](http://hl7.org/fhir/extensions/5.2.0/StructureDefinition-resource-effectivePeriod.html) | Lebenszyklus; Veröffentlichung; Implementierung | `ImplementationGuide.extension` (Beginn `2027`) | Hält fest, für welchen Zeitraum der Inhalt gelten soll oder gegolten hat. |
-| [Artifact Author](http://hl7.org/fhir/extensions/5.2.0/StructureDefinition-artifact-author.html)<br/>[Artifact Editor](http://hl7.org/fhir/extensions/5.2.0/StructureDefinition-artifact-editor.html)<br/>[Artifact Reviewer](http://hl7.org/fhir/extensions/5.2.0/StructureDefinition-artifact-reviewer.html)<br/>[Artifact Endorser](http://hl7.org/fhir/extensions/5.2.0/StructureDefinition-artifact-endorser.html) | Veröffentlichung; Governance; Provenienz | `ImplementationGuide.extension` | Hält Autorenschaft, die für die innere Stimmigkeit verantwortliche Redaktion, die Reviewer und die offiziell befürwortenden Gremien fest. Bei einem KDS-Modul sind Redaktion, Reviewer und befürwortende Gremien die Governance-Gremien des Kerndatensatz-Prozesses. |
-| [CQF Expansion Parameters](http://hl7.org/fhir/extensions/5.2.0/StructureDefinition-cqf-expansionParameters.html)<br/>[CRMI Manifest Parameters](https://hl7.org/fhir/uv/crmi/STU2/en/StructureDefinition-crmi-manifestparameters.html) | Versions-Manifest; Paketierung; Verteilung | `ImplementationGuide.extension` → [`Parameters/mii-param-dokument-manifest`](Parameters-mii-param-dokument-manifest.html); dazu die Publisher-Parameter `path-expansion-params` und `pin-manifest` | Pinnt die Terminologie-Expansion des Builds (SNOMED CT German Edition `20261115`; `artifact-version-policy-codes` `3.0.0`) und macht die verwendeten Parameter an einer stabilen Stelle einsehbar. |
+| [CRMI Shareable ImplementationGuide](https://hl7.org/fhir/uv/crmi/3.0.0-202701-ballot/en/StructureDefinition-crmi-shareableimplementationguide.html)<br/>[CRMI Publishable ImplementationGuide](https://hl7.org/fhir/uv/crmi/3.0.0-202701-ballot/en/StructureDefinition-crmi-publishableimplementationguide.html)<br/>[CRMI ImplementationGuide](https://hl7.org/fhir/uv/crmi/3.0.0-202701-ballot/en/StructureDefinition-crmi-implementationguide.html) | Lebenszyklus; Veröffentlichung; Paketierung | `ImplementationGuide.meta.profile` | Erzwingt den Mindestsatz an ImplementationGuide-Metadaten und ergänzt die Metadaten, die nach der Veröffentlichung für Verteilung, Repository-Aufnahme, Nutzung und Implementierung nötig sind. |
+| [CQF Knowledge Capability](http://hl7.org/fhir/extensions/5.4.1/StructureDefinition-cqf-knowledgeCapability.html) | Lebenszyklus; Artefakt-Konventionen | `ImplementationGuide.extension` (`shareable`, `publishable`) | Deklariert die Wissens-Fähigkeit des Artefakts bei Ressourcen ohne eigenes `knowledgeCapability`-Element. |
+| [Artifact Purpose](http://hl7.org/fhir/extensions/5.4.1/StructureDefinition-artifact-purpose.html) | Veröffentlichung; Verteilung | `ImplementationGuide.extension` | Benennt, warum das Artefakt gebraucht wird und warum es so gestaltet ist. |
+| [Artifact Usage](http://hl7.org/fhir/extensions/5.4.1/StructureDefinition-artifact-usage.html) | Veröffentlichung; Implementierung | `ImplementationGuide.extension` | Benennt, wie das Artefakt innerhalb der MII-Kerndatensatz-Spezifikation zu nutzen ist. |
+| [Artifact Topic](http://hl7.org/fhir/extensions/5.4.1/StructureDefinition-artifact-topic.html) | Veröffentlichung; Verteilung | `ImplementationGuide.extension`, codiert mit dem NCI-Thesaurus | Ergänzt inhaltliche Themen für Filterung, Suche und Gruppierung. |
+| [Artifact Version Algorithm](http://hl7.org/fhir/extensions/5.4.1/StructureDefinition-artifact-versionAlgorithm.html) | Artefakt-Konventionen; Versionierung | `ImplementationGuide.extension` (`semver`) | Deklariert, wie Versionen verglichen werden, um die aktuellere zu bestimmen. |
+| [Artifact Version Policy](http://hl7.org/fhir/extensions/5.4.1/StructureDefinition-artifact-versionPolicy.html) | Lebenszyklus; Versionierung | `ImplementationGuide.extension` (`package`) | Deklariert, dass Artefakt-Versionen mit der Paketversion geführt werden — ein Release kann ein Artefakt hochzählen, dessen Inhalt sich nicht geändert hat. |
+| [Package Source](http://hl7.org/fhir/extensions/5.4.1/StructureDefinition-package-source.html) | Versions-Manifest; Paketierung; Verteilung | `ImplementationGuide.extension` (packageId, version, uri) | Deklariert das Paket, in dem ein Artefakt definiert ist, damit Auswertungsumgebungen Namensräume und Abhängigkeiten im vorgesehenen Kontext auflösen. |
+| [Resource Approval Date](http://hl7.org/fhir/extensions/5.4.1/StructureDefinition-resource-approvalDate.html) | Lebenszyklus; Veröffentlichung; Governance | `ImplementationGuide.extension` (`2026-09-01`) | Hält fest, wann der Herausgeber den Inhalt offiziell zur Nutzung freigegeben hat. |
+| [Resource Effective Period](http://hl7.org/fhir/extensions/5.4.1/StructureDefinition-resource-effectivePeriod.html) | Lebenszyklus; Veröffentlichung; Implementierung | `ImplementationGuide.extension` (Beginn `2027`) | Hält fest, für welchen Zeitraum der Inhalt gelten soll oder gegolten hat. |
+| [Artifact Author](http://hl7.org/fhir/extensions/5.4.1/StructureDefinition-artifact-author.html)<br/>[Artifact Editor](http://hl7.org/fhir/extensions/5.4.1/StructureDefinition-artifact-editor.html)<br/>[Artifact Reviewer](http://hl7.org/fhir/extensions/5.4.1/StructureDefinition-artifact-reviewer.html)<br/>[Artifact Endorser](http://hl7.org/fhir/extensions/5.4.1/StructureDefinition-artifact-endorser.html) | Veröffentlichung; Governance; Provenienz | `ImplementationGuide.extension` | Hält Autorenschaft, die für die innere Stimmigkeit verantwortliche Redaktion, die Reviewer und die offiziell befürwortenden Gremien fest. Bei einem KDS-Modul sind Redaktion, Reviewer und befürwortende Gremien die Governance-Gremien des Kerndatensatz-Prozesses. |
+| [CQF Expansion Parameters](http://hl7.org/fhir/extensions/5.4.1/StructureDefinition-cqf-expansionParameters.html)<br/>[CRMI Manifest Parameters](https://hl7.org/fhir/uv/crmi/3.0.0-202701-ballot/en/StructureDefinition-crmi-manifestparameters.html) | Versions-Manifest; Paketierung; Verteilung | `ImplementationGuide.extension` → [`Parameters/mii-param-dokument-manifest`](Parameters-mii-param-dokument-manifest.html); dazu die Publisher-Parameter `path-expansion-params` und `pin-manifest` | Pinnt die Terminologie-Expansion des Builds (SNOMED CT German Edition `20261115`; `artifact-version-policy-codes` `3.0.0`) und macht die verwendeten Parameter an einer stabilen Stelle einsehbar. |
 
 Von diesem Leitfaden nicht genutzt:
 
-* [Artifact Related Artifact](http://hl7.org/fhir/extensions/5.2.0/StructureDefinition-artifact-relatedArtifact.html)
+* [Artifact Related Artifact](http://hl7.org/fhir/extensions/5.4.1/StructureDefinition-artifact-relatedArtifact.html)
   — eine Literaturangabe zum Modul; dieses Modul führt keine.
 
 > **CRMI-Profile auf Artefakt-Ebene.** Die CRMI-Shareable-/Publishable-Profile
@@ -105,13 +105,17 @@ Von diesem Leitfaden nicht genutzt:
 
 #### CodeSystem-Supplements
 
-Veröffentlicht ein Modul CodeSystem-Supplements, ist zu beachten: Das
-CRMI-Profil *ShareableCodeSystem* verlangt `CodeSystem.caseSensitive`, während
+Veröffentlicht ein Modul CodeSystem-Supplements, ist zu beachten: Das Profil
+*ShareableCodeSystem* von CRMI 2.0.0 verlangt `CodeSystem.caseSensitive`, während
 die FHIR-Validierung warnt, dass ein Supplement `caseSensitive` nicht erneut
 angeben sollte, weil das dem ergänzten CodeSystem widersprechen könnte.
 [kerndatensatz-basis](https://github.com/medizininformatik-initiative/kerndatensatz-basis)
 beansprucht deshalb bei Supplements nur das *Publishable*-CRMI-Profil und lässt
-das Shareable-Profil weg.
+das Shareable-Profil weg. CRMI 3.0.0-ballot, von dem dieser Leitfaden abhängt,
+löst den Konflikt auf: Sein *ShareableCodeSystem* verbietet `caseSensitive` bei
+Supplements (`scs-3`) und verlangt es bei jedem anderen CodeSystem (`scs-4`);
+ein Supplement kann damit beide Profile beanspruchen, ohne `caseSensitive` zu
+wiederholen.
 
 ### Versionierung und Paket-Provenienz
 
@@ -129,10 +133,10 @@ Labels keine Reihenfolge abgeleitet.
 
 | CRMI-Konformitätsanforderung | Umsetzung in diesem Leitfaden |
 | --- | --- |
-| [Anforderung 3.3: Artefakt-Versionierung](https://hl7.org/fhir/uv/crmi/STU2/en/artifact-lifecycle.html#conformance-requirement-3-3) | Artefakte tragen eine `version` in der Form `<major>.<minor>.<patch>[-<label>]` mit dem Jahr als Major-Komponente. `artifact-versionAlgorithm` deklariert den Vergleich per `semver`. |
-| [Anforderung 3.4: Versionierungs-Politik](https://hl7.org/fhir/uv/crmi/STU2/en/artifact-lifecycle.html#conformance-requirement-3-4) | `artifact-versionPolicy` ist `package`: Artefakt-Versionen werden als Version des Pakets geführt, in dem sie erscheinen — ein Release kann daher ein inhaltlich unverändertes Artefakt hochzählen. |
-| [Anforderung 3.5: Versionierung von Artefakt-Sammlungen](https://hl7.org/fhir/uv/crmi/STU2/en/artifact-lifecycle.html#conformance-requirement-3-5) | Artefakte entstehen als Teil der Leitfaden-/Paket-Sammlung und teilen deren Version. |
-| [Anforderung 3.6: Paket-Quelle des Artefakts](https://hl7.org/fhir/uv/crmi/STU2/en/artifact-lifecycle.html#conformance-requirement-3-6) | `package-source` hält Paket-Id, Paketversion und Paket-Quell-URI fest. |
+| [Anforderung 3.3: Artefakt-Versionierung](https://hl7.org/fhir/uv/crmi/3.0.0-202701-ballot/en/artifact-lifecycle.html#conformance-requirement-3-3) | Artefakte tragen eine `version` in der Form `<major>.<minor>.<patch>[-<label>]` mit dem Jahr als Major-Komponente. `artifact-versionAlgorithm` deklariert den Vergleich per `semver`. |
+| [Anforderung 3.4: Versionierungs-Politik](https://hl7.org/fhir/uv/crmi/3.0.0-202701-ballot/en/artifact-lifecycle.html#conformance-requirement-3-4) | `artifact-versionPolicy` ist `package`: Artefakt-Versionen werden als Version des Pakets geführt, in dem sie erscheinen — ein Release kann daher ein inhaltlich unverändertes Artefakt hochzählen. |
+| [Anforderung 3.5: Versionierung von Artefakt-Sammlungen](https://hl7.org/fhir/uv/crmi/3.0.0-202701-ballot/en/artifact-lifecycle.html#conformance-requirement-3-5) | Artefakte entstehen als Teil der Leitfaden-/Paket-Sammlung und teilen deren Version. |
+| [Anforderung 3.6: Paket-Quelle des Artefakts](https://hl7.org/fhir/uv/crmi/3.0.0-202701-ballot/en/artifact-lifecycle.html#conformance-requirement-3-6) | `package-source` hält Paket-Id, Paketversion und Paket-Quell-URI fest. |
 
 `resource-effectivePeriod` ergänzt dies um den vorgesehenen
 Geltungszeitraum. Version, Versionsalgorithmus, Versionspolitik, Paketquelle und
