@@ -66,7 +66,7 @@ Usage: #definition
   * resourceId = "AmandaAlzheimer"
   * resourceType = #Patient
   * name = "Patientin Amanda Alzheimer"
-  * description = "Synthetische Patientin; `subject` des Original- und des Klartext-Dokuments. Ab der De-Identifikation wird sie nicht mehr referenziert."
+  * description = "Synthetische Patientin; `subject` des Original- und des Klartext-Dokuments sowie der drei Kontakte. Ab der De-Identifikation verweist keine Dokumentreferenz mehr auf sie."
   * extension[$exs-instance-content].valueReference = Reference(AmandaAlzheimer)
 * instance[+]
   * resourceId = "AmandaAlzheimerEinrichtungskontakt"
