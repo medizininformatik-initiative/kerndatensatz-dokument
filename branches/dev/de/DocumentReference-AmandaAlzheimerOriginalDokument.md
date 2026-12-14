@@ -28,7 +28,7 @@ Profil: [MII PR Dokument Dokument](StructureDefinition-mii-pr-dokument-dokument.
 
 **category**: Brief
 
-**subject**: [Alzheimer Amanda (official) Female, DoB Unknown ( Krankenaktennummer: 123456 (use: usual))](Patient-AmandaAlzheimer.md)
+**subject**: [Amanda Alzheimer (official) Female, DoB Unknown ( Krankenaktennummer: 123456 (use: usual))](Patient-AmandaAlzheimer.md)
 
 **securityLabel**: normal
 
@@ -48,7 +48,7 @@ Profil: [MII PR Dokument Dokument](StructureDefinition-mii-pr-dokument-dokument.
 | | | | | | |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | - | **Encounter** | **Event** | **Period** | **FacilityType** | **PracticeSetting** |
-| * | [Encounter: identifier = Fallnummer: 123456; status = finished; class = inpatient encounter (ActCode#IMP); type = Einrichtungskontakt; period = 2028-01-24 00:00:00+0100 --> 2028-02-06 00:00:00+0100](Encounter-AmandaAlzheimerEinrichtungskontakt.md) | Entlassung zur nachstationären Behandlung | 2028-01-24 --> 2028-02-06 | Krankenhaus | Interdisziplinäre Zusammenarbeit |
+| * | [Encounter: identifier = Fallnummer: 123456; status = finished; class = inpatient encounter (ActCode#IMP); type = Einrichtungskontakt; period = 2028-01-24 00:00:00+0100 --> 2028-02-06 00:00:00+0100](Encounter-AmandaAlzheimerEinrichtungskontakt.md) | stationäre Verlegung | 2028-01-24 --> 2028-02-06 | Krankenhaus | Interdisziplinäre Zusammenarbeit |
 
 
 
@@ -134,7 +134,7 @@ Profil: [MII PR Dokument Dokument](StructureDefinition-mii-pr-dokument-dokument.
     "event" : [{
       "coding" : [{
         "system" : "http://ihe-d.de/CodeSystems/FallkontextBeiDokumentenerstellung",
-        "code" : "E234"
+        "code" : "E250"
       }]
     }],
     "period" : {

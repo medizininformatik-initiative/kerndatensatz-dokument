@@ -9,7 +9,7 @@
 | | |
 | :--- | :--- |
 | *Offizielle URL*:https://www.medizininformatik-initiative.de/fhir/ext/modul-dokument/ExampleScenario/NlpPipelineAmandaAlzheimer | *Version*:2027.0.0-ballot.2 |
-| Draft Stand: 2026-12-13 | *Maschinenlesbarer Name*:NlpPipelineAmandaAlzheimer |
+| Draft Stand: 2026-12-14 | *Maschinenlesbarer Name*:NlpPipelineAmandaAlzheimer |
 
 Das Szenario beschreibt die NLP-Verarbeitungskette des Beispiels „Amanda Alzheimer“; die Beispielinstanzen selbst, das Ablaufdiagramm und die Erläuterung der `relatesTo`-Beziehungen stehen auf der Seite [Beispiele](examples.md#beispielszenario-nlp-pipeline-amanda-alzheimer).
 
@@ -33,7 +33,7 @@ Das Szenario beschreibt die NLP-Verarbeitungskette des Beispiels „Amanda Alzhe
   "version" : "2027.0.0-ballot.2",
   "name" : "NlpPipelineAmandaAlzheimer",
   "status" : "draft",
-  "date" : "2026-12-13T06:21:37+00:00",
+  "date" : "2026-12-14T14:19:14+00:00",
   "publisher" : "NUM-DIZ",
   "contact" : [{
     "name" : "NUM-DIZ",
@@ -132,7 +132,7 @@ Das Szenario beschreibt die NLP-Verarbeitungskette des Beispiels „Amanda Alzhe
     "resourceId" : "AmandaAlzheimer",
     "resourceType" : "Patient",
     "name" : "Patientin Amanda Alzheimer",
-    "description" : "Synthetische Patientin; `subject` des Original- und des Klartext-Dokuments. Ab der De-Identifikation wird sie nicht mehr referenziert."
+    "description" : "Synthetische Patientin; `subject` des Original- und des Klartext-Dokuments sowie der drei Kontakte. Ab der De-Identifikation verweist keine Dokumentreferenz mehr auf sie."
   },
   {
     "extension" : [{

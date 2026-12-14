@@ -55,7 +55,7 @@ Each tab shows the JSON representation of one processing step's document referen
 
 #### Patient and Encounter resources
 
-The patient and encounter resources belonging to the example are used exclusively by the original document `Amanda_Alzheimer.docx` and its associated document reference.
+The document references of the original document `Amanda_Alzheimer.docx` and of its plain-text version refer to the patient (`subject`) and to the facility encounter (`context.encounter`); the department and care-unit encounters complete the encounter hierarchy through `partOf`. From de-identification on, the document references refer neither to the patient nor to an encounter.
 
 [AmandaAlzheimer](Patient-AmandaAlzheimer.md) (Patient)
 

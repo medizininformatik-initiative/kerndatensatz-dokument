@@ -22,9 +22,9 @@ Profile: [MII PR Fall Kontakt mit einer Gesundheitseinrichtung](https://medizini
 
 **type**: Abteilungskontakt
 
-**serviceType**: Rheumatologie
+**serviceType**: Intensivmedizin
 
-**subject**: [Alzheimer Amanda (official) Female, DoB Unknown ( Medical record number: 123456 (use: usual))](Patient-AmandaAlzheimer.md)
+**subject**: [Amanda Alzheimer (official) Female, DoB Unknown ( Medical record number: 123456 (use: usual))](Patient-AmandaAlzheimer.md)
 
 **period**: 2028-01-24 00:00:00+0100 --> 2028-02-06 00:00:00+0100
 
@@ -67,8 +67,8 @@ Profile: [MII PR Fall Kontakt mit einer Gesundheitseinrichtung](https://medizini
   "serviceType" : {
     "coding" : [{
       "system" : "http://fhir.de/CodeSystem/dkgev/Fachabteilungsschluessel",
-      "code" : "0900",
-      "display" : "Rheumatologie"
+      "code" : "3600",
+      "display" : "Intensivmedizin"
     }]
   },
   "subject" : {

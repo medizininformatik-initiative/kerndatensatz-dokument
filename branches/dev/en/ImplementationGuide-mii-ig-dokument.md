@@ -1184,7 +1184,7 @@ Expansion parameters are query parameters that can be passed to a `ValueSet` `$e
         "reference" : "Patient/AmandaAlzheimer"
       },
       "name" : "Patientin Amanda Alzheimer",
-      "description" : "Synthetische Patientin des NLP-Pipeline-Beispiels; wird nur vom Original-Dokument und dessen Dokumentreferenz verwendet.",
+      "description" : "Synthetische Patientin des NLP-Pipeline-Beispiels; `subject` des Original- und des Klartext-Dokuments sowie der drei Kontakte.",
       "exampleBoolean" : true
     },
     {

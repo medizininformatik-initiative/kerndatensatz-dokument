@@ -55,7 +55,7 @@ Jede Registerkarte zeigt die JSON-Darstellung der Dokumentreferenz eines Verarbe
 
 #### Patient- und Encounter-Ressourcen
 
-Die zum Beispiel gehörenden FHIR Patienten- und Fall-Ressourcen werden ausschließlich vom Originaldokument `Amanda_Alzheimer.docx` und der zugehörigen Dokumentreferenz verwendet.
+Die Dokumentreferenzen des Originaldokuments `Amanda_Alzheimer.docx` und seiner Klartextfassung verweisen auf die Patientin (`subject`) und den Einrichtungskontakt (`context.encounter`); Abteilungs- und Versorgungsstellenkontakt vervollständigen die Kontakthierarchie über `partOf`. Ab der De-Identifikation verweisen die Dokumentreferenzen weder auf die Patientin noch auf einen Kontakt.
 
 [AmandaAlzheimer](Patient-AmandaAlzheimer.md) (Patient)
 
