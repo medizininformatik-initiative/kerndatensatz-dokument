@@ -90,8 +90,8 @@ noch ein Förderkennzeichen.
   diesem CodeSystem keinen gültigen Code; bis es aufgenommen ist, kann ein
   Standort es mit einem Tag eines eigenen Systems kennzeichnen, der dann
   außerhalb des Slices liegt. Sobald eine veröffentlichte Version des
-  CodeSystems das Projekt führt, ergänzt der Standort den Tag mit dem Code des
-  Projekts und kann den Tag des eigenen Systems entfernen.
+  CodeSystems das Projekt führt, fügt der Standort den Tag mit dem Code des
+  Projekts hinzu und kann den Tag des eigenen Systems entfernen.
 - **Suche.** Unterstützt der Server den Standard-Suchparameter `_tag`, lassen
   sich die Dokumente eines Projekts damit finden; `_tag` gehört nicht zum
   CapabilityStatement dieses Moduls. Beim Code wird zwischen Groß- und

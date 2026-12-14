@@ -256,9 +256,11 @@ Description: "Klinisches Dokument mit zugehörigen Metadaten"
 * insert CommentedDescription(extension[nlp-processing-status], NLP-Verarbeitungsstatus, Erreichter Status der NLP-Verarbeitung des Dokuments. Die Angabe ist optional [MAY]; sie kann wiederholt werden., Alle Codings aller Wiederholungen beschreiben zusammen den erreichten Verarbeitungsstand; ihre Reihenfolge trägt keine Bedeutung.)
 * insert CommentedDescriptionIntl(extension[nlp-processing-status], en, NLP processing status, Status of the NLP processing the document has reached [MAY]; it may repeat., All codings of all repetitions together describe the processing state reached; their order carries no meaning.)
 
-// Herkunftsprojekt (information model: Dokument 0..* Herkunftsprojekt, issue #75). Optional slice on
-// meta.tag; the slicing is open, so tags of other systems stay allowed and existing resources stay valid.
-// Bound required: the slice fixes the system and the CodeSystem is complete, so a code outside the list
+// Herkunftsprojekt (proposed addition to the information model, submitted to the NSG: Dokument 0..*
+// Herkunftsprojekt, issue #75). Optional slice on meta.tag; the slicing is open, so tags of other systems
+// stay allowed and existing resources stay valid.
+// Bound required: the slice fixes the system and the CodeSystem has content = complete (the resource holds
+// every code the system defines in its version, not every project), so a code outside the list
 // is invalid under any binding strength; a project that is not listed yet is tagged with a system of its
 // own, outside the slice (same pattern as type.coding[SCT] and category.coding[SCT]).
 * meta.tag ^slicing.discriminator.type = #value
