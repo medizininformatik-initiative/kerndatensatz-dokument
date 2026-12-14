@@ -17,7 +17,7 @@ Das vom Nationalen Steuerungsgremium (NSG) der MII beschlossene Informationsmode
 
 Das folgende Verzeichnis listet jedes Element des logischen Modells mit Pfad und Beschreibung.
 
-Guidance on how to interpret the contents of this table can be found[here](https://build.fhir.org/ig/FHIR/ig-guidance/readingIgs.html#data-dictionaries)
+See the [documentation](https://build.fhir.org/ig/FHIR/ig-guidance/readingIgs.html#data-dictionaries) on how to interpret the contents of this table
 
 Das Logical Model übernimmt die Datenelemente des Informationsmodells mit ihren Datentypen und Kardinalitäten. Der abstrakte **Anhang** des Informationsmodells ist entweder **Binärdaten** oder **Verweis**; das Logical Model bildet das als genau eines von `Daten` und `DokumentenUrl` ab (Constraint `mii-iv-dokument-anhang`). Für jedes Element des Logical Models existiert ein 1:1 Mapping auf ein Element der FHIR-Ressource (siehe unten). Der Datensatz des Moduls ist außerdem in [ART DECOR](https://art-decor.org/ad/#/mide-/datasets/dataset/2.16.840.1.113883.3.1937.777.24.1.1/2018-06-05T12:44:12/concept/2.16.840.1.113883.3.1937.777.24.2.3740/2024-06-07T10:17:01) hinterlegt; wo er vom Informationsmodell abweicht, gilt das Informationsmodell.
 

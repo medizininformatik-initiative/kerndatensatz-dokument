@@ -12,7 +12,7 @@
 
 -------
 
-Profile: [MII PR Dokument Dokument](StructureDefinition-mii-pr-dokument-dokument.md)
+Profil: [MII PR Dokument Dokument](StructureDefinition-mii-pr-dokument-dokument.md)
 
 **MII EX Dokument NLP Processing Status**: Annotiertes Dokument
 

@@ -4,16 +4,12 @@
 * [**Artifacts Summary**](artifacts.md)
 * **MII EX Dokument NLP Processing Status**
 
- 
-
-Other representations of profile: [CSV](../StructureDefinition-mii-ex-dokument-nlp-processing-status.csv), [Excel](../StructureDefinition-mii-ex-dokument-nlp-processing-status.xlsx), [Schematron](../StructureDefinition-mii-ex-dokument-nlp-processing-status.sch) 
-
 ## Extension: MII EX Dokument NLP Processing Status 
 
 | | |
 | :--- | :--- |
 | *Official URL*:https://www.medizininformatik-initiative.de/fhir/ext/modul-dokument/StructureDefinition/mii-ex-dokument-nlp-processing-status | *Version*:2027.0.0-ballot.2 |
-| Active as of 2026-12-12 | *Computable Name*:MII_EX_Dokument_NLP_Processing_Status |
+| Active as of 2026-12-14 | *Computable Name*:MII_EX_Dokument_NLP_Processing_Status |
 
 Status der NLP-Verarbeitung des referenzierten Dokuments
 
@@ -77,34 +73,9 @@ You can also check for [usages in the FHIR IG Statistics](https://packages2.fhir
 
  [Description of Profiles, Differentials, Snapshots, and their representations](http://build.fhir.org/ig/FHIR/ig-guidance/readingIgs.html#structure-definitions). 
 
-*  [Differential Table](#tabs-diff) 
-*  [Snapshot Table](#tabs-snap) 
-*  [Statistics/References](#tabs-summ) 
-*  [AllAll](#tabs-all) 
+ 
 
-#### Terminology Bindings (Differential)
-
-#### Terminology Bindings
-
-#### Constraints
-
-** Summary **
-
-Simple Extension with the type CodeableConcept: Status der NLP-Verarbeitung des referenzierten Dokuments
-
- **Differential ViewDifferential View** 
-
-#### Terminology Bindings (Differential)
-
- **Snapshot View** 
-
-#### Terminology Bindings
-
-#### Constraints
-
-** Summary **
-
-Simple Extension with the type CodeableConcept: Status der NLP-Verarbeitung des referenzierten Dokuments
+Other representations of profile: [CSV](../StructureDefinition-mii-ex-dokument-nlp-processing-status.csv), [Excel](../StructureDefinition-mii-ex-dokument-nlp-processing-status.xlsx), [Schematron](../StructureDefinition-mii-ex-dokument-nlp-processing-status.sch) 
 
 
 
@@ -119,7 +90,7 @@ Simple Extension with the type CodeableConcept: Status der NLP-Verarbeitung des 
   "name" : "MII_EX_Dokument_NLP_Processing_Status",
   "title" : "MII EX Dokument NLP Processing Status",
   "status" : "active",
-  "date" : "2026-12-12T22:02:49+00:00",
+  "date" : "2026-12-14T14:25:02+00:00",
   "publisher" : "NUM-DIZ",
   "contact" : [{
     "name" : "NUM-DIZ",
