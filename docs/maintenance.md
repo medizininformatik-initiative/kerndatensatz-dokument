@@ -48,17 +48,22 @@ in sync:
 | Dev container (base-image digest, feature versions, SUSHI/Jekyll installs) | `.devcontainer/devcontainer.json` — features come as Dependabot PRs; the image digest and the `postCreateCommand` tool pins are bumped manually. **Kept pin-for-pin identical (same image digest and tool pins; the `name` field and comments differ) to the dev container in [`ig-template-mii-kds`](https://github.com/medizininformatik-initiative/ig-template-mii-kds)** — the template package and the modules built from it must agree on the toolchain, so bump both repos in the same sweep; drifted pins mean a module builds in one environment and fails in the other |
 
 Until a pin's file lands, the tracking issue shows a `pin not found` row — a
-reminder, not an error. Two more expected row states:
+reminder, not an error. Two more rows do not compare versions for now:
 
-- **`not yet published`** on `de.medizininformatikinitiative.template`: the
-  checker looks on `packages.fhir.org` first and falls back to the template
-  repo's GitHub releases; until the template's first release reaches either, this
-  row cannot compare versions. It resolves itself once the package is
-  published.
+- **`pin not found`** on `de.medizininformatikinitiative.template`: `ig.ini`
+  references the template by repository URL, which is not a version pin, so
+  the row cannot compare versions. Its *Latest* column comes from
+  `packages.fhir.org` once the package is published there and from the
+  template repo's GitHub releases until then; `not yet published` would appear
+  only if neither source had a release. The row compares once `ig.ini` carries
+  the published `id#version` pin.
 - **`transitive — bump via the template pin`** on `fhir2.base.template`: this
-  repo does not pin the base template directly — bumping the
-  `de.medizininformatikinitiative.template` pin in `ig.ini` is how a newer
-  base template arrives. The row exists so base2 releases stay visible.
+  repo does not pin the base template; the IG template does. A newer base
+  template therefore arrives with the template release that bumps it — while
+  `ig.ini` follows the template's `main` by URL, with the first build after
+  that release; once the package is published, by bumping the
+  `de.medizininformatikinitiative.template` pin in `ig.ini`. The row exists so
+  base2 releases stay visible.
 
 ## Honest coverage limits — read this before trusting a green scan
 

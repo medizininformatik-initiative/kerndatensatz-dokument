@@ -19,7 +19,7 @@ It releases with **CalVer `YYYY.n.n`** (currently `2027.0.0-ballot.2`) via
 
 The **look** of the IG comes from the MII IG template
 [`ig-template-mii-kds`](https://github.com/medizininformatik-initiative/ig-template-mii-kds)
-(`de.medizininformatikinitiative.template`, release v1.3.4), referenced in
+(`de.medizininformatikinitiative.template`, release v1.4.1), referenced in
 `ig.ini` **by repository URL** — the IG Publisher fetches the released `main` at
 build time, because the package has no registry release yet. There is **no
 vendored copy of the template in this repository**; when the package is

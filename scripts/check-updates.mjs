@@ -525,9 +525,8 @@ export function renderReport(rows) {
     "> version. Steps: `docs/recipes/review-a-dependency-update.md`.",
     "",
     "> `pin not found` rows are expected until the file/workflow that carries",
-    "> the pin has landed; they are a reminder, not an error. `not yet",
-    "> published` on the template package is expected until the IG template's first",
-    "> release reaches a registry.",
+    "> the pin has landed, and on the template package while `ig.ini` references",
+    "> the template by repository URL; they are a reminder, not an error.",
     "",
   ].join("\n");
 }
