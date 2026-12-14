@@ -73,7 +73,7 @@ Weitere Repräsentationen des Profils: [CSV](../StructureDefinition-mii-lm-dokum
   "name" : "MII_LM_Dokument",
   "title" : "MII LM Dokument",
   "status" : "active",
-  "date" : "2026-12-14T16:33:32+00:00",
+  "date" : "2026-12-14T16:50:35+00:00",
   "publisher" : "NUM-DIZ",
   "contact" : [{
     "name" : "NUM-DIZ",
@@ -121,6 +121,21 @@ Weitere Repräsentationen des Profils: [CSV](../StructureDefinition-mii-lm-dokum
       "mapping" : [{
         "identity" : "mii-map-dokument",
         "map" : "DocumentReference"
+      }]
+    },
+    {
+      "id" : "mii-lm-dokument.Dokument.Herkunftsprojekt",
+      "path" : "mii-lm-dokument.Dokument.Herkunftsprojekt",
+      "short" : "Herkunftsprojekt",
+      "definition" : "Projekt, in dessen Rahmen die Dokumentenressource erzeugt oder aufbereitet wurde, unabhängig von der fördernden Initiative",
+      "min" : 0,
+      "max" : "*",
+      "type" : [{
+        "code" : "code"
+      }],
+      "mapping" : [{
+        "identity" : "mii-map-dokument",
+        "map" : "DocumentReference.meta.tag:herkunftsprojekt"
       }]
     },
     {

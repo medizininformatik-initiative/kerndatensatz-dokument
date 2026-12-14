@@ -14,6 +14,8 @@
 
 Profile: [MII PR Dokument Dokument](StructureDefinition-mii-pr-dokument-dokument.md)
 
+Tag: [GeMTeX (Details: MII CS Meta Herkunftsprojekt code GEMTEX = 'GeMTeX')](CodeSystem-mii-cs-meta-herkunftsprojekt.md)
+
 **MII EX Dokument NLP Processing Status**: Preprocessed document
 
 **masterIdentifier**: [Uniform Resource Identifier (URI)](http://terminology.hl7.org/7.5.0/NamingSystem-uri.html)/urn:oid:1.2.840.113556.1.8000.2554.58783.21864.3474.19410.44358.58254.41281.46340
@@ -66,7 +68,11 @@ Profile: [MII PR Dokument Dokument](StructureDefinition-mii-pr-dokument-dokument
   "resourceType" : "DocumentReference",
   "id" : "AmandaAlzheimerKlartextDokument",
   "meta" : {
-    "profile" : ["https://www.medizininformatik-initiative.de/fhir/ext/modul-dokument/StructureDefinition/mii-pr-dokument-dokument"]
+    "profile" : ["https://www.medizininformatik-initiative.de/fhir/ext/modul-dokument/StructureDefinition/mii-pr-dokument-dokument"],
+    "tag" : [{
+      "system" : "https://www.medizininformatik-initiative.de/fhir/modul-meta/CodeSystem/mii-cs-meta-herkunftsprojekt",
+      "code" : "GEMTEX"
+    }]
   },
   "extension" : [{
     "url" : "https://www.medizininformatik-initiative.de/fhir/ext/modul-dokument/StructureDefinition/mii-ex-dokument-nlp-processing-status",

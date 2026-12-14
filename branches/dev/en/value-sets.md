@@ -25,6 +25,7 @@ Overview of the module's own ValueSets, read from the package at build time (des
 | [MII_VS_Dokument_Einrichtungsart](ValueSet-mii-vs-dokument-einrichtungsart.md) | active | ValueSet zur Art der erzeugenden Einrichtung eines Dokuments |
 | [MII_VS_Dokument_Fachgebiet](ValueSet-mii-vs-dokument-fachgebiet.md) | active | ValueSet zum erzeugenden Fachgebiet eines Dokuments |
 | [MII_VS_Dokument_Format_Code](ValueSet-mii-vs-dokument-format-code.md) | active | ValueSet zum (komplexen) Format Code eines Dokuments |
+| [MII_VS_Dokument_Herkunftsprojekt](ValueSet-mii-vs-dokument-herkunftsprojekt.md) | active | Projekte, die als Herkunftsprojekt einer Dokumentenressource angegeben werden können |
 | [MII_VS_Dokument_NLP_Processing_Status](ValueSet-mii-vs-dokument-nlp-processing-status.md) | active | ValueSet zum Status der NLP-Verarbeitung des referenzierten Dokuments |
 | [MII_VS_Dokument_SCT_Dokument_Kategorie](ValueSet-mii-vs-dokument-sct-dokument-kategorie.md) | active | SNOMED CT ValueSet zur Kategorie (oder Klasse) eines Dokuments |
 | [MII_VS_Dokument_SCT_Dokument_Typ](ValueSet-mii-vs-dokument-sct-dokument-typ.md) | active | SNOMED CT ValueSet zum Typ eines Dokuments |
@@ -89,6 +90,12 @@ See [MII VS Dokument Fachgebiet](ValueSet-mii-vs-dokument-fachgebiet.md).
 #### NLP processing status
 
 The ValueSet [MII VS Dokument NLP Processing Status](ValueSet-mii-vs-dokument-nlp-processing-status.md) collects the concepts of the module's own CodeSystem [MII CS Dokument NLP Processing Status](CodeSystem-mii-cs-dokument-nlp-processing-status.md); it is bound by the extension [NLP Processing Status](StructureDefinition-mii-ex-dokument-nlp-processing-status.md).
+
+### Logical Definition (CLD)
+
+#### Origin project
+
+The ValueSet [MII VS Dokument Herkunftsprojekt](ValueSet-mii-vs-dokument-herkunftsprojekt.md) includes all codes of the CodeSystem [MII CS Meta Herkunftsprojekt](CodeSystem-mii-cs-meta-herkunftsprojekt.md). The profile binds it (required) to the optional slice `meta.tag:herkunftsprojekt` (see [Origin project](implementer-guidance.md#origin-project)).
 
 ### Logical Definition (CLD)
 

@@ -58,7 +58,7 @@ Other representations of profile: [CSV](../StructureDefinition-mii-pr-dokument-d
   "name" : "MII_PR_Dokument_Dokument",
   "title" : "MII PR Dokument Dokument",
   "status" : "active",
-  "date" : "2026-12-14T16:33:32+00:00",
+  "date" : "2026-12-14T16:50:35+00:00",
   "publisher" : "NUM-DIZ",
   "contact" : [{
     "name" : "NUM-DIZ",
@@ -310,6 +310,67 @@ Other representations of profile: [CSV](../StructureDefinition-mii-pr-dokument-d
       "id" : "DocumentReference.meta.profile",
       "path" : "DocumentReference.meta.profile",
       "mustSupport" : true
+    },
+    {
+      "id" : "DocumentReference.meta.tag",
+      "path" : "DocumentReference.meta.tag",
+      "slicing" : {
+        "discriminator" : [{
+          "type" : "value",
+          "path" : "system"
+        }],
+        "rules" : "open"
+      }
+    },
+    {
+      "id" : "DocumentReference.meta.tag:herkunftsprojekt",
+      "path" : "DocumentReference.meta.tag",
+      "sliceName" : "herkunftsprojekt",
+      "short" : "Herkunftsprojekt",
+      "_short" : {
+        "extension" : [{
+          "extension" : [{
+            "url" : "lang",
+            "valueCode" : "en"
+          },
+          {
+            "url" : "content",
+            "valueString" : "Origin project"
+          }],
+          "url" : "http://hl7.org/fhir/StructureDefinition/translation"
+        }]
+      },
+      "definition" : "Projekt, in dessen Rahmen die Dokumentenressource erzeugt oder aufbereitet wurde, unabhängig von der fördernden Initiative. Nicht gemeint ist das Datennutzungsprojekt, für das Daten bereitgestellt werden. Die Angabe ist optional [MAY].",
+      "_definition" : {
+        "extension" : [{
+          "extension" : [{
+            "url" : "lang",
+            "valueCode" : "en"
+          },
+          {
+            "url" : "content",
+            "valueString" : "Project in which the document resource was created or prepared. The project may belong to any funding initiative. This is not the data-use project for which data are provided. The element is optional [MAY]."
+          }],
+          "url" : "http://hl7.org/fhir/StructureDefinition/translation"
+        }]
+      },
+      "min" : 0,
+      "max" : "*",
+      "binding" : {
+        "strength" : "required",
+        "valueSet" : "https://www.medizininformatik-initiative.de/fhir/ext/modul-dokument/ValueSet/mii-vs-dokument-herkunftsprojekt"
+      }
+    },
+    {
+      "id" : "DocumentReference.meta.tag:herkunftsprojekt.system",
+      "path" : "DocumentReference.meta.tag.system",
+      "min" : 1,
+      "patternUri" : "https://www.medizininformatik-initiative.de/fhir/modul-meta/CodeSystem/mii-cs-meta-herkunftsprojekt"
+    },
+    {
+      "id" : "DocumentReference.meta.tag:herkunftsprojekt.code",
+      "path" : "DocumentReference.meta.tag.code",
+      "min" : 1
     },
     {
       "id" : "DocumentReference.extension",

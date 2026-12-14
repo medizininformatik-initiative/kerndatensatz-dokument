@@ -27,6 +27,7 @@ Die Tabelle der Policy nennt für die Releases 2027 noch die International Editi
 | [MII_VS_Dokument_Einrichtungsart](ValueSet-mii-vs-dokument-einrichtungsart.md) | active | ValueSet zur Art der erzeugenden Einrichtung eines Dokuments |
 | [MII_VS_Dokument_Fachgebiet](ValueSet-mii-vs-dokument-fachgebiet.md) | active | ValueSet zum erzeugenden Fachgebiet eines Dokuments |
 | [MII_VS_Dokument_Format_Code](ValueSet-mii-vs-dokument-format-code.md) | active | ValueSet zum (komplexen) Format Code eines Dokuments |
+| [MII_VS_Dokument_Herkunftsprojekt](ValueSet-mii-vs-dokument-herkunftsprojekt.md) | active | Projekte, die als Herkunftsprojekt einer Dokumentenressource angegeben werden können |
 | [MII_VS_Dokument_NLP_Processing_Status](ValueSet-mii-vs-dokument-nlp-processing-status.md) | active | ValueSet zum Status der NLP-Verarbeitung des referenzierten Dokuments |
 | [MII_VS_Dokument_SCT_Dokument_Kategorie](ValueSet-mii-vs-dokument-sct-dokument-kategorie.md) | active | SNOMED CT ValueSet zur Kategorie (oder Klasse) eines Dokuments |
 | [MII_VS_Dokument_SCT_Dokument_Typ](ValueSet-mii-vs-dokument-sct-dokument-typ.md) | active | SNOMED CT ValueSet zum Typ eines Dokuments |
@@ -91,6 +92,12 @@ Siehe [MII VS Dokument Fachgebiet](ValueSet-mii-vs-dokument-fachgebiet.md).
 #### NLP-Verarbeitungsstatus
 
 Das ValueSet [MII VS Dokument NLP Processing Status](ValueSet-mii-vs-dokument-nlp-processing-status.md) fasst die Konzepte des modul-eigenen CodeSystems [MII CS Dokument NLP Processing Status](CodeSystem-mii-cs-dokument-nlp-processing-status.md) zusammen; es wird von der Extension [NLP Processing Status](StructureDefinition-mii-ex-dokument-nlp-processing-status.md) gebunden.
+
+### Logical Definition (CLD)
+
+#### Herkunftsprojekt
+
+Das ValueSet [MII VS Dokument Herkunftsprojekt](ValueSet-mii-vs-dokument-herkunftsprojekt.md) enthält alle Codes des CodeSystems [MII CS Meta Herkunftsprojekt](CodeSystem-mii-cs-meta-herkunftsprojekt.md). Das Profil bindet es (required) an den optionalen Slice `meta.tag:herkunftsprojekt` (siehe [Herkunftsprojekt](implementer-guidance.md#herkunftsprojekt)).
 
 ### Logical Definition (CLD)
 

@@ -337,6 +337,7 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
   <li><a href="#relationship-to-other-mii-kds-modules" id="markdown-toc-relationship-to-other-mii-kds-modules">Relationship to Other MII KDS Modules</a></li>
   <li><a href="#use-by-other-mii-kds-modules" id="markdown-toc-use-by-other-mii-kds-modules">Use by Other MII KDS Modules</a></li>
   <li><a href="#referenced-standards" id="markdown-toc-referenced-standards">Referenced Standards</a></li>
+  <li><a href="#origin-project" id="markdown-toc-origin-project">Origin project</a></li>
 </ul>
 
 </div>
@@ -453,6 +454,52 @@ shows the state approved by the NSG.</p>
 
 <p>We recommend the <a href="https://simplifier.net/kdl">DVMD KDL standard</a>, which is also used in ISiK, for the precise type description (<code class="language-plaintext highlighter-rouge">type</code>), as well as the <a href="https://art-decor.org/art-decor/decor-valuesets--ihede-?id=1.2.276.0.76.11.32&amp;effectiveDate=2018-07-13T13:23:15&amp;language=de-DE">IHE XDS class codes</a> for the coarser document category (<code class="language-plaintext highlighter-rouge">category</code>). <a href="https://simplifier.net/packages/dvmd.kdl.r4/2026.0.0">IHE XDS type and class codes can be derived unambiguously from KDL.</a> Further codings such as in-house codes, SNOMED CT or LOINC are optionally possible.</p>
 
+<h3 id="origin-project">Origin project</h3>
+
+<p>Projects such as the method platform GeMTeX build document archives and corpora
+from texts of patient care, including the intermediate results of an NLP
+pipeline. A site can state the project in which a document resource was created
+or prepared, its origin project (<em>Herkunftsprojekt</em>), whichever initiative funds
+the project. This is not the data-use project for which data are provided, and
+not a funding reference number (Förderkennzeichen).</p>
+
+<ul>
+  <li><strong>Element.</strong> The profile offers the optional slice <code class="language-plaintext highlighter-rouge">meta.tag:herkunftsprojekt</code>.
+It is not a Must Support element. A document that belongs to several projects
+carries several tags, and tags of other systems stay allowed.</li>
+  <li><strong>Codes.</strong> The slice is bound (required) to
+<a href="ValueSet-mii-vs-dokument-herkunftsprojekt.html">MII VS Dokument Herkunftsprojekt</a>
+with the codes of
+<a href="CodeSystem-mii-cs-meta-herkunftsprojekt.html">MII CS Meta Herkunftsprojekt</a>.
+If a project is in the list, its code is used. The code stays the same when
+the project is renamed, enters a new funding phase or moves to another
+initiative. A project that is not yet listed has no valid code in this
+CodeSystem; until it is added, a site can mark it with a tag of its own
+system, which then lies outside the slice. Once a published version of the
+CodeSystem lists the project, the site adds the tag with the project's code
+and can remove the tag of its own system.</li>
+  <li>
+    <p><strong>Search.</strong> Where the server supports the standard search parameter <code class="language-plaintext highlighter-rouge">_tag</code>,
+the documents of a project are found with it; <code class="language-plaintext highlighter-rouge">_tag</code> is not part of this
+module's CapabilityStatement. The code is case-sensitive, and the <code class="language-plaintext highlighter-rouge">|</code> is sent
+as <code class="language-plaintext highlighter-rouge">%7C</code> (shown unencoded here):</p>
+
+    <p><code class="language-plaintext highlighter-rouge">GET [base]/DocumentReference?_tag=https://www.medizininformatik-initiative.de/fhir/modul-meta/CodeSystem/mii-cs-meta-herkunftsprojekt|GEMTEX</code></p>
+  </li>
+  <li><strong>Limits.</strong> Tags are metadata: they can be changed without a new resource
+version, and servers and transfer steps may change or drop them. Where the
+origin has to be auditable, a <code class="language-plaintext highlighter-rouge">Provenance</code> resource is the better place.</li>
+  <li><strong>Provenance concept.</strong> The tag is the first reference example of the
+provenance concept of the Taskforce Metadaten, which records statements about
+a resource as tags from centrally maintained vocabularies.</li>
+  <li><strong>Example.</strong> The plain-text document of the NLP pipeline carries the tag:
+<a href="DocumentReference-AmandaAlzheimerKlartextDokument.html">DocumentReference AmandaAlzheimerKlartextDokument</a>.</li>
+</ul>
+
+<p>The attribute <em>Herkunftsprojekt</em> is a proposed addition to the information
+model. It has been submitted to the NSG; the decision is pending
+(<a href="https://github.com/medizininformatik-initiative/kerndatensatz-dokument/issues/75">issue 75</a>).</p>
+
 <hr />
 
 <p>The field-by-field comparison with ISiK document exchange, KBV MIO Basis and
@@ -488,7 +535,7 @@ they apply to this module unchanged.</p>
 
           IG © 2026+ <a style="color:var(--footer-hyperlink-text-color)" href="https://www.netzwerk-universitaetsmedizin.de">NUM-DIZ</a>.  
           Package de.medizininformatikinitiative.kerndatensatz.dokument#2027.0.0-ballot.2 based on <a style="color: var(--footer-hyperlink-text-color)" href="http://hl7.org/fhir/R4/">FHIR 4.0.1</a>.
-          Generated <span title="Mon, Dec 14, 2026 16:33+0000">2026-12-14</span>
+          Generated <span title="Mon, Dec 14, 2026 16:50+0000">2026-12-14</span>
           <br/>
           <span style="color: var(--footer-highlight-text-color)">
             <!-- Branding override for the fhir2.base.template footer fragment.
