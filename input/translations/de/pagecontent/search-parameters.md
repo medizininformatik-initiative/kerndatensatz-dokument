@@ -64,7 +64,7 @@ Beispielaufrufe für die im CapabilityStatement geforderten Suchparameter (auch 
 
     Beispiele:
 
-    `GET [base]/DocumentReference?type=http://dvmd.de/fhir/CodeSystem/kdl|AD010110`
+    `GET [base]/DocumentReference?type=http://dvmd.de/fhir/CodeSystem/kdl|AD010116`
 
     Anwendungshinweise: Weitere Informationen zur Suche nach "type" finden sich in der [FHIR-Basisspezifikation - Abschnitt "Token Search"](https://hl7.org/fhir/R4/search.html#token).
 
