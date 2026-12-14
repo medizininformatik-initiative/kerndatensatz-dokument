@@ -7,7 +7,7 @@
      Der IG-Publisher listet die ValueSets auf den Artefakt-Seiten automatisch;
      hier stehen die MII-Hinweise dazu sowie die Abschnitte zu den definierten
      und den verwendeten ValueSets (von code-systems.md hierher verschoben).
-     Inline gerendert werden nur die beiden kleinen modul-eigenen ValueSets,
+     Inline gerendert werden nur die drei kleinen modul-eigenen ValueSets,
      und zwar als Content Logical Definition (-cld) statt als Expansion, weil
      Expansionen vom Terminologieserver der Build-Umgebung abhängen. -->
 
@@ -19,16 +19,23 @@ zugrunde liegenden CodeSystems beschreibt die Seite
 
 > **Expansionen:** ValueSet-Expansionen dieses Leitfadens werden über einen
 > FHIR-Terminologieserver erzeugt — über SU-TermServ, sofern das
-> Client-Zertifikat konfiguriert ist, sonst über den öffentlichen HL7-Server
-> `tx.fhir.org` (dann expandieren einige KDS-spezifische ValueSets ggf. nicht
-> vollständig).
+> Client-Zertifikat konfiguriert ist, sonst über den öffentlichen Server von
+> HL7 Deutschland, `tx.fhir.de` (dann expandieren einige KDS-spezifische
+> ValueSets ggf. nicht vollständig).
 {: .ig-highlight .ig-highlight-blue}
 
-SNOMED-CT-Inhalte dieses Moduls verwenden die **International Edition,
-Version 20260701** (`http://snomed.info/sct/900000000000207008/version/20260701`)
-gemäß der MII Terminology Version Policy; die Festlegung ist im
+SNOMED-CT-Inhalte dieses Moduls verwenden die **German Edition, Version
+20261115** (`http://snomed.info/sct/11000274103/version/20261115`), die vom BfArM
+herausgegebene nationale Edition von SNOMED CT für Deutschland; sie enthält die
+Inhalte der International Edition. Die Version ist fest, wie es die MII
+Terminology Version Policy für ein Release verlangt; die Festlegung ist im
 Expansion-Manifest (`Parameters/mii-param-dokument-manifest`) sowie in den
 ValueSet-Definitionen selbst verankert.
+
+Die Tabelle der Policy nennt für die Releases 2027 noch die International
+Edition 20260701. Dieses Modul weicht davon bewusst ab: Die German Edition ist
+die nationale Edition, und der MII-Terminologieserver SU-TermServ stellt sie
+bereit; die Anpassung der Policy verfolgt [Issue 97](https://github.com/medizininformatik-initiative/kerndatensatz-dokument/issues/97).
 
 ---
 
@@ -114,6 +121,17 @@ zusammen; es wird von der Extension
 gebunden.
 
 {% include ValueSet-mii-vs-dokument-nlp-processing-status-cld-de.xhtml %}
+
+#### Herkunftsprojekt
+
+Das ValueSet
+[MII VS Dokument Herkunftsprojekt](ValueSet-mii-vs-dokument-herkunftsprojekt.html)
+enthält alle Codes des CodeSystems
+[MII CS Meta Herkunftsprojekt](CodeSystem-mii-cs-meta-herkunftsprojekt.html). Das Profil bindet es
+(required) an den optionalen Slice `meta.tag:herkunftsprojekt` (siehe
+[Herkunftsprojekt](implementer-guidance.html#herkunftsprojekt)).
+
+{% include ValueSet-mii-vs-dokument-herkunftsprojekt-cld-de.xhtml %}
 
 ---
 

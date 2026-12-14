@@ -9,7 +9,7 @@ Diese Seite führt die Beispielinstanzen des Moduls **Dokument** auf.
 
 ### Beispielszenario: NLP-Pipeline „Amanda Alzheimer“
 
-Das folgende Beispiel illustriert die Verarbeitung eines *ärztlichen Entlassbriefes* der Patientin *Amanda Alzheimer* durch eine NLP-Pipeline (siehe Abbildung). Nach der Erschließung (`Ingestion`) des Originaldokuments `Amanda_Alzheimer.docx` wird eine Dokumentreferenz mit dem NLP-Verarbeitungsstatus `unprocessed` angelegt. Anschließend wird das Dokument durch eine Vorverarbeitung (`Preprocessing`) in das Klartextformat `Amanda_Alzheimer.txt` überführt. Die zugehörige Dokumentreferenz kennzeichnet den NLP-Verarbeitungsstatus `preprocessed, format-change` und verweist mittels `transforms` auf das Originaldokument. Anschließend wird eine De-Identifikation (`De-Identification`) der Inhalte durchgeführt, um das Ergebnisdokument `De-ID.txt` datenschutzkonform für Forschungszwecke weiterverwenden zu können. Eine zugehörige Dokumentreferenz kennzeichnet den NLP-Verarbeitungsstatus `preprocessed, format-change, surrogated` und verweist mittels `transforms` auf das Klartextdokument. Abschließend werden die klinischen Inhalte annotiert, was unter Umständen mehrere Ergebnisdateien produziert und sich als Archiv `Annotat.zip` zusammenfassen lassen. Die zugehörige Dokumentreferenz kennzeichnet den NLP-Verarbeitungsstatus durch die akkumulierten Codes der vorangegangenen Stufen als `[annotated, semantic], surrogated, [preprocessed, format-change]` und erweitert mittels `appends` die Dokumentreferenz des vorherigen NLP-Verarbeitungsschritts.
+Das folgende Beispiel illustriert die Verarbeitung eines *ärztlichen Verlegungsberichts* der Patientin *Amanda Alzheimer* durch eine NLP-Pipeline (siehe Abbildung). Nach der Erschließung (`Ingestion`) des Originaldokuments `Amanda_Alzheimer.docx` wird eine Dokumentreferenz mit dem NLP-Verarbeitungsstatus `unprocessed` angelegt. Anschließend wird das Dokument durch eine Vorverarbeitung (`Preprocessing`) in das Klartextformat `Amanda_Alzheimer.txt` überführt. Die zugehörige Dokumentreferenz kennzeichnet den NLP-Verarbeitungsstatus `preprocessed, format-change` und verweist mittels `transforms` auf das Originaldokument. Anschließend wird eine De-Identifikation (`De-Identification`) der Inhalte durchgeführt, um das Ergebnisdokument `De-ID.txt` datenschutzkonform für Forschungszwecke weiterverwenden zu können. Eine zugehörige Dokumentreferenz kennzeichnet den NLP-Verarbeitungsstatus `preprocessed, format-change, surrogated` und verweist mittels `transforms` auf das Klartextdokument. Abschließend werden die klinischen Inhalte annotiert, was unter Umständen mehrere Ergebnisdateien produziert und sich als Archiv `Annotat.zip` zusammenfassen lassen. Die zugehörige Dokumentreferenz kennzeichnet den NLP-Verarbeitungsstatus durch die akkumulierten Codes der vorangegangenen Stufen als `[annotated, semantic], surrogated, [preprocessed, format-change]` und erweitert mittels `appends` die Dokumentreferenz des vorherigen NLP-Verarbeitungsschritts.
 
 [![Ablaufdiagramm der NLP-Pipeline: Ingestion, Preprocessing, De-Identification und Annotation mit den jeweils entstehenden Dokumentreferenzen](NLP-Pipeline.svg)](NLP-Pipeline.svg)
 
@@ -83,8 +83,10 @@ Jede Registerkarte zeigt die JSON-Darstellung der Dokumentreferenz eines Verarbe
 
 #### Patient- und Encounter-Ressourcen
 
-Die zum Beispiel gehörenden FHIR Patienten- und Fall-Ressourcen werden ausschließlich vom
-Originaldokument `Amanda_Alzheimer.docx` und der zugehörigen Dokumentreferenz verwendet.
+Die Dokumentreferenzen des Originaldokuments `Amanda_Alzheimer.docx` und seiner Klartextfassung
+verweisen auf die Patientin (`subject`) und den Einrichtungskontakt (`context.encounter`);
+Abteilungs- und Versorgungsstellenkontakt vervollständigen die Kontakthierarchie über `partOf`. Ab
+der De-Identifikation verweisen die Dokumentreferenzen weder auf die Patientin noch auf einen Kontakt.
 
 <div class="structure-tabs">
   <ul class="nav nav-tabs" role="tablist">

@@ -9,7 +9,7 @@ Usage: #example
 * status = #finished
 * class = $v3-act-code#IMP "inpatient encounter"
 * type = http://fhir.de/CodeSystem/Kontaktebene#abteilungskontakt "Abteilungskontakt"
-* serviceType = $dkgev-fachabteilungsschluessel#0900 "Rheumatologie"
+* serviceType = $dkgev-fachabteilungsschluessel#3600 "Intensivmedizin"
 * subject = Reference(Patient/AmandaAlzheimer)
 * period.start = "2028-01-24T00:00:00+01:00"
 * period.end = "2028-02-06T00:00:00+01:00"

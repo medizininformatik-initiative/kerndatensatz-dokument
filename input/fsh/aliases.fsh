@@ -14,6 +14,10 @@ Alias: $mii-ex-dokument-nlp-processing-status = https://www.medizininformatik-in
 Alias: $mii-cs-dokument-nlp-processing-status = https://www.medizininformatik-initiative.de/fhir/ext/modul-dokument/CodeSystem/mii-cs-dokument-nlp-processing-status
 Alias: $mii-vs-dokument-nlp-processing-status = https://www.medizininformatik-initiative.de/fhir/ext/modul-dokument/ValueSet/mii-vs-dokument-nlp-processing-status
 Alias: $mii-vs-dokument-format-code = https://www.medizininformatik-initiative.de/fhir/ext/modul-dokument/ValueSet/mii-vs-dokument-format-code
+Alias: $mii-vs-dokument-herkunftsprojekt = https://www.medizininformatik-initiative.de/fhir/ext/modul-dokument/ValueSet/mii-vs-dokument-herkunftsprojekt
+
+// Vorläufig in diesem Modul definiert, Umzug in das Modul Meta vorgesehen: trägt schon die künftige URL
+Alias: $mii-cs-meta-herkunftsprojekt = https://www.medizininformatik-initiative.de/fhir/modul-meta/CodeSystem/mii-cs-meta-herkunftsprojekt
 
 // Aliases für HL7 FHIR Definitionen
 Alias: $cps-exp = http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation
@@ -73,7 +77,7 @@ Alias: $lnc-doc-class-code-vs = http://hl7.org/fhir/ValueSet/document-classcodes
 // SNOMED CT
 Alias: $SCT = http://snomed.info/sct
 // --- appended from mii-kds-module-template v0.13.1 aliases.fsh (per-definition merge; module definitions win) ---
-Alias: $sct = http://snomed.info/sct|http://snomed.info/sct/900000000000207008/version/20260701
+Alias: $sct = http://snomed.info/sct|http://snomed.info/sct/11000274103/version/20261115
 Alias: $sct-no-ver = http://snomed.info/sct
 Alias: $loinc = http://loinc.org
 Alias: $icd-10 = http://hl7.org/fhir/sid/icd-10
