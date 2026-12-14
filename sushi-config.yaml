@@ -136,8 +136,10 @@ extension:
 # crmi 2.0.0 of decision D-4 (migration-log/migration-report.md). The crmi
 # version also sits in the meta.profile of
 # input/resources/Parameters-expansion-manifest.json; move both together.
-# The commented-out ihe-de.iti.xds-vs block is the E234 successor package
-# (0 releases yet — monitored in issue #33); switch when it publishes.
+# The commented-out ihe-de.iti.xds-vs block is the successor of
+# de.ihe-d.terminology (same canonicals; it also repairs the IHE XDS
+# eventCodeList bound to context.event). 0 releases yet — monitored in
+# issue #33; when it publishes, it replaces de.ihe-d.terminology.
 dependencies:
   de.basisprofil.r4: 1.6.0
   de.gematik.isik: 6.0.0

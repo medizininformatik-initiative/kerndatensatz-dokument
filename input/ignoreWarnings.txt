@@ -26,14 +26,14 @@
 #   errors on a resource, such build-wide errors (qa.txt section "n/a") could be suppressed here;
 #   these two are not, because the fix belongs in ig-template-mii-kds.
 # A build that cannot resolve the DICOM value sets CID 29 and CID 4 shows two more errors:
-#   2x DocumentReference.context.event: E234 reported as not in 'IHE XDS eventCodeList' (issue #33;
+#   2x DocumentReference.context.event: E250 reported as not in 'IHE XDS eventCodeList' (issue #33;
 #      watch the replacement package ihe-de.iti.xds-vs), plus four warnings that the two value sets
 #      could not be found. IHEXDSeventCodeList includes them by their HTML page URLs. SU-TermServ and
 #      tx.fhir.org host both; tx.ontoserver.csiro.au and tx.fhir.de do not. A local
 #      input-cache/txcache that has recorded them as not found keeps the errors on any server until
 #      the folder is deleted.
 # CI builds without the certificate (e.g. Dependabot builds) fall back to tx.fhir.de and therefore
-# show the two E234 errors. Builds against tx.ontoserver.csiro.au showed eight more errors (MimeType
+# show the two E250 errors. Builds against tx.ontoserver.csiro.au showed eight more errors (MimeType
 # inference for attachment.contentType); whether tx.fhir.de shows them too has not been checked.
 
 # One line per resource, on purpose: a %...% pattern would also hide the warning for a CodeSystem or
