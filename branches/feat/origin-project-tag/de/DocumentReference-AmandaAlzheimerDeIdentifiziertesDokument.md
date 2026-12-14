@@ -12,7 +12,7 @@
 
 -------
 
-Profile: [MII PR Dokument Dokument](StructureDefinition-mii-pr-dokument-dokument.md)
+Profil: [MII PR Dokument Dokument](StructureDefinition-mii-pr-dokument-dokument.md)
 
 Tag: [GeMTeX (Details: MII CS Meta Herkunftsprojekt code GEMTEX = 'GeMTeX')](CodeSystem-mii-cs-meta-herkunftsprojekt.md)
 
@@ -22,7 +22,7 @@ Tag: [GeMTeX (Details: MII CS Meta Herkunftsprojekt code GEMTEX = 'GeMTeX')](Cod
 
 **docStatus**: Final
 
-**type**: Durchgangsarztbericht
+**type**: Verlegungsbericht
 
 **category**: Brief
 
@@ -31,7 +31,7 @@ Tag: [GeMTeX (Details: MII CS Meta Herkunftsprojekt code GEMTEX = 'GeMTeX')](Cod
 | | | |
 | :--- | :--- | :--- |
 | - | **Code** | **Target** |
-| * | Transforms | [DocumentReference: extension = Vorverarbeitetes Dokument; masterIdentifier = OID:1.2.840.113556.1.8000.2554.58783.21864.3474.19410.44358.58254.41281.46340; identifier = UUID:0c287d32-01e3-4d87-9953-9fcc9404eb21 (use: official, ); status = current; docStatus = final; type = Ärztlicher Verlaufsbericht; category = Brief; securityLabel = normal](DocumentReference-AmandaAlzheimerKlartextDokument.md) |
+| * | Transforms | [DocumentReference: extension = Vorverarbeitetes Dokument; masterIdentifier = OID:1.2.840.113556.1.8000.2554.58783.21864.3474.19410.44358.58254.41281.46340; identifier = UUID:0c287d32-01e3-4d87-9953-9fcc9404eb21 (use: official); status = current; docStatus = final; type = Verlegungsbericht; category = Brief; securityLabel = normal](DocumentReference-AmandaAlzheimerKlartextDokument.md) |
 
 **securityLabel**: low
 
@@ -83,15 +83,16 @@ Tag: [GeMTeX (Details: MII CS Meta Herkunftsprojekt code GEMTEX = 'GeMTeX')](Cod
   "type" : {
     "coding" : [{
       "system" : "http://dvmd.de/fhir/CodeSystem/kdl",
-      "code" : "AD010110",
-      "display" : "Ärztlicher Verlaufsbericht"
+      "version" : "2026.0.0",
+      "code" : "AD010116",
+      "display" : "Verlegungsbericht"
     },
     {
       "system" : "http://ihe-d.de/CodeSystems/IHEXDStypeCode",
       "code" : "BERI",
       "display" : "Arztberichte"
     }],
-    "text" : "Durchgangsarztbericht"
+    "text" : "Verlegungsbericht"
   },
   "category" : [{
     "coding" : [{
