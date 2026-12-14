@@ -27,7 +27,7 @@ Usage: #example
 * content[Binaerdaten].attachment.creation = "2028-02-06"
 * content[Binaerdaten].format = $ihe-formatcode#urn:ihe:iti:xds:2017:mimeTypeSufficient
 * context.encounter = Reference(Encounter/AmandaAlzheimerEinrichtungskontakt)
-* context.event = $ihe-fallkontext-bei-dokumentenerstellung#E234 // Entlassung zur nachstationären Behandlung
+* context.event = $ihe-fallkontext-bei-dokumentenerstellung#E250 // stationäre Verlegung
 * context.period.start = "2028-01-24"
 * context.period.end = "2028-02-06"
 * context.facilityType = $ihe-patient-bezogene-gesundheitsversorgung#KHS // Krankenhaus

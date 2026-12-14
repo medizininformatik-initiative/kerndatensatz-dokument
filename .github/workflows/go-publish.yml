@@ -107,8 +107,8 @@ env:
   # Pinned toolchain (bumped by the scheduled dependency check, never floating).
   # Must stay identical to ig-publisher.yml and module-release.yml —
   # scripts/toolchain-pins.test.mjs fails the build if they drift apart.
-  PUBLISHER_VERSION: "2.3.2"
-  PUBLISHER_SHA256: "07c576024df917cc1f879b6b5a64147cd0222d5b4129688e8f0ad9ccce58b1d5"
+  PUBLISHER_VERSION: "3.0.7"
+  PUBLISHER_SHA256: "451f3a8202425f16377e2b5e9c4d59e9b191e4bd905d7e20139ef8e087a34924"
   SUSHI_VERSION: "3.21.0"
   JEKYLL_VERSION: "4.4.1"
   JEKYLL_GEM_SHA256: "4c1144d857a5b2b80d45b8cf5138289579a9f8136aadfa6dd684b31fe2bc18c1"
@@ -564,6 +564,37 @@ jobs:
           sed -i '/^parameters:/a\  version-comparison: n/a' source/sushi-config.yaml
           echo "::notice::version comparison disabled via ENABLE_VERSION_COMPARISON (set to the publisher-native n/a)."
 
+      - name: Effective FHIR settings (tag's file + template trust and proxy)
+        # This workflow runs the publisher pinned above against the tagged
+        # source, whose .github/fhir-settings.json can predate the publisher:
+        # tags cut before the move to 3.0.7 lack the trustedTemplates entry.
+        # IG Publisher 3.0.5+ stops on the MII IG template unless it is listed
+        # there, and 2.3.1+ refuses the plain-HTTP local SU-TermServ proxy
+        # unless it is allowed. This step adds both when the tag's file lacks
+        # them, keeps everything else, never adds "all", and hands the result
+        # to both publisher runs below. Same step as in mii-kds-module-template
+        # v0.15.0.
+        shell: bash
+        env:
+          MODULE_SETTINGS: ${{ github.workspace }}/source/.github/fhir-settings.json
+        run: |
+          set -euo pipefail
+          out="${RUNNER_TEMP}/fhir-settings.json"
+          base='{}'
+          if [ -s "${MODULE_SETTINGS}" ]; then base="$(cat "${MODULE_SETTINGS}")"; fi
+          jq -n --argjson base "${base}" '
+            $base
+            | .servers = ((.servers // []) as $s
+                | if any($s[]; .url == "http://127.0.0.1:8090/fhir") then $s
+                  else $s + [{"url": "http://127.0.0.1:8090/fhir", "type": "fhir",
+                              "authenticationType": "none", "allowHttp": true,
+                              "allowPrivateNetwork": true}] end)
+            | .trustedTemplates = ((.trustedTemplates // [])
+                + ["https://github.com/medizininformatik-initiative/ig-template-mii-kds", "#ig-template"]
+                | unique)
+          ' > "${out}"
+          echo "FHIR settings: $(jq -c '{servers: [.servers[].url], trustedTemplates}' "${out}")"
+
       - name: Run clean release build
         shell: bash
         env:
@@ -574,14 +605,14 @@ jobs:
           (
             cd source
             sushi .
-            # -fhir-settings: see .github/fhir-settings.json — allowlists the
-            # local SU-TermServ proxy against publisher 2.3.1+ SSRF hardening
-            # (basis idiom). Path is workspace-absolute because this build runs
-            # inside the source/ checkout.
+            # -fhir-settings: the effective settings from the step above —
+            # the allowlist for the local SU-TermServ proxy (publisher 2.3.1+
+            # SSRF hardening, basis idiom) and the MII IG template under
+            # trustedTemplates, without which publisher 3.0.5+ stops on it.
             java -Xmx6g -jar "${RUNNER_TEMP}/publisher.jar" \
               -ig ig.ini \
               -tx "${TX_URL}" \
-              -fhir-settings "${GITHUB_WORKSPACE}/source/.github/fhir-settings.json"
+              -fhir-settings "${RUNNER_TEMP}/fhir-settings.json"
           )
 
           jq empty source/output/qa.json
@@ -734,11 +765,12 @@ jobs:
           fi
 
       # -fhir-settings: -go-publish re-runs the IG build internally and reaches
-      # the same -tx target, so it needs the same allowlist the clean release
-      # build above passes. Without it, publisher 2.3.1+ SSRF hardening refuses
-      # the local SU-TermServ proxy ("Refusing to fetch from non-https URL:
-      # http://127.0.0.1:8090/fhir/metadata") and the internal build dies before
-      # it writes qa.json.
+      # the same -tx target, so it needs the same effective settings the clean
+      # release build above passes. Without the allowlist, publisher 2.3.1+
+      # SSRF hardening refuses the local SU-TermServ proxy ("Refusing to fetch
+      # from non-https URL: http://127.0.0.1:8090/fhir/metadata") and the
+      # internal build dies before it writes qa.json; without the
+      # trustedTemplates entry, publisher 3.0.5+ stops on the MII IG template.
       - name: Run Publisher -go-publish
         shell: bash
         env:
@@ -756,7 +788,7 @@ jobs:
             -zips "${RUNNER_TEMP}/publication-zips" \
             -date "${PUBLICATION_DATE}" \
             -tx "${TX_URL}" \
-            -fhir-settings "${GITHUB_WORKSPACE}/source/.github/fhir-settings.json" \
+            -fhir-settings "${RUNNER_TEMP}/fhir-settings.json" \
             2>&1 | tee "${RUNNER_TEMP}/go-publish.log"
 
       - name: Correct and validate FHIR IG registry entry
