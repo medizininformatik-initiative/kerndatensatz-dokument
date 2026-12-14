@@ -266,3 +266,21 @@ Description: "Klinisches Dokument mit zugehörigen Metadaten"
 
 // Combination rules for the NLP processing status, checked as best practice (warning)
 * obeys mii-iv-dokument-nlp-1 and mii-iv-dokument-nlp-2 and mii-iv-dokument-nlp-3 and mii-iv-dokument-nlp-4 and mii-iv-dokument-nlp-5
+
+// Herkunftsprojekt (proposed addition to the information model, submitted to the NSG: Dokument 0..*
+// Herkunftsprojekt, issue #75). Optional slice on meta.tag; the slicing is open, so tags of other systems
+// stay allowed and existing resources stay valid.
+// Bound required: the slice fixes the system and the CodeSystem has content = complete (the resource holds
+// every code the system defines in its version, not every project), so a code outside the list
+// is invalid under any binding strength; a project that is not listed yet is tagged with a system of its
+// own, outside the slice (same pattern as type.coding[SCT] and category.coding[SCT]).
+* meta.tag ^slicing.discriminator.type = #value
+* meta.tag ^slicing.discriminator.path = "system"
+* meta.tag ^slicing.rules = #open
+* meta.tag contains herkunftsprojekt 0..*
+* insert Description(meta.tag[herkunftsprojekt], Herkunftsprojekt, Projekt\, in dessen Rahmen die Dokumentenressource erzeugt oder aufbereitet wurde\, unabhängig von der fördernden Initiative. Nicht gemeint ist das Datennutzungsprojekt\, für das Daten bereitgestellt werden. Die Angabe ist optional [MAY].)
+* insert DescriptionIntl(meta.tag[herkunftsprojekt], en, Origin project, Project in which the document resource was created or prepared. The project may belong to any funding initiative. This is not the data-use project for which data are provided. The element is optional [MAY].)
+* meta.tag[herkunftsprojekt] from $mii-vs-dokument-herkunftsprojekt (required)
+* meta.tag[herkunftsprojekt].system 1..1
+* meta.tag[herkunftsprojekt].system = $mii-cs-meta-herkunftsprojekt
+* meta.tag[herkunftsprojekt].code 1..1

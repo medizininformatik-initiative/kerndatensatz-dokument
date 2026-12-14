@@ -4,6 +4,7 @@ Title: "Annotiertes Dokument"
 Description: "Beispiel der NLP-Pipeline, Schritt Annotation: Archiv `Annotat.zip`, Status `annotated, semantic, surrogated, preprocessed, format-change`, erweitert mit `appends` den vorherigen Schritt."
 Usage: #example
 * meta.profile = "https://www.medizininformatik-initiative.de/fhir/ext/modul-dokument/StructureDefinition/mii-pr-dokument-dokument"
+* meta.tag[herkunftsprojekt] = $mii-cs-meta-herkunftsprojekt#GEMTEX
 * status = #current
 * docStatus = #final
 * type.coding[+] = $dvmd-kdl|2026.0.0#AD010116 "Verlegungsbericht" // KDL sets versionNeeded; keep in step with dvmd.kdl.r4 in sushi-config.yaml

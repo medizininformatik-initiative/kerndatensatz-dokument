@@ -6,6 +6,8 @@ The information model decided by the MII National Steering Committee (NSG) is sh
 
 [MII LM Dokument](StructureDefinition-mii-lm-dokument.html)
 
+The element *Herkunftsprojekt* is the exception: it is a proposed addition that has been submitted to the NSG but not yet decided, so the diagram does not show it (see [Origin project](implementer-guidance.html#origin-project)).
+
 ### Element dictionary
 
 The following dictionary lists every element of the logical model with its path and description.
@@ -42,5 +44,6 @@ The FHIR profile is currently more open than the information model at the follow
 | *Gesundheitseinrichtungskontakt* refers to an encounter of the Fall module (base module) | `context.encounter` also allows any `Encounter` |
 | *Beziehungsreferenz* refers to a *Dokument* | `relatesTo.target` allows any `DocumentReference` |
 | no counterpart; *Dokumentenformat* is the MIME type | `content.format` is an additional Must Support element |
+| no counterpart yet; *Herkunftsprojekt* is a proposed addition | optional slice `meta.tag:herkunftsprojekt` (see [Origin project](implementer-guidance.html#origin-project)) |
 | *NLP Processing Status* 0..*, one *Status* each | several statuses may also be given as several codings of one `nlp-processing-status` extension (see [Several statuses](StructureDefinition-mii-ex-dokument-nlp-processing-status.html#several-statuses)) |
 {: .grid}

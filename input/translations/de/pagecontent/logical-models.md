@@ -8,6 +8,8 @@ Das vom Nationalen Steuerungsgremium (NSG) der MII beschlossene Informationsmode
 
 [MII LM Dokument](StructureDefinition-mii-lm-dokument.html)
 
+Das Element *Herkunftsprojekt* ist die Ausnahme: Es ist eine vorgeschlagene Ergänzung, die beim NSG eingereicht, aber noch nicht beschlossen ist; das Diagramm zeigt es deshalb nicht (siehe [Herkunftsprojekt](implementer-guidance.html#herkunftsprojekt)).
+
 ### Elementverzeichnis
 
 Das folgende Verzeichnis listet jedes Element des logischen Modells mit Pfad und Beschreibung.
@@ -44,5 +46,6 @@ Das FHIR-Profil ist derzeit an folgenden Elementen offener als das Informationsm
 | *Gesundheitseinrichtungskontakt* verweist auf einen Kontakt des Moduls Fall (Basismodul) | `context.encounter` erlaubt auch jeden `Encounter` |
 | *Beziehungsreferenz* verweist auf ein *Dokument* | `relatesTo.target` erlaubt jede `DocumentReference` |
 | keine Entsprechung; *Dokumentenformat* ist der MIME-Typ | `content.format` ist ein zusätzliches Must-Support-Element |
+| noch keine Entsprechung; *Herkunftsprojekt* ist eine vorgeschlagene Ergänzung | optionaler Slice `meta.tag:herkunftsprojekt` (siehe [Herkunftsprojekt](implementer-guidance.html#herkunftsprojekt)) |
 | *NLP Processing Status* 0..*, je ein *Status* | mehrere Status dürfen auch als mehrere Codings einer `nlp-processing-status`-Extension angegeben werden (siehe [Mehrere Status](StructureDefinition-mii-ex-dokument-nlp-processing-status.html#mehrere-status)) |
 {: .grid}

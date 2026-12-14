@@ -23,14 +23,14 @@ beschreibt die Seite [ValueSets](value-sets.html).
 > [https://mii-termserv.de/](https://mii-termserv.de/).
 {: .ig-highlight .ig-highlight-blue}
 
-Der folgende Abschnitt beschreibt das modul-eigene CodeSystem; Lizenzhinweise zu externen Terminologien stehen bei den jeweiligen Herausgebern (siehe [Urheberrecht und Lizenz](index.html#urheberrecht-und-lizenz)).
+Die folgenden Abschnitte beschreiben die in diesem Modul definierten CodeSystems; Lizenzhinweise zu externen Terminologien stehen bei den jeweiligen Herausgebern (siehe [Urheberrecht und Lizenz](index.html#urheberrecht-und-lizenz)).
 
 ---
 
-Modul-eigene CodeSystems, beim Build aus dem Paket gelesen (Beschreibung in der Quellsprache der Ressource):
+In diesem Modul definierte CodeSystems, beim Build aus dem Paket gelesen (Beschreibung in der Quellsprache der Ressource):
 
 {% sql {
- "query" : "select distinct c.Name, r.Web, c.Status, c.Description from CodeSystemList c join Resources r on r.Key = c.ResourceKey where c.ViewType = 1 and c.Url like 'https://www.medizininformatik-initiative.de/fhir/ext/modul-dokument/%' order by c.Name",
+ "query" : "select distinct c.Name, r.Web, c.Status, c.Description from CodeSystemList c join Resources r on r.Key = c.ResourceKey where c.ViewType = 1 and (c.Url like 'https://www.medizininformatik-initiative.de/fhir/ext/modul-dokument/%' or c.Url = 'https://www.medizininformatik-initiative.de/fhir/modul-meta/CodeSystem/mii-cs-meta-herkunftsprojekt') order by c.Name",
  "class" : "grid sql-table",
  "columns" : [
   { "title" : "CodeSystem", "type" : "link", "source" : "Name", "target" : "Web" },
@@ -49,6 +49,44 @@ zeigt die folgende Übersicht; das zugehörige ValueSet ist
 [NLP Processing Status](StructureDefinition-mii-ex-dokument-nlp-processing-status.html)).
 
 {% include CodeSystem-mii-cs-dokument-nlp-processing-status-content-de.xhtml %}
+
+### Herkunftsprojekte
+
+Das CodeSystem
+[MII CS Meta Herkunftsprojekt](CodeSystem-mii-cs-meta-herkunftsprojekt.html)
+führt Projekte, in deren Rahmen Ressourcen erzeugt oder aufbereitet werden,
+unabhängig von der fördernden Initiative. Das Profil nutzt es, um das
+Herkunftsprojekt eines Dokuments anzugeben (siehe
+[Herkunftsprojekt](implementer-guidance.html#herkunftsprojekt)); das zugehörige
+ValueSet ist
+[MII VS Dokument Herkunftsprojekt](ValueSet-mii-vs-dokument-herkunftsprojekt.html).
+
+- **Umfang.** Den Erstbestand bilden die konsortienübergreifenden Projekte, wie
+  sie die Website der Medizininformatik-Initiative am 9. Dezember 2026 unter
+  „Use Cases und Projekte“ führte. Konsortien, konsortienspezifische Use Cases und
+  Nachwuchsgruppen sind nicht enthalten. Weitere Projekte, auch anderer
+  Initiativen, kommen mit einer neuen Version hinzu; ein Code bleibt gültig, wenn
+  sein Projekt beendet ist.
+- **Codes.** Ein Code ist das Akronym des Projekts in Großbuchstaben, nur mit den
+  Buchstaben A–Z, den Ziffern 0–9 und dem Bindestrich. Der Anzeigename ist die
+  aktuelle Schreibweise des Projektnamens, und die Definition ist der offizielle
+  Projekttitel.
+- **Beständige Codes.** Ein Code bleibt bestehen, wenn sein Projekt umbenannt
+  wird, in eine neue Förderphase geht oder die Initiative wechselt; Dokumente, die
+  vor der Änderung getaggt wurden, werden so weiter mit demselben Code gefunden.
+  Frühere und abweichende Kurznamen stehen als Designationen, zum Beispiel
+  *MiHUBx*, bis 2025 der Name von *MiHUB*. Ein Folgeprojekt, das als eigenes
+  Projekt neben seinem Vorgänger geführt wird, erhält einen eigenen Code, zum
+  Beispiel *INTERPOLAR* nach *POLAR_MI*.
+- **Ort.** Das CodeSystem ist vorerst in diesem Modul definiert und soll in das
+  Modul Meta umziehen. Pflege und Umzug sind mit der Taskforce Metadaten
+  abgestimmt; der Umzug folgt nach dem Gesamtrelease 2027. Es trägt schon seine
+  künftige Canonical-URL
+  (`https://www.medizininformatik-initiative.de/fhir/modul-meta/CodeSystem/mii-cs-meta-herkunftsprojekt`),
+  damit sich das System gespeicherter Tags beim Umzug nicht ändert. Die Kopie in
+  diesem Modul entfällt, sobald das Modul Meta das CodeSystem veröffentlicht.
+
+{% include CodeSystem-mii-cs-meta-herkunftsprojekt-content-de.xhtml %}
 
 Die in diesem Modul definierten sowie die aus anderen Spezifikationen verwendeten
 ValueSets beschreibt die Seite [ValueSets](value-sets.html).
