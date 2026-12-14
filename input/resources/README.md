@@ -19,18 +19,20 @@ when a downstream project re-validates data against the published package.
 
 MII policy — meta wiki, [*Terminology Version
 Policy*](https://github.com/medizininformatik-initiative/kerndatensatz-meta/wiki/Terminology-Version-Policy):
-each MII CalVer release is bound to one SNOMED CT International release.
+each MII CalVer release is bound to one fixed SNOMED CT version, listed per
+CalVer line in the wiki table.
 
-| MII release (CalVer) | SNOMED CT International release | Version string |
-|---|---|---|
-| `v2025.*` | 2024-07-01 | `http://snomed.info/sct/900000000000207008/version/20240701` |
-| `v2026.*` | 2025-07-01 | `http://snomed.info/sct/900000000000207008/version/20250701` |
-| `v2027.*` | 2026-07-01 | `http://snomed.info/sct/900000000000207008/version/20260701` |
-
-The shipped file carries the **verified `v2027.*` pin**, matching the 2027
-dependency line this module pins in `sushi-config.yaml` (`version:
-2027.0.0-ballot.2`). When your module moves to a later CalVer line, look the
-release up in that wiki table and update **both** pin sites:
+The shipped file pins the **SNOMED CT German Edition `20261115`**
+(`http://snomed.info/sct/11000274103/version/20261115`) for this module's 2027
+line, starting with the release after `2027.0.0-ballot.2` (which still pins the
+International Edition `20260701`); the switch from the
+International Edition is tracked in
+[#70](https://github.com/medizininformatik-initiative/kerndatensatz-dokument/issues/70).
+The wiki table still lists the International Edition `20260701` for the 2027
+line; this module deviates from it deliberately until the table is updated
+([#97](https://github.com/medizininformatik-initiative/kerndatensatz-dokument/issues/97)).
+When your module moves to a later CalVer line, look the version up in the wiki
+table and update **both** pin sites:
 
 - this file (`Parameters-expansion-manifest.json`), and
 - the six `$SCT|…/version/<yyyymmdd>` includes in
@@ -50,6 +52,12 @@ system the same way). Add a `system-version` entry for every
 further code system your module's value sets expand against — e.g. basis also
 pins `http://hl7.org/fhir/encounter-status|4.0.1` because its Encounter profile
 binds to it.
+
+The file claims the CRMI profile with its version,
+`crmi-manifestparameters|3.0.0-ballot`. The released Meta and Base packages
+still bring CRMI 2.0.0 into the dependency tree, and the unversioned URL matched
+both versions (QA warning "multiple different potential matches"). When the
+`hl7.fhir.uv.crmi` pin in `sushi-config.yaml` moves, move this version with it.
 
 The policy governs **ValueSet expansion**. MII profiles do not currently require
 `Coding.version` for SNOMED CT in instance data (they do for ICD-10-GM, OPS and
@@ -119,8 +127,6 @@ Remove the two remaining fragments, and their `special-url` and `resources`
 entries in `sushi-config.yaml`, as soon as SU-TermServ carries ISO 3166-2 under
 `urn:iso:std:iso:3166:-2` and UN M49.
 
-Builds without the SU-TermServ certificate fall back to `tx.ontoserver.csiro.au`.
-That server carries no ISO 3166 at all (checked November 2026), so those builds
-cannot validate the jurisdiction. Expect one warning per jurisdiction and the
-text "Germany" instead of the flag. CI uses SU-TermServ; see above for its current
-state.
+Builds without the SU-TermServ certificate fall back to `tx.fhir.de`. That
+server carries ISO 3166-1 and ISO 3166-2, but no UN M49 (checked December
+2026). CI uses SU-TermServ; see above for its current state.

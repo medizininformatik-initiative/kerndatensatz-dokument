@@ -64,7 +64,7 @@ Beispielaufrufe für die im CapabilityStatement geforderten Suchparameter (auch 
 
     Beispiele:
 
-    `GET [base]/DocumentReference?type=http://dvmd.de/fhir/CodeSystem/kdl|AD010110`
+    `GET [base]/DocumentReference?type=http://dvmd.de/fhir/CodeSystem/kdl|AD010116`
 
     Anwendungshinweise: Weitere Informationen zur Suche nach "type" finden sich in der [FHIR-Basisspezifikation - Abschnitt "Token Search"](https://hl7.org/fhir/R4/search.html#token).
 
@@ -176,7 +176,7 @@ Beispielaufrufe für die im CapabilityStatement geforderten Suchparameter (auch 
 
     Beispiele:
 
-    `GET [base]/DocumentReference?event=http://ihe-d.de/CodeSystems/FallkontextBeiDokumentenerstellung|E234`
+    `GET [base]/DocumentReference?event=http://ihe-d.de/CodeSystems/FallkontextBeiDokumentenerstellung|E250`
 
     Anwendungshinweise: Weitere Informationen zur Suche nach "event" finden sich in der [FHIR-Basisspezifikation - Abschnitt "Token Search"](https://hl7.org/fhir/R4/search.html#token).
 

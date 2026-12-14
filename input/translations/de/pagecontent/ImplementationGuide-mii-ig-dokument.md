@@ -67,7 +67,7 @@ sind in
 (`parameters:`) deklariert. Dieser Leitfaden pinnt seine Expansionsparameter
 zusätzlich über ein CRMI-Manifest: die Ressource
 [`Parameters/mii-param-dokument-manifest`](Parameters-mii-param-dokument-manifest.html)
-(SNOMED CT International Edition `20260701`), verlinkt über
+(SNOMED CT German Edition `20261115`), verlinkt über
 `cqf-expansionParameters` und dem Publisher über `path-expansion-params` /
 `pin-manifest` bekannt gemacht. Einzelheiten beschreibt die Seite
 [Metadaten-Übersicht](metadata.html).
