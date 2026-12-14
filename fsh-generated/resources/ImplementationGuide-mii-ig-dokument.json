@@ -230,13 +230,13 @@
     },
     {
       "packageId": "hl7.fhir.uv.extensions.r4",
-      "version": "5.2.0",
+      "version": "5.4.1",
       "uri": "http://hl7.org/fhir/extensions/ImplementationGuide/hl7.fhir.uv.extensions",
       "id": "hl7_fhir_uv_extensions_r4"
     },
     {
       "packageId": "hl7.terminology.r4",
-      "version": "7.1.0",
+      "version": "7.5.0",
       "uri": "http://terminology.hl7.org/ImplementationGuide/hl7.terminology",
       "id": "hl7_terminology_r4"
     },
@@ -248,7 +248,7 @@
     },
     {
       "packageId": "hl7.fhir.uv.crmi",
-      "version": "2.0.0",
+      "version": "3.0.0-ballot",
       "uri": "http://hl7.org/fhir/uv/crmi/ImplementationGuide/hl7.fhir.uv.crmi",
       "id": "hl7_fhir_uv_crmi"
     },
@@ -426,7 +426,7 @@
           "reference": "ExampleScenario/NlpPipelineAmandaAlzheimer"
         },
         "name": "NLP-Pipeline „Amanda Alzheimer“",
-        "description": "Beispielszenario: Verarbeitung eines synthetischen ärztlichen Entlassbriefs durch eine NLP-Pipeline — Ingestion, Preprocessing, De-Identification und Annotation — mit den Dokumentreferenzen jedes Verarbeitungsschritts und ihren NLP-Verarbeitungsstatus.",
+        "description": "Beispielszenario: Verarbeitung eines synthetischen ärztlichen Verlegungsberichts durch eine NLP-Pipeline — Ingestion, Preprocessing, De-Identification und Annotation — mit den Dokumentreferenzen jedes Verarbeitungsschritts und ihren NLP-Verarbeitungsstatus.",
         "exampleBoolean": false
       },
       {
@@ -434,7 +434,7 @@
           "reference": "DocumentReference/AmandaAlzheimerOriginalDokument"
         },
         "name": "Original-Dokument (DOCX)",
-        "description": "Beispiel der NLP-Pipeline „Amanda Alzheimer“, Schritt Ingestion: Dokumentreferenz auf den synthetischen Entlassbrief `Amanda_Alzheimer.docx`, NLP-Verarbeitungsstatus `unprocessed`.",
+        "description": "Beispiel der NLP-Pipeline „Amanda Alzheimer“, Schritt Ingestion: Dokumentreferenz auf den synthetischen Verlegungsbericht `Amanda_Alzheimer.docx`, NLP-Verarbeitungsstatus `unprocessed`.",
         "exampleCanonical": "https://www.medizininformatik-initiative.de/fhir/ext/modul-dokument/StructureDefinition/mii-pr-dokument-dokument"
       },
       {
@@ -442,7 +442,7 @@
           "reference": "Patient/AmandaAlzheimer"
         },
         "name": "Patientin Amanda Alzheimer",
-        "description": "Synthetische Patientin des NLP-Pipeline-Beispiels; wird nur vom Original-Dokument und dessen Dokumentreferenz verwendet.",
+        "description": "Synthetische Patientin des NLP-Pipeline-Beispiels; `subject` des Original- und des Klartext-Dokuments sowie der drei Kontakte.",
         "exampleBoolean": true
       },
       {

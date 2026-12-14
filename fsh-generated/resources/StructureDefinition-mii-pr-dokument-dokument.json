@@ -27,6 +27,252 @@
   "differential": {
     "element": [
       {
+        "id": "DocumentReference",
+        "path": "DocumentReference",
+        "constraint": [
+          {
+            "key": "mii-iv-dokument-nlp-1",
+            "severity": "warning",
+            "human": "Der NLP-Verarbeitungsstatus `unprocessed` DARF NICHT zusammen mit einem anderen Status angegeben werden.",
+            "_human": {
+              "extension": [
+                {
+                  "url": "http://hl7.org/fhir/StructureDefinition/translation",
+                  "extension": [
+                    {
+                      "url": "lang",
+                      "valueCode": "en"
+                    },
+                    {
+                      "url": "content",
+                      "valueString": "The NLP processing status `unprocessed` SHALL NOT be given together with any other status."
+                    }
+                  ]
+                }
+              ]
+            },
+            "expression": "(extension('https://www.medizininformatik-initiative.de/fhir/ext/modul-dokument/StructureDefinition/mii-ex-dokument-nlp-processing-status').value.coding.code contains 'unprocessed') implies extension('https://www.medizininformatik-initiative.de/fhir/ext/modul-dokument/StructureDefinition/mii-ex-dokument-nlp-processing-status').value.coding.code.where($this != 'unprocessed').empty()",
+            "source": "https://www.medizininformatik-initiative.de/fhir/ext/modul-dokument/StructureDefinition/mii-pr-dokument-dokument",
+            "requirements": "Das CodeSystem definiert `unprocessed` als Dokument im Original. Jeder andere Status gibt eine erfolgte Verarbeitung an; beide Angaben zusammen widersprechen sich.",
+            "_requirements": {
+              "extension": [
+                {
+                  "url": "http://hl7.org/fhir/StructureDefinition/translation",
+                  "extension": [
+                    {
+                      "url": "lang",
+                      "valueCode": "en"
+                    },
+                    {
+                      "url": "content",
+                      "valueString": "The code system defines `unprocessed` as the document in its original form. Every other status states processing that has taken place; the two statements contradict each other."
+                    }
+                  ]
+                }
+              ]
+            },
+            "extension": [
+              {
+                "url": "http://hl7.org/fhir/StructureDefinition/elementdefinition-bestpractice",
+                "valueBoolean": true
+              }
+            ]
+          },
+          {
+            "key": "mii-iv-dokument-nlp-2",
+            "severity": "warning",
+            "human": "Jeder NLP-Verarbeitungsstatus SOLLTE nur einmal angegeben werden.",
+            "_human": {
+              "extension": [
+                {
+                  "url": "http://hl7.org/fhir/StructureDefinition/translation",
+                  "extension": [
+                    {
+                      "url": "lang",
+                      "valueCode": "en"
+                    },
+                    {
+                      "url": "content",
+                      "valueString": "Each NLP processing status SHOULD be given only once."
+                    }
+                  ]
+                }
+              ]
+            },
+            "expression": "extension('https://www.medizininformatik-initiative.de/fhir/ext/modul-dokument/StructureDefinition/mii-ex-dokument-nlp-processing-status').value.coding.code.isDistinct()",
+            "source": "https://www.medizininformatik-initiative.de/fhir/ext/modul-dokument/StructureDefinition/mii-pr-dokument-dokument",
+            "requirements": "Alle Codings aller Wiederholungen beschreiben zusammen den erreichten Verarbeitungsstand; Reihenfolge und Anzahl tragen keine Bedeutung. Eine doppelte Angabe fügt nichts hinzu und entsteht leicht, wenn Status auf mehrere Codings und Wiederholungen verteilt werden.",
+            "_requirements": {
+              "extension": [
+                {
+                  "url": "http://hl7.org/fhir/StructureDefinition/translation",
+                  "extension": [
+                    {
+                      "url": "lang",
+                      "valueCode": "en"
+                    },
+                    {
+                      "url": "content",
+                      "valueString": "All codings of all repetitions together describe the processing state reached; their order and number carry no meaning. A repeated status adds nothing and easily arises when statuses are spread over several codings and repetitions."
+                    }
+                  ]
+                }
+              ]
+            },
+            "extension": [
+              {
+                "url": "http://hl7.org/fhir/StructureDefinition/elementdefinition-bestpractice",
+                "valueBoolean": true
+              }
+            ]
+          },
+          {
+            "key": "mii-iv-dokument-nlp-3",
+            "severity": "warning",
+            "human": "Die Status `format-change` und `content-change` MÜSSEN zusammen mit dem übergeordneten Status `preprocessed` angegeben werden.",
+            "_human": {
+              "extension": [
+                {
+                  "url": "http://hl7.org/fhir/StructureDefinition/translation",
+                  "extension": [
+                    {
+                      "url": "lang",
+                      "valueCode": "en"
+                    },
+                    {
+                      "url": "content",
+                      "valueString": "The statuses `format-change` and `content-change` SHALL be given together with their parent status `preprocessed`."
+                    }
+                  ]
+                }
+              ]
+            },
+            "expression": "extension('https://www.medizininformatik-initiative.de/fhir/ext/modul-dokument/StructureDefinition/mii-ex-dokument-nlp-processing-status').value.coding.code.where($this in ('format-change' | 'content-change')).exists() implies (extension('https://www.medizininformatik-initiative.de/fhir/ext/modul-dokument/StructureDefinition/mii-ex-dokument-nlp-processing-status').value.coding.code contains 'preprocessed')",
+            "source": "https://www.medizininformatik-initiative.de/fhir/ext/modul-dokument/StructureDefinition/mii-pr-dokument-dokument",
+            "requirements": "Die Beschreibung der Extension verlangt zu einer Lvl-2-Angabe den zugehörigen Lvl-1-Status. Die Suche vergleicht Codes wörtlich, ohne die Hierarchie des CodeSystems: Ohne `preprocessed` findet eine Suche nach `preprocessed` das Dokument nicht.",
+            "_requirements": {
+              "extension": [
+                {
+                  "url": "http://hl7.org/fhir/StructureDefinition/translation",
+                  "extension": [
+                    {
+                      "url": "lang",
+                      "valueCode": "en"
+                    },
+                    {
+                      "url": "content",
+                      "valueString": "The description of the extension requires the corresponding Lvl 1 status for every Lvl 2 status. The search compares codes literally, without the hierarchy of the code system: without `preprocessed`, a search for `preprocessed` does not find the document."
+                    }
+                  ]
+                }
+              ]
+            },
+            "extension": [
+              {
+                "url": "http://hl7.org/fhir/StructureDefinition/elementdefinition-bestpractice",
+                "valueBoolean": true
+              }
+            ]
+          },
+          {
+            "key": "mii-iv-dokument-nlp-4",
+            "severity": "warning",
+            "human": "Die Status `preanno`, `deid` und `semantic` MÜSSEN zusammen mit dem übergeordneten Status `annotated` angegeben werden.",
+            "_human": {
+              "extension": [
+                {
+                  "url": "http://hl7.org/fhir/StructureDefinition/translation",
+                  "extension": [
+                    {
+                      "url": "lang",
+                      "valueCode": "en"
+                    },
+                    {
+                      "url": "content",
+                      "valueString": "The statuses `preanno`, `deid` and `semantic` SHALL be given together with their parent status `annotated`."
+                    }
+                  ]
+                }
+              ]
+            },
+            "expression": "extension('https://www.medizininformatik-initiative.de/fhir/ext/modul-dokument/StructureDefinition/mii-ex-dokument-nlp-processing-status').value.coding.code.where($this in ('preanno' | 'deid' | 'semantic')).exists() implies (extension('https://www.medizininformatik-initiative.de/fhir/ext/modul-dokument/StructureDefinition/mii-ex-dokument-nlp-processing-status').value.coding.code contains 'annotated')",
+            "source": "https://www.medizininformatik-initiative.de/fhir/ext/modul-dokument/StructureDefinition/mii-pr-dokument-dokument",
+            "requirements": "Die Beschreibung der Extension verlangt zu einer Lvl-2-Angabe den zugehörigen Lvl-1-Status: Ohne `annotated` könnte `deid` als vollständig de-identifiziertes Dokument missverstanden werden. Die Suche vergleicht Codes wörtlich, ohne die Hierarchie des CodeSystems: Ohne `annotated` findet eine Suche nach `annotated` das Dokument nicht.",
+            "_requirements": {
+              "extension": [
+                {
+                  "url": "http://hl7.org/fhir/StructureDefinition/translation",
+                  "extension": [
+                    {
+                      "url": "lang",
+                      "valueCode": "en"
+                    },
+                    {
+                      "url": "content",
+                      "valueString": "The description of the extension requires the corresponding Lvl 1 status for every Lvl 2 status: without `annotated`, `deid` could be misunderstood as a fully de-identified document. The search compares codes literally, without the hierarchy of the code system: without `annotated`, a search for `annotated` does not find the document."
+                    }
+                  ]
+                }
+              ]
+            },
+            "extension": [
+              {
+                "url": "http://hl7.org/fhir/StructureDefinition/elementdefinition-bestpractice",
+                "valueBoolean": true
+              }
+            ]
+          },
+          {
+            "key": "mii-iv-dokument-nlp-5",
+            "severity": "warning",
+            "human": "Empfehlung: Der Status `preanno` SOLLTE zusammen mit `deid` oder `semantic` angegeben werden.",
+            "_human": {
+              "extension": [
+                {
+                  "url": "http://hl7.org/fhir/StructureDefinition/translation",
+                  "extension": [
+                    {
+                      "url": "lang",
+                      "valueCode": "en"
+                    },
+                    {
+                      "url": "content",
+                      "valueString": "Recommendation: the status `preanno` SHOULD be given together with `deid` or `semantic`."
+                    }
+                  ]
+                }
+              ]
+            },
+            "expression": "(extension('https://www.medizininformatik-initiative.de/fhir/ext/modul-dokument/StructureDefinition/mii-ex-dokument-nlp-processing-status').value.coding.code contains 'preanno') implies extension('https://www.medizininformatik-initiative.de/fhir/ext/modul-dokument/StructureDefinition/mii-ex-dokument-nlp-processing-status').value.coding.code.where($this in ('deid' | 'semantic')).exists()",
+            "source": "https://www.medizininformatik-initiative.de/fhir/ext/modul-dokument/StructureDefinition/mii-pr-dokument-dokument",
+            "requirements": "`preanno` gibt an, dass die Annotationen maschinell entstanden sind; `deid` und `semantic` geben an, worauf sie sich beziehen. Erst beides zusammen sagt Empfängern, was vorannotiert wurde. `annotated` mit `preanno` allein bleibt nach dem CodeSystem eine zulässige Angabe.",
+            "_requirements": {
+              "extension": [
+                {
+                  "url": "http://hl7.org/fhir/StructureDefinition/translation",
+                  "extension": [
+                    {
+                      "url": "lang",
+                      "valueCode": "en"
+                    },
+                    {
+                      "url": "content",
+                      "valueString": "`preanno` states that the annotations were made by machine; `deid` and `semantic` state what they refer to. Only both together tell receivers what was pre-annotated. `annotated` with `preanno` alone remains a permitted statement according to the code system."
+                    }
+                  ]
+                }
+              ]
+            },
+            "extension": [
+              {
+                "url": "http://hl7.org/fhir/StructureDefinition/elementdefinition-bestpractice",
+                "valueBoolean": true
+              }
+            ]
+          }
+        ]
+      },
+      {
         "id": "DocumentReference.meta",
         "path": "DocumentReference.meta",
         "mustSupport": true
@@ -147,7 +393,7 @@
             }
           ]
         },
-        "comment": "Alle Codings aller Wiederholungen beschreiben zusammen den erreichten Verarbeitungsstand; ihre Reihenfolge trägt keine Bedeutung.",
+        "comment": "Alle Codings aller Wiederholungen beschreiben zusammen den erreichten Verarbeitungsstand; ihre Reihenfolge trägt keine Bedeutung. Die Regeln mii-iv-dokument-nlp-1 bis mii-iv-dokument-nlp-5 prüfen die Kombination der Status als Best Practice.",
         "_comment": {
           "extension": [
             {
@@ -159,7 +405,7 @@
                 },
                 {
                   "url": "content",
-                  "valueString": "All codings of all repetitions together describe the processing state reached; their order carries no meaning."
+                  "valueString": "All codings of all repetitions together describe the processing state reached; their order carries no meaning. The rules mii-iv-dokument-nlp-1 to mii-iv-dokument-nlp-5 check the combination of statuses as best practice."
                 }
               ]
             }
@@ -506,7 +752,15 @@
       {
         "id": "DocumentReference.type.coding:KDL.system",
         "path": "DocumentReference.type.coding.system",
-        "fixedUri": "http://dvmd.de/fhir/CodeSystem/kdl"
+        "min": 1,
+        "fixedUri": "http://dvmd.de/fhir/CodeSystem/kdl",
+        "mustSupport": true
+      },
+      {
+        "id": "DocumentReference.type.coding:KDL.code",
+        "path": "DocumentReference.type.coding.code",
+        "min": 1,
+        "mustSupport": true
       },
       {
         "id": "DocumentReference.type.coding:LNC",
@@ -523,7 +777,15 @@
       {
         "id": "DocumentReference.type.coding:LNC.system",
         "path": "DocumentReference.type.coding.system",
-        "fixedUri": "http://loinc.org"
+        "min": 1,
+        "fixedUri": "http://loinc.org",
+        "mustSupport": true
+      },
+      {
+        "id": "DocumentReference.type.coding:LNC.code",
+        "path": "DocumentReference.type.coding.code",
+        "min": 1,
+        "mustSupport": true
       },
       {
         "id": "DocumentReference.type.coding:SCT",
@@ -540,7 +802,15 @@
       {
         "id": "DocumentReference.type.coding:SCT.system",
         "path": "DocumentReference.type.coding.system",
-        "fixedUri": "http://snomed.info/sct"
+        "min": 1,
+        "fixedUri": "http://snomed.info/sct",
+        "mustSupport": true
+      },
+      {
+        "id": "DocumentReference.type.coding:SCT.code",
+        "path": "DocumentReference.type.coding.code",
+        "min": 1,
+        "mustSupport": true
       },
       {
         "id": "DocumentReference.type.coding:XDS",
@@ -557,7 +827,15 @@
       {
         "id": "DocumentReference.type.coding:XDS.system",
         "path": "DocumentReference.type.coding.system",
-        "fixedUri": "http://ihe-d.de/CodeSystems/IHEXDStypeCode"
+        "min": 1,
+        "fixedUri": "http://ihe-d.de/CodeSystems/IHEXDStypeCode",
+        "mustSupport": true
+      },
+      {
+        "id": "DocumentReference.type.coding:XDS.code",
+        "path": "DocumentReference.type.coding.code",
+        "min": 1,
+        "mustSupport": true
       },
       {
         "id": "DocumentReference.category",
@@ -670,7 +948,15 @@
       {
         "id": "DocumentReference.category.coding:LNC.system",
         "path": "DocumentReference.category.coding.system",
-        "fixedUri": "http://loinc.org"
+        "min": 1,
+        "fixedUri": "http://loinc.org",
+        "mustSupport": true
+      },
+      {
+        "id": "DocumentReference.category.coding:LNC.code",
+        "path": "DocumentReference.category.coding.code",
+        "min": 1,
+        "mustSupport": true
       },
       {
         "id": "DocumentReference.category.coding:SCT",
@@ -687,7 +973,15 @@
       {
         "id": "DocumentReference.category.coding:SCT.system",
         "path": "DocumentReference.category.coding.system",
-        "fixedUri": "http://snomed.info/sct"
+        "min": 1,
+        "fixedUri": "http://snomed.info/sct",
+        "mustSupport": true
+      },
+      {
+        "id": "DocumentReference.category.coding:SCT.code",
+        "path": "DocumentReference.category.coding.code",
+        "min": 1,
+        "mustSupport": true
       },
       {
         "id": "DocumentReference.category.coding:XDS",
@@ -704,7 +998,15 @@
       {
         "id": "DocumentReference.category.coding:XDS.system",
         "path": "DocumentReference.category.coding.system",
-        "fixedUri": "http://ihe-d.de/CodeSystems/IHEXDSclassCode"
+        "min": 1,
+        "fixedUri": "http://ihe-d.de/CodeSystems/IHEXDSclassCode",
+        "mustSupport": true
+      },
+      {
+        "id": "DocumentReference.category.coding:XDS.code",
+        "path": "DocumentReference.category.coding.code",
+        "min": 1,
+        "mustSupport": true
       },
       {
         "id": "DocumentReference.subject",
@@ -1458,37 +1760,401 @@
       {
         "id": "DocumentReference.content:Binaerdaten.attachment",
         "path": "DocumentReference.content.attachment",
+        "short": "Zugang zum Dokument",
+        "_short": {
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/translation",
+              "extension": [
+                {
+                  "url": "lang",
+                  "valueCode": "en"
+                },
+                {
+                  "url": "content",
+                  "valueString": "Access to the document"
+                }
+              ]
+            }
+          ]
+        },
+        "definition": "Zugang zum Dokument.",
+        "_definition": {
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/translation",
+              "extension": [
+                {
+                  "url": "lang",
+                  "valueCode": "en"
+                },
+                {
+                  "url": "content",
+                  "valueString": "Access to the document"
+                }
+              ]
+            }
+          ]
+        },
         "mustSupport": true
       },
       {
         "id": "DocumentReference.content:Binaerdaten.attachment.contentType",
         "path": "DocumentReference.content.attachment.contentType",
+        "short": "MIME-Typ des Dokumenteninhalts",
+        "_short": {
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/translation",
+              "extension": [
+                {
+                  "url": "lang",
+                  "valueCode": "en"
+                },
+                {
+                  "url": "content",
+                  "valueString": "MIME type of the document content"
+                }
+              ]
+            }
+          ]
+        },
+        "definition": "MIME-Typ des Dokumenteninhalts. Die Angabe ist dringend empfohlen [SHOULD].",
+        "_definition": {
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/translation",
+              "extension": [
+                {
+                  "url": "lang",
+                  "valueCode": "en"
+                },
+                {
+                  "url": "content",
+                  "valueString": "MIME type of the document content [SHOULD]."
+                }
+              ]
+            }
+          ]
+        },
+        "comment": "Typisch: `text/plain`",
+        "_comment": {
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/translation",
+              "extension": [
+                {
+                  "url": "lang",
+                  "valueCode": "en"
+                },
+                {
+                  "url": "content",
+                  "valueString": "Typically: `text/plain`"
+                }
+              ]
+            }
+          ]
+        },
         "mustSupport": true
       },
       {
         "id": "DocumentReference.content:Binaerdaten.attachment.language",
         "path": "DocumentReference.content.attachment.language",
+        "short": "Verwendete Sprache in dem Dokument",
+        "_short": {
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/translation",
+              "extension": [
+                {
+                  "url": "lang",
+                  "valueCode": "en"
+                },
+                {
+                  "url": "content",
+                  "valueString": "Used language in the document"
+                }
+              ]
+            }
+          ]
+        },
+        "definition": "Verwendete Sprache in dem Dokument. Die Angabe ist dringend empfohlen [SHOULD].",
+        "_definition": {
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/translation",
+              "extension": [
+                {
+                  "url": "lang",
+                  "valueCode": "en"
+                },
+                {
+                  "url": "content",
+                  "valueString": "Used language in the document [SHOULD]."
+                }
+              ]
+            }
+          ]
+        },
+        "comment": "Empfohlen: 5-stellige Angabe. Typisch: `de-DE`",
+        "_comment": {
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/translation",
+              "extension": [
+                {
+                  "url": "lang",
+                  "valueCode": "en"
+                },
+                {
+                  "url": "content",
+                  "valueString": "Recommended: 5-digit entry Typically: `de-DE`"
+                }
+              ]
+            }
+          ]
+        },
         "mustSupport": true
       },
       {
         "id": "DocumentReference.content:Binaerdaten.attachment.data",
         "path": "DocumentReference.content.attachment.data",
+        "short": "Dokument als Binärdaten",
+        "_short": {
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/translation",
+              "extension": [
+                {
+                  "url": "lang",
+                  "valueCode": "en"
+                },
+                {
+                  "url": "content",
+                  "valueString": "Document as binary data [Base64]"
+                }
+              ]
+            }
+          ]
+        },
+        "definition": "Dokument als Binärdaten [Base64]. Die Angabe ist verpflichtend [MUST] für Textausleitungen nach extern und wenn `url` nicht angegeben ist; zusammen mit `url` ist sie nicht zulässig [MUST NOT].",
+        "_definition": {
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/translation",
+              "extension": [
+                {
+                  "url": "lang",
+                  "valueCode": "en"
+                },
+                {
+                  "url": "content",
+                  "valueString": "Document as binary data [Base64] [MUST] for external transfer and when `url` is not present; it SHALL NOT be combined with `url` [MUST NOT]."
+                }
+              ]
+            }
+          ]
+        },
+        "comment": "Typisch: Nutzung bei Datentransfer",
+        "_comment": {
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/translation",
+              "extension": [
+                {
+                  "url": "lang",
+                  "valueCode": "en"
+                },
+                {
+                  "url": "content",
+                  "valueString": "Typically: Use for data transfer"
+                }
+              ]
+            }
+          ]
+        },
         "min": 1
       },
       {
         "id": "DocumentReference.content:Binaerdaten.attachment.url",
         "path": "DocumentReference.content.attachment.url",
+        "short": "Verweis auf den lokalen Ablageort des Dokumentes",
+        "_short": {
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/translation",
+              "extension": [
+                {
+                  "url": "lang",
+                  "valueCode": "en"
+                },
+                {
+                  "url": "content",
+                  "valueString": "Link to the local location where the document is kept"
+                }
+              ]
+            }
+          ]
+        },
+        "definition": "Verweis auf den lokalen Ablageort des Dokumentes. Die Angabe ist verpflichtend [MUST], wenn `data` nicht angegeben ist; zusammen mit `data` ist sie nicht zulässig [MUST NOT].",
+        "_definition": {
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/translation",
+              "extension": [
+                {
+                  "url": "lang",
+                  "valueCode": "en"
+                },
+                {
+                  "url": "content",
+                  "valueString": "Link to the local location where the document is kept [MUST], when `data` is not present; it SHALL NOT be combined with `data` [MUST NOT]."
+                }
+              ]
+            }
+          ]
+        },
+        "comment": "Typisch: Lokal auflösbare URL",
+        "_comment": {
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/translation",
+              "extension": [
+                {
+                  "url": "lang",
+                  "valueCode": "en"
+                },
+                {
+                  "url": "content",
+                  "valueString": "Typically: Local resolvable URL"
+                }
+              ]
+            }
+          ]
+        },
         "max": "0"
       },
       {
         "id": "DocumentReference.content:Binaerdaten.attachment.creation",
         "path": "DocumentReference.content.attachment.creation",
+        "short": "Datum der Erstellung des Dokumentes",
+        "_short": {
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/translation",
+              "extension": [
+                {
+                  "url": "lang",
+                  "valueCode": "en"
+                },
+                {
+                  "url": "content",
+                  "valueString": "Date of the creation of the document"
+                }
+              ]
+            }
+          ]
+        },
+        "definition": "Datum der Erstellung des Dokumentes. Die Angabe ist dringend empfohlen [SHOULD].",
+        "_definition": {
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/translation",
+              "extension": [
+                {
+                  "url": "lang",
+                  "valueCode": "en"
+                },
+                {
+                  "url": "content",
+                  "valueString": "Date of the creation of the document [SHOULD]."
+                }
+              ]
+            }
+          ]
+        },
+        "comment": "Bezogen auf letzte Änderung gemäß MII_EX_Dokument_NLP_Processing_Status",
+        "_comment": {
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/translation",
+              "extension": [
+                {
+                  "url": "lang",
+                  "valueCode": "en"
+                },
+                {
+                  "url": "content",
+                  "valueString": "Related to the last change regarding MII_EX_Dokument_NLP_Processing_Status"
+                }
+              ]
+            }
+          ]
+        },
         "mustSupport": true
       },
       {
         "id": "DocumentReference.content:Binaerdaten.format",
         "path": "DocumentReference.content.format",
-        "mustSupport": true
+        "short": "Komplexe Formatangabe",
+        "_short": {
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/translation",
+              "extension": [
+                {
+                  "url": "lang",
+                  "valueCode": "en"
+                },
+                {
+                  "url": "content",
+                  "valueString": "Complex format specification"
+                }
+              ]
+            }
+          ]
+        },
+        "definition": "Formatangabe, die über den MIME-Typ hinausgehen",
+        "_definition": {
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/translation",
+              "extension": [
+                {
+                  "url": "lang",
+                  "valueCode": "en"
+                },
+                {
+                  "url": "content",
+                  "valueString": "More complex format specification than the MIME type"
+                }
+              ]
+            }
+          ]
+        },
+        "comment": "Beinhaltet ValueSets von IHE Deutschland und International",
+        "_comment": {
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/translation",
+              "extension": [
+                {
+                  "url": "lang",
+                  "valueCode": "en"
+                },
+                {
+                  "url": "content",
+                  "valueString": "Contains ValueSets of IHE Germany and International"
+                }
+              ]
+            }
+          ]
+        },
+        "mustSupport": true,
+        "binding": {
+          "strength": "preferred",
+          "valueSet": "https://www.medizininformatik-initiative.de/fhir/ext/modul-dokument/ValueSet/mii-vs-dokument-format-code"
+        }
       },
       {
         "id": "DocumentReference.content:Verweis",
@@ -1501,37 +2167,401 @@
       {
         "id": "DocumentReference.content:Verweis.attachment",
         "path": "DocumentReference.content.attachment",
+        "short": "Zugang zum Dokument",
+        "_short": {
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/translation",
+              "extension": [
+                {
+                  "url": "lang",
+                  "valueCode": "en"
+                },
+                {
+                  "url": "content",
+                  "valueString": "Access to the document"
+                }
+              ]
+            }
+          ]
+        },
+        "definition": "Zugang zum Dokument.",
+        "_definition": {
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/translation",
+              "extension": [
+                {
+                  "url": "lang",
+                  "valueCode": "en"
+                },
+                {
+                  "url": "content",
+                  "valueString": "Access to the document"
+                }
+              ]
+            }
+          ]
+        },
         "mustSupport": true
       },
       {
         "id": "DocumentReference.content:Verweis.attachment.contentType",
         "path": "DocumentReference.content.attachment.contentType",
+        "short": "MIME-Typ des Dokumenteninhalts",
+        "_short": {
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/translation",
+              "extension": [
+                {
+                  "url": "lang",
+                  "valueCode": "en"
+                },
+                {
+                  "url": "content",
+                  "valueString": "MIME type of the document content"
+                }
+              ]
+            }
+          ]
+        },
+        "definition": "MIME-Typ des Dokumenteninhalts. Die Angabe ist dringend empfohlen [SHOULD].",
+        "_definition": {
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/translation",
+              "extension": [
+                {
+                  "url": "lang",
+                  "valueCode": "en"
+                },
+                {
+                  "url": "content",
+                  "valueString": "MIME type of the document content [SHOULD]."
+                }
+              ]
+            }
+          ]
+        },
+        "comment": "Typisch: `text/plain`",
+        "_comment": {
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/translation",
+              "extension": [
+                {
+                  "url": "lang",
+                  "valueCode": "en"
+                },
+                {
+                  "url": "content",
+                  "valueString": "Typically: `text/plain`"
+                }
+              ]
+            }
+          ]
+        },
         "mustSupport": true
       },
       {
         "id": "DocumentReference.content:Verweis.attachment.language",
         "path": "DocumentReference.content.attachment.language",
+        "short": "Verwendete Sprache in dem Dokument",
+        "_short": {
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/translation",
+              "extension": [
+                {
+                  "url": "lang",
+                  "valueCode": "en"
+                },
+                {
+                  "url": "content",
+                  "valueString": "Used language in the document"
+                }
+              ]
+            }
+          ]
+        },
+        "definition": "Verwendete Sprache in dem Dokument. Die Angabe ist dringend empfohlen [SHOULD].",
+        "_definition": {
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/translation",
+              "extension": [
+                {
+                  "url": "lang",
+                  "valueCode": "en"
+                },
+                {
+                  "url": "content",
+                  "valueString": "Used language in the document [SHOULD]."
+                }
+              ]
+            }
+          ]
+        },
+        "comment": "Empfohlen: 5-stellige Angabe. Typisch: `de-DE`",
+        "_comment": {
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/translation",
+              "extension": [
+                {
+                  "url": "lang",
+                  "valueCode": "en"
+                },
+                {
+                  "url": "content",
+                  "valueString": "Recommended: 5-digit entry Typically: `de-DE`"
+                }
+              ]
+            }
+          ]
+        },
         "mustSupport": true
       },
       {
         "id": "DocumentReference.content:Verweis.attachment.data",
         "path": "DocumentReference.content.attachment.data",
+        "short": "Dokument als Binärdaten",
+        "_short": {
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/translation",
+              "extension": [
+                {
+                  "url": "lang",
+                  "valueCode": "en"
+                },
+                {
+                  "url": "content",
+                  "valueString": "Document as binary data [Base64]"
+                }
+              ]
+            }
+          ]
+        },
+        "definition": "Dokument als Binärdaten [Base64]. Die Angabe ist verpflichtend [MUST] für Textausleitungen nach extern und wenn `url` nicht angegeben ist; zusammen mit `url` ist sie nicht zulässig [MUST NOT].",
+        "_definition": {
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/translation",
+              "extension": [
+                {
+                  "url": "lang",
+                  "valueCode": "en"
+                },
+                {
+                  "url": "content",
+                  "valueString": "Document as binary data [Base64] [MUST] for external transfer and when `url` is not present; it SHALL NOT be combined with `url` [MUST NOT]."
+                }
+              ]
+            }
+          ]
+        },
+        "comment": "Typisch: Nutzung bei Datentransfer",
+        "_comment": {
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/translation",
+              "extension": [
+                {
+                  "url": "lang",
+                  "valueCode": "en"
+                },
+                {
+                  "url": "content",
+                  "valueString": "Typically: Use for data transfer"
+                }
+              ]
+            }
+          ]
+        },
         "max": "0"
       },
       {
         "id": "DocumentReference.content:Verweis.attachment.url",
         "path": "DocumentReference.content.attachment.url",
+        "short": "Verweis auf den lokalen Ablageort des Dokumentes",
+        "_short": {
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/translation",
+              "extension": [
+                {
+                  "url": "lang",
+                  "valueCode": "en"
+                },
+                {
+                  "url": "content",
+                  "valueString": "Link to the local location where the document is kept"
+                }
+              ]
+            }
+          ]
+        },
+        "definition": "Verweis auf den lokalen Ablageort des Dokumentes. Die Angabe ist verpflichtend [MUST], wenn `data` nicht angegeben ist; zusammen mit `data` ist sie nicht zulässig [MUST NOT].",
+        "_definition": {
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/translation",
+              "extension": [
+                {
+                  "url": "lang",
+                  "valueCode": "en"
+                },
+                {
+                  "url": "content",
+                  "valueString": "Link to the local location where the document is kept [MUST], when `data` is not present; it SHALL NOT be combined with `data` [MUST NOT]."
+                }
+              ]
+            }
+          ]
+        },
+        "comment": "Typisch: Lokal auflösbare URL",
+        "_comment": {
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/translation",
+              "extension": [
+                {
+                  "url": "lang",
+                  "valueCode": "en"
+                },
+                {
+                  "url": "content",
+                  "valueString": "Typically: Local resolvable URL"
+                }
+              ]
+            }
+          ]
+        },
         "min": 1
       },
       {
         "id": "DocumentReference.content:Verweis.attachment.creation",
         "path": "DocumentReference.content.attachment.creation",
+        "short": "Datum der Erstellung des Dokumentes",
+        "_short": {
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/translation",
+              "extension": [
+                {
+                  "url": "lang",
+                  "valueCode": "en"
+                },
+                {
+                  "url": "content",
+                  "valueString": "Date of the creation of the document"
+                }
+              ]
+            }
+          ]
+        },
+        "definition": "Datum der Erstellung des Dokumentes. Die Angabe ist dringend empfohlen [SHOULD].",
+        "_definition": {
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/translation",
+              "extension": [
+                {
+                  "url": "lang",
+                  "valueCode": "en"
+                },
+                {
+                  "url": "content",
+                  "valueString": "Date of the creation of the document [SHOULD]."
+                }
+              ]
+            }
+          ]
+        },
+        "comment": "Bezogen auf letzte Änderung gemäß MII_EX_Dokument_NLP_Processing_Status",
+        "_comment": {
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/translation",
+              "extension": [
+                {
+                  "url": "lang",
+                  "valueCode": "en"
+                },
+                {
+                  "url": "content",
+                  "valueString": "Related to the last change regarding MII_EX_Dokument_NLP_Processing_Status"
+                }
+              ]
+            }
+          ]
+        },
         "mustSupport": true
       },
       {
         "id": "DocumentReference.content:Verweis.format",
         "path": "DocumentReference.content.format",
-        "mustSupport": true
+        "short": "Komplexe Formatangabe",
+        "_short": {
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/translation",
+              "extension": [
+                {
+                  "url": "lang",
+                  "valueCode": "en"
+                },
+                {
+                  "url": "content",
+                  "valueString": "Complex format specification"
+                }
+              ]
+            }
+          ]
+        },
+        "definition": "Formatangabe, die über den MIME-Typ hinausgehen",
+        "_definition": {
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/translation",
+              "extension": [
+                {
+                  "url": "lang",
+                  "valueCode": "en"
+                },
+                {
+                  "url": "content",
+                  "valueString": "More complex format specification than the MIME type"
+                }
+              ]
+            }
+          ]
+        },
+        "comment": "Beinhaltet ValueSets von IHE Deutschland und International",
+        "_comment": {
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/translation",
+              "extension": [
+                {
+                  "url": "lang",
+                  "valueCode": "en"
+                },
+                {
+                  "url": "content",
+                  "valueString": "Contains ValueSets of IHE Germany and International"
+                }
+              ]
+            }
+          ]
+        },
+        "mustSupport": true,
+        "binding": {
+          "strength": "preferred",
+          "valueSet": "https://www.medizininformatik-initiative.de/fhir/ext/modul-dokument/ValueSet/mii-vs-dokument-format-code"
+        }
       },
       {
         "id": "DocumentReference.context",
