@@ -12,7 +12,7 @@
 
 -------
 
-Profile: [MII PR Dokument Dokument](StructureDefinition-mii-pr-dokument-dokument.md)
+Profil: [MII PR Dokument Dokument](StructureDefinition-mii-pr-dokument-dokument.md)
 
 **MII EX Dokument NLP Processing Status**: Vorverarbeitetes Dokument
 
@@ -20,7 +20,7 @@ Profile: [MII PR Dokument Dokument](StructureDefinition-mii-pr-dokument-dokument
 
 **docStatus**: Final
 
-**type**: Durchgangsarztbericht
+**type**: Verlegungsbericht
 
 **category**: Brief
 
@@ -29,7 +29,7 @@ Profile: [MII PR Dokument Dokument](StructureDefinition-mii-pr-dokument-dokument
 | | | |
 | :--- | :--- | :--- |
 | - | **Code** | **Target** |
-| * | Transforms | [DocumentReference: extension = Vorverarbeitetes Dokument; masterIdentifier = OID:1.2.840.113556.1.8000.2554.58783.21864.3474.19410.44358.58254.41281.46340; identifier = UUID:0c287d32-01e3-4d87-9953-9fcc9404eb21 (use: official, ); status = current; docStatus = final; type = Ärztlicher Verlaufsbericht; category = Brief; securityLabel = normal](DocumentReference-AmandaAlzheimerKlartextDokument.md) |
+| * | Transforms | [DocumentReference: extension = Vorverarbeitetes Dokument; masterIdentifier = OID:1.2.840.113556.1.8000.2554.58783.21864.3474.19410.44358.58254.41281.46340; identifier = UUID:0c287d32-01e3-4d87-9953-9fcc9404eb21 (use: official); status = current; docStatus = final; type = Verlegungsbericht; category = Brief; securityLabel = normal](DocumentReference-AmandaAlzheimerKlartextDokument.md) |
 
 **securityLabel**: low
 
@@ -40,7 +40,7 @@ Profile: [MII PR Dokument Dokument](StructureDefinition-mii-pr-dokument-dokument
 | | | | | | | |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | - | **ContentType** | **Language** | **Data** | **Size** | **Hash** | **Title** |
-| * | text/plain | de-AT | `U2VociBnZWVocnRlciBIZXJyIEtvbGxl...`(base64 data - 8,984 base64 chars) | 6736 | `PO6tZryRCRFyjrsMcKnCFuqxX1s=` | De-ID.txt |
+| * | text/plain | German (Austria) | `U2VociBnZWVocnRlciBIZXJyIEtvbGxl...`(base64 data - 8,984 base64 chars) | 6736 | `PO6tZryRCRFyjrsMcKnCFuqxX1s=` | De-ID.txt |
 
 **format**: [IHE Format Code set for use with Document Sharing: urn:ihe:iti:xds:2017:mimeTypeSufficient](https://profiles.ihe.net/fhir/ihe.formatcode.fhir/1.4.0/CodeSystem-formatcode.html#formatcode-urn.58ihe.58iti.58xds.582017.58mimeTypeSufficient) (mimeType Sufficient)
 
@@ -77,15 +77,16 @@ Profile: [MII PR Dokument Dokument](StructureDefinition-mii-pr-dokument-dokument
   "type" : {
     "coding" : [{
       "system" : "http://dvmd.de/fhir/CodeSystem/kdl",
-      "code" : "AD010110",
-      "display" : "Ärztlicher Verlaufsbericht"
+      "version" : "2026.0.0",
+      "code" : "AD010116",
+      "display" : "Verlegungsbericht"
     },
     {
       "system" : "http://ihe-d.de/CodeSystems/IHEXDStypeCode",
       "code" : "BERI",
       "display" : "Arztberichte"
     }],
-    "text" : "Durchgangsarztbericht"
+    "text" : "Verlegungsbericht"
   },
   "category" : [{
     "coding" : [{

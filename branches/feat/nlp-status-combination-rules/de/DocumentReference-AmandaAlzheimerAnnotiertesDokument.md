@@ -12,7 +12,7 @@
 
 -------
 
-Profile: [MII PR Dokument Dokument](StructureDefinition-mii-pr-dokument-dokument.md)
+Profil: [MII PR Dokument Dokument](StructureDefinition-mii-pr-dokument-dokument.md)
 
 **MII EX Dokument NLP Processing Status**: Annotiertes Dokument
 
@@ -20,7 +20,7 @@ Profile: [MII PR Dokument Dokument](StructureDefinition-mii-pr-dokument-dokument
 
 **docStatus**: Final
 
-**type**: Durchgangsarztbericht
+**type**: Verlegungsbericht
 
 **category**: Brief
 
@@ -29,7 +29,7 @@ Profile: [MII PR Dokument Dokument](StructureDefinition-mii-pr-dokument-dokument
 | | | |
 | :--- | :--- | :--- |
 | - | **Code** | **Target** |
-| * | Appends | [DocumentReference: extension = Vorverarbeitetes Dokument; status = current; docStatus = final; type = Ärztlicher Verlaufsbericht; category = Brief; securityLabel = low](DocumentReference-AmandaAlzheimerDeIdentifiziertesDokument.md) |
+| * | Appends | [DocumentReference: extension = Vorverarbeitetes Dokument; status = current; docStatus = final; type = Verlegungsbericht; category = Brief; securityLabel = low](DocumentReference-AmandaAlzheimerDeIdentifiziertesDokument.md) |
 
 **securityLabel**: low
 
@@ -40,7 +40,7 @@ Profile: [MII PR Dokument Dokument](StructureDefinition-mii-pr-dokument-dokument
 | | | | | | | |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | - | **ContentType** | **Language** | **Data** | **Size** | **Hash** | **Title** |
-| * | application/zip | de-AT | `UEsDBBQAAAAIAJ19kVq3bUy0mXQAACSH...`(base64 data - 46,064 base64 chars) | 34548 | `1ndGSSne1BKhYNkOdut2r5gQSuY=` | Annotat.zip |
+| * | application/zip | German (Austria) | `UEsDBBQAAAAIAJ19kVq3bUy0mXQAACSH...`(base64 data - 46,064 base64 chars) | 34548 | `1ndGSSne1BKhYNkOdut2r5gQSuY=` | Annotat.zip |
 
 **format**: [IHE Format Code set for use with Document Sharing: urn:ihe:iti:xds:2017:mimeTypeSufficient](https://profiles.ihe.net/fhir/ihe.formatcode.fhir/1.4.0/CodeSystem-formatcode.html#formatcode-urn.58ihe.58iti.58xds.582017.58mimeTypeSufficient) (mimeType Sufficient)
 
@@ -85,15 +85,16 @@ Profile: [MII PR Dokument Dokument](StructureDefinition-mii-pr-dokument-dokument
   "type" : {
     "coding" : [{
       "system" : "http://dvmd.de/fhir/CodeSystem/kdl",
-      "code" : "AD010110",
-      "display" : "Ärztlicher Verlaufsbericht"
+      "version" : "2026.0.0",
+      "code" : "AD010116",
+      "display" : "Verlegungsbericht"
     },
     {
       "system" : "http://ihe-d.de/CodeSystems/IHEXDStypeCode",
       "code" : "BERI",
       "display" : "Arztberichte"
     }],
-    "text" : "Durchgangsarztbericht"
+    "text" : "Verlegungsbericht"
   },
   "category" : [{
     "coding" : [{

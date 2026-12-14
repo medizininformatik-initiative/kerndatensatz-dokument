@@ -4,16 +4,12 @@
 * [**Artifacts Summary**](artifacts.md)
 * **MII LM Dokument**
 
- 
-
-Other representations of profile: [CSV](../StructureDefinition-mii-lm-dokument.csv), [Excel](../StructureDefinition-mii-lm-dokument.xlsx) 
-
 ## Logical Model: MII LM Dokument 
 
 | | |
 | :--- | :--- |
 | *Official URL*:https://www.medizininformatik-initiative.de/fhir/ext/modul-dokument/StructureDefinition/mii-lm-dokument | *Version*:2027.0.0-ballot.2 |
-| Active as of 2026-11-27 | *Computable Name*:MII_LM_Dokument |
+| Active as of 2026-12-14 | *Computable Name*:MII_LM_Dokument |
 
  
 MII Logical Model KDS-Modul Dokument 
@@ -28,37 +24,9 @@ You can also check for [usages in the FHIR IG Statistics](https://packages2.fhir
 
  [Description of Profiles, Differentials, Snapshots, and their representations](http://build.fhir.org/ig/FHIR/ig-guidance/readingIgs.html#structure-definitions). 
 
-*  [Key Elements Table](#tabs-key) 
-*  [Differential Table](#tabs-diff) 
-*  [Snapshot Table](#tabs-snap) 
-*  [Statistics/References](#tabs-summ) 
-*  [All](#tabs-all) 
+ 
 
-#### Constraints
-
-#### Constraints
-
-#### Constraints
-
-** Summary **
-
-Mandatory: 0 element(6 nested mandatory elements)
-
- **Key Elements View** 
-
-#### Constraints
-
- **Differential View** 
-
-#### Constraints
-
- **Snapshot ViewView** 
-
-#### Constraints
-
-** Summary **
-
-Mandatory: 0 element(6 nested mandatory elements)
+Other representations of profile: [CSV](../StructureDefinition-mii-lm-dokument.csv), [Excel](../StructureDefinition-mii-lm-dokument.xlsx) 
 
 
 
@@ -73,7 +41,7 @@ Mandatory: 0 element(6 nested mandatory elements)
   "name" : "MII_LM_Dokument",
   "title" : "MII LM Dokument",
   "status" : "active",
-  "date" : "2026-11-27T20:21:27+00:00",
+  "date" : "2026-12-14T15:57:03+00:00",
   "publisher" : "NUM-DIZ",
   "contact" : [{
     "name" : "NUM-DIZ",
