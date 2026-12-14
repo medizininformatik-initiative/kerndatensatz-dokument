@@ -1,17 +1,6 @@
 # MII EX Dokument NLP Processing Status - MII IG Dokument v2027.0.0-ballot.2
 
-* [**Table of Contents**](toc.md)
-* [**Artefaktübersicht**](artifacts.md)
-* **MII EX Dokument NLP Processing Status**
-
 ## Extension: MII EX Dokument NLP Processing Status 
-
-| | |
-| :--- | :--- |
-| *Offizielle URL*:https://www.medizininformatik-initiative.de/fhir/ext/modul-dokument/StructureDefinition/mii-ex-dokument-nlp-processing-status | *Version*:2027.0.0-ballot.2 |
-| Active Stand: 2026-12-14 | *Maschinenlesbarer Name*:MII_EX_Dokument_NLP_Processing_Status |
-
-Status der NLP-Verarbeitung des referenzierten Dokuments
 
 **Context of Use**
 
@@ -92,7 +81,7 @@ You can also check for [usages in the FHIR IG Statistics](https://packages2.fhir
 *  [Differential-Tabelle](#tabs-diff) 
 *  [Snapshot-Tabelle](#tabs-snap) 
 *  [Statistiken/Referenzen](#tabs-summ) 
-*  [AlleAll](#tabs-all) 
+*  [Alle](#tabs-all) 
 
 Diese Struktur ist abgeleitet von [Extension](http://hl7.org/fhir/R4/extensibility.html#Extension) 
 
@@ -104,7 +93,7 @@ Diese Struktur ist abgeleitet von [Extension](http://hl7.org/fhir/R4/extensibili
 
 Diese Struktur ist abgeleitet von [Extension](http://hl7.org/fhir/R4/extensibility.html#Extension) 
 
- **Differential-AnsichtDifferential View** 
+ **Differential-Ansicht** 
 
 Diese Struktur ist abgeleitet von [Extension](http://hl7.org/fhir/R4/extensibility.html#Extension) 
 
@@ -135,7 +124,7 @@ Weitere Repräsentationen des Profils: [CSV](../StructureDefinition-mii-ex-dokum
   "name" : "MII_EX_Dokument_NLP_Processing_Status",
   "title" : "MII EX Dokument NLP Processing Status",
   "status" : "active",
-  "date" : "2026-12-14T17:10:39+00:00",
+  "date" : "2026-12-14T20:06:45+00:00",
   "publisher" : "NUM-DIZ",
   "contact" : [{
     "name" : "NUM-DIZ",

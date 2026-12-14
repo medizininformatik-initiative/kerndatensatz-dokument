@@ -6,6 +6,7 @@
 <!DOCTYPE HTML>
 
 
+
 <html xml:lang="en" xmlns="http://www.w3.org/1999/xhtml" lang="en" dir="ltr">
   <head>
     <meta content="text/html;charset=utf-8" http-equiv="Content-Type"/>
@@ -23,14 +24,14 @@
     <link href="assets/css/pygments-manni.css" rel="stylesheet"/>
     <link href="assets/css/jquery-ui.css" rel="stylesheet"/>
   	<link href="assets/css/prism.css" rel="stylesheet" />
+    <link href="assets/css/liquid.css" rel="stylesheet" />
     <link href="assets/css/project.css" rel="stylesheet"/>
-  	<link href="assets/css/cqf.css" rel="stylesheet" />
-    <!-- MODULE OVERRIDE of the template's includes/fragment-css.html (ig-template-mii-kds 1.4.1).
+  	<!-- MODULE OVERRIDE of the template's includes/fragment-css.html (ig-template-mii-kds 1.4.2).
      The template occupies the base's CSS extension point, so a module that needs
      one more rule has to carry the template's include verbatim and append to it.
      Everything between this comment and the <style> block is the template's
      includes/fragment-css.html, byte for byte (git blob 77a37c2f7a803b809407c97ed763e8f0f84c37a2,
-     unchanged from 1.3.4 to 1.4.1); compare it with the template's file on every
+     unchanged from 1.3.4 to 1.4.2); compare it with the template's file on every
      template release.
      Module rule (2026-09-07, review on migration/2027.0.0-ballot.2): narrative
      Markdown tables and this module's sql tables (class "grid sql-table", set
@@ -73,6 +74,7 @@
 
 
     <script type="text/javascript" src="fhir-table-scripts.js"> </script>
+    <script type="text/javascript" src="fhir-publisher-scripts.js"> </script>
     <script type="text/javascript" src="assets/js/direction-management.js"> </script>
 
     <!-- HTML5 shim and Respond.js IE8 support of HTML5 elements and media queries -->
@@ -88,10 +90,11 @@
     <link rel="fhir-logo" href="assets/ico/icon-fhir-57.png"/>
     <link rel="shortcut icon" href="assets/ico/favicon.png"/>
   </head>
-  <body onload="document.body.style.opacity='1'">
+  <body>
 
-	  <script src="assets/js/prism.js"></script>
-    <script type="text/javascript" src="assets/js/mermaid.js"></script>
+	  <script type="text/javascript" src="assets/js/prism.js"></script>
+	  <script type="text/javascript" src="assets/js/prism-fhirpath.js"></script>
+	  <script type="text/javascript" src="assets/js/prism-cql.js"></script>
     <script type="text/javascript" src="assets/js/mermaid-init.js"></script>
     <style type="text/css">h2{--heading-prefix:"18.16"}
     h3,h4,h5,h6{--heading-prefix:"18.16"}</style>
@@ -164,14 +167,14 @@
 <script src="assets/js/back-to-top.js" defer></script>
 
 
-        <div id="ig-status">
+        <div id="ig-status" data-fhir="generated">
           <p><span style="font-size:12pt;font-weight:bold">MII IG Dokument</span>
             <br/>
-            <span style="display:inline-block;">2027.0.0-ballot.2 - 
+            <span style="display:inline-block;">2027.0.0-ballot.2 - ballot
 
 
 
-  <img alt="Germany flag" src="assets/images/deu.svg" height="16" title="Germany"/>
+  <img alt="Germany flag" src="../assets/images/deu.svg" height="16" title="Germany"/>
 
 
             </span>
@@ -180,7 +183,7 @@
       </div> <!-- /container -->
     </div>  <!-- /segment-header -->
 
-    <div id="segment-navbar" class="segment">  <!-- segment-navbar -->
+    <div id="segment-navbar" class="segment" data-fhir="generated">  <!-- segment-navbar -->
       <div id="stripe"> </div>
       <div class="container">  <!-- container -->
         <!-- HEADER CONTENT -->
@@ -265,7 +268,7 @@
 
 <div style="float: var(--ig-right);padding: 8px 0px;" id="language">
   <div id="select_flg" class="flaglist" style="background-image: url(assets/images/icon_arrow_down.png);background-position: 133px 3px;">
-    <div><img class="flag" alt="flag en" src="assets/images/lang-en.png"/>English</div>
+    <div><img class="flag" alt="flag English" src="assets/images/lang-en.png"/>English</div>
   </div>
   <div style="float: var(--ig-right); margin: 2px 0px; padding: 1px 0;color: var(--btn-text-color);font-size:12px">Language:</div>
  	<div id="flaglist" class="flaglist" style="display: none;position: absolute;right: 0;z-index: 100;background-image: url(assets/images/icon_arrow_up.png);background-position: 133px 3px;">
@@ -286,7 +289,7 @@
     </div>  <!-- /segment-navbar -->
     <!--status-bar-->
 
-    <div id="segment-breadcrumb" class="segment">  <!-- segment-breadcrumb -->
+    <div id="segment-breadcrumb" class="segment" data-fhir="generated">  <!-- segment-breadcrumb -->
       <div class="container">  <!-- container -->
         <ul class="breadcrumb">
           <li><a href='toc.html'><b>Table of Contents</b></a></li><li><a href='artifacts.html'><b>Artifacts Summary</b></a></li><li><b>NLP-Pipeline „Amanda Alzheimer“</b></li>
@@ -304,6 +307,7 @@
 <!-- layouts\layout-instance-format -->
 <div style="counter-reset: section 7" class="col-12">
 <!--ReleaseHeader--><p id="publish-box">MII IG Dokument - Local Development build (v2027.0.0-ballot.2) built by the FHIR (HL7® FHIR® Standard) Build Tools. See the <a href='https://www.medizininformatik-initiative.de/fhir/ext/modul-dokument/history.html'>Directory of published versions</a></p><!--EndReleaseHeader-->
+
 
 
 
@@ -347,7 +351,7 @@
 
 <h2 id="root">: NLP-Pipeline „Amanda Alzheimer“</h2>
 
-  <table class="colsd">
+  <table class="colsd" data-fhir="generated">
     <tr>
 
       <td colspan="2">
@@ -375,11 +379,11 @@
 
   <pre class="xml" data-fhir="generated" style="white-space: pre; text-wrap: nowrap; width: auto;"><code style="white-space: pre; text-wrap: nowrap;">
 &lt;<a href="http://hl7.org/fhir/R4/examplescenario.html#ExampleScenario">ExampleScenario</a> xmlns=&quot;http://hl7.org/fhir&quot;&gt;
-  &lt;<a href="http://hl7.org/fhir/R4/resource.html#ExampleScenario.id">id</a> <a href="http://hl7.org/fhir/R4/datatypes.html#id">value</a>=&quot;NlpPipelineAmandaAlzheimer&quot;/&gt;
-  &lt;<a href="http://hl7.org/fhir/R4/resource.html#ExampleScenario.language">language</a> <a href="http://hl7.org/fhir/R4/datatypes.html#code">value</a>=&quot;en&quot;/&gt;
-  &lt;<a href="http://hl7.org/fhir/R4/domainresource.html#ExampleScenario.text">text</a>&gt;
+  &lt;<a href="http://hl7.org/fhir/R4/resource.html#Resource.id">id</a> <a href="http://hl7.org/fhir/R4/datatypes.html#id">value</a>=&quot;NlpPipelineAmandaAlzheimer&quot;/&gt;
+  &lt;<a href="http://hl7.org/fhir/R4/resource.html#Resource.language">language</a> <a href="http://hl7.org/fhir/R4/datatypes.html#code">value</a>=&quot;en&quot;/&gt;
+  &lt;<a href="http://hl7.org/fhir/R4/domainresource.html#DomainResource.text">text</a>&gt;
     &lt;<a href="http://hl7.org/fhir/R4/datatypes.html#Narrative#Narrative.status">status</a> <a href="http://hl7.org/fhir/R4/datatypes.html#code">value</a>=&quot;extensions&quot;/&gt;
-    &lt;div xml:lang=&quot;en&quot; lang=&quot;en&quot;&gt;&lt;hr/&gt;&lt;p&gt;&lt;b&gt;English&lt;/b&gt;&lt;/p&gt;&lt;hr/&gt;&lt;p class=&quot;res-header-id&quot;&gt;&lt;b&gt;Generated Narrative: ExampleScenario NlpPipelineAmandaAlzheimer&lt;/b&gt;&lt;/p&gt;&lt;a name=&quot;NlpPipelineAmandaAlzheimer&quot;&gt; &lt;/a&gt;&lt;a name=&quot;hcNlpPipelineAmandaAlzheimer&quot;&gt; &lt;/a&gt;&lt;p&gt;&lt;b&gt;url&lt;/b&gt;: &lt;a href=&quot;ExampleScenario-NlpPipelineAmandaAlzheimer.html&quot;&gt;NlpPipelineAmandaAlzheimer&lt;/a&gt;&lt;/p&gt;&lt;p&gt;&lt;b&gt;version&lt;/b&gt;: 2027.0.0-ballot.2&lt;/p&gt;&lt;p&gt;&lt;b&gt;name&lt;/b&gt;: NlpPipelineAmandaAlzheimer&lt;/p&gt;&lt;p&gt;&lt;b&gt;status&lt;/b&gt;: Draft&lt;/p&gt;&lt;p&gt;&lt;b&gt;date&lt;/b&gt;: 2026-12-14 17:10:39+0000&lt;/p&gt;&lt;p&gt;&lt;b&gt;publisher&lt;/b&gt;: NUM-DIZ&lt;/p&gt;&lt;p&gt;&lt;b&gt;contact&lt;/b&gt;: NUM-DIZ: &lt;a href=&quot;https://www.netzwerk-universitaetsmedizin.de&quot;&gt;https://www.netzwerk-universitaetsmedizin.de&lt;/a&gt;&lt;/p&gt;&lt;p&gt;&lt;b&gt;jurisdiction&lt;/b&gt;: &lt;span title=&quot;Codes:{urn:iso:std:iso:3166 DE}&quot;&gt;Germany&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;b&gt;purpose&lt;/b&gt;: &lt;/p&gt;&lt;div&gt;&lt;p&gt;Zeigt, wie das Dokument-Profil und die Extension MII_EX_Dokument_NLP_Processing_Status die Ergebnisdokumente einer NLP-Verarbeitungskette und ihre Beziehungen (relatesTo: transforms, appends) abbilden.&lt;/p&gt;
+    &lt;div xml:lang=&quot;en&quot; lang=&quot;en&quot;&gt;&lt;hr/&gt;&lt;p&gt;&lt;b&gt;English&lt;/b&gt;&lt;/p&gt;&lt;hr/&gt;&lt;p class=&quot;res-header-id&quot;&gt;&lt;b&gt;Generated Narrative: ExampleScenario NlpPipelineAmandaAlzheimer&lt;/b&gt;&lt;/p&gt;&lt;a name=&quot;NlpPipelineAmandaAlzheimer&quot;&gt; &lt;/a&gt;&lt;a name=&quot;hcNlpPipelineAmandaAlzheimer&quot;&gt; &lt;/a&gt;&lt;p&gt;&lt;b&gt;url&lt;/b&gt;: &lt;a href=&quot;ExampleScenario-NlpPipelineAmandaAlzheimer.html&quot;&gt;NlpPipelineAmandaAlzheimer&lt;/a&gt;&lt;/p&gt;&lt;p&gt;&lt;b&gt;version&lt;/b&gt;: 2027.0.0-ballot.2&lt;/p&gt;&lt;p&gt;&lt;b&gt;name&lt;/b&gt;: NlpPipelineAmandaAlzheimer&lt;/p&gt;&lt;p&gt;&lt;b&gt;status&lt;/b&gt;: Draft&lt;/p&gt;&lt;p&gt;&lt;b&gt;date&lt;/b&gt;: 2026-12-14 20:06:45+0000&lt;/p&gt;&lt;p&gt;&lt;b&gt;publisher&lt;/b&gt;: NUM-DIZ&lt;/p&gt;&lt;p&gt;&lt;b&gt;contact&lt;/b&gt;: NUM-DIZ: &lt;a href=&quot;https://www.netzwerk-universitaetsmedizin.de&quot;&gt;https://www.netzwerk-universitaetsmedizin.de&lt;/a&gt;&lt;/p&gt;&lt;p&gt;&lt;b&gt;jurisdiction&lt;/b&gt;: &lt;span title=&quot;Codes:{urn:iso:std:iso:3166 DE}&quot;&gt;Germany&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;b&gt;purpose&lt;/b&gt;: &lt;/p&gt;&lt;div&gt;&lt;p&gt;Zeigt, wie das Dokument-Profil und die Extension MII_EX_Dokument_NLP_Processing_Status die Ergebnisdokumente einer NLP-Verarbeitungskette und ihre Beziehungen (relatesTo: transforms, appends) abbilden.&lt;/p&gt;
 &lt;/div&gt;&lt;blockquote&gt;&lt;p&gt;&lt;b&gt;actor&lt;/b&gt;&lt;/p&gt;&lt;p&gt;&lt;b&gt;actorId&lt;/b&gt;: source&lt;/p&gt;&lt;p&gt;&lt;b&gt;type&lt;/b&gt;: System&lt;/p&gt;&lt;p&gt;&lt;b&gt;name&lt;/b&gt;: Dokumentenquelle&lt;/p&gt;&lt;p&gt;&lt;b&gt;description&lt;/b&gt;: &lt;/p&gt;&lt;div&gt;&lt;p&gt;System oder Bestand, aus dem die zu verarbeitenden Dokumente stammen — im Beispiel der synthetische Korpus GraSCCo (Graz Synthetic Clinical text Corpus, DOI 10.5281/zenodo.6539130), aus dem der Verlegungsbericht &lt;code&gt;Amanda_Alzheimer.docx&lt;/code&gt; stammt; in der Praxis etwa ein Dokumentenarchiv oder Dokumentenmanagementsystem, ein Krankenhausinformationssystem, eine Forschungsdatenbank oder ein Dateispeicher.&lt;/p&gt;
 &lt;/div&gt;&lt;/blockquote&gt;&lt;blockquote&gt;&lt;p&gt;&lt;b&gt;actor&lt;/b&gt;&lt;/p&gt;&lt;p&gt;&lt;b&gt;actorId&lt;/b&gt;: nlp&lt;/p&gt;&lt;p&gt;&lt;b&gt;type&lt;/b&gt;: System&lt;/p&gt;&lt;p&gt;&lt;b&gt;name&lt;/b&gt;: NLP-Pipeline / Annotationsframework&lt;/p&gt;&lt;p&gt;&lt;b&gt;description&lt;/b&gt;: &lt;/p&gt;&lt;div&gt;&lt;p&gt;Werkzeugkette, die die Verarbeitungsschritte teil- oder vollautomatisch ausführt — Klartext-Extraktion, automatische Vorannotation identifizierender Angaben, Ersetzung durch typkonforme Surrogate, semantische Annotation (z. B. Annotationsplattform INCEpTION mit vorgeschalteter NLP-Komponente, vgl. die De-Identifikations-Pipeline des GeMTeX-Projekts) — und für jedes Ergebnisdokument eine Dokumentreferenz erzeugt.&lt;/p&gt;
 &lt;/div&gt;&lt;/blockquote&gt;&lt;blockquote&gt;&lt;p&gt;&lt;b&gt;actor&lt;/b&gt;&lt;/p&gt;&lt;p&gt;&lt;b&gt;actorId&lt;/b&gt;: annotators&lt;/p&gt;&lt;p&gt;&lt;b&gt;type&lt;/b&gt;: Person&lt;/p&gt;&lt;p&gt;&lt;b&gt;name&lt;/b&gt;: Annotierende&lt;/p&gt;&lt;p&gt;&lt;b&gt;description&lt;/b&gt;: &lt;/p&gt;&lt;div&gt;&lt;p&gt;Fachpersonen, die die automatische Vorannotation prüfen und korrigieren (Kuratierung der De-Identifikation) und die semantische Annotation im Annotationsframework vornehmen.&lt;/p&gt;
@@ -404,13 +408,13 @@
 &lt;/div&gt;&lt;h3&gt;Requests&lt;/h3&gt;&lt;table class=&quot;grid&quot;&gt;&lt;tr&gt;&lt;td style=&quot;display: none&quot;&gt;-&lt;/td&gt;&lt;td&gt;&lt;b&gt;ResourceId&lt;/b&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;display: none&quot;&gt;*&lt;/td&gt;&lt;td&gt;AmandaAlzheimerDeIdentifiziertesDokument&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/blockquote&gt;&lt;/blockquote&gt;&lt;blockquote&gt;&lt;p&gt;&lt;b&gt;step&lt;/b&gt;&lt;/p&gt;&lt;blockquote&gt;&lt;p&gt;&lt;b&gt;operation&lt;/b&gt;&lt;/p&gt;&lt;p&gt;&lt;b&gt;number&lt;/b&gt;: 7&lt;/p&gt;&lt;p&gt;&lt;b&gt;type&lt;/b&gt;: Annotation&lt;/p&gt;&lt;p&gt;&lt;b&gt;name&lt;/b&gt;: Semantische Annotation&lt;/p&gt;&lt;p&gt;&lt;b&gt;initiator&lt;/b&gt;: annotators&lt;/p&gt;&lt;p&gt;&lt;b&gt;receiver&lt;/b&gt;: nlp&lt;/p&gt;&lt;p&gt;&lt;b&gt;description&lt;/b&gt;: &lt;/p&gt;&lt;div&gt;&lt;p&gt;Semantische Annotation der klinischen Inhalte im Annotationsframework durch die Annotierenden; die Ergebnisdateien werden als &lt;code&gt;Annotat.zip&lt;/code&gt; zusammengefasst.&lt;/p&gt;
 &lt;/div&gt;&lt;h3&gt;Requests&lt;/h3&gt;&lt;table class=&quot;grid&quot;&gt;&lt;tr&gt;&lt;td style=&quot;display: none&quot;&gt;-&lt;/td&gt;&lt;td&gt;&lt;b&gt;ResourceId&lt;/b&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;display: none&quot;&gt;*&lt;/td&gt;&lt;td&gt;AmandaAlzheimerDeIdentifiziertesDokument&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/blockquote&gt;&lt;/blockquote&gt;&lt;blockquote&gt;&lt;p&gt;&lt;b&gt;step&lt;/b&gt;&lt;/p&gt;&lt;blockquote&gt;&lt;p&gt;&lt;b&gt;operation&lt;/b&gt;&lt;/p&gt;&lt;p&gt;&lt;b&gt;number&lt;/b&gt;: 8&lt;/p&gt;&lt;p&gt;&lt;b&gt;type&lt;/b&gt;: Dokumentreferenz ablegen&lt;/p&gt;&lt;p&gt;&lt;b&gt;name&lt;/b&gt;: Annotiertes Dokument dokumentieren&lt;/p&gt;&lt;p&gt;&lt;b&gt;initiator&lt;/b&gt;: nlp&lt;/p&gt;&lt;p&gt;&lt;b&gt;receiver&lt;/b&gt;: repo&lt;/p&gt;&lt;p&gt;&lt;b&gt;description&lt;/b&gt;: &lt;/p&gt;&lt;div&gt;&lt;p&gt;Dokumentreferenz mit Status &lt;code&gt;annotated, semantic, surrogated, preprocessed, format-change&lt;/code&gt;, &lt;code&gt;relatesTo.appends&lt;/code&gt; → de-identifiziertes Dokument.&lt;/p&gt;
 &lt;/div&gt;&lt;h3&gt;Requests&lt;/h3&gt;&lt;table class=&quot;grid&quot;&gt;&lt;tr&gt;&lt;td style=&quot;display: none&quot;&gt;-&lt;/td&gt;&lt;td&gt;&lt;b&gt;ResourceId&lt;/b&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;display: none&quot;&gt;*&lt;/td&gt;&lt;td&gt;AmandaAlzheimerAnnotiertesDokument&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/blockquote&gt;&lt;/blockquote&gt;&lt;/blockquote&gt;&lt;/div&gt;<a name="end-xhtml"></a>
-  &lt;/<a href="http://hl7.org/fhir/R4/domainresource.html#ExampleScenario.text">text</a>&gt;
+  &lt;/<a href="http://hl7.org/fhir/R4/domainresource.html#DomainResource.text">text</a>&gt;
   &lt;<a href="http://hl7.org/fhir/R4/examplescenario.html#ExampleScenario.url">url</a>
        <a href="http://hl7.org/fhir/R4/datatypes.html#uri">value</a>=&quot;https://www.medizininformatik-initiative.de/fhir/ext/modul-dokument/ExampleScenario/NlpPipelineAmandaAlzheimer&quot;/&gt;
   &lt;<a href="http://hl7.org/fhir/R4/examplescenario.html#ExampleScenario.version">version</a> <a href="http://hl7.org/fhir/R4/datatypes.html#string">value</a>=&quot;2027.0.0-ballot.2&quot;/&gt;
   &lt;<a href="http://hl7.org/fhir/R4/examplescenario.html#ExampleScenario.name">name</a> <a href="http://hl7.org/fhir/R4/datatypes.html#string">value</a>=&quot;NlpPipelineAmandaAlzheimer&quot;/&gt;
   &lt;<a href="http://hl7.org/fhir/R4/examplescenario.html#ExampleScenario.status">status</a> <a href="http://hl7.org/fhir/R4/datatypes.html#code">value</a>=&quot;draft&quot;/&gt;
-  &lt;<a href="http://hl7.org/fhir/R4/examplescenario.html#ExampleScenario.date">date</a> <a href="http://hl7.org/fhir/R4/datatypes.html#dateTime">value</a>=&quot;2026-12-14T17:10:39+00:00&quot;/&gt;
+  &lt;<a href="http://hl7.org/fhir/R4/examplescenario.html#ExampleScenario.date">date</a> <a href="http://hl7.org/fhir/R4/datatypes.html#dateTime">value</a>=&quot;2026-12-14T20:06:45+00:00&quot;/&gt;
   &lt;<a href="http://hl7.org/fhir/R4/examplescenario.html#ExampleScenario.publisher">publisher</a> <a href="http://hl7.org/fhir/R4/datatypes.html#string">value</a>=&quot;NUM-DIZ&quot;/&gt;
   &lt;<a href="http://hl7.org/fhir/R4/examplescenario.html#ExampleScenario.contact">contact</a>&gt;
     &lt;<a href="http://hl7.org/fhir/R4/metadatatypes.html#ContactDetail#ContactDetail.name">name</a> <a href="http://hl7.org/fhir/R4/datatypes.html#string">value</a>=&quot;NUM-DIZ&quot;/&gt;
@@ -457,12 +461,12 @@
                  <a href="http://hl7.org/fhir/R4/datatypes.html#markdown">value</a>=&quot;FHIR-Server, der die Dokumentreferenzen aller Verarbeitungsstufen mit ihren NLP-Verarbeitungsstatus und `relatesTo`-Verknüpfungen ablegt. Das Repository führt keine Transformation aus; es dokumentiert die Ergebnisse der Pipeline.&quot;/&gt;
   &lt;/<a href="http://hl7.org/fhir/R4/examplescenario.html#ExampleScenario.actor">actor</a>&gt;
   &lt;<a href="http://hl7.org/fhir/R4/examplescenario.html#ExampleScenario.instance">instance</a>&gt;
-    &lt;<a href="http://hl7.org/fhir/R4/datatypes.html#Element#ExampleScenario.instance.extension">extension</a>
+    &lt;<a href="http://hl7.org/fhir/R4/datatypes.html#Element#Element.extension">extension</a>
                <a href="http://hl7.org/fhir/R4/datatypes.html#uri">url</a>=&quot;http://hl7.org/fhir/5.0/StructureDefinition/extension-ExampleScenario.instance.content&quot;&gt;
       &lt;<a href="http://hl7.org/fhir/R4/extensibility.html#Extension#Extension.value_x_">valueReference</a>&gt;<a href="DocumentReference-AmandaAlzheimerOriginalDokument.html" class="targetLink" aria-label="Link to the referenced resource (repeats the reference, can be ignored)">&#x1F517;</a> 
         &lt;<a href="http://hl7.org/fhir/R4/references.html#Reference#Reference.reference">reference</a> <a href="http://hl7.org/fhir/R4/datatypes.html#string">value</a>=&quot;DocumentReference/AmandaAlzheimerOriginalDokument&quot;/&gt;
       &lt;/<a href="http://hl7.org/fhir/R4/extensibility.html#Extension#Extension.value_x_">valueReference</a>&gt;
-    &lt;/<a href="http://hl7.org/fhir/R4/datatypes.html#Element#ExampleScenario.instance.extension">extension</a>&gt;
+    &lt;/<a href="http://hl7.org/fhir/R4/datatypes.html#Element#Element.extension">extension</a>&gt;
     &lt;<a href="http://hl7.org/fhir/R4/examplescenario.html#ExampleScenario.instance.resourceId">resourceId</a> <a href="http://hl7.org/fhir/R4/datatypes.html#string">value</a>=&quot;AmandaAlzheimerOriginalDokument&quot;/&gt;
     &lt;<a href="http://hl7.org/fhir/R4/examplescenario.html#ExampleScenario.instance.resourceType">resourceType</a> <a href="http://hl7.org/fhir/R4/datatypes.html#code">value</a>=&quot;DocumentReference&quot;/&gt;
     &lt;<a href="http://hl7.org/fhir/R4/examplescenario.html#ExampleScenario.instance.name">name</a> <a href="http://hl7.org/fhir/R4/datatypes.html#string">value</a>=&quot;Originaldokument (Amanda_Alzheimer.docx)&quot;/&gt;
@@ -470,12 +474,12 @@
                  <a href="http://hl7.org/fhir/R4/datatypes.html#markdown">value</a>=&quot;Ausgangspunkt der Kette: `Amanda_Alzheimer.docx` (`application/vnd.openxmlformats-officedocument.wordprocessingml.document`, `attachment.creation` 2028-02-06). NLP-Verarbeitungsstatus `unprocessed`; kein `relatesTo`. Verweist auf die Patientin (`subject`) und den Einrichtungskontakt (`context.encounter`).&quot;/&gt;
   &lt;/<a href="http://hl7.org/fhir/R4/examplescenario.html#ExampleScenario.instance">instance</a>&gt;
   &lt;<a href="http://hl7.org/fhir/R4/examplescenario.html#ExampleScenario.instance">instance</a>&gt;
-    &lt;<a href="http://hl7.org/fhir/R4/datatypes.html#Element#ExampleScenario.instance.extension">extension</a>
+    &lt;<a href="http://hl7.org/fhir/R4/datatypes.html#Element#Element.extension">extension</a>
                <a href="http://hl7.org/fhir/R4/datatypes.html#uri">url</a>=&quot;http://hl7.org/fhir/5.0/StructureDefinition/extension-ExampleScenario.instance.content&quot;&gt;
       &lt;<a href="http://hl7.org/fhir/R4/extensibility.html#Extension#Extension.value_x_">valueReference</a>&gt;<a href="DocumentReference-AmandaAlzheimerKlartextDokument.html" class="targetLink" aria-label="Link to the referenced resource (repeats the reference, can be ignored)">&#x1F517;</a> 
         &lt;<a href="http://hl7.org/fhir/R4/references.html#Reference#Reference.reference">reference</a> <a href="http://hl7.org/fhir/R4/datatypes.html#string">value</a>=&quot;DocumentReference/AmandaAlzheimerKlartextDokument&quot;/&gt;
       &lt;/<a href="http://hl7.org/fhir/R4/extensibility.html#Extension#Extension.value_x_">valueReference</a>&gt;
-    &lt;/<a href="http://hl7.org/fhir/R4/datatypes.html#Element#ExampleScenario.instance.extension">extension</a>&gt;
+    &lt;/<a href="http://hl7.org/fhir/R4/datatypes.html#Element#Element.extension">extension</a>&gt;
     &lt;<a href="http://hl7.org/fhir/R4/examplescenario.html#ExampleScenario.instance.resourceId">resourceId</a> <a href="http://hl7.org/fhir/R4/datatypes.html#string">value</a>=&quot;AmandaAlzheimerKlartextDokument&quot;/&gt;
     &lt;<a href="http://hl7.org/fhir/R4/examplescenario.html#ExampleScenario.instance.resourceType">resourceType</a> <a href="http://hl7.org/fhir/R4/datatypes.html#code">value</a>=&quot;DocumentReference&quot;/&gt;
     &lt;<a href="http://hl7.org/fhir/R4/examplescenario.html#ExampleScenario.instance.name">name</a> <a href="http://hl7.org/fhir/R4/datatypes.html#string">value</a>=&quot;Klartext-Dokument (Amanda_Alzheimer.txt)&quot;/&gt;
@@ -483,13 +487,13 @@
                  <a href="http://hl7.org/fhir/R4/datatypes.html#markdown">value</a>=&quot;Ergebnis der Klartext-Extraktion: `Amanda_Alzheimer.txt` (`text/plain`, `attachment.creation` 2028-02-06). Status `preprocessed`, `format-change`; `relatesTo.transforms` → Originaldokument. Verweist weiterhin auf die Patientin und den Einrichtungskontakt.&quot;/&gt;
   &lt;/<a href="http://hl7.org/fhir/R4/examplescenario.html#ExampleScenario.instance">instance</a>&gt;
   &lt;<a href="http://hl7.org/fhir/R4/examplescenario.html#ExampleScenario.instance">instance</a>&gt;
-    &lt;<a href="http://hl7.org/fhir/R4/datatypes.html#Element#ExampleScenario.instance.extension">extension</a>
+    &lt;<a href="http://hl7.org/fhir/R4/datatypes.html#Element#Element.extension">extension</a>
                <a href="http://hl7.org/fhir/R4/datatypes.html#uri">url</a>=&quot;http://hl7.org/fhir/5.0/StructureDefinition/extension-ExampleScenario.instance.content&quot;&gt;
       &lt;<a href="http://hl7.org/fhir/R4/extensibility.html#Extension#Extension.value_x_">valueReference</a>&gt;<a href="DocumentReference-AmandaAlzheimerDeIdentifiziertesDokument.html" class="targetLink" aria-label="Link to the referenced resource (repeats the reference, can be ignored)">&#x1F517;</a> 
         &lt;<a href="http://hl7.org/fhir/R4/references.html#Reference#Reference.reference">reference</a>
                    <a href="http://hl7.org/fhir/R4/datatypes.html#string">value</a>=&quot;DocumentReference/AmandaAlzheimerDeIdentifiziertesDokument&quot;/&gt;
       &lt;/<a href="http://hl7.org/fhir/R4/extensibility.html#Extension#Extension.value_x_">valueReference</a>&gt;
-    &lt;/<a href="http://hl7.org/fhir/R4/datatypes.html#Element#ExampleScenario.instance.extension">extension</a>&gt;
+    &lt;/<a href="http://hl7.org/fhir/R4/datatypes.html#Element#Element.extension">extension</a>&gt;
     &lt;<a href="http://hl7.org/fhir/R4/examplescenario.html#ExampleScenario.instance.resourceId">resourceId</a> <a href="http://hl7.org/fhir/R4/datatypes.html#string">value</a>=&quot;AmandaAlzheimerDeIdentifiziertesDokument&quot;/&gt;
     &lt;<a href="http://hl7.org/fhir/R4/examplescenario.html#ExampleScenario.instance.resourceType">resourceType</a> <a href="http://hl7.org/fhir/R4/datatypes.html#code">value</a>=&quot;DocumentReference&quot;/&gt;
     &lt;<a href="http://hl7.org/fhir/R4/examplescenario.html#ExampleScenario.instance.name">name</a> <a href="http://hl7.org/fhir/R4/datatypes.html#string">value</a>=&quot;De-identifiziertes Dokument (De-ID.txt)&quot;/&gt;
@@ -497,13 +501,13 @@
                  <a href="http://hl7.org/fhir/R4/datatypes.html#markdown">value</a>=&quot;Ergebnis der De-Identifikation: `De-ID.txt` (`text/plain`). Status `preprocessed`, `format-change`, `surrogated`; `relatesTo.transforms` → Klartext-Dokument. Ohne `subject` und ohne `context.encounter` — die identifizierenden Angaben sind durch Surrogate ersetzt, das Ergebnisdokument ist keinem Patientenkontext mehr zugeordnet.&quot;/&gt;
   &lt;/<a href="http://hl7.org/fhir/R4/examplescenario.html#ExampleScenario.instance">instance</a>&gt;
   &lt;<a href="http://hl7.org/fhir/R4/examplescenario.html#ExampleScenario.instance">instance</a>&gt;
-    &lt;<a href="http://hl7.org/fhir/R4/datatypes.html#Element#ExampleScenario.instance.extension">extension</a>
+    &lt;<a href="http://hl7.org/fhir/R4/datatypes.html#Element#Element.extension">extension</a>
                <a href="http://hl7.org/fhir/R4/datatypes.html#uri">url</a>=&quot;http://hl7.org/fhir/5.0/StructureDefinition/extension-ExampleScenario.instance.content&quot;&gt;
       &lt;<a href="http://hl7.org/fhir/R4/extensibility.html#Extension#Extension.value_x_">valueReference</a>&gt;<a href="DocumentReference-AmandaAlzheimerAnnotiertesDokument.html" class="targetLink" aria-label="Link to the referenced resource (repeats the reference, can be ignored)">&#x1F517;</a> 
         &lt;<a href="http://hl7.org/fhir/R4/references.html#Reference#Reference.reference">reference</a>
                    <a href="http://hl7.org/fhir/R4/datatypes.html#string">value</a>=&quot;DocumentReference/AmandaAlzheimerAnnotiertesDokument&quot;/&gt;
       &lt;/<a href="http://hl7.org/fhir/R4/extensibility.html#Extension#Extension.value_x_">valueReference</a>&gt;
-    &lt;/<a href="http://hl7.org/fhir/R4/datatypes.html#Element#ExampleScenario.instance.extension">extension</a>&gt;
+    &lt;/<a href="http://hl7.org/fhir/R4/datatypes.html#Element#Element.extension">extension</a>&gt;
     &lt;<a href="http://hl7.org/fhir/R4/examplescenario.html#ExampleScenario.instance.resourceId">resourceId</a> <a href="http://hl7.org/fhir/R4/datatypes.html#string">value</a>=&quot;AmandaAlzheimerAnnotiertesDokument&quot;/&gt;
     &lt;<a href="http://hl7.org/fhir/R4/examplescenario.html#ExampleScenario.instance.resourceType">resourceType</a> <a href="http://hl7.org/fhir/R4/datatypes.html#code">value</a>=&quot;DocumentReference&quot;/&gt;
     &lt;<a href="http://hl7.org/fhir/R4/examplescenario.html#ExampleScenario.instance.name">name</a> <a href="http://hl7.org/fhir/R4/datatypes.html#string">value</a>=&quot;Annotiertes Dokument (Annotat.zip)&quot;/&gt;
@@ -511,12 +515,12 @@
                  <a href="http://hl7.org/fhir/R4/datatypes.html#markdown">value</a>=&quot;Ergebnis der semantischen Annotation: `Annotat.zip` (`application/zip`). Status `annotated`, `semantic`, `surrogated`, `preprocessed`, `format-change`; `relatesTo.appends` → de-identifiziertes Dokument, da die Annotationen das Dokument ergänzen und nicht ersetzen. Ebenfalls ohne `subject` und `context.encounter`.&quot;/&gt;
   &lt;/<a href="http://hl7.org/fhir/R4/examplescenario.html#ExampleScenario.instance">instance</a>&gt;
   &lt;<a href="http://hl7.org/fhir/R4/examplescenario.html#ExampleScenario.instance">instance</a>&gt;
-    &lt;<a href="http://hl7.org/fhir/R4/datatypes.html#Element#ExampleScenario.instance.extension">extension</a>
+    &lt;<a href="http://hl7.org/fhir/R4/datatypes.html#Element#Element.extension">extension</a>
                <a href="http://hl7.org/fhir/R4/datatypes.html#uri">url</a>=&quot;http://hl7.org/fhir/5.0/StructureDefinition/extension-ExampleScenario.instance.content&quot;&gt;
       &lt;<a href="http://hl7.org/fhir/R4/extensibility.html#Extension#Extension.value_x_">valueReference</a>&gt;<a href="Patient-AmandaAlzheimer.html" class="targetLink" aria-label="Link to the referenced resource (repeats the reference, can be ignored)">&#x1F517;</a> 
         &lt;<a href="http://hl7.org/fhir/R4/references.html#Reference#Reference.reference">reference</a> <a href="http://hl7.org/fhir/R4/datatypes.html#string">value</a>=&quot;Patient/AmandaAlzheimer&quot;/&gt;
       &lt;/<a href="http://hl7.org/fhir/R4/extensibility.html#Extension#Extension.value_x_">valueReference</a>&gt;
-    &lt;/<a href="http://hl7.org/fhir/R4/datatypes.html#Element#ExampleScenario.instance.extension">extension</a>&gt;
+    &lt;/<a href="http://hl7.org/fhir/R4/datatypes.html#Element#Element.extension">extension</a>&gt;
     &lt;<a href="http://hl7.org/fhir/R4/examplescenario.html#ExampleScenario.instance.resourceId">resourceId</a> <a href="http://hl7.org/fhir/R4/datatypes.html#string">value</a>=&quot;AmandaAlzheimer&quot;/&gt;
     &lt;<a href="http://hl7.org/fhir/R4/examplescenario.html#ExampleScenario.instance.resourceType">resourceType</a> <a href="http://hl7.org/fhir/R4/datatypes.html#code">value</a>=&quot;Patient&quot;/&gt;
     &lt;<a href="http://hl7.org/fhir/R4/examplescenario.html#ExampleScenario.instance.name">name</a> <a href="http://hl7.org/fhir/R4/datatypes.html#string">value</a>=&quot;Patientin Amanda Alzheimer&quot;/&gt;
@@ -524,12 +528,12 @@
                  <a href="http://hl7.org/fhir/R4/datatypes.html#markdown">value</a>=&quot;Synthetische Patientin; `subject` des Original- und des Klartext-Dokuments sowie der drei Kontakte. Ab der De-Identifikation verweist keine Dokumentreferenz mehr auf sie.&quot;/&gt;
   &lt;/<a href="http://hl7.org/fhir/R4/examplescenario.html#ExampleScenario.instance">instance</a>&gt;
   &lt;<a href="http://hl7.org/fhir/R4/examplescenario.html#ExampleScenario.instance">instance</a>&gt;
-    &lt;<a href="http://hl7.org/fhir/R4/datatypes.html#Element#ExampleScenario.instance.extension">extension</a>
+    &lt;<a href="http://hl7.org/fhir/R4/datatypes.html#Element#Element.extension">extension</a>
                <a href="http://hl7.org/fhir/R4/datatypes.html#uri">url</a>=&quot;http://hl7.org/fhir/5.0/StructureDefinition/extension-ExampleScenario.instance.content&quot;&gt;
       &lt;<a href="http://hl7.org/fhir/R4/extensibility.html#Extension#Extension.value_x_">valueReference</a>&gt;<a href="Encounter-AmandaAlzheimerEinrichtungskontakt.html" class="targetLink" aria-label="Link to the referenced resource (repeats the reference, can be ignored)">&#x1F517;</a> 
         &lt;<a href="http://hl7.org/fhir/R4/references.html#Reference#Reference.reference">reference</a> <a href="http://hl7.org/fhir/R4/datatypes.html#string">value</a>=&quot;Encounter/AmandaAlzheimerEinrichtungskontakt&quot;/&gt;
       &lt;/<a href="http://hl7.org/fhir/R4/extensibility.html#Extension#Extension.value_x_">valueReference</a>&gt;
-    &lt;/<a href="http://hl7.org/fhir/R4/datatypes.html#Element#ExampleScenario.instance.extension">extension</a>&gt;
+    &lt;/<a href="http://hl7.org/fhir/R4/datatypes.html#Element#Element.extension">extension</a>&gt;
     &lt;<a href="http://hl7.org/fhir/R4/examplescenario.html#ExampleScenario.instance.resourceId">resourceId</a> <a href="http://hl7.org/fhir/R4/datatypes.html#string">value</a>=&quot;AmandaAlzheimerEinrichtungskontakt&quot;/&gt;
     &lt;<a href="http://hl7.org/fhir/R4/examplescenario.html#ExampleScenario.instance.resourceType">resourceType</a> <a href="http://hl7.org/fhir/R4/datatypes.html#code">value</a>=&quot;Encounter&quot;/&gt;
     &lt;<a href="http://hl7.org/fhir/R4/examplescenario.html#ExampleScenario.instance.name">name</a> <a href="http://hl7.org/fhir/R4/datatypes.html#string">value</a>=&quot;Einrichtungskontakt&quot;/&gt;
@@ -537,12 +541,12 @@
                  <a href="http://hl7.org/fhir/R4/datatypes.html#markdown">value</a>=&quot;`context.encounter` des Original- und des Klartext-Dokuments und oberster Kontakt der Kontakthierarchie (ohne `partOf`).&quot;/&gt;
   &lt;/<a href="http://hl7.org/fhir/R4/examplescenario.html#ExampleScenario.instance">instance</a>&gt;
   &lt;<a href="http://hl7.org/fhir/R4/examplescenario.html#ExampleScenario.instance">instance</a>&gt;
-    &lt;<a href="http://hl7.org/fhir/R4/datatypes.html#Element#ExampleScenario.instance.extension">extension</a>
+    &lt;<a href="http://hl7.org/fhir/R4/datatypes.html#Element#Element.extension">extension</a>
                <a href="http://hl7.org/fhir/R4/datatypes.html#uri">url</a>=&quot;http://hl7.org/fhir/5.0/StructureDefinition/extension-ExampleScenario.instance.content&quot;&gt;
       &lt;<a href="http://hl7.org/fhir/R4/extensibility.html#Extension#Extension.value_x_">valueReference</a>&gt;<a href="Encounter-AmandaAlzheimerAbteilungskontakt.html" class="targetLink" aria-label="Link to the referenced resource (repeats the reference, can be ignored)">&#x1F517;</a> 
         &lt;<a href="http://hl7.org/fhir/R4/references.html#Reference#Reference.reference">reference</a> <a href="http://hl7.org/fhir/R4/datatypes.html#string">value</a>=&quot;Encounter/AmandaAlzheimerAbteilungskontakt&quot;/&gt;
       &lt;/<a href="http://hl7.org/fhir/R4/extensibility.html#Extension#Extension.value_x_">valueReference</a>&gt;
-    &lt;/<a href="http://hl7.org/fhir/R4/datatypes.html#Element#ExampleScenario.instance.extension">extension</a>&gt;
+    &lt;/<a href="http://hl7.org/fhir/R4/datatypes.html#Element#Element.extension">extension</a>&gt;
     &lt;<a href="http://hl7.org/fhir/R4/examplescenario.html#ExampleScenario.instance.resourceId">resourceId</a> <a href="http://hl7.org/fhir/R4/datatypes.html#string">value</a>=&quot;AmandaAlzheimerAbteilungskontakt&quot;/&gt;
     &lt;<a href="http://hl7.org/fhir/R4/examplescenario.html#ExampleScenario.instance.resourceType">resourceType</a> <a href="http://hl7.org/fhir/R4/datatypes.html#code">value</a>=&quot;Encounter&quot;/&gt;
     &lt;<a href="http://hl7.org/fhir/R4/examplescenario.html#ExampleScenario.instance.name">name</a> <a href="http://hl7.org/fhir/R4/datatypes.html#string">value</a>=&quot;Abteilungskontakt&quot;/&gt;
@@ -550,13 +554,13 @@
                  <a href="http://hl7.org/fhir/R4/datatypes.html#markdown">value</a>=&quot;Mittlere Ebene der Kontakthierarchie (`partOf` → Einrichtungskontakt); von keiner Dokumentreferenz unmittelbar referenziert.&quot;/&gt;
   &lt;/<a href="http://hl7.org/fhir/R4/examplescenario.html#ExampleScenario.instance">instance</a>&gt;
   &lt;<a href="http://hl7.org/fhir/R4/examplescenario.html#ExampleScenario.instance">instance</a>&gt;
-    &lt;<a href="http://hl7.org/fhir/R4/datatypes.html#Element#ExampleScenario.instance.extension">extension</a>
+    &lt;<a href="http://hl7.org/fhir/R4/datatypes.html#Element#Element.extension">extension</a>
                <a href="http://hl7.org/fhir/R4/datatypes.html#uri">url</a>=&quot;http://hl7.org/fhir/5.0/StructureDefinition/extension-ExampleScenario.instance.content&quot;&gt;
       &lt;<a href="http://hl7.org/fhir/R4/extensibility.html#Extension#Extension.value_x_">valueReference</a>&gt;<a href="Encounter-AmandaAlzheimerVersorgungsstellenKontakt.html" class="targetLink" aria-label="Link to the referenced resource (repeats the reference, can be ignored)">&#x1F517;</a> 
         &lt;<a href="http://hl7.org/fhir/R4/references.html#Reference#Reference.reference">reference</a>
                    <a href="http://hl7.org/fhir/R4/datatypes.html#string">value</a>=&quot;Encounter/AmandaAlzheimerVersorgungsstellenKontakt&quot;/&gt;
       &lt;/<a href="http://hl7.org/fhir/R4/extensibility.html#Extension#Extension.value_x_">valueReference</a>&gt;
-    &lt;/<a href="http://hl7.org/fhir/R4/datatypes.html#Element#ExampleScenario.instance.extension">extension</a>&gt;
+    &lt;/<a href="http://hl7.org/fhir/R4/datatypes.html#Element#Element.extension">extension</a>&gt;
     &lt;<a href="http://hl7.org/fhir/R4/examplescenario.html#ExampleScenario.instance.resourceId">resourceId</a> <a href="http://hl7.org/fhir/R4/datatypes.html#string">value</a>=&quot;AmandaAlzheimerVersorgungsstellenKontakt&quot;/&gt;
     &lt;<a href="http://hl7.org/fhir/R4/examplescenario.html#ExampleScenario.instance.resourceType">resourceType</a> <a href="http://hl7.org/fhir/R4/datatypes.html#code">value</a>=&quot;Encounter&quot;/&gt;
     &lt;<a href="http://hl7.org/fhir/R4/examplescenario.html#ExampleScenario.instance.name">name</a> <a href="http://hl7.org/fhir/R4/datatypes.html#string">value</a>=&quot;Versorgungsstellenkontakt&quot;/&gt;
@@ -703,9 +707,11 @@
   <script type="text/javascript" src="assets/js/flags.js"> </script>
 
   <script type="text/javascript" src="assets/js/window-hash.js"> </script>
+  <script type="text/javascript" src="assets/js/togglechanges.js"> </script>
+  <script type="text/javascript" src="assets/js/requirements-table.js"> </script>
   <a name="bottom"> </a>
   <div id="segment-footer" igtool="footer" class="segment">  <!-- segment-footer -->
-    <div class="container">  <!-- container -->
+    <div class="container" data-fhir="generated">  <!-- container -->
 
       <div class="inner-wrapper">
         <p>
@@ -714,7 +720,11 @@
 
           IG © 2026+ <a style="color:var(--footer-hyperlink-text-color)" href="https://www.netzwerk-universitaetsmedizin.de">NUM-DIZ</a>.  
           Package de.medizininformatikinitiative.kerndatensatz.dokument#2027.0.0-ballot.2 based on <a style="color: var(--footer-hyperlink-text-color)" href="http://hl7.org/fhir/R4/">FHIR 4.0.1</a>.
-          Generated <span title="Mon, Dec 14, 2026 17:10+0000">2026-12-14</span>
+          Generated 
+  <span title="2026-12-14 20:06:00 +0000">
+    2026-12-14
+  </span>
+
           <br/>
           <span style="color: var(--footer-highlight-text-color)">
             <!-- Branding override for the fhir2.base.template footer fragment.
@@ -724,9 +734,8 @@
      reason this override supplies its own is the Imprint label: the base ships no
      stringsBase key for it and a child template cannot add one (docs/styleguide.md
      section 6), and the same include.lang branch then has to carry the other
-     labels too. (The blank-label problem that first motivated this is separately
-     mitigated: this repo vendors the base's own German catalogs into
-     translations/ — see translations/README.md.) The override preserves the base
+     labels too. (The blank-label problem that first motivated this is gone: the
+     base ships German catalogs since 1.0.0.) The override preserves the base
      links (TOC, QA, feedback dashboards) and appends the project information links.
      NUM-DIZ takes over IG development and maintenance when MII funding ends
      (end-2026), so the NUM-DIZ website link renders BEFORE the MII website link —
@@ -748,7 +757,9 @@
      The QA link is root-relative and carries the rootpath prefix: '../'
      from a language-folder page, '' on a root page such as the root copy of
      validate.html - a '../' from the site root would escape the output
-     folder and the publisher's HTML check aborts the build. -->
+     folder and the publisher's HTML check aborts the build.
+     Base 1.1.1: values from the IG are escaped and feedback-dashboard links are
+     limited to http, https, mailto or relative, as in the base fragment. -->
 
 
           Links: <a style="color: var(--footer-hyperlink-text-color)" href="toc.html">Table of Contents</a> |

@@ -1,8 +1,5 @@
 # Guidance - MII IG Dokument v2027.0.0-ballot.2
 
-* [**Table of Contents**](toc.md)
-* **Guidance**
-
 ## Guidance
 
 This section collects the domain guidance for implementing and using the **Dokument** module.

@@ -1,8 +1,5 @@
 # Metadata Overview - MII IG Dokument v2027.0.0-ballot.2
 
-* [**Table of Contents**](toc.md)
-* **Metadata Overview**
-
 ## Metadata Overview
 
 This page documents the computable metadata of the **Dokument** module. The metadata exists so that the artifacts of this guide can be discovered, evaluated, validated, cited, governed and reused — by people and by software alike.

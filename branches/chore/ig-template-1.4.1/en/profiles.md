@@ -1,8 +1,5 @@
 # Profiles - MII IG Dokument v2027.0.0-ballot.2
 
-* [**Table of Contents**](toc.md)
-* **Profiles**
-
 ## Profiles
 
 This page lists the FHIR profiles of the **Dokument** module. The module's extensions are listed on the [Extensions](extensions.md) page.

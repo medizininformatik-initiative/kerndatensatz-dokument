@@ -1,9 +1,5 @@
 # Annotiertes Dokument - MII IG Dokument v2027.0.0-ballot.2
 
-* [**Table of Contents**](toc.md)
-* [**Artifacts Summary**](artifacts.md)
-* **Annotiertes Dokument**
-
 ## Example DocumentReference: Annotiertes Dokument
 
 -------

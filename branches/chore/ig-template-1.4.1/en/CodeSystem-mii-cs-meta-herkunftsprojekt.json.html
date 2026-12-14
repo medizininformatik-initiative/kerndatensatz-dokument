@@ -6,6 +6,7 @@
 <!DOCTYPE HTML>
 
 
+
 <html xml:lang="en" xmlns="http://www.w3.org/1999/xhtml" lang="en" dir="ltr">
   <head>
     <meta content="text/html;charset=utf-8" http-equiv="Content-Type"/>
@@ -23,14 +24,14 @@
     <link href="assets/css/pygments-manni.css" rel="stylesheet"/>
     <link href="assets/css/jquery-ui.css" rel="stylesheet"/>
   	<link href="assets/css/prism.css" rel="stylesheet" />
+    <link href="assets/css/liquid.css" rel="stylesheet" />
     <link href="assets/css/project.css" rel="stylesheet"/>
-  	<link href="assets/css/cqf.css" rel="stylesheet" />
-    <!-- MODULE OVERRIDE of the template's includes/fragment-css.html (ig-template-mii-kds 1.4.1).
+  	<!-- MODULE OVERRIDE of the template's includes/fragment-css.html (ig-template-mii-kds 1.4.2).
      The template occupies the base's CSS extension point, so a module that needs
      one more rule has to carry the template's include verbatim and append to it.
      Everything between this comment and the <style> block is the template's
      includes/fragment-css.html, byte for byte (git blob 77a37c2f7a803b809407c97ed763e8f0f84c37a2,
-     unchanged from 1.3.4 to 1.4.1); compare it with the template's file on every
+     unchanged from 1.3.4 to 1.4.2); compare it with the template's file on every
      template release.
      Module rule (2026-09-07, review on migration/2027.0.0-ballot.2): narrative
      Markdown tables and this module's sql tables (class "grid sql-table", set
@@ -73,6 +74,7 @@
 
 
     <script type="text/javascript" src="fhir-table-scripts.js"> </script>
+    <script type="text/javascript" src="fhir-publisher-scripts.js"> </script>
     <script type="text/javascript" src="assets/js/direction-management.js"> </script>
 
     <!-- HTML5 shim and Respond.js IE8 support of HTML5 elements and media queries -->
@@ -88,10 +90,11 @@
     <link rel="fhir-logo" href="assets/ico/icon-fhir-57.png"/>
     <link rel="shortcut icon" href="assets/ico/favicon.png"/>
   </head>
-  <body onload="document.body.style.opacity='1'">
+  <body>
 
-	  <script src="assets/js/prism.js"></script>
-    <script type="text/javascript" src="assets/js/mermaid.js"></script>
+	  <script type="text/javascript" src="assets/js/prism.js"></script>
+	  <script type="text/javascript" src="assets/js/prism-fhirpath.js"></script>
+	  <script type="text/javascript" src="assets/js/prism-cql.js"></script>
     <script type="text/javascript" src="assets/js/mermaid-init.js"></script>
     <style type="text/css">h2{--heading-prefix:"18.14"}
     h3,h4,h5,h6{--heading-prefix:"18.14"}</style>
@@ -164,14 +167,14 @@
 <script src="assets/js/back-to-top.js" defer></script>
 
 
-        <div id="ig-status">
+        <div id="ig-status" data-fhir="generated">
           <p><span style="font-size:12pt;font-weight:bold">MII IG Dokument</span>
             <br/>
-            <span style="display:inline-block;">2027.0.0-ballot.2 - 
+            <span style="display:inline-block;">2027.0.0-ballot.2 - ballot
 
 
 
-  <img alt="Germany flag" src="assets/images/deu.svg" height="16" title="Germany"/>
+  <img alt="Germany flag" src="../assets/images/deu.svg" height="16" title="Germany"/>
 
 
             </span>
@@ -180,7 +183,7 @@
       </div> <!-- /container -->
     </div>  <!-- /segment-header -->
 
-    <div id="segment-navbar" class="segment">  <!-- segment-navbar -->
+    <div id="segment-navbar" class="segment" data-fhir="generated">  <!-- segment-navbar -->
       <div id="stripe"> </div>
       <div class="container">  <!-- container -->
         <!-- HEADER CONTENT -->
@@ -265,7 +268,7 @@
 
 <div style="float: var(--ig-right);padding: 8px 0px;" id="language">
   <div id="select_flg" class="flaglist" style="background-image: url(assets/images/icon_arrow_down.png);background-position: 133px 3px;">
-    <div><img class="flag" alt="flag en" src="assets/images/lang-en.png"/>English</div>
+    <div><img class="flag" alt="flag English" src="assets/images/lang-en.png"/>English</div>
   </div>
   <div style="float: var(--ig-right); margin: 2px 0px; padding: 1px 0;color: var(--btn-text-color);font-size:12px">Language:</div>
  	<div id="flaglist" class="flaglist" style="display: none;position: absolute;right: 0;z-index: 100;background-image: url(assets/images/icon_arrow_up.png);background-position: 133px 3px;">
@@ -286,7 +289,7 @@
     </div>  <!-- /segment-navbar -->
     <!--status-bar-->
 
-    <div id="segment-breadcrumb" class="segment">  <!-- segment-breadcrumb -->
+    <div id="segment-breadcrumb" class="segment" data-fhir="generated">  <!-- segment-breadcrumb -->
       <div class="container">  <!-- container -->
         <ul class="breadcrumb">
           <li><a href='toc.html'><b>Table of Contents</b></a></li><li><a href='artifacts.html'><b>Artifacts Summary</b></a></li><li><b>MII CS Meta Herkunftsprojekt</b></li>
@@ -304,6 +307,7 @@
 <!-- layouts\layout-instance-format -->
 <div style="counter-reset: section 8" class="col-12">
 <!--ReleaseHeader--><p id="publish-box">MII IG Dokument - Local Development build (v2027.0.0-ballot.2) built by the FHIR (HL7® FHIR® Standard) Build Tools. See the <a href='https://www.medizininformatik-initiative.de/fhir/ext/modul-dokument/history.html'>Directory of published versions</a></p><!--EndReleaseHeader-->
+
 
 
 
@@ -347,7 +351,7 @@
 
 <h2 id="root">: MII CS Meta Herkunftsprojekt</h2>
 
-  <table class="colsi">
+  <table class="colsi" data-fhir="generated">
     <tr>
 
       <td colspan="2">
@@ -375,14 +379,14 @@
 
   <pre class="json" data-fhir="generated" style="white-space: pre; text-wrap: nowrap; width: auto;"><code class="language-json" style="white-space: pre; text-wrap: nowrap;">{
   "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem">resourceType</a>" : "CodeSystem",
-  "<a href="http://hl7.org/fhir/R4/resource.html#CodeSystem.id">id</a>" : "mii-cs-meta-herkunftsprojekt",
-  "<a href="http://hl7.org/fhir/R4/resource.html#CodeSystem.meta">meta</a>" : {
+  "<a href="http://hl7.org/fhir/R4/resource.html#Resource.id">id</a>" : "mii-cs-meta-herkunftsprojekt",
+  "<a href="http://hl7.org/fhir/R4/resource.html#Resource.meta">meta</a>" : {
     "<a href="http://hl7.org/fhir/R4/datatypes.html#Meta#Meta.profile">profile</a>" : [
       <a href="http://hl7.org/fhir/uv/crmi/3.0.0-202701-ballot/StructureDefinition-shareablecodesystem.html" class="targetLink" aria-label="Link to the referenced resource (repeats the reference, can be ignored)">&#x1F517;</a> "http://hl7.org/fhir/StructureDefinition/shareablecodesystem"
     ]
   },
-  "<a href="http://hl7.org/fhir/R4/resource.html#CodeSystem.language">language</a>" : "en",
-  "<a href="http://hl7.org/fhir/R4/domainresource.html#CodeSystem.text">text</a>" : {
+  "<a href="http://hl7.org/fhir/R4/resource.html#Resource.language">language</a>" : "en",
+  "<a href="http://hl7.org/fhir/R4/domainresource.html#DomainResource.text">text</a>" : {
     "<a href="http://hl7.org/fhir/R4/datatypes.html#Narrative#Narrative.status">status</a>" : "generated",
     "<a href="http://hl7.org/fhir/R4/datatypes.html#Narrative#Narrative.div">div</a>" : "&lt;div xml:lang=\&quot;en\&quot; lang=\&quot;en\&quot;&gt;&lt;hr/&gt;&lt;p&gt;&lt;b&gt;English&lt;/b&gt;&lt;/p&gt;&lt;hr/&gt;&lt;p class=\&quot;res-header-id\&quot;&gt;&lt;b&gt;Generated Narrative: CodeSystem mii-cs-meta-herkunftsprojekt&lt;/b&gt;&lt;/p&gt;&lt;a name=\&quot;mii-cs-meta-herkunftsprojekt\&quot;&gt; &lt;/a&gt;&lt;a name=\&quot;hcmii-cs-meta-herkunftsprojekt\&quot;&gt; &lt;/a&gt;&lt;div style=\&quot;display: inline-block; background-color: #fbffeb; padding: 6px; margin: 4px; border: 1px solid #8da1b4; border-radius: 5px; line-height: 60%\&quot;&gt;&lt;p style=\&quot;margin-bottom: 0px\&quot;&gt;Language: de&lt;/p&gt;&lt;p style=\&quot;margin-bottom: 0px\&quot;&gt;Profile: &lt;a href=\&quot;http://hl7.org/fhir/uv/crmi/3.0.0-202701-ballot/StructureDefinition-shareablecodesystem.html\&quot;&gt;Shareable CodeSystem&lt;/a&gt;&lt;/p&gt;&lt;/div&gt;&lt;p&gt;This case-sensitive code system &lt;code&gt;https://www.medizininformatik-initiative.de/fhir/modul-meta/CodeSystem/mii-cs-meta-herkunftsprojekt&lt;/code&gt; defines the following codes:&lt;/p&gt;&lt;table class=\&quot;codes\&quot;&gt;&lt;tr&gt;&lt;td style=\&quot;white-space:nowrap\&quot;&gt;&lt;b&gt;Code&lt;/b&gt;&lt;/td&gt;&lt;td&gt;&lt;b&gt;Display&lt;/b&gt;&lt;/td&gt;&lt;td&gt;&lt;b&gt;Definition&lt;/b&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=\&quot;white-space:nowrap\&quot;&gt;ACRIBIS&lt;a name=\&quot;mii-cs-meta-herkunftsprojekt-ACRIBIS\&quot;&gt; &lt;/a&gt;&lt;/td&gt;&lt;td&gt;ACRIBiS&lt;/td&gt;&lt;td&gt;Advancing Cardiovascular Risk Identification with Structured Clinical Documentation and Biosignal Derived Phenotypes Synthesis&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=\&quot;white-space:nowrap\&quot;&gt;CALM-QE&lt;a name=\&quot;mii-cs-meta-herkunftsprojekt-CALM-QE\&quot;&gt; &lt;/a&gt;&lt;/td&gt;&lt;td&gt;CALM-QE&lt;/td&gt;&lt;td&gt;COPD and Asthma: longitudinal and cross-sectoral Real-World data for machine learning application for quality improvement and knowledge acquisition&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=\&quot;white-space:nowrap\&quot;&gt;EYEMATICS&lt;a name=\&quot;mii-cs-meta-herkunftsprojekt-EYEMATICS\&quot;&gt; &lt;/a&gt;&lt;/td&gt;&lt;td&gt;EyeMatics&lt;/td&gt;&lt;td&gt;&amp;quot;Treatment&amp;quot; of eye diseases with interoperable medical informatics&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=\&quot;white-space:nowrap\&quot;&gt;INTERPOLAR&lt;a name=\&quot;mii-cs-meta-herkunftsprojekt-INTERPOLAR\&quot;&gt; &lt;/a&gt;&lt;/td&gt;&lt;td&gt;INTERPOLAR&lt;/td&gt;&lt;td&gt;Reducing medication related problems and drug interactions&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=\&quot;white-space:nowrap\&quot;&gt;PCOR-MII&lt;a name=\&quot;mii-cs-meta-herkunftsprojekt-PCOR-MII\&quot;&gt; &lt;/a&gt;&lt;/td&gt;&lt;td&gt;PCOR-MII&lt;/td&gt;&lt;td&gt;Patient-Centered Outcomes Research within the Medical Informatics Initiative (MII)&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=\&quot;white-space:nowrap\&quot;&gt;PM4ONCO&lt;a name=\&quot;mii-cs-meta-herkunftsprojekt-PM4ONCO\&quot;&gt; &lt;/a&gt;&lt;/td&gt;&lt;td&gt;PM⁴Onco&lt;/td&gt;&lt;td&gt;Personalized Medicine for Oncology&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=\&quot;white-space:nowrap\&quot;&gt;RISK-PRINCIPE&lt;a name=\&quot;mii-cs-meta-herkunftsprojekt-RISK-PRINCIPE\&quot;&gt; &lt;/a&gt;&lt;/td&gt;&lt;td&gt;RISK PRINCIPE&lt;/td&gt;&lt;td&gt;Risk prediction for infection control and treatment in hospitals&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=\&quot;white-space:nowrap\&quot;&gt;SOMNOLINK&lt;a name=\&quot;mii-cs-meta-herkunftsprojekt-SOMNOLINK\&quot;&gt; &lt;/a&gt;&lt;/td&gt;&lt;td&gt;Somnolink&lt;/td&gt;&lt;td&gt;Connected sleep data and decision support along the patient path for better care of Obstructive Sleep Apnea&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=\&quot;white-space:nowrap\&quot;&gt;GEMTEX&lt;a name=\&quot;mii-cs-meta-herkunftsprojekt-GEMTEX\&quot;&gt; &lt;/a&gt;&lt;/td&gt;&lt;td&gt;GeMTeX&lt;/td&gt;&lt;td&gt;Automated indexing of medical texts for research&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=\&quot;white-space:nowrap\&quot;&gt;PRIVATEAIM&lt;a name=\&quot;mii-cs-meta-herkunftsprojekt-PRIVATEAIM\&quot;&gt; &lt;/a&gt;&lt;/td&gt;&lt;td&gt;PrivateAIM&lt;/td&gt;&lt;td&gt;Privacy-Preserving Analytics in Medicine&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=\&quot;white-space:nowrap\&quot;&gt;OMI&lt;a name=\&quot;mii-cs-meta-herkunftsprojekt-OMI\&quot;&gt; &lt;/a&gt;&lt;/td&gt;&lt;td&gt;OMI&lt;/td&gt;&lt;td&gt;Open Medical Inference&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=\&quot;white-space:nowrap\&quot;&gt;BASETRACE&lt;a name=\&quot;mii-cs-meta-herkunftsprojekt-BASETRACE\&quot;&gt; &lt;/a&gt;&lt;/td&gt;&lt;td&gt;baseTraCE&lt;/td&gt;&lt;td&gt;Basic services for the training and further education within the MII&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=\&quot;white-space:nowrap\&quot;&gt;DSF&lt;a name=\&quot;mii-cs-meta-herkunftsprojekt-DSF\&quot;&gt; &lt;/a&gt;&lt;/td&gt;&lt;td&gt;DSF&lt;/td&gt;&lt;td&gt;Data Sharing Framework Community&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=\&quot;white-space:nowrap\&quot;&gt;EVA4MII&lt;a name=\&quot;mii-cs-meta-herkunftsprojekt-EVA4MII\&quot;&gt; &lt;/a&gt;&lt;/td&gt;&lt;td&gt;EVA4MII&lt;/td&gt;&lt;td&gt;Evaluation research on the basis of data from routine clinical care&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=\&quot;white-space:nowrap\&quot;&gt;FDPG-PLUS&lt;a name=\&quot;mii-cs-meta-herkunftsprojekt-FDPG-PLUS\&quot;&gt; &lt;/a&gt;&lt;/td&gt;&lt;td&gt;FDPG plus&lt;/td&gt;&lt;td&gt;Extension of the MII's German Portal for Medical Research Data&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=\&quot;white-space:nowrap\&quot;&gt;FIT4TRANSLATION&lt;a name=\&quot;mii-cs-meta-herkunftsprojekt-FIT4TRANSLATION\&quot;&gt; &lt;/a&gt;&lt;/td&gt;&lt;td&gt;fit4translation&lt;/td&gt;&lt;td&gt;Enhancing expertise and support in the development of medical software under the regulatory framework of the MDR and IVDR in the academic environment&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=\&quot;white-space:nowrap\&quot;&gt;MII-NUM&lt;a name=\&quot;mii-cs-meta-herkunftsprojekt-MII-NUM\&quot;&gt; &lt;/a&gt;&lt;/td&gt;&lt;td&gt;MII_NUM&lt;/td&gt;&lt;td&gt;Cooperation between MII and NUM&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=\&quot;white-space:nowrap\&quot;&gt;SU-TERMSERV&lt;a name=\&quot;mii-cs-meta-herkunftsprojekt-SU-TERMSERV\&quot;&gt; &lt;/a&gt;&lt;/td&gt;&lt;td&gt;SU-TermServ&lt;/td&gt;&lt;td&gt;Service Unit 'Terminological Services' for MII and NUM&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=\&quot;white-space:nowrap\&quot;&gt;TRANSIT&lt;a name=\&quot;mii-cs-meta-herkunftsprojekt-TRANSIT\&quot;&gt; &lt;/a&gt;&lt;/td&gt;&lt;td&gt;TRANSIT&lt;/td&gt;&lt;td&gt;Data Management Unit&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=\&quot;white-space:nowrap\&quot;&gt;CAEHR&lt;a name=\&quot;mii-cs-meta-herkunftsprojekt-CAEHR\&quot;&gt; &lt;/a&gt;&lt;/td&gt;&lt;td&gt;CAEHR&lt;/td&gt;&lt;td&gt;CArdiovascular diseases – Enhancing Healthcare through cross-sectoral Routine data integration&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=\&quot;white-space:nowrap\&quot;&gt;CARE-ECOHUB&lt;a name=\&quot;mii-cs-meta-herkunftsprojekt-CARE-ECOHUB\&quot;&gt; &lt;/a&gt;&lt;/td&gt;&lt;td&gt;Care:ecoHUB&lt;/td&gt;&lt;td&gt;Digitaler FortschrittsHub Care:ecoHUB&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=\&quot;white-space:nowrap\&quot;&gt;DECIDE&lt;a name=\&quot;mii-cs-meta-herkunftsprojekt-DECIDE\&quot;&gt; &lt;/a&gt;&lt;/td&gt;&lt;td&gt;DECIDE&lt;/td&gt;&lt;td&gt;Decentralized digital Environment for Consultation, data Integration, Decision-making and patient Empowerment&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=\&quot;white-space:nowrap\&quot;&gt;DISTANCE-PRO&lt;a name=\&quot;mii-cs-meta-herkunftsprojekt-DISTANCE-PRO\&quot;&gt; &lt;/a&gt;&lt;/td&gt;&lt;td&gt;DISTANCE:PRO&lt;/td&gt;&lt;td&gt;Digital Smart Hub for Advanced Connected Care Professional&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=\&quot;white-space:nowrap\&quot;&gt;LEMEDART&lt;a name=\&quot;mii-cs-meta-herkunftsprojekt-LEMEDART\&quot;&gt; &lt;/a&gt;&lt;/td&gt;&lt;td&gt;LeMeDaRT&lt;/td&gt;&lt;td&gt;Lean Medical Data: the right data at the right time&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=\&quot;white-space:nowrap\&quot;&gt;MIDIA-HUB&lt;a name=\&quot;mii-cs-meta-herkunftsprojekt-MIDIA-HUB\&quot;&gt; &lt;/a&gt;&lt;/td&gt;&lt;td&gt;MIDIA-Hub&lt;/td&gt;&lt;td&gt;MIRACUM DIFUTURE Alignment Hub&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=\&quot;white-space:nowrap\&quot;&gt;MIHUB&lt;a name=\&quot;mii-cs-meta-herkunftsprojekt-MIHUB\&quot;&gt; &lt;/a&gt;&lt;/td&gt;&lt;td&gt;MiHUB&lt;/td&gt;&lt;td&gt;Medical Informatics Hub&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=\&quot;white-space:nowrap\&quot;&gt;CODEX&lt;a name=\&quot;mii-cs-meta-herkunftsprojekt-CODEX\&quot;&gt; &lt;/a&gt;&lt;/td&gt;&lt;td&gt;CODEX&lt;/td&gt;&lt;td&gt;COVID-19 Data Exchange Platform&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=\&quot;white-space:nowrap\&quot;&gt;ABIDE-MI&lt;a name=\&quot;mii-cs-meta-herkunftsprojekt-ABIDE-MI\&quot;&gt; &lt;/a&gt;&lt;/td&gt;&lt;td&gt;ABIDE_MI&lt;/td&gt;&lt;td&gt;Aligning Biobanking and DIC Efficiently&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=\&quot;white-space:nowrap\&quot;&gt;CORD-MI&lt;a name=\&quot;mii-cs-meta-herkunftsprojekt-CORD-MI\&quot;&gt; &lt;/a&gt;&lt;/td&gt;&lt;td&gt;CORD-MI&lt;/td&gt;&lt;td&gt;Collaboration on Rare Diseases&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=\&quot;white-space:nowrap\&quot;&gt;POLAR-MI&lt;a name=\&quot;mii-cs-meta-herkunftsprojekt-POLAR-MI\&quot;&gt; &lt;/a&gt;&lt;/td&gt;&lt;td&gt;POLAR_MI&lt;/td&gt;&lt;td&gt;POLypharmacy, Drug interActions, Risks&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/div&gt;"
   },
@@ -392,7 +396,7 @@
   "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.title">title</a>" : "MII CS Meta Herkunftsprojekt",
   "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.status">status</a>" : "active",
   "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.experimental">experimental</a>" : false,
-  "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.date">date</a>" : "2026-12-14T17:10:39+00:00",
+  "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.date">date</a>" : "2026-12-14T20:06:45+00:00",
   "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.publisher">publisher</a>" : "NUM-DIZ",
   "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.contact">contact</a>" : [
     {
@@ -631,9 +635,11 @@
   <script type="text/javascript" src="assets/js/flags.js"> </script>
 
   <script type="text/javascript" src="assets/js/window-hash.js"> </script>
+  <script type="text/javascript" src="assets/js/togglechanges.js"> </script>
+  <script type="text/javascript" src="assets/js/requirements-table.js"> </script>
   <a name="bottom"> </a>
   <div id="segment-footer" igtool="footer" class="segment">  <!-- segment-footer -->
-    <div class="container">  <!-- container -->
+    <div class="container" data-fhir="generated">  <!-- container -->
 
       <div class="inner-wrapper">
         <p>
@@ -642,7 +648,11 @@
 
           IG © 2026+ <a style="color:var(--footer-hyperlink-text-color)" href="https://www.netzwerk-universitaetsmedizin.de">NUM-DIZ</a>.  
           Package de.medizininformatikinitiative.kerndatensatz.dokument#2027.0.0-ballot.2 based on <a style="color: var(--footer-hyperlink-text-color)" href="http://hl7.org/fhir/R4/">FHIR 4.0.1</a>.
-          Generated <span title="Mon, Dec 14, 2026 17:10+0000">2026-12-14</span>
+          Generated 
+  <span title="2026-12-14 20:06:00 +0000">
+    2026-12-14
+  </span>
+
           <br/>
           <span style="color: var(--footer-highlight-text-color)">
             <!-- Branding override for the fhir2.base.template footer fragment.
@@ -652,9 +662,8 @@
      reason this override supplies its own is the Imprint label: the base ships no
      stringsBase key for it and a child template cannot add one (docs/styleguide.md
      section 6), and the same include.lang branch then has to carry the other
-     labels too. (The blank-label problem that first motivated this is separately
-     mitigated: this repo vendors the base's own German catalogs into
-     translations/ — see translations/README.md.) The override preserves the base
+     labels too. (The blank-label problem that first motivated this is gone: the
+     base ships German catalogs since 1.0.0.) The override preserves the base
      links (TOC, QA, feedback dashboards) and appends the project information links.
      NUM-DIZ takes over IG development and maintenance when MII funding ends
      (end-2026), so the NUM-DIZ website link renders BEFORE the MII website link —
@@ -676,7 +685,9 @@
      The QA link is root-relative and carries the rootpath prefix: '../'
      from a language-folder page, '' on a root page such as the root copy of
      validate.html - a '../' from the site root would escape the output
-     folder and the publisher's HTML check aborts the build. -->
+     folder and the publisher's HTML check aborts the build.
+     Base 1.1.1: values from the IG are escaped and feedback-dashboard links are
+     limited to http, https, mailto or relative, as in the base fragment. -->
 
 
           Links: <a style="color: var(--footer-hyperlink-text-color)" href="toc.html">Table of Contents</a> |
