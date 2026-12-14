@@ -10,7 +10,10 @@ Depending on the scenario, a *Dokument* can have a reference to a patient (`subj
 Since the KDS release 2026, the modules Person and Fall have been folded into
 the base module (package `de.medizininformatikinitiative.kerndatensatz.base`);
 the canonical URLs of the referenced profiles are unchanged. The diagram shows
-the state decided by the NSG.
+the state decided by the NSG, with one exception: the attribute
+*Herkunftsprojekt* of *Dokument* is a proposed addition that has been submitted
+to the NSG but not yet decided (see
+[Origin project](implementer-guidance.html#origin-project)).
 
 [![UML diagram of the information model for the Dokument module](Informationsmodell.svg)](Informationsmodell.svg)
 
