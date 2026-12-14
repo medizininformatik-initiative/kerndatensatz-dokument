@@ -348,7 +348,7 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
 
 <p><a href="StructureDefinition-mii-lm-dokument.html">MII LM Dokument</a></p>
 
-<p>The element <em>Herkunftsprojekt</em> is the exception: it is a proposed addition that has been submitted to the NSG but not yet decided, so the diagram does not show it (see <a href="implementer-guidance.html#origin-project">Origin project</a>).</p>
+<p>The element <em>Herkunftsprojekt</em> is the exception: it is a proposed addition that has been submitted to the NSG but not yet decided; the diagram already shows it as proposed (see <a href="implementer-guidance.html#origin-project">Origin project</a>).</p>
 
 <h3 id="element-dictionary">Element dictionary</h3>
 
@@ -727,7 +727,7 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
       <td><code class="language-plaintext highlighter-rouge">content.format</code> is an additional Must Support element</td>
     </tr>
     <tr>
-      <td>no counterpart yet; <em>Herkunftsprojekt</em> is a proposed addition</td>
+      <td><em>Herkunftsprojekt</em> 0..*, a proposed addition submitted to the NSG</td>
       <td>optional slice <code class="language-plaintext highlighter-rouge">meta.tag:herkunftsprojekt</code> (see <a href="implementer-guidance.html#origin-project">Origin project</a>)</td>
     </tr>
     <tr>
@@ -762,7 +762,7 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
 
           IG © 2026+ <a style="color:var(--footer-hyperlink-text-color)" href="https://www.netzwerk-universitaetsmedizin.de">NUM-DIZ</a>.  
           Package de.medizininformatikinitiative.kerndatensatz.dokument#2027.0.0-ballot.2 based on <a style="color: var(--footer-hyperlink-text-color)" href="http://hl7.org/fhir/R4/">FHIR 4.0.1</a>.
-          Generated <span title="Mon, Dec 14, 2026 16:50+0000">2026-12-14</span>
+          Generated <span title="Mon, Dec 14, 2026 17:15+0000">2026-12-14</span>
           <br/>
           <span style="color: var(--footer-highlight-text-color)">
             <!-- Branding override for the fhir2.base.template footer fragment.

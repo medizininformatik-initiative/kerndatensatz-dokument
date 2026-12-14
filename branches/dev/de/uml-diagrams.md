@@ -14,7 +14,7 @@ Mit einem **Dokument** lassen sich die Metadaten zu einem klinischen Dokument, e
 
 Ein **Dokument** kann in Abhängigkeit vom Szenario einen Patientenbezug (`subject`) ([MII KDS-Modul Person](https://simplifier.net/packages/de.medizininformatikinitiative.kerndatensatz.base)) aufweisen. Der Patientenbezug kann anhand identifizierender Eigenschaften, pseudonym oder anonym erfolgen. Analog lässt sich über einen klinischen **Kontext** der Bezug zum konkreten Fall (`encounter`) ([MII KDS-Modul Fall](https://simplifier.net/packages/de.medizininformatikinitiative.kerndatensatz.base)) herstellen.
 
-Die Module Person und Fall sind seit dem KDS-Release 2026 im Basismodul (Package `de.medizininformatikinitiative.kerndatensatz.base`) aufgegangen; die Canonical-URLs der referenzierten Profile sind unverändert. Das Diagramm zeigt den vom NSG beschlossenen Stand.
+Die Module Person und Fall sind seit dem KDS-Release 2026 im Basismodul (Package `de.medizininformatikinitiative.kerndatensatz.base`) aufgegangen; die Canonical-URLs der referenzierten Profile sind unverändert. Das Diagramm zeigt den vom NSG beschlossenen Stand, mit einer Ausnahme: Das Attribut **Herkunftsprojekt** von **Dokument** ist eine vorgeschlagene Ergänzung, die beim NSG eingereicht, aber noch nicht beschlossen ist (siehe [Herkunftsprojekt](implementer-guidance.md#herkunftsprojekt)).
 
 ![](Informationsmodell.svg)
 
