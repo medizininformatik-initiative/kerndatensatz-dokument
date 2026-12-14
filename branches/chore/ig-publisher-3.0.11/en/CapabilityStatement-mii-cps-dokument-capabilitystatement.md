@@ -1,25 +1,6 @@
 # MII CPS Dokument CapabilityStatement - MII IG Dokument v2027.0.0-ballot.2
 
-* [**Table of Contents**](toc.md)
-* [**Artifacts Summary**](artifacts.md)
-* **MII CPS Dokument CapabilityStatement**
-
 ## CapabilityStatement: MII CPS Dokument CapabilityStatement 
-
-| | |
-| :--- | :--- |
-| *Official URL*:https://www.medizininformatik-initiative.de/fhir/ext/modul-dokument/CapabilityStatement/mii-cps-dokument-capabilitystatement | *Version*:2027.0.0-ballot.2 |
-| Active as of 2025-06-23 | *Computable Name*:MII_CPS_Dokument_CapabilityStatement |
-
- 
-
-```
-Das vorliegende CapabilityStatement beschreibt alle verpflichtenden Interaktionen die ein konformes System unterstützen muss,
-um das Modul Dokument der Medizininformatik Initiative zu implementieren.
-
-```
-
- 
 
  [Raw OpenAPI-Swagger Definition file](../mii-cps-dokument-capabilitystatement.openapi.json) | [Download](../mii-cps-dokument-capabilitystatement.openapi.json) 
 

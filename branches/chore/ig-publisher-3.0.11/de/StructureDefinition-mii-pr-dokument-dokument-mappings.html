@@ -4,6 +4,7 @@
 <!DOCTYPE HTML>
 
 
+
 <html xml:lang="de" xmlns="http://www.w3.org/1999/xhtml" lang="de" dir="ltr">
   <head>
     <meta content="text/html;charset=utf-8" http-equiv="Content-Type"/>
@@ -21,9 +22,9 @@
     <link href="assets/css/pygments-manni.css" rel="stylesheet"/>
     <link href="assets/css/jquery-ui.css" rel="stylesheet"/>
   	<link href="assets/css/prism.css" rel="stylesheet" />
+    <link href="assets/css/liquid.css" rel="stylesheet" />
     <link href="assets/css/project.css" rel="stylesheet"/>
-  	<link href="assets/css/cqf.css" rel="stylesheet" />
-    <!-- MODULE OVERRIDE of the template's includes/fragment-css.html (ig-template-mii-kds 1.3.4).
+  	<!-- MODULE OVERRIDE of the template's includes/fragment-css.html (ig-template-mii-kds 1.3.4).
      The template occupies the base's CSS extension point, so a module that needs
      one more rule has to carry the template's include verbatim and append to it.
      Everything above the <style> block is the template's file, unchanged.
@@ -79,6 +80,7 @@
 
 
     <script type="text/javascript" src="fhir-table-scripts.js"> </script>
+    <script type="text/javascript" src="fhir-publisher-scripts.js"> </script>
     <script type="text/javascript" src="assets/js/direction-management.js"> </script>
 
     <!-- HTML5 shim and Respond.js IE8 support of HTML5 elements and media queries -->
@@ -94,10 +96,11 @@
     <link rel="fhir-logo" href="assets/ico/icon-fhir-57.png"/>
     <link rel="shortcut icon" href="assets/ico/favicon.png"/>
   </head>
-  <body onload="document.body.style.opacity='1'">
+  <body>
 
-	  <script src="assets/js/prism.js"></script>
-    <script type="text/javascript" src="assets/js/mermaid.js"></script>
+	  <script type="text/javascript" src="assets/js/prism.js"></script>
+	  <script type="text/javascript" src="assets/js/prism-fhirpath.js"></script>
+	  <script type="text/javascript" src="assets/js/prism-cql.js"></script>
     <script type="text/javascript" src="assets/js/mermaid-init.js"></script>
     <style type="text/css">h2{--heading-prefix:"18.3"}
     h3,h4,h5,h6{--heading-prefix:"18.3"}</style>
@@ -170,14 +173,14 @@
 <script src="assets/js/back-to-top.js" defer></script>
 
 
-        <div id="ig-status">
+        <div id="ig-status" data-fhir="generated">
           <p><span style="font-size:12pt;font-weight:bold">MII IG Dokument</span>
             <br/>
-            <span style="display:inline-block;">2027.0.0-ballot.2 - 
+            <span style="display:inline-block;">2027.0.0-ballot.2 - ballot
 
 
 
-  <img alt="Germany Flagge" src="assets/images/deu.svg" height="16" title="Germany"/>
+  <img alt="Germany Flagge" src="../assets/images/deu.svg" height="16" title="Germany"/>
 
 
             </span>
@@ -186,7 +189,7 @@
       </div> <!-- /container -->
     </div>  <!-- /segment-header -->
 
-    <div id="segment-navbar" class="segment">  <!-- segment-navbar -->
+    <div id="segment-navbar" class="segment" data-fhir="generated">  <!-- segment-navbar -->
       <div id="stripe"> </div>
       <div class="container">  <!-- container -->
         <!-- HEADER CONTENT -->
@@ -267,13 +270,13 @@
 
 <div style="float: var(--ig-right);padding: 8px 0px;" id="language">
   <div id="select_flg" class="flaglist" style="background-image: url(assets/images/icon_arrow_down.png);background-position: 133px 3px;">
-    <div><img class="flag" alt="flag en" src="assets/images/lang-de.png"/>Deutsch</div>
+    <div><img class="flag" alt="Flagge English" src="assets/images/lang-de.png"/>Deutsch</div>
   </div>
   <div style="float: var(--ig-right); margin: 2px 0px; padding: 1px 0;color: var(--btn-text-color);font-size:12px">Sprache:</div>
  	<div id="flaglist" class="flaglist" style="display: none;position: absolute;right: 0;z-index: 100;background-image: url(assets/images/icon_arrow_up.png);background-position: 133px 3px;">
-    <div><img class="flag" alt="flag de" src="assets/images/lang-de.png"/>Deutsch</div>
+    <div><img class="flag" alt="Flagge de" src="assets/images/lang-de.png"/>Deutsch</div>
 
-    <div><a href="../en/StructureDefinition-mii-pr-dokument-dokument-mappings.html"><img class="flag" src="assets/images/lang-en.png" alt="flag en"/>English</a></div>
+    <div><a href="../en/StructureDefinition-mii-pr-dokument-dokument-mappings.html"><img class="flag" src="assets/images/lang-en.png" alt="Flagge en"/>English</a></div>
 
   </div>
 </div>
@@ -288,7 +291,7 @@
     </div>  <!-- /segment-navbar -->
     <!--status-bar-->
 
-    <div id="segment-breadcrumb" class="segment">  <!-- segment-breadcrumb -->
+    <div id="segment-breadcrumb" class="segment" data-fhir="generated">  <!-- segment-breadcrumb -->
       <div class="container">  <!-- container -->
         <ul class="breadcrumb">
           <li><a href='toc.html'><b>Table of Contents</b></a></li><li><a href='artifacts.html'><b>Artefaktübersicht</b></a></li><li><b>MII PR Dokument Dokument</b></li>
@@ -377,7 +380,7 @@
 
 <h2 id="root">Ressourcenprofil: MII PR Dokument Dokument - Mappings</h2>
 
-  <table class="colsi">
+  <table class="colsi" data-fhir="generated">
     <tr>
 
       <td colspan="2">
@@ -521,7 +524,18 @@
 <div></div></td>
 <td style="" data-col="map-xds" class="hierarchy xhtCellBorder0 xhtCellLeftLine">
 <div></div></td></tr>
-<tr fhir="generated-heirarchy" id="o-abh" class="xhtRowBorder0 xhtRowEven" data-fhir="generated-heirarchy"><td role="rowheader" style="background-image: url(tbl_bck100.png)" class="hierarchy xhtCellBorder0 xhtCellNoWrap"><img src="tbl_spacer.png" alt="" style="background-color: inherit" class="hierarchy"/><img src="tbl_vline.png" alt="" style="background-color: inherit" class="hierarchy"/><img src="tbl_vjoin_end.png" alt="" style="background-color: inherit" class="hierarchy"/><img src="icon_datatype.gif" alt="" style="background-color: white; background-color: inherit" title="Data Type" class="hierarchy"/> <span style="position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0" class="sr-only">DocumentReference / meta / </span><a href="StructureDefinition-mii-pr-dokument-dokument-definitions.html#DocumentReference.meta.tag" title="Tags applied to this resource. Tags are intended to be used to identify and relate resources to process and workflow, and applications are not required to consider the tags when interpreting the meaning of a resource.">tag</a><a name="o-DocumentReference.meta.tag"> </a></td>
+<tr fhir="generated-heirarchy" id="o-abh" class="xhtRowBorder0 xhtRowEven" data-fhir="generated-heirarchy"><td role="rowheader" style="background-image: url(tbl_bck103.png)" class="hierarchy xhtCellBorder0 xhtCellNoWrap"><img src="tbl_spacer.png" alt="" style="background-color: inherit" class="hierarchy"/><img src="tbl_vline.png" alt="" style="background-color: inherit" class="hierarchy"/><img data-fhir-action="ht-row" src="tbl_vjoin_end-open.png" alt="" style="background-color: inherit" class="hierarchy"/><img src="icon_slice.png" alt="" style="background-color: white; background-color: inherit" title="Slice Definition" class="hierarchy"/> <span style="position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0" class="sr-only">DocumentReference / meta / </span><a href="StructureDefinition-mii-pr-dokument-dokument-definitions.html#DocumentReference.meta.tag" title="Tags applied to this resource. Tags are intended to be used to identify and relate resources to process and workflow, and applications are not required to consider the tags when interpreting the meaning of a resource." class="xhtPieceItalic">Slices for tag</a><a name="o-DocumentReference.meta.tag"> </a></td>
+<td style="" data-col="map-workflow" class="hierarchy xhtCellBorder0 xhtCellLeftLine"><span class="xhtPieceItalic"></span>
+<div></div></td>
+<td style="" data-col="map-fhircomposition" class="hierarchy xhtCellBorder0 xhtCellLeftLine"><span class="xhtPieceItalic"></span>
+<div></div></td>
+<td style="" data-col="map-w5" class="hierarchy xhtCellBorder0 xhtCellLeftLine"><span class="xhtPieceItalic"></span>
+<div></div></td>
+<td style="" data-col="map-v2" class="hierarchy xhtCellBorder0 xhtCellLeftLine"><span class="xhtPieceItalic"></span>
+<div></div></td>
+<td style="" data-col="map-xds" class="hierarchy xhtCellBorder0 xhtCellLeftLine"><span class="xhtPieceItalic"></span>
+<div></div></td></tr>
+<tr fhir="generated-heirarchy" id="o-abha" class="xhtRowBorder0 xhtRowOdd" data-fhir="generated-heirarchy"><td role="rowheader" style="background-image: url(tbl_bck1025.png)" class="hierarchy xhtCellBorder0 xhtCellNoWrap"><img src="tbl_spacer.png" alt="" style="background-color: inherit" class="hierarchy"/><img src="tbl_vline.png" alt="" style="background-color: inherit" class="hierarchy"/><img src="tbl_blank.png" alt="" style="background-color: inherit" class="hierarchy"/><img data-fhir-action="ht-row" src="tbl_vjoin_end_slicer-open.png" alt="" style="background-color: inherit" class="hierarchy"/><img src="icon_slice_item.png" alt="" style="background-color: #F7F7F7; background-color: inherit" title="Slice Item" class="hierarchy"/> <span style="position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0" class="sr-only">DocumentReference / meta / Slices for tag / </span><a href="StructureDefinition-mii-pr-dokument-dokument-definitions.html#DocumentReference.meta.tag:herkunftsprojekt" title="Slice herkunftsprojekt: Projekt, in dessen Rahmen die Dokumentenressource erzeugt oder aufbereitet wurde, unabhängig von der fördernden Initiative. Nicht gemeint ist das Datennutzungsprojekt, für das Daten bereitgestellt werden. Die Angabe ist optional [MAY].">:herkunftsprojekt</a><a name="o-DocumentReference.meta.tag:herkunftsprojekt"> </a></td>
 <td style="" data-col="map-workflow" class="hierarchy xhtCellBorder0 xhtCellLeftLine">
 <div></div></td>
 <td style="" data-col="map-fhircomposition" class="hierarchy xhtCellBorder0 xhtCellLeftLine">
@@ -530,6 +544,83 @@
 <div></div></td>
 <td style="" data-col="map-v2" class="hierarchy xhtCellBorder0 xhtCellLeftLine">
 <div></div></td>
+<td style="" data-col="map-xds" class="hierarchy xhtCellBorder0 xhtCellLeftLine">
+<div></div></td></tr>
+<tr fhir="generated-heirarchy" id="o-abhaa" class="xhtRowBorder0 xhtRowEven" data-fhir="generated-heirarchy"><td role="rowheader" style="background-image: url(tbl_bck10250.png)" class="hierarchy xhtCellBorder0 xhtCellNoWrap"><img src="tbl_spacer.png" alt="" style="background-color: inherit" class="hierarchy"/><img src="tbl_vline.png" alt="" style="background-color: inherit" class="hierarchy"/><img src="tbl_blank.png" alt="" style="background-color: inherit" class="hierarchy"/><img src="tbl_blank.png" alt="" style="background-color: inherit" class="hierarchy"/><img src="tbl_vjoin_slice.png" alt="" style="background-color: inherit" class="hierarchy"/><img src="icon_primitive.png" alt="" style="background-color: white; background-color: inherit" title="Primitive Data Type" class="hierarchy"/> <span style="position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0" class="sr-only">DocumentReference / meta / Slices for tag / :herkunftsprojekt / </span><a href="StructureDefinition-mii-pr-dokument-dokument-definitions.html#DocumentReference.meta.tag:herkunftsprojekt.id" title="Unique id for the element within a resource (for internal references). This may be any string value that does not contain spaces.">id</a><a name="o-DocumentReference.meta.tag:herkunftsprojekt.id"> </a></td>
+<td style="" data-col="map-workflow" class="hierarchy xhtCellBorder0 xhtCellLeftLine">
+<div></div></td>
+<td style="" data-col="map-fhircomposition" class="hierarchy xhtCellBorder0 xhtCellLeftLine">
+<div></div></td>
+<td style="" data-col="map-w5" class="hierarchy xhtCellBorder0 xhtCellLeftLine">
+<div></div></td>
+<td style="" data-col="map-v2" class="hierarchy xhtCellBorder0 xhtCellLeftLine">
+<div></div></td>
+<td style="" data-col="map-xds" class="hierarchy xhtCellBorder0 xhtCellLeftLine">
+<div></div></td></tr>
+<tr fhir="generated-heirarchy" id="o-abhab" class="xhtRowBorder0 xhtRowOdd" data-fhir="generated-heirarchy"><td role="rowheader" style="background-image: url(tbl_bck10252.png)" class="hierarchy xhtCellBorder0 xhtCellNoWrap"><img src="tbl_spacer.png" alt="" style="background-color: inherit" class="hierarchy"/><img src="tbl_vline.png" alt="" style="background-color: inherit" class="hierarchy"/><img src="tbl_blank.png" alt="" style="background-color: inherit" class="hierarchy"/><img src="tbl_blank.png" alt="" style="background-color: inherit" class="hierarchy"/><img src="tbl_vjoin_slice.png" alt="" style="background-color: inherit" class="hierarchy"/><img src="icon_slice_extension.png" alt="" style="background-color: #F7F7F7; background-color: inherit" title="Extension Slice Definition" class="hierarchy"/> <span style="position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0" class="sr-only">DocumentReference / meta / Slices for tag / :herkunftsprojekt / </span><a href="StructureDefinition-mii-pr-dokument-dokument-definitions.html#DocumentReference.meta.tag:herkunftsprojekt.extension" title="May be used to represent additional information that is not part of the basic definition of the element. To make the use of extensions safe and manageable, there is a strict set of governance  applied to the definition and use of extensions. Though any implementer can define an extension, there is a set of requirements that SHALL be met as part of the definition of the extension.">extension</a><a name="o-DocumentReference.meta.tag:herkunftsprojekt.extension"> </a></td>
+<td style="" data-col="map-workflow" class="hierarchy xhtCellBorder0 xhtCellLeftLine">
+<div></div></td>
+<td style="" data-col="map-fhircomposition" class="hierarchy xhtCellBorder0 xhtCellLeftLine">
+<div></div></td>
+<td style="" data-col="map-w5" class="hierarchy xhtCellBorder0 xhtCellLeftLine">
+<div></div></td>
+<td style="" data-col="map-v2" class="hierarchy xhtCellBorder0 xhtCellLeftLine">
+<div></div></td>
+<td style="" data-col="map-xds" class="hierarchy xhtCellBorder0 xhtCellLeftLine">
+<div></div></td></tr>
+<tr fhir="generated-heirarchy" id="o-abhac" class="xhtRowBorder0 xhtRowEven" data-fhir="generated-heirarchy"><td role="rowheader" style="background-image: url(tbl_bck10250.png)" class="hierarchy xhtCellBorder0 xhtCellNoWrap"><img src="tbl_spacer.png" alt="" style="background-color: inherit" class="hierarchy"/><img src="tbl_vline.png" alt="" style="background-color: inherit" class="hierarchy"/><img src="tbl_blank.png" alt="" style="background-color: inherit" class="hierarchy"/><img src="tbl_blank.png" alt="" style="background-color: inherit" class="hierarchy"/><img src="tbl_vjoin_slice.png" alt="" style="background-color: inherit" class="hierarchy"/><img src="icon_primitive.png" alt="" style="background-color: white; background-color: inherit" title="Primitive Data Type" class="hierarchy"/> <span style="position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0" class="sr-only">DocumentReference / meta / Slices for tag / :herkunftsprojekt / </span><a href="StructureDefinition-mii-pr-dokument-dokument-definitions.html#DocumentReference.meta.tag:herkunftsprojekt.system" title="The identification of the code system that defines the meaning of the symbol in the code.">system</a><a name="o-DocumentReference.meta.tag:herkunftsprojekt.system"> </a></td>
+<td style="" data-col="map-workflow" class="hierarchy xhtCellBorder0 xhtCellLeftLine">
+<div></div></td>
+<td style="" data-col="map-fhircomposition" class="hierarchy xhtCellBorder0 xhtCellLeftLine">
+<div></div></td>
+<td style="" data-col="map-w5" class="hierarchy xhtCellBorder0 xhtCellLeftLine">
+<div></div></td>
+<td style="" data-col="map-v2" class="hierarchy xhtCellBorder0 xhtCellLeftLine">
+<div>C*E.3</div></td>
+<td style="" data-col="map-xds" class="hierarchy xhtCellBorder0 xhtCellLeftLine">
+<div></div></td></tr>
+<tr fhir="generated-heirarchy" id="o-abhad" class="xhtRowBorder0 xhtRowOdd" data-fhir="generated-heirarchy"><td role="rowheader" style="background-image: url(tbl_bck10250.png)" class="hierarchy xhtCellBorder0 xhtCellNoWrap"><img src="tbl_spacer.png" alt="" style="background-color: inherit" class="hierarchy"/><img src="tbl_vline.png" alt="" style="background-color: inherit" class="hierarchy"/><img src="tbl_blank.png" alt="" style="background-color: inherit" class="hierarchy"/><img src="tbl_blank.png" alt="" style="background-color: inherit" class="hierarchy"/><img src="tbl_vjoin_slice.png" alt="" style="background-color: inherit" class="hierarchy"/><img src="icon_primitive.png" alt="" style="background-color: #F7F7F7; background-color: inherit" title="Primitive Data Type" class="hierarchy"/> <span style="position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0" class="sr-only">DocumentReference / meta / Slices for tag / :herkunftsprojekt / </span><a href="StructureDefinition-mii-pr-dokument-dokument-definitions.html#DocumentReference.meta.tag:herkunftsprojekt.version" title="The version of the code system which was used when choosing this code. Note that a well-maintained code system does not need the version reported, because the meaning of codes is consistent across versions. However this cannot consistently be assured, and when the meaning is not guaranteed to be consistent, the version SHOULD be exchanged.">version</a><a name="o-DocumentReference.meta.tag:herkunftsprojekt.version"> </a></td>
+<td style="" data-col="map-workflow" class="hierarchy xhtCellBorder0 xhtCellLeftLine">
+<div></div></td>
+<td style="" data-col="map-fhircomposition" class="hierarchy xhtCellBorder0 xhtCellLeftLine">
+<div></div></td>
+<td style="" data-col="map-w5" class="hierarchy xhtCellBorder0 xhtCellLeftLine">
+<div></div></td>
+<td style="" data-col="map-v2" class="hierarchy xhtCellBorder0 xhtCellLeftLine">
+<div>C*E.7</div></td>
+<td style="" data-col="map-xds" class="hierarchy xhtCellBorder0 xhtCellLeftLine">
+<div></div></td></tr>
+<tr fhir="generated-heirarchy" id="o-abhae" class="xhtRowBorder0 xhtRowEven" data-fhir="generated-heirarchy"><td role="rowheader" style="background-image: url(tbl_bck10250.png)" class="hierarchy xhtCellBorder0 xhtCellNoWrap"><img src="tbl_spacer.png" alt="" style="background-color: inherit" class="hierarchy"/><img src="tbl_vline.png" alt="" style="background-color: inherit" class="hierarchy"/><img src="tbl_blank.png" alt="" style="background-color: inherit" class="hierarchy"/><img src="tbl_blank.png" alt="" style="background-color: inherit" class="hierarchy"/><img src="tbl_vjoin_slice.png" alt="" style="background-color: inherit" class="hierarchy"/><img src="icon_primitive.png" alt="" style="background-color: white; background-color: inherit" title="Primitive Data Type" class="hierarchy"/> <span style="position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0" class="sr-only">DocumentReference / meta / Slices for tag / :herkunftsprojekt / </span><a href="StructureDefinition-mii-pr-dokument-dokument-definitions.html#DocumentReference.meta.tag:herkunftsprojekt.code" title="A symbol in syntax defined by the system. The symbol may be a predefined code or an expression in a syntax defined by the coding system (e.g. post-coordination).">code</a><a name="o-DocumentReference.meta.tag:herkunftsprojekt.code"> </a></td>
+<td style="" data-col="map-workflow" class="hierarchy xhtCellBorder0 xhtCellLeftLine">
+<div></div></td>
+<td style="" data-col="map-fhircomposition" class="hierarchy xhtCellBorder0 xhtCellLeftLine">
+<div></div></td>
+<td style="" data-col="map-w5" class="hierarchy xhtCellBorder0 xhtCellLeftLine">
+<div></div></td>
+<td style="" data-col="map-v2" class="hierarchy xhtCellBorder0 xhtCellLeftLine">
+<div>C*E.1</div></td>
+<td style="" data-col="map-xds" class="hierarchy xhtCellBorder0 xhtCellLeftLine">
+<div></div></td></tr>
+<tr fhir="generated-heirarchy" id="o-abhaf" class="xhtRowBorder0 xhtRowOdd" data-fhir="generated-heirarchy"><td role="rowheader" style="background-image: url(tbl_bck10250.png)" class="hierarchy xhtCellBorder0 xhtCellNoWrap"><img src="tbl_spacer.png" alt="" style="background-color: inherit" class="hierarchy"/><img src="tbl_vline.png" alt="" style="background-color: inherit" class="hierarchy"/><img src="tbl_blank.png" alt="" style="background-color: inherit" class="hierarchy"/><img src="tbl_blank.png" alt="" style="background-color: inherit" class="hierarchy"/><img src="tbl_vjoin_slice.png" alt="" style="background-color: inherit" class="hierarchy"/><img src="icon_primitive.png" alt="" style="background-color: #F7F7F7; background-color: inherit" title="Primitive Data Type" class="hierarchy"/> <span style="position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0" class="sr-only">DocumentReference / meta / Slices for tag / :herkunftsprojekt / </span><a href="StructureDefinition-mii-pr-dokument-dokument-definitions.html#DocumentReference.meta.tag:herkunftsprojekt.display" title="A representation of the meaning of the code in the system, following the rules of the system.">display</a><a name="o-DocumentReference.meta.tag:herkunftsprojekt.display"> </a></td>
+<td style="" data-col="map-workflow" class="hierarchy xhtCellBorder0 xhtCellLeftLine">
+<div></div></td>
+<td style="" data-col="map-fhircomposition" class="hierarchy xhtCellBorder0 xhtCellLeftLine">
+<div></div></td>
+<td style="" data-col="map-w5" class="hierarchy xhtCellBorder0 xhtCellLeftLine">
+<div></div></td>
+<td style="" data-col="map-v2" class="hierarchy xhtCellBorder0 xhtCellLeftLine">
+<div>C*E.2 - but note this is not well followed</div></td>
+<td style="" data-col="map-xds" class="hierarchy xhtCellBorder0 xhtCellLeftLine">
+<div></div></td></tr>
+<tr fhir="generated-heirarchy" id="o-abhag" class="xhtRowBorder0 xhtRowEven" data-fhir="generated-heirarchy"><td role="rowheader" style="background-image: url(tbl_bck10240.png)" class="hierarchy xhtCellBorder0 xhtCellNoWrap"><img src="tbl_spacer.png" alt="" style="background-color: inherit" class="hierarchy"/><img src="tbl_vline.png" alt="" style="background-color: inherit" class="hierarchy"/><img src="tbl_blank.png" alt="" style="background-color: inherit" class="hierarchy"/><img src="tbl_blank.png" alt="" style="background-color: inherit" class="hierarchy"/><img src="tbl_vjoin_end_slice.png" alt="" style="background-color: inherit" class="hierarchy"/><img src="icon_primitive.png" alt="" style="background-color: white; background-color: inherit" title="Primitive Data Type" class="hierarchy"/> <span style="position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0" class="sr-only">DocumentReference / meta / Slices for tag / :herkunftsprojekt / </span><a href="StructureDefinition-mii-pr-dokument-dokument-definitions.html#DocumentReference.meta.tag:herkunftsprojekt.userSelected" title="Indicates that this coding was chosen by a user directly - e.g. off a pick list of available items (codes or displays).">userSelected</a><a name="o-DocumentReference.meta.tag:herkunftsprojekt.userSelected"> </a></td>
+<td style="" data-col="map-workflow" class="hierarchy xhtCellBorder0 xhtCellLeftLine">
+<div></div></td>
+<td style="" data-col="map-fhircomposition" class="hierarchy xhtCellBorder0 xhtCellLeftLine">
+<div></div></td>
+<td style="" data-col="map-w5" class="hierarchy xhtCellBorder0 xhtCellLeftLine">
+<div></div></td>
+<td style="" data-col="map-v2" class="hierarchy xhtCellBorder0 xhtCellLeftLine">
+<div>Sometimes implied by being first</div></td>
 <td style="" data-col="map-xds" class="hierarchy xhtCellBorder0 xhtCellLeftLine">
 <div></div></td></tr>
 <tr fhir="generated-heirarchy" id="o-ac" class="xhtRowBorder0 xhtRowOdd" data-fhir="generated-heirarchy"><td role="rowheader" style="background-image: url(tbl_bck10.png)" class="hierarchy xhtCellBorder0 xhtCellNoWrap"><img src="tbl_spacer.png" alt="" style="background-color: inherit" class="hierarchy"/><img src="tbl_vjoin.png" alt="" style="background-color: inherit" class="hierarchy"/><img src="icon_primitive.png" alt="" style="background-color: #F7F7F7; background-color: inherit" title="Primitive Data Type" class="hierarchy"/> <span style="position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0" class="sr-only">DocumentReference / </span><a href="StructureDefinition-mii-pr-dokument-dokument-definitions.html#DocumentReference.implicitRules" title="A reference to a set of rules that were followed when the resource was constructed, and which must be understood when processing the content. Often, this is a reference to an implementation guide that defines the special rules along with other profiles etc.">implicitRules</a><a name="o-DocumentReference.implicitRules"> </a></td>
@@ -2739,9 +2830,11 @@ Modifier extensions SHALL NOT change the meaning of any elements on Resource or 
   <script type="text/javascript" src="assets/js/tabs.js"> </script>
 
   <script type="text/javascript" src="assets/js/window-hash.js"> </script>
+  <script type="text/javascript" src="assets/js/togglechanges.js"> </script>
+  <script type="text/javascript" src="assets/js/requirements-table.js"> </script>
   <a name="bottom"> </a>
   <div id="segment-footer" igtool="footer" class="segment">  <!-- segment-footer -->
-    <div class="container">  <!-- container -->
+    <div class="container" data-fhir="generated">  <!-- container -->
 
       <div class="inner-wrapper">
         <p>
@@ -2750,7 +2843,11 @@ Modifier extensions SHALL NOT change the meaning of any elements on Resource or 
 
           IG © 2026+ <a style="color:var(--footer-hyperlink-text-color)" href="https://www.netzwerk-universitaetsmedizin.de">NUM-DIZ</a>.  
           Package de.medizininformatikinitiative.kerndatensatz.dokument#2027.0.0-ballot.2 basiert auf <a style="color: var(--footer-hyperlink-text-color)" href="http://hl7.org/fhir/R4/">FHIR 4.0.1</a>.
-          Erstellt <span title="Mon, Dec 14, 2026 14:31+0000">2026-12-14</span>
+          Erstellt 
+  <span title="2026-12-14 18:34:00 +0000">
+    2026-12-14
+  </span>
+
           <br/>
           <span style="color: var(--footer-highlight-text-color)">
             <!-- Branding override for the fhir2.base.template footer fragment.
@@ -2760,9 +2857,8 @@ Modifier extensions SHALL NOT change the meaning of any elements on Resource or 
      reason this override supplies its own is the Imprint label: the base ships no
      stringsBase key for it and a child template cannot add one (docs/styleguide.md
      section 6), and the same include.lang branch then has to carry the other
-     labels too. (The blank-label problem that first motivated this is separately
-     mitigated: this repo vendors the base's own German catalogs into
-     translations/ — see translations/README.md.) The override preserves the base
+     labels too. (The blank-label problem that first motivated this is gone: the
+     base ships German catalogs since 1.0.0.) The override preserves the base
      links (TOC, QA, feedback dashboards) and appends the project information links.
      NUM-DIZ takes over IG development and maintenance when MII funding ends
      (end-2026), so the NUM-DIZ website link renders BEFORE the MII website link —
@@ -2784,7 +2880,9 @@ Modifier extensions SHALL NOT change the meaning of any elements on Resource or 
      The QA link is root-relative and carries the rootpath prefix: '../'
      from a language-folder page, '' on a root page such as the root copy of
      validate.html - a '../' from the site root would escape the output
-     folder and the publisher's HTML check aborts the build. -->
+     folder and the publisher's HTML check aborts the build.
+     Base 1.1.1: values from the IG are escaped and feedback-dashboard links are
+     limited to http, https, mailto or relative, as in the base fragment. -->
 
 
           Links: <a style="color: var(--footer-hyperlink-text-color)" href="toc.html">Inhaltsverzeichnis</a> |

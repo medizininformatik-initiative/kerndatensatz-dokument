@@ -1,8 +1,5 @@
 # Logical Models - MII IG Dokument v2027.0.0-ballot.2
 
-* [**Table of Contents**](toc.md)
-* **Logical Models**
-
 ## Logical Models
 
 The logical data models of the **Dokument** module describe the domain dataset independently of its concrete FHIR representation.
@@ -10,6 +7,8 @@ The logical data models of the **Dokument** module describe the domain dataset i
 The information model decided by the MII National Steering Committee (NSG) is shown on the [UML Diagrams](uml-diagrams.md) page; it is binding for this module. The logical model represents it as a FHIR Logical Model, and the FHIR profile implements it:
 
 [MII LM Dokument](StructureDefinition-mii-lm-dokument.md)
+
+The element **Herkunftsprojekt** is the exception: it is a proposed addition that has been submitted to the NSG but not yet decided; the diagram already shows it as proposed (see [Origin project](implementer-guidance.md#origin-project)).
 
 ### Element dictionary
 
@@ -26,6 +25,7 @@ The IG Publisher does not render this element-to-resource mapping on the Logical
 | | | |
 | :--- | :--- | :--- |
 | Dokument | DocumentReference | Klinisches Dokument inkl. Metadaten, Inhalt, Erzeugungskontext und Beziehungen |
+| Dokument.Herkunftsprojekt | DocumentReference.meta.tag:herkunftsprojekt | Projekt, in dessen Rahmen die Dokumentenressource erzeugt oder aufbereitet wurde, unabhängig von der fördernden Initiative |
 | Dokument.Erweiterung | DocumentReference.extension | Zusätzliche Angaben zum Dokument, die über die Basisressource hinausgehen, z. B. der NLP-Verarbeitungsstatus |
 | Dokument.Masteridentifikator | DocumentReference.masterIdentifier | Versionsspezifische eindeutige Kennung, die dem Dokument durch die Dokumentenquelle zugewiesen wurde |
 | Dokument.Businessidentifikator | DocumentReference.identifier | Andere versionsunabhängige Kennung, die dem Dokument (z.B. durch weitere dokumentenverarbeitende Systeme) zugewiesen wurde |
@@ -65,5 +65,6 @@ The FHIR profile is currently more open than the information model at the follow
 | **Gesundheitseinrichtungskontakt**refers to an encounter of the Fall module (base module) | `context.encounter`also allows any`Encounter` |
 | **Beziehungsreferenz**refers to a**Dokument** | `relatesTo.target`allows any`DocumentReference` |
 | no counterpart;**Dokumentenformat**is the MIME type | `content.format`is an additional Must Support element |
+| **Herkunftsprojekt**0..*, a proposed addition submitted to the NSG | optional slice`meta.tag:herkunftsprojekt`(see[Origin project](implementer-guidance.md#origin-project)) |
 | **NLP Processing Status**0..**, one *Status**each | several statuses may also be given as several codings of one`nlp-processing-status`extension (see[Several statuses](StructureDefinition-mii-ex-dokument-nlp-processing-status.md#several-statuses)) |
 

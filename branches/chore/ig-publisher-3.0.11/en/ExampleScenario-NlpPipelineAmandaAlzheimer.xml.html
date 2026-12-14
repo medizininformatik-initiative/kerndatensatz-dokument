@@ -6,6 +6,7 @@
 <!DOCTYPE HTML>
 
 
+
 <html xml:lang="en" xmlns="http://www.w3.org/1999/xhtml" lang="en" dir="ltr">
   <head>
     <meta content="text/html;charset=utf-8" http-equiv="Content-Type"/>
@@ -23,9 +24,9 @@
     <link href="assets/css/pygments-manni.css" rel="stylesheet"/>
     <link href="assets/css/jquery-ui.css" rel="stylesheet"/>
   	<link href="assets/css/prism.css" rel="stylesheet" />
+    <link href="assets/css/liquid.css" rel="stylesheet" />
     <link href="assets/css/project.css" rel="stylesheet"/>
-  	<link href="assets/css/cqf.css" rel="stylesheet" />
-    <!-- MODULE OVERRIDE of the template's includes/fragment-css.html (ig-template-mii-kds 1.3.4).
+  	<!-- MODULE OVERRIDE of the template's includes/fragment-css.html (ig-template-mii-kds 1.3.4).
      The template occupies the base's CSS extension point, so a module that needs
      one more rule has to carry the template's include verbatim and append to it.
      Everything above the <style> block is the template's file, unchanged.
@@ -81,6 +82,7 @@
 
 
     <script type="text/javascript" src="fhir-table-scripts.js"> </script>
+    <script type="text/javascript" src="fhir-publisher-scripts.js"> </script>
     <script type="text/javascript" src="assets/js/direction-management.js"> </script>
 
     <!-- HTML5 shim and Respond.js IE8 support of HTML5 elements and media queries -->
@@ -96,13 +98,14 @@
     <link rel="fhir-logo" href="assets/ico/icon-fhir-57.png"/>
     <link rel="shortcut icon" href="assets/ico/favicon.png"/>
   </head>
-  <body onload="document.body.style.opacity='1'">
+  <body>
 
-	  <script src="assets/js/prism.js"></script>
-    <script type="text/javascript" src="assets/js/mermaid.js"></script>
+	  <script type="text/javascript" src="assets/js/prism.js"></script>
+	  <script type="text/javascript" src="assets/js/prism-fhirpath.js"></script>
+	  <script type="text/javascript" src="assets/js/prism-cql.js"></script>
     <script type="text/javascript" src="assets/js/mermaid-init.js"></script>
-    <style type="text/css">h2{--heading-prefix:"18.14"}
-    h3,h4,h5,h6{--heading-prefix:"18.14"}</style>
+    <style type="text/css">h2{--heading-prefix:"18.16"}
+    h3,h4,h5,h6{--heading-prefix:"18.16"}</style>
     <div id="segment-header" class="segment">  <!-- segment-header -->
       <div class="container">  <!-- container -->
 
@@ -172,14 +175,14 @@
 <script src="assets/js/back-to-top.js" defer></script>
 
 
-        <div id="ig-status">
+        <div id="ig-status" data-fhir="generated">
           <p><span style="font-size:12pt;font-weight:bold">MII IG Dokument</span>
             <br/>
-            <span style="display:inline-block;">2027.0.0-ballot.2 - 
+            <span style="display:inline-block;">2027.0.0-ballot.2 - ballot
 
 
 
-  <img alt="Germany flag" src="assets/images/deu.svg" height="16" title="Germany"/>
+  <img alt="Germany flag" src="../assets/images/deu.svg" height="16" title="Germany"/>
 
 
             </span>
@@ -188,7 +191,7 @@
       </div> <!-- /container -->
     </div>  <!-- /segment-header -->
 
-    <div id="segment-navbar" class="segment">  <!-- segment-navbar -->
+    <div id="segment-navbar" class="segment" data-fhir="generated">  <!-- segment-navbar -->
       <div id="stripe"> </div>
       <div class="container">  <!-- container -->
         <!-- HEADER CONTENT -->
@@ -273,7 +276,7 @@
 
 <div style="float: var(--ig-right);padding: 8px 0px;" id="language">
   <div id="select_flg" class="flaglist" style="background-image: url(assets/images/icon_arrow_down.png);background-position: 133px 3px;">
-    <div><img class="flag" alt="flag en" src="assets/images/lang-en.png"/>English</div>
+    <div><img class="flag" alt="flag English" src="assets/images/lang-en.png"/>English</div>
   </div>
   <div style="float: var(--ig-right); margin: 2px 0px; padding: 1px 0;color: var(--btn-text-color);font-size:12px">Language:</div>
  	<div id="flaglist" class="flaglist" style="display: none;position: absolute;right: 0;z-index: 100;background-image: url(assets/images/icon_arrow_up.png);background-position: 133px 3px;">
@@ -294,7 +297,7 @@
     </div>  <!-- /segment-navbar -->
     <!--status-bar-->
 
-    <div id="segment-breadcrumb" class="segment">  <!-- segment-breadcrumb -->
+    <div id="segment-breadcrumb" class="segment" data-fhir="generated">  <!-- segment-breadcrumb -->
       <div class="container">  <!-- container -->
         <ul class="breadcrumb">
           <li><a href='toc.html'><b>Table of Contents</b></a></li><li><a href='artifacts.html'><b>Artifacts Summary</b></a></li><li><b>NLP-Pipeline „Amanda Alzheimer“</b></li>
@@ -312,6 +315,7 @@
 <!-- layouts\layout-instance-format -->
 <div style="counter-reset: section 7" class="col-12">
 <!--ReleaseHeader--><p id="publish-box">MII IG Dokument - Local Development build (v2027.0.0-ballot.2) built by the FHIR (HL7® FHIR® Standard) Build Tools. See the <a href='https://www.medizininformatik-initiative.de/fhir/ext/modul-dokument/history.html'>Directory of published versions</a></p><!--EndReleaseHeader-->
+
 
 
 
@@ -355,7 +359,7 @@
 
 <h2 id="root">: NLP-Pipeline „Amanda Alzheimer“</h2>
 
-  <table class="colsd">
+  <table class="colsd" data-fhir="generated">
     <tr>
 
       <td colspan="2">
@@ -387,21 +391,21 @@
   &lt;<a href="http://hl7.org/fhir/R4/resource.html#Resource.language">language</a> <a href="http://hl7.org/fhir/R4/datatypes.html#code">value</a>=&quot;en&quot;/&gt;
   &lt;<a href="http://hl7.org/fhir/R4/domainresource.html#DomainResource.text">text</a>&gt;
     &lt;<a href="http://hl7.org/fhir/R4/datatypes.html#Narrative#Narrative.status">status</a> <a href="http://hl7.org/fhir/R4/datatypes.html#code">value</a>=&quot;extensions&quot;/&gt;
-    &lt;div xml:lang=&quot;en&quot; lang=&quot;en&quot;&gt;&lt;hr/&gt;&lt;p&gt;&lt;b&gt;English&lt;/b&gt;&lt;/p&gt;&lt;hr/&gt;&lt;p class=&quot;res-header-id&quot;&gt;&lt;b&gt;Generated Narrative: ExampleScenario NlpPipelineAmandaAlzheimer&lt;/b&gt;&lt;/p&gt;&lt;a name=&quot;NlpPipelineAmandaAlzheimer&quot;&gt; &lt;/a&gt;&lt;a name=&quot;hcNlpPipelineAmandaAlzheimer&quot;&gt; &lt;/a&gt;&lt;p&gt;&lt;b&gt;url&lt;/b&gt;: &lt;a href=&quot;ExampleScenario-NlpPipelineAmandaAlzheimer.html&quot;&gt;NlpPipelineAmandaAlzheimer&lt;/a&gt;&lt;/p&gt;&lt;p&gt;&lt;b&gt;version&lt;/b&gt;: 2027.0.0-ballot.2&lt;/p&gt;&lt;p&gt;&lt;b&gt;name&lt;/b&gt;: NlpPipelineAmandaAlzheimer&lt;/p&gt;&lt;p&gt;&lt;b&gt;status&lt;/b&gt;: Draft&lt;/p&gt;&lt;p&gt;&lt;b&gt;date&lt;/b&gt;: 2026-12-14 14:31:05+0000&lt;/p&gt;&lt;p&gt;&lt;b&gt;publisher&lt;/b&gt;: NUM-DIZ&lt;/p&gt;&lt;p&gt;&lt;b&gt;contact&lt;/b&gt;: NUM-DIZ: &lt;a href=&quot;https://www.netzwerk-universitaetsmedizin.de&quot;&gt;https://www.netzwerk-universitaetsmedizin.de&lt;/a&gt;&lt;/p&gt;&lt;p&gt;&lt;b&gt;jurisdiction&lt;/b&gt;: &lt;span title=&quot;Codes:{urn:iso:std:iso:3166 DE}&quot;&gt;Germany&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;b&gt;purpose&lt;/b&gt;: &lt;/p&gt;&lt;div&gt;&lt;p&gt;Zeigt, wie das Dokument-Profil und die Extension MII_EX_Dokument_NLP_Processing_Status die Ergebnisdokumente einer NLP-Verarbeitungskette und ihre Beziehungen (relatesTo: transforms, appends) abbilden.&lt;/p&gt;
-&lt;/div&gt;&lt;blockquote&gt;&lt;p&gt;&lt;b&gt;actor&lt;/b&gt;&lt;/p&gt;&lt;p&gt;&lt;b&gt;actorId&lt;/b&gt;: source&lt;/p&gt;&lt;p&gt;&lt;b&gt;type&lt;/b&gt;: System&lt;/p&gt;&lt;p&gt;&lt;b&gt;name&lt;/b&gt;: Dokumentenquelle&lt;/p&gt;&lt;p&gt;&lt;b&gt;description&lt;/b&gt;: &lt;/p&gt;&lt;div&gt;&lt;p&gt;System oder Bestand, aus dem die zu verarbeitenden Dokumente stammen — im Beispiel der synthetische Korpus GraSCCo (Graz Synthetic Clinical text Corpus, DOI 10.5281/zenodo.6539130), aus dem der Entlassbrief &lt;code&gt;Amanda_Alzheimer.docx&lt;/code&gt; stammt; in der Praxis etwa ein Dokumentenarchiv oder Dokumentenmanagementsystem, ein Krankenhausinformationssystem, eine Forschungsdatenbank oder ein Dateispeicher.&lt;/p&gt;
+    &lt;div xml:lang=&quot;en&quot; lang=&quot;en&quot;&gt;&lt;hr/&gt;&lt;p&gt;&lt;b&gt;English&lt;/b&gt;&lt;/p&gt;&lt;hr/&gt;&lt;p class=&quot;res-header-id&quot;&gt;&lt;b&gt;Generated Narrative: ExampleScenario NlpPipelineAmandaAlzheimer&lt;/b&gt;&lt;/p&gt;&lt;a name=&quot;NlpPipelineAmandaAlzheimer&quot;&gt; &lt;/a&gt;&lt;a name=&quot;hcNlpPipelineAmandaAlzheimer&quot;&gt; &lt;/a&gt;&lt;p&gt;&lt;b&gt;url&lt;/b&gt;: &lt;a href=&quot;ExampleScenario-NlpPipelineAmandaAlzheimer.html&quot;&gt;NlpPipelineAmandaAlzheimer&lt;/a&gt;&lt;/p&gt;&lt;p&gt;&lt;b&gt;version&lt;/b&gt;: 2027.0.0-ballot.2&lt;/p&gt;&lt;p&gt;&lt;b&gt;name&lt;/b&gt;: NlpPipelineAmandaAlzheimer&lt;/p&gt;&lt;p&gt;&lt;b&gt;status&lt;/b&gt;: Draft&lt;/p&gt;&lt;p&gt;&lt;b&gt;date&lt;/b&gt;: 2026-12-14 18:34:53+0000&lt;/p&gt;&lt;p&gt;&lt;b&gt;publisher&lt;/b&gt;: NUM-DIZ&lt;/p&gt;&lt;p&gt;&lt;b&gt;contact&lt;/b&gt;: NUM-DIZ: &lt;a href=&quot;https://www.netzwerk-universitaetsmedizin.de&quot;&gt;https://www.netzwerk-universitaetsmedizin.de&lt;/a&gt;&lt;/p&gt;&lt;p&gt;&lt;b&gt;jurisdiction&lt;/b&gt;: &lt;span title=&quot;Codes:{urn:iso:std:iso:3166 DE}&quot;&gt;Germany&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;b&gt;purpose&lt;/b&gt;: &lt;/p&gt;&lt;div&gt;&lt;p&gt;Zeigt, wie das Dokument-Profil und die Extension MII_EX_Dokument_NLP_Processing_Status die Ergebnisdokumente einer NLP-Verarbeitungskette und ihre Beziehungen (relatesTo: transforms, appends) abbilden.&lt;/p&gt;
+&lt;/div&gt;&lt;blockquote&gt;&lt;p&gt;&lt;b&gt;actor&lt;/b&gt;&lt;/p&gt;&lt;p&gt;&lt;b&gt;actorId&lt;/b&gt;: source&lt;/p&gt;&lt;p&gt;&lt;b&gt;type&lt;/b&gt;: System&lt;/p&gt;&lt;p&gt;&lt;b&gt;name&lt;/b&gt;: Dokumentenquelle&lt;/p&gt;&lt;p&gt;&lt;b&gt;description&lt;/b&gt;: &lt;/p&gt;&lt;div&gt;&lt;p&gt;System oder Bestand, aus dem die zu verarbeitenden Dokumente stammen — im Beispiel der synthetische Korpus GraSCCo (Graz Synthetic Clinical text Corpus, DOI 10.5281/zenodo.6539130), aus dem der Verlegungsbericht &lt;code&gt;Amanda_Alzheimer.docx&lt;/code&gt; stammt; in der Praxis etwa ein Dokumentenarchiv oder Dokumentenmanagementsystem, ein Krankenhausinformationssystem, eine Forschungsdatenbank oder ein Dateispeicher.&lt;/p&gt;
 &lt;/div&gt;&lt;/blockquote&gt;&lt;blockquote&gt;&lt;p&gt;&lt;b&gt;actor&lt;/b&gt;&lt;/p&gt;&lt;p&gt;&lt;b&gt;actorId&lt;/b&gt;: nlp&lt;/p&gt;&lt;p&gt;&lt;b&gt;type&lt;/b&gt;: System&lt;/p&gt;&lt;p&gt;&lt;b&gt;name&lt;/b&gt;: NLP-Pipeline / Annotationsframework&lt;/p&gt;&lt;p&gt;&lt;b&gt;description&lt;/b&gt;: &lt;/p&gt;&lt;div&gt;&lt;p&gt;Werkzeugkette, die die Verarbeitungsschritte teil- oder vollautomatisch ausführt — Klartext-Extraktion, automatische Vorannotation identifizierender Angaben, Ersetzung durch typkonforme Surrogate, semantische Annotation (z. B. Annotationsplattform INCEpTION mit vorgeschalteter NLP-Komponente, vgl. die De-Identifikations-Pipeline des GeMTeX-Projekts) — und für jedes Ergebnisdokument eine Dokumentreferenz erzeugt.&lt;/p&gt;
 &lt;/div&gt;&lt;/blockquote&gt;&lt;blockquote&gt;&lt;p&gt;&lt;b&gt;actor&lt;/b&gt;&lt;/p&gt;&lt;p&gt;&lt;b&gt;actorId&lt;/b&gt;: annotators&lt;/p&gt;&lt;p&gt;&lt;b&gt;type&lt;/b&gt;: Person&lt;/p&gt;&lt;p&gt;&lt;b&gt;name&lt;/b&gt;: Annotierende&lt;/p&gt;&lt;p&gt;&lt;b&gt;description&lt;/b&gt;: &lt;/p&gt;&lt;div&gt;&lt;p&gt;Fachpersonen, die die automatische Vorannotation prüfen und korrigieren (Kuratierung der De-Identifikation) und die semantische Annotation im Annotationsframework vornehmen.&lt;/p&gt;
 &lt;/div&gt;&lt;/blockquote&gt;&lt;blockquote&gt;&lt;p&gt;&lt;b&gt;actor&lt;/b&gt;&lt;/p&gt;&lt;p&gt;&lt;b&gt;actorId&lt;/b&gt;: repo&lt;/p&gt;&lt;p&gt;&lt;b&gt;type&lt;/b&gt;: System&lt;/p&gt;&lt;p&gt;&lt;b&gt;name&lt;/b&gt;: Dokumentenrepository (FHIR)&lt;/p&gt;&lt;p&gt;&lt;b&gt;description&lt;/b&gt;: &lt;/p&gt;&lt;div&gt;&lt;p&gt;FHIR-Server, der die Dokumentreferenzen aller Verarbeitungsstufen mit ihren NLP-Verarbeitungsstatus und &lt;code&gt;relatesTo&lt;/code&gt;-Verknüpfungen ablegt. Das Repository führt keine Transformation aus; es dokumentiert die Ergebnisse der Pipeline.&lt;/p&gt;
-&lt;/div&gt;&lt;/blockquote&gt;&lt;blockquote&gt;&lt;p&gt;&lt;b&gt;instance&lt;/b&gt;&lt;/p&gt;&lt;p&gt;&lt;b&gt;R5: Example instance data (new)&lt;/b&gt;: &lt;a href=&quot;DocumentReference-AmandaAlzheimerOriginalDokument.html&quot;&gt;DocumentReference: extension = Original document; masterIdentifier = OID:1.2.840.113556.1.8000.2554.58783.21864.3474.19410.44358.58254.41281.46341; identifier = UUID:4f8a2e7c-5b3d-4a12-9f87-3c2e9a1d5f04 (use: official); status = current; docStatus = final; type = Durchgangsarztbericht; category = Brief; securityLabel = normal&lt;/a&gt;&lt;/p&gt;&lt;p&gt;&lt;b&gt;resourceId&lt;/b&gt;: AmandaAlzheimerOriginalDokument&lt;/p&gt;&lt;p&gt;&lt;b&gt;resourceType&lt;/b&gt;: DocumentReference&lt;/p&gt;&lt;p&gt;&lt;b&gt;name&lt;/b&gt;: Originaldokument (Amanda_Alzheimer.docx)&lt;/p&gt;&lt;p&gt;&lt;b&gt;description&lt;/b&gt;: &lt;/p&gt;&lt;div&gt;&lt;p&gt;Ausgangspunkt der Kette: &lt;code&gt;Amanda_Alzheimer.docx&lt;/code&gt; (&lt;code&gt;application/vnd.openxmlformats-officedocument.wordprocessingml.document&lt;/code&gt;, &lt;code&gt;attachment.creation&lt;/code&gt; 2028-02-06). NLP-Verarbeitungsstatus &lt;code&gt;unprocessed&lt;/code&gt;; kein &lt;code&gt;relatesTo&lt;/code&gt;. Verweist auf die Patientin (&lt;code&gt;subject&lt;/code&gt;) und den Einrichtungskontakt (&lt;code&gt;context.encounter&lt;/code&gt;).&lt;/p&gt;
-&lt;/div&gt;&lt;/blockquote&gt;&lt;blockquote&gt;&lt;p&gt;&lt;b&gt;instance&lt;/b&gt;&lt;/p&gt;&lt;p&gt;&lt;b&gt;R5: Example instance data (new)&lt;/b&gt;: &lt;a href=&quot;DocumentReference-AmandaAlzheimerKlartextDokument.html&quot;&gt;DocumentReference: extension = Preprocessed document; masterIdentifier = OID:1.2.840.113556.1.8000.2554.58783.21864.3474.19410.44358.58254.41281.46340; identifier = UUID:0c287d32-01e3-4d87-9953-9fcc9404eb21 (use: official); status = current; docStatus = final; type = Durchgangsarztbericht; category = Brief; securityLabel = normal&lt;/a&gt;&lt;/p&gt;&lt;p&gt;&lt;b&gt;resourceId&lt;/b&gt;: AmandaAlzheimerKlartextDokument&lt;/p&gt;&lt;p&gt;&lt;b&gt;resourceType&lt;/b&gt;: DocumentReference&lt;/p&gt;&lt;p&gt;&lt;b&gt;name&lt;/b&gt;: Klartext-Dokument (Amanda_Alzheimer.txt)&lt;/p&gt;&lt;p&gt;&lt;b&gt;description&lt;/b&gt;: &lt;/p&gt;&lt;div&gt;&lt;p&gt;Ergebnis der Klartext-Extraktion: &lt;code&gt;Amanda_Alzheimer.txt&lt;/code&gt; (&lt;code&gt;text/plain&lt;/code&gt;, &lt;code&gt;attachment.creation&lt;/code&gt; 2028-02-06). Status &lt;code&gt;preprocessed&lt;/code&gt;, &lt;code&gt;format-change&lt;/code&gt;; &lt;code&gt;relatesTo.transforms&lt;/code&gt; → Originaldokument. Verweist weiterhin auf die Patientin und den Einrichtungskontakt.&lt;/p&gt;
-&lt;/div&gt;&lt;/blockquote&gt;&lt;blockquote&gt;&lt;p&gt;&lt;b&gt;instance&lt;/b&gt;&lt;/p&gt;&lt;p&gt;&lt;b&gt;R5: Example instance data (new)&lt;/b&gt;: &lt;a href=&quot;DocumentReference-AmandaAlzheimerDeIdentifiziertesDokument.html&quot;&gt;DocumentReference: extension = Preprocessed document; status = current; docStatus = final; type = Durchgangsarztbericht; category = Brief; securityLabel = low&lt;/a&gt;&lt;/p&gt;&lt;p&gt;&lt;b&gt;resourceId&lt;/b&gt;: AmandaAlzheimerDeIdentifiziertesDokument&lt;/p&gt;&lt;p&gt;&lt;b&gt;resourceType&lt;/b&gt;: DocumentReference&lt;/p&gt;&lt;p&gt;&lt;b&gt;name&lt;/b&gt;: De-identifiziertes Dokument (De-ID.txt)&lt;/p&gt;&lt;p&gt;&lt;b&gt;description&lt;/b&gt;: &lt;/p&gt;&lt;div&gt;&lt;p&gt;Ergebnis der De-Identifikation: &lt;code&gt;De-ID.txt&lt;/code&gt; (&lt;code&gt;text/plain&lt;/code&gt;). Status &lt;code&gt;preprocessed&lt;/code&gt;, &lt;code&gt;format-change&lt;/code&gt;, &lt;code&gt;surrogated&lt;/code&gt;; &lt;code&gt;relatesTo.transforms&lt;/code&gt; → Klartext-Dokument. Ohne &lt;code&gt;subject&lt;/code&gt; und ohne &lt;code&gt;context.encounter&lt;/code&gt; — die identifizierenden Angaben sind durch Surrogate ersetzt, das Ergebnisdokument ist keinem Patientenkontext mehr zugeordnet.&lt;/p&gt;
-&lt;/div&gt;&lt;/blockquote&gt;&lt;blockquote&gt;&lt;p&gt;&lt;b&gt;instance&lt;/b&gt;&lt;/p&gt;&lt;p&gt;&lt;b&gt;R5: Example instance data (new)&lt;/b&gt;: &lt;a href=&quot;DocumentReference-AmandaAlzheimerAnnotiertesDokument.html&quot;&gt;DocumentReference: extension = Annotated document; status = current; docStatus = final; type = Durchgangsarztbericht; category = Brief; securityLabel = low&lt;/a&gt;&lt;/p&gt;&lt;p&gt;&lt;b&gt;resourceId&lt;/b&gt;: AmandaAlzheimerAnnotiertesDokument&lt;/p&gt;&lt;p&gt;&lt;b&gt;resourceType&lt;/b&gt;: DocumentReference&lt;/p&gt;&lt;p&gt;&lt;b&gt;name&lt;/b&gt;: Annotiertes Dokument (Annotat.zip)&lt;/p&gt;&lt;p&gt;&lt;b&gt;description&lt;/b&gt;: &lt;/p&gt;&lt;div&gt;&lt;p&gt;Ergebnis der semantischen Annotation: &lt;code&gt;Annotat.zip&lt;/code&gt; (&lt;code&gt;application/zip&lt;/code&gt;). Status &lt;code&gt;annotated&lt;/code&gt;, &lt;code&gt;semantic&lt;/code&gt;, &lt;code&gt;surrogated&lt;/code&gt;, &lt;code&gt;preprocessed&lt;/code&gt;, &lt;code&gt;format-change&lt;/code&gt;; &lt;code&gt;relatesTo.appends&lt;/code&gt; → de-identifiziertes Dokument, da die Annotationen das Dokument ergänzen und nicht ersetzen. Ebenfalls ohne &lt;code&gt;subject&lt;/code&gt; und &lt;code&gt;context.encounter&lt;/code&gt;.&lt;/p&gt;
+&lt;/div&gt;&lt;/blockquote&gt;&lt;blockquote&gt;&lt;p&gt;&lt;b&gt;instance&lt;/b&gt;&lt;/p&gt;&lt;p&gt;&lt;b&gt;R5: Example instance data (new)&lt;/b&gt;: &lt;a href=&quot;DocumentReference-AmandaAlzheimerOriginalDokument.html&quot;&gt;DocumentReference: extension = Original document; masterIdentifier = OID:1.2.840.113556.1.8000.2554.58783.21864.3474.19410.44358.58254.41281.46341; identifier = UUID:4f8a2e7c-5b3d-4a12-9f87-3c2e9a1d5f04 (use: official); status = current; docStatus = final; type = Verlegungsbericht; category = Brief; securityLabel = normal&lt;/a&gt;&lt;/p&gt;&lt;p&gt;&lt;b&gt;resourceId&lt;/b&gt;: AmandaAlzheimerOriginalDokument&lt;/p&gt;&lt;p&gt;&lt;b&gt;resourceType&lt;/b&gt;: DocumentReference&lt;/p&gt;&lt;p&gt;&lt;b&gt;name&lt;/b&gt;: Originaldokument (Amanda_Alzheimer.docx)&lt;/p&gt;&lt;p&gt;&lt;b&gt;description&lt;/b&gt;: &lt;/p&gt;&lt;div&gt;&lt;p&gt;Ausgangspunkt der Kette: &lt;code&gt;Amanda_Alzheimer.docx&lt;/code&gt; (&lt;code&gt;application/vnd.openxmlformats-officedocument.wordprocessingml.document&lt;/code&gt;, &lt;code&gt;attachment.creation&lt;/code&gt; 2028-02-06). NLP-Verarbeitungsstatus &lt;code&gt;unprocessed&lt;/code&gt;; kein &lt;code&gt;relatesTo&lt;/code&gt;. Verweist auf die Patientin (&lt;code&gt;subject&lt;/code&gt;) und den Einrichtungskontakt (&lt;code&gt;context.encounter&lt;/code&gt;).&lt;/p&gt;
+&lt;/div&gt;&lt;/blockquote&gt;&lt;blockquote&gt;&lt;p&gt;&lt;b&gt;instance&lt;/b&gt;&lt;/p&gt;&lt;p&gt;&lt;b&gt;R5: Example instance data (new)&lt;/b&gt;: &lt;a href=&quot;DocumentReference-AmandaAlzheimerKlartextDokument.html&quot;&gt;DocumentReference: extension = Preprocessed document; masterIdentifier = OID:1.2.840.113556.1.8000.2554.58783.21864.3474.19410.44358.58254.41281.46340; identifier = UUID:0c287d32-01e3-4d87-9953-9fcc9404eb21 (use: official); status = current; docStatus = final; type = Verlegungsbericht; category = Brief; securityLabel = normal&lt;/a&gt;&lt;/p&gt;&lt;p&gt;&lt;b&gt;resourceId&lt;/b&gt;: AmandaAlzheimerKlartextDokument&lt;/p&gt;&lt;p&gt;&lt;b&gt;resourceType&lt;/b&gt;: DocumentReference&lt;/p&gt;&lt;p&gt;&lt;b&gt;name&lt;/b&gt;: Klartext-Dokument (Amanda_Alzheimer.txt)&lt;/p&gt;&lt;p&gt;&lt;b&gt;description&lt;/b&gt;: &lt;/p&gt;&lt;div&gt;&lt;p&gt;Ergebnis der Klartext-Extraktion: &lt;code&gt;Amanda_Alzheimer.txt&lt;/code&gt; (&lt;code&gt;text/plain&lt;/code&gt;, &lt;code&gt;attachment.creation&lt;/code&gt; 2028-02-06). Status &lt;code&gt;preprocessed&lt;/code&gt;, &lt;code&gt;format-change&lt;/code&gt;; &lt;code&gt;relatesTo.transforms&lt;/code&gt; → Originaldokument. Verweist weiterhin auf die Patientin und den Einrichtungskontakt.&lt;/p&gt;
+&lt;/div&gt;&lt;/blockquote&gt;&lt;blockquote&gt;&lt;p&gt;&lt;b&gt;instance&lt;/b&gt;&lt;/p&gt;&lt;p&gt;&lt;b&gt;R5: Example instance data (new)&lt;/b&gt;: &lt;a href=&quot;DocumentReference-AmandaAlzheimerDeIdentifiziertesDokument.html&quot;&gt;DocumentReference: extension = Preprocessed document; status = current; docStatus = final; type = Verlegungsbericht; category = Brief; securityLabel = low&lt;/a&gt;&lt;/p&gt;&lt;p&gt;&lt;b&gt;resourceId&lt;/b&gt;: AmandaAlzheimerDeIdentifiziertesDokument&lt;/p&gt;&lt;p&gt;&lt;b&gt;resourceType&lt;/b&gt;: DocumentReference&lt;/p&gt;&lt;p&gt;&lt;b&gt;name&lt;/b&gt;: De-identifiziertes Dokument (De-ID.txt)&lt;/p&gt;&lt;p&gt;&lt;b&gt;description&lt;/b&gt;: &lt;/p&gt;&lt;div&gt;&lt;p&gt;Ergebnis der De-Identifikation: &lt;code&gt;De-ID.txt&lt;/code&gt; (&lt;code&gt;text/plain&lt;/code&gt;). Status &lt;code&gt;preprocessed&lt;/code&gt;, &lt;code&gt;format-change&lt;/code&gt;, &lt;code&gt;surrogated&lt;/code&gt;; &lt;code&gt;relatesTo.transforms&lt;/code&gt; → Klartext-Dokument. Ohne &lt;code&gt;subject&lt;/code&gt; und ohne &lt;code&gt;context.encounter&lt;/code&gt; — die identifizierenden Angaben sind durch Surrogate ersetzt, das Ergebnisdokument ist keinem Patientenkontext mehr zugeordnet.&lt;/p&gt;
+&lt;/div&gt;&lt;/blockquote&gt;&lt;blockquote&gt;&lt;p&gt;&lt;b&gt;instance&lt;/b&gt;&lt;/p&gt;&lt;p&gt;&lt;b&gt;R5: Example instance data (new)&lt;/b&gt;: &lt;a href=&quot;DocumentReference-AmandaAlzheimerAnnotiertesDokument.html&quot;&gt;DocumentReference: extension = Annotated document; status = current; docStatus = final; type = Verlegungsbericht; category = Brief; securityLabel = low&lt;/a&gt;&lt;/p&gt;&lt;p&gt;&lt;b&gt;resourceId&lt;/b&gt;: AmandaAlzheimerAnnotiertesDokument&lt;/p&gt;&lt;p&gt;&lt;b&gt;resourceType&lt;/b&gt;: DocumentReference&lt;/p&gt;&lt;p&gt;&lt;b&gt;name&lt;/b&gt;: Annotiertes Dokument (Annotat.zip)&lt;/p&gt;&lt;p&gt;&lt;b&gt;description&lt;/b&gt;: &lt;/p&gt;&lt;div&gt;&lt;p&gt;Ergebnis der semantischen Annotation: &lt;code&gt;Annotat.zip&lt;/code&gt; (&lt;code&gt;application/zip&lt;/code&gt;). Status &lt;code&gt;annotated&lt;/code&gt;, &lt;code&gt;semantic&lt;/code&gt;, &lt;code&gt;surrogated&lt;/code&gt;, &lt;code&gt;preprocessed&lt;/code&gt;, &lt;code&gt;format-change&lt;/code&gt;; &lt;code&gt;relatesTo.appends&lt;/code&gt; → de-identifiziertes Dokument, da die Annotationen das Dokument ergänzen und nicht ersetzen. Ebenfalls ohne &lt;code&gt;subject&lt;/code&gt; und &lt;code&gt;context.encounter&lt;/code&gt;.&lt;/p&gt;
 &lt;/div&gt;&lt;/blockquote&gt;&lt;blockquote&gt;&lt;p&gt;&lt;b&gt;instance&lt;/b&gt;&lt;/p&gt;&lt;p&gt;&lt;b&gt;R5: Example instance data (new)&lt;/b&gt;: &lt;a href=&quot;Patient-AmandaAlzheimer.html&quot;&gt;Amanda Alzheimer (official) Female, DoB Unknown ( Medical record number: 123456 (use: usual))&lt;/a&gt;&lt;/p&gt;&lt;p&gt;&lt;b&gt;resourceId&lt;/b&gt;: AmandaAlzheimer&lt;/p&gt;&lt;p&gt;&lt;b&gt;resourceType&lt;/b&gt;: Patient&lt;/p&gt;&lt;p&gt;&lt;b&gt;name&lt;/b&gt;: Patientin Amanda Alzheimer&lt;/p&gt;&lt;p&gt;&lt;b&gt;description&lt;/b&gt;: &lt;/p&gt;&lt;div&gt;&lt;p&gt;Synthetische Patientin; &lt;code&gt;subject&lt;/code&gt; des Original- und des Klartext-Dokuments sowie der drei Kontakte. Ab der De-Identifikation verweist keine Dokumentreferenz mehr auf sie.&lt;/p&gt;
 &lt;/div&gt;&lt;/blockquote&gt;&lt;blockquote&gt;&lt;p&gt;&lt;b&gt;instance&lt;/b&gt;&lt;/p&gt;&lt;p&gt;&lt;b&gt;R5: Example instance data (new)&lt;/b&gt;: &lt;a href=&quot;Encounter-AmandaAlzheimerEinrichtungskontakt.html&quot;&gt;Encounter: identifier = Visit number: 123456; status = finished; class = inpatient encounter (ActCode#IMP); type = Einrichtungskontakt; period = 2028-01-24 00:00:00+0100 --&amp;gt; 2028-02-06 00:00:00+0100&lt;/a&gt;&lt;/p&gt;&lt;p&gt;&lt;b&gt;resourceId&lt;/b&gt;: AmandaAlzheimerEinrichtungskontakt&lt;/p&gt;&lt;p&gt;&lt;b&gt;resourceType&lt;/b&gt;: Encounter&lt;/p&gt;&lt;p&gt;&lt;b&gt;name&lt;/b&gt;: Einrichtungskontakt&lt;/p&gt;&lt;p&gt;&lt;b&gt;description&lt;/b&gt;: &lt;/p&gt;&lt;div&gt;&lt;p&gt;&lt;code&gt;context.encounter&lt;/code&gt; des Original- und des Klartext-Dokuments und oberster Kontakt der Kontakthierarchie (ohne &lt;code&gt;partOf&lt;/code&gt;).&lt;/p&gt;
 &lt;/div&gt;&lt;/blockquote&gt;&lt;blockquote&gt;&lt;p&gt;&lt;b&gt;instance&lt;/b&gt;&lt;/p&gt;&lt;p&gt;&lt;b&gt;R5: Example instance data (new)&lt;/b&gt;: &lt;a href=&quot;Encounter-AmandaAlzheimerAbteilungskontakt.html&quot;&gt;Encounter: identifier = Visit number: 123456; status = finished; class = inpatient encounter (ActCode#IMP); type = Abteilungskontakt; serviceType = Intensivmedizin; period = 2028-01-24 00:00:00+0100 --&amp;gt; 2028-02-06 00:00:00+0100&lt;/a&gt;&lt;/p&gt;&lt;p&gt;&lt;b&gt;resourceId&lt;/b&gt;: AmandaAlzheimerAbteilungskontakt&lt;/p&gt;&lt;p&gt;&lt;b&gt;resourceType&lt;/b&gt;: Encounter&lt;/p&gt;&lt;p&gt;&lt;b&gt;name&lt;/b&gt;: Abteilungskontakt&lt;/p&gt;&lt;p&gt;&lt;b&gt;description&lt;/b&gt;: &lt;/p&gt;&lt;div&gt;&lt;p&gt;Mittlere Ebene der Kontakthierarchie (&lt;code&gt;partOf&lt;/code&gt; → Einrichtungskontakt); von keiner Dokumentreferenz unmittelbar referenziert.&lt;/p&gt;
 &lt;/div&gt;&lt;/blockquote&gt;&lt;blockquote&gt;&lt;p&gt;&lt;b&gt;instance&lt;/b&gt;&lt;/p&gt;&lt;p&gt;&lt;b&gt;R5: Example instance data (new)&lt;/b&gt;: &lt;a href=&quot;Encounter-AmandaAlzheimerVersorgungsstellenKontakt.html&quot;&gt;Encounter: identifier = Visit number: 123456; status = finished; class = inpatient encounter (ActCode#IMP); type = Versorgungsstellenkontakt; period = 2028-01-24 00:00:00+0100 --&amp;gt; 2028-02-06 00:00:00+0100&lt;/a&gt;&lt;/p&gt;&lt;p&gt;&lt;b&gt;resourceId&lt;/b&gt;: AmandaAlzheimerVersorgungsstellenKontakt&lt;/p&gt;&lt;p&gt;&lt;b&gt;resourceType&lt;/b&gt;: Encounter&lt;/p&gt;&lt;p&gt;&lt;b&gt;name&lt;/b&gt;: Versorgungsstellenkontakt&lt;/p&gt;&lt;p&gt;&lt;b&gt;description&lt;/b&gt;: &lt;/p&gt;&lt;div&gt;&lt;p&gt;Unterste Ebene der Kontakthierarchie (&lt;code&gt;partOf&lt;/code&gt; → Abteilungskontakt); von keiner Dokumentreferenz unmittelbar referenziert.&lt;/p&gt;
-&lt;/div&gt;&lt;/blockquote&gt;&lt;blockquote&gt;&lt;p&gt;&lt;b&gt;process&lt;/b&gt;&lt;/p&gt;&lt;p&gt;&lt;b&gt;title&lt;/b&gt;: NLP-Verarbeitung eines Entlassbriefs&lt;/p&gt;&lt;p&gt;&lt;b&gt;description&lt;/b&gt;: &lt;/p&gt;&lt;div&gt;&lt;p&gt;Vier Verarbeitungsschritte der NLP-Pipeline (teil- oder vollautomatisch, mit Prüfung durch Annotierende); die FHIR-DocumentReference-Ressourcen dokumentieren nur die Ergebnisse dieser Schritte, kumulieren den NLP-Verarbeitungsstatus und verknüpfen die Ergebnisdokumente über &lt;code&gt;relatesTo&lt;/code&gt;. Das Dokumentenrepository transformiert nichts — es speichert die Dokumentreferenzen.&lt;/p&gt;
-&lt;/div&gt;&lt;p&gt;&lt;b&gt;preConditions&lt;/b&gt;: &lt;/p&gt;&lt;div&gt;&lt;p&gt;Der Entlassbrief &lt;code&gt;Amanda_Alzheimer.docx&lt;/code&gt; liegt in der Dokumentenquelle vor; Patientin und Einrichtungskontakt sind als FHIR-Ressourcen vorhanden.&lt;/p&gt;
+&lt;/div&gt;&lt;/blockquote&gt;&lt;blockquote&gt;&lt;p&gt;&lt;b&gt;process&lt;/b&gt;&lt;/p&gt;&lt;p&gt;&lt;b&gt;title&lt;/b&gt;: NLP-Verarbeitung eines Verlegungsberichts&lt;/p&gt;&lt;p&gt;&lt;b&gt;description&lt;/b&gt;: &lt;/p&gt;&lt;div&gt;&lt;p&gt;Vier Verarbeitungsschritte der NLP-Pipeline (teil- oder vollautomatisch, mit Prüfung durch Annotierende); die FHIR-DocumentReference-Ressourcen dokumentieren nur die Ergebnisse dieser Schritte, kumulieren den NLP-Verarbeitungsstatus und verknüpfen die Ergebnisdokumente über &lt;code&gt;relatesTo&lt;/code&gt;. Das Dokumentenrepository transformiert nichts — es speichert die Dokumentreferenzen.&lt;/p&gt;
+&lt;/div&gt;&lt;p&gt;&lt;b&gt;preConditions&lt;/b&gt;: &lt;/p&gt;&lt;div&gt;&lt;p&gt;Der Verlegungsbericht &lt;code&gt;Amanda_Alzheimer.docx&lt;/code&gt; liegt in der Dokumentenquelle vor; Patientin und Einrichtungskontakt sind als FHIR-Ressourcen vorhanden.&lt;/p&gt;
 &lt;/div&gt;&lt;p&gt;&lt;b&gt;postConditions&lt;/b&gt;: &lt;/p&gt;&lt;div&gt;&lt;p&gt;Vier Dokumentreferenzen (Original, Klartext, de-identifiziert, annotiert) mit &lt;code&gt;relatesTo&lt;/code&gt;-Kette und NLP-Verarbeitungsstatus liegen im Repository; die Ergebnisdokumente selbst liegen als Anhang oder Verweis in der jeweiligen Dokumentreferenz.&lt;/p&gt;
 &lt;/div&gt;&lt;blockquote&gt;&lt;p&gt;&lt;b&gt;step&lt;/b&gt;&lt;/p&gt;&lt;blockquote&gt;&lt;p&gt;&lt;b&gt;operation&lt;/b&gt;&lt;/p&gt;&lt;p&gt;&lt;b&gt;number&lt;/b&gt;: 1&lt;/p&gt;&lt;p&gt;&lt;b&gt;type&lt;/b&gt;: Ingestion&lt;/p&gt;&lt;p&gt;&lt;b&gt;name&lt;/b&gt;: Originaldokument übernehmen&lt;/p&gt;&lt;p&gt;&lt;b&gt;initiator&lt;/b&gt;: source&lt;/p&gt;&lt;p&gt;&lt;b&gt;receiver&lt;/b&gt;: nlp&lt;/p&gt;&lt;p&gt;&lt;b&gt;description&lt;/b&gt;: &lt;/p&gt;&lt;div&gt;&lt;p&gt;Die Pipeline übernimmt das Originaldokument &lt;code&gt;Amanda_Alzheimer.docx&lt;/code&gt; aus der Dokumentenquelle.&lt;/p&gt;
 &lt;/div&gt;&lt;h3&gt;Requests&lt;/h3&gt;&lt;table class=&quot;grid&quot;&gt;&lt;tr&gt;&lt;td style=&quot;display: none&quot;&gt;-&lt;/td&gt;&lt;td&gt;&lt;b&gt;ResourceId&lt;/b&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;display: none&quot;&gt;*&lt;/td&gt;&lt;td&gt;AmandaAlzheimerOriginalDokument&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/blockquote&gt;&lt;/blockquote&gt;&lt;blockquote&gt;&lt;p&gt;&lt;b&gt;step&lt;/b&gt;&lt;/p&gt;&lt;blockquote&gt;&lt;p&gt;&lt;b&gt;operation&lt;/b&gt;&lt;/p&gt;&lt;p&gt;&lt;b&gt;number&lt;/b&gt;: 2&lt;/p&gt;&lt;p&gt;&lt;b&gt;type&lt;/b&gt;: Dokumentreferenz ablegen&lt;/p&gt;&lt;p&gt;&lt;b&gt;name&lt;/b&gt;: Original dokumentieren&lt;/p&gt;&lt;p&gt;&lt;b&gt;initiator&lt;/b&gt;: nlp&lt;/p&gt;&lt;p&gt;&lt;b&gt;receiver&lt;/b&gt;: repo&lt;/p&gt;&lt;p&gt;&lt;b&gt;description&lt;/b&gt;: &lt;/p&gt;&lt;div&gt;&lt;p&gt;Dokumentreferenz auf das Original mit NLP-Verarbeitungsstatus &lt;code&gt;unprocessed&lt;/code&gt;.&lt;/p&gt;
@@ -418,7 +422,7 @@
   &lt;<a href="http://hl7.org/fhir/R4/examplescenario.html#ExampleScenario.version">version</a> <a href="http://hl7.org/fhir/R4/datatypes.html#string">value</a>=&quot;2027.0.0-ballot.2&quot;/&gt;
   &lt;<a href="http://hl7.org/fhir/R4/examplescenario.html#ExampleScenario.name">name</a> <a href="http://hl7.org/fhir/R4/datatypes.html#string">value</a>=&quot;NlpPipelineAmandaAlzheimer&quot;/&gt;
   &lt;<a href="http://hl7.org/fhir/R4/examplescenario.html#ExampleScenario.status">status</a> <a href="http://hl7.org/fhir/R4/datatypes.html#code">value</a>=&quot;draft&quot;/&gt;
-  &lt;<a href="http://hl7.org/fhir/R4/examplescenario.html#ExampleScenario.date">date</a> <a href="http://hl7.org/fhir/R4/datatypes.html#dateTime">value</a>=&quot;2026-12-14T14:31:05+00:00&quot;/&gt;
+  &lt;<a href="http://hl7.org/fhir/R4/examplescenario.html#ExampleScenario.date">date</a> <a href="http://hl7.org/fhir/R4/datatypes.html#dateTime">value</a>=&quot;2026-12-14T18:34:53+00:00&quot;/&gt;
   &lt;<a href="http://hl7.org/fhir/R4/examplescenario.html#ExampleScenario.publisher">publisher</a> <a href="http://hl7.org/fhir/R4/datatypes.html#string">value</a>=&quot;NUM-DIZ&quot;/&gt;
   &lt;<a href="http://hl7.org/fhir/R4/examplescenario.html#ExampleScenario.contact">contact</a>&gt;
     &lt;<a href="http://hl7.org/fhir/R4/metadatatypes.html#ContactDetail#ContactDetail.name">name</a> <a href="http://hl7.org/fhir/R4/datatypes.html#string">value</a>=&quot;NUM-DIZ&quot;/&gt;
@@ -441,7 +445,7 @@
     &lt;<a href="http://hl7.org/fhir/R4/examplescenario.html#ExampleScenario.actor.type">type</a> <a href="http://hl7.org/fhir/R4/datatypes.html#code">value</a>=&quot;entity&quot;/&gt;
     &lt;<a href="http://hl7.org/fhir/R4/examplescenario.html#ExampleScenario.actor.name">name</a> <a href="http://hl7.org/fhir/R4/datatypes.html#string">value</a>=&quot;Dokumentenquelle&quot;/&gt;
     &lt;<a href="http://hl7.org/fhir/R4/examplescenario.html#ExampleScenario.actor.description">description</a>
-                 <a href="http://hl7.org/fhir/R4/datatypes.html#markdown">value</a>=&quot;System oder Bestand, aus dem die zu verarbeitenden Dokumente stammen — im Beispiel der synthetische Korpus GraSCCo (Graz Synthetic Clinical text Corpus, DOI 10.5281/zenodo.6539130), aus dem der Entlassbrief `Amanda_Alzheimer.docx` stammt; in der Praxis etwa ein Dokumentenarchiv oder Dokumentenmanagementsystem, ein Krankenhausinformationssystem, eine Forschungsdatenbank oder ein Dateispeicher.&quot;/&gt;
+                 <a href="http://hl7.org/fhir/R4/datatypes.html#markdown">value</a>=&quot;System oder Bestand, aus dem die zu verarbeitenden Dokumente stammen — im Beispiel der synthetische Korpus GraSCCo (Graz Synthetic Clinical text Corpus, DOI 10.5281/zenodo.6539130), aus dem der Verlegungsbericht `Amanda_Alzheimer.docx` stammt; in der Praxis etwa ein Dokumentenarchiv oder Dokumentenmanagementsystem, ein Krankenhausinformationssystem, eine Forschungsdatenbank oder ein Dateispeicher.&quot;/&gt;
   &lt;/<a href="http://hl7.org/fhir/R4/examplescenario.html#ExampleScenario.actor">actor</a>&gt;
   &lt;<a href="http://hl7.org/fhir/R4/examplescenario.html#ExampleScenario.actor">actor</a>&gt;
     &lt;<a href="http://hl7.org/fhir/R4/examplescenario.html#ExampleScenario.actor.actorId">actorId</a> <a href="http://hl7.org/fhir/R4/datatypes.html#string">value</a>=&quot;nlp&quot;/&gt;
@@ -572,11 +576,11 @@
                  <a href="http://hl7.org/fhir/R4/datatypes.html#markdown">value</a>=&quot;Unterste Ebene der Kontakthierarchie (`partOf` → Abteilungskontakt); von keiner Dokumentreferenz unmittelbar referenziert.&quot;/&gt;
   &lt;/<a href="http://hl7.org/fhir/R4/examplescenario.html#ExampleScenario.instance">instance</a>&gt;
   &lt;<a href="http://hl7.org/fhir/R4/examplescenario.html#ExampleScenario.process">process</a>&gt;
-    &lt;<a href="http://hl7.org/fhir/R4/examplescenario.html#ExampleScenario.process.title">title</a> <a href="http://hl7.org/fhir/R4/datatypes.html#string">value</a>=&quot;NLP-Verarbeitung eines Entlassbriefs&quot;/&gt;
+    &lt;<a href="http://hl7.org/fhir/R4/examplescenario.html#ExampleScenario.process.title">title</a> <a href="http://hl7.org/fhir/R4/datatypes.html#string">value</a>=&quot;NLP-Verarbeitung eines Verlegungsberichts&quot;/&gt;
     &lt;<a href="http://hl7.org/fhir/R4/examplescenario.html#ExampleScenario.process.description">description</a>
                  <a href="http://hl7.org/fhir/R4/datatypes.html#markdown">value</a>=&quot;Vier Verarbeitungsschritte der NLP-Pipeline (teil- oder vollautomatisch, mit Prüfung durch Annotierende); die FHIR-DocumentReference-Ressourcen dokumentieren nur die Ergebnisse dieser Schritte, kumulieren den NLP-Verarbeitungsstatus und verknüpfen die Ergebnisdokumente über `relatesTo`. Das Dokumentenrepository transformiert nichts — es speichert die Dokumentreferenzen.&quot;/&gt;
     &lt;<a href="http://hl7.org/fhir/R4/examplescenario.html#ExampleScenario.process.preConditions">preConditions</a>
-                   <a href="http://hl7.org/fhir/R4/datatypes.html#markdown">value</a>=&quot;Der Entlassbrief `Amanda_Alzheimer.docx` liegt in der Dokumentenquelle vor; Patientin und Einrichtungskontakt sind als FHIR-Ressourcen vorhanden.&quot;/&gt;
+                   <a href="http://hl7.org/fhir/R4/datatypes.html#markdown">value</a>=&quot;Der Verlegungsbericht `Amanda_Alzheimer.docx` liegt in der Dokumentenquelle vor; Patientin und Einrichtungskontakt sind als FHIR-Ressourcen vorhanden.&quot;/&gt;
     &lt;<a href="http://hl7.org/fhir/R4/examplescenario.html#ExampleScenario.process.postConditions">postConditions</a>
                     <a href="http://hl7.org/fhir/R4/datatypes.html#markdown">value</a>=&quot;Vier Dokumentreferenzen (Original, Klartext, de-identifiziert, annotiert) mit `relatesTo`-Kette und NLP-Verarbeitungsstatus liegen im Repository; die Ergebnisdokumente selbst liegen als Anhang oder Verweis in der jeweiligen Dokumentreferenz.&quot;/&gt;
     &lt;<a href="http://hl7.org/fhir/R4/examplescenario.html#ExampleScenario.process.step">step</a>&gt;
@@ -711,9 +715,11 @@
   <script type="text/javascript" src="assets/js/flags.js"> </script>
 
   <script type="text/javascript" src="assets/js/window-hash.js"> </script>
+  <script type="text/javascript" src="assets/js/togglechanges.js"> </script>
+  <script type="text/javascript" src="assets/js/requirements-table.js"> </script>
   <a name="bottom"> </a>
   <div id="segment-footer" igtool="footer" class="segment">  <!-- segment-footer -->
-    <div class="container">  <!-- container -->
+    <div class="container" data-fhir="generated">  <!-- container -->
 
       <div class="inner-wrapper">
         <p>
@@ -722,7 +728,11 @@
 
           IG © 2026+ <a style="color:var(--footer-hyperlink-text-color)" href="https://www.netzwerk-universitaetsmedizin.de">NUM-DIZ</a>.  
           Package de.medizininformatikinitiative.kerndatensatz.dokument#2027.0.0-ballot.2 based on <a style="color: var(--footer-hyperlink-text-color)" href="http://hl7.org/fhir/R4/">FHIR 4.0.1</a>.
-          Generated <span title="Mon, Dec 14, 2026 14:31+0000">2026-12-14</span>
+          Generated 
+  <span title="2026-12-14 18:34:00 +0000">
+    2026-12-14
+  </span>
+
           <br/>
           <span style="color: var(--footer-highlight-text-color)">
             <!-- Branding override for the fhir2.base.template footer fragment.
@@ -732,9 +742,8 @@
      reason this override supplies its own is the Imprint label: the base ships no
      stringsBase key for it and a child template cannot add one (docs/styleguide.md
      section 6), and the same include.lang branch then has to carry the other
-     labels too. (The blank-label problem that first motivated this is separately
-     mitigated: this repo vendors the base's own German catalogs into
-     translations/ — see translations/README.md.) The override preserves the base
+     labels too. (The blank-label problem that first motivated this is gone: the
+     base ships German catalogs since 1.0.0.) The override preserves the base
      links (TOC, QA, feedback dashboards) and appends the project information links.
      NUM-DIZ takes over IG development and maintenance when MII funding ends
      (end-2026), so the NUM-DIZ website link renders BEFORE the MII website link —
@@ -756,7 +765,9 @@
      The QA link is root-relative and carries the rootpath prefix: '../'
      from a language-folder page, '' on a root page such as the root copy of
      validate.html - a '../' from the site root would escape the output
-     folder and the publisher's HTML check aborts the build. -->
+     folder and the publisher's HTML check aborts the build.
+     Base 1.1.1: values from the IG are escaped and feedback-dashboard links are
+     limited to http, https, mailto or relative, as in the base fragment. -->
 
 
           Links: <a style="color: var(--footer-hyperlink-text-color)" href="toc.html">Table of Contents</a> |

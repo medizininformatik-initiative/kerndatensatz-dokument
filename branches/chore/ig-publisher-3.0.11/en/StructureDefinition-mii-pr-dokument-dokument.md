@@ -1,18 +1,6 @@
 # MII PR Dokument Dokument - MII IG Dokument v2027.0.0-ballot.2
 
-* [**Table of Contents**](toc.md)
-* [**Artifacts Summary**](artifacts.md)
-* **MII PR Dokument Dokument**
-
 ## Resource Profile: MII PR Dokument Dokument 
-
-| | |
-| :--- | :--- |
-| *Official URL*:https://www.medizininformatik-initiative.de/fhir/ext/modul-dokument/StructureDefinition/mii-pr-dokument-dokument | *Version*:2027.0.0-ballot.2 |
-| Active as of 2026-12-14 | *Computable Name*:MII_PR_Dokument_Dokument |
-
- 
-Klinisches Dokument mit zugehörigen Metadaten 
 
 This profile describes the metadata of a clinical document. A detailed description and recommendations for using the profile can be found in the [module description](index.md).
 
@@ -39,7 +27,7 @@ You can also check for [usages in the FHIR IG Statistics](https://packages2.fhir
 
 ### Formal Views of Profile Content
 
- [Description of Profiles, Differentials, Snapshots, and their representations](http://build.fhir.org/ig/FHIR/ig-guidance/readingIgs.html#structure-definitions). 
+ [Description Differentials, Snapshots, and other representations](http://build.fhir.org/ig/FHIR/ig-guidance/readingIgs.html#structure-definitions). 
 
  
 
@@ -58,7 +46,7 @@ Other representations of profile: [CSV](../StructureDefinition-mii-pr-dokument-d
   "name" : "MII_PR_Dokument_Dokument",
   "title" : "MII PR Dokument Dokument",
   "status" : "active",
-  "date" : "2026-12-14T14:31:05+00:00",
+  "date" : "2026-12-14T18:34:53+00:00",
   "publisher" : "NUM-DIZ",
   "contact" : [{
     "name" : "NUM-DIZ",
@@ -109,7 +97,197 @@ Other representations of profile: [CSV](../StructureDefinition-mii-pr-dokument-d
   "differential" : {
     "element" : [{
       "id" : "DocumentReference",
-      "path" : "DocumentReference"
+      "path" : "DocumentReference",
+      "constraint" : [{
+        "extension" : [{
+          "url" : "http://hl7.org/fhir/StructureDefinition/elementdefinition-bestpractice",
+          "valueBoolean" : true
+        }],
+        "key" : "mii-iv-dokument-nlp-1",
+        "requirements" : "Das CodeSystem definiert `unprocessed` als Dokument im Original. Jeder andere Status gibt eine erfolgte Verarbeitung an; beide Angaben zusammen widersprechen sich.",
+        "_requirements" : {
+          "extension" : [{
+            "extension" : [{
+              "url" : "lang",
+              "valueCode" : "en"
+            },
+            {
+              "url" : "content",
+              "valueString" : "The code system defines `unprocessed` as the document in its original form. Every other status states processing that has taken place; the two statements contradict each other."
+            }],
+            "url" : "http://hl7.org/fhir/StructureDefinition/translation"
+          }]
+        },
+        "severity" : "warning",
+        "human" : "Der NLP-Verarbeitungsstatus `unprocessed` DARF NICHT zusammen mit einem anderen Status angegeben werden.",
+        "_human" : {
+          "extension" : [{
+            "extension" : [{
+              "url" : "lang",
+              "valueCode" : "en"
+            },
+            {
+              "url" : "content",
+              "valueString" : "The NLP processing status `unprocessed` SHALL NOT be given together with any other status."
+            }],
+            "url" : "http://hl7.org/fhir/StructureDefinition/translation"
+          }]
+        },
+        "expression" : "(extension('https://www.medizininformatik-initiative.de/fhir/ext/modul-dokument/StructureDefinition/mii-ex-dokument-nlp-processing-status').value.coding.code contains 'unprocessed') implies extension('https://www.medizininformatik-initiative.de/fhir/ext/modul-dokument/StructureDefinition/mii-ex-dokument-nlp-processing-status').value.coding.code.where($this != 'unprocessed').empty()",
+        "source" : "https://www.medizininformatik-initiative.de/fhir/ext/modul-dokument/StructureDefinition/mii-pr-dokument-dokument"
+      },
+      {
+        "extension" : [{
+          "url" : "http://hl7.org/fhir/StructureDefinition/elementdefinition-bestpractice",
+          "valueBoolean" : true
+        }],
+        "key" : "mii-iv-dokument-nlp-2",
+        "requirements" : "Alle Codings aller Wiederholungen beschreiben zusammen den erreichten Verarbeitungsstand; Reihenfolge und Anzahl tragen keine Bedeutung. Eine doppelte Angabe fügt nichts hinzu und entsteht leicht, wenn Status auf mehrere Codings und Wiederholungen verteilt werden.",
+        "_requirements" : {
+          "extension" : [{
+            "extension" : [{
+              "url" : "lang",
+              "valueCode" : "en"
+            },
+            {
+              "url" : "content",
+              "valueString" : "All codings of all repetitions together describe the processing state reached; their order and number carry no meaning. A repeated status adds nothing and easily arises when statuses are spread over several codings and repetitions."
+            }],
+            "url" : "http://hl7.org/fhir/StructureDefinition/translation"
+          }]
+        },
+        "severity" : "warning",
+        "human" : "Jeder NLP-Verarbeitungsstatus SOLLTE nur einmal angegeben werden.",
+        "_human" : {
+          "extension" : [{
+            "extension" : [{
+              "url" : "lang",
+              "valueCode" : "en"
+            },
+            {
+              "url" : "content",
+              "valueString" : "Each NLP processing status SHOULD be given only once."
+            }],
+            "url" : "http://hl7.org/fhir/StructureDefinition/translation"
+          }]
+        },
+        "expression" : "extension('https://www.medizininformatik-initiative.de/fhir/ext/modul-dokument/StructureDefinition/mii-ex-dokument-nlp-processing-status').value.coding.code.isDistinct()",
+        "source" : "https://www.medizininformatik-initiative.de/fhir/ext/modul-dokument/StructureDefinition/mii-pr-dokument-dokument"
+      },
+      {
+        "extension" : [{
+          "url" : "http://hl7.org/fhir/StructureDefinition/elementdefinition-bestpractice",
+          "valueBoolean" : true
+        }],
+        "key" : "mii-iv-dokument-nlp-3",
+        "requirements" : "Die Beschreibung der Extension verlangt zu einer Lvl-2-Angabe den zugehörigen Lvl-1-Status. Die Suche vergleicht Codes wörtlich, ohne die Hierarchie des CodeSystems: Ohne `preprocessed` findet eine Suche nach `preprocessed` das Dokument nicht.",
+        "_requirements" : {
+          "extension" : [{
+            "extension" : [{
+              "url" : "lang",
+              "valueCode" : "en"
+            },
+            {
+              "url" : "content",
+              "valueString" : "The description of the extension requires the corresponding Lvl 1 status for every Lvl 2 status. The search compares codes literally, without the hierarchy of the code system: without `preprocessed`, a search for `preprocessed` does not find the document."
+            }],
+            "url" : "http://hl7.org/fhir/StructureDefinition/translation"
+          }]
+        },
+        "severity" : "warning",
+        "human" : "Die Status `format-change` und `content-change` MÜSSEN zusammen mit dem übergeordneten Status `preprocessed` angegeben werden.",
+        "_human" : {
+          "extension" : [{
+            "extension" : [{
+              "url" : "lang",
+              "valueCode" : "en"
+            },
+            {
+              "url" : "content",
+              "valueString" : "The statuses `format-change` and `content-change` SHALL be given together with their parent status `preprocessed`."
+            }],
+            "url" : "http://hl7.org/fhir/StructureDefinition/translation"
+          }]
+        },
+        "expression" : "extension('https://www.medizininformatik-initiative.de/fhir/ext/modul-dokument/StructureDefinition/mii-ex-dokument-nlp-processing-status').value.coding.code.where($this in ('format-change' | 'content-change')).exists() implies (extension('https://www.medizininformatik-initiative.de/fhir/ext/modul-dokument/StructureDefinition/mii-ex-dokument-nlp-processing-status').value.coding.code contains 'preprocessed')",
+        "source" : "https://www.medizininformatik-initiative.de/fhir/ext/modul-dokument/StructureDefinition/mii-pr-dokument-dokument"
+      },
+      {
+        "extension" : [{
+          "url" : "http://hl7.org/fhir/StructureDefinition/elementdefinition-bestpractice",
+          "valueBoolean" : true
+        }],
+        "key" : "mii-iv-dokument-nlp-4",
+        "requirements" : "Die Beschreibung der Extension verlangt zu einer Lvl-2-Angabe den zugehörigen Lvl-1-Status: Ohne `annotated` könnte `deid` als vollständig de-identifiziertes Dokument missverstanden werden. Die Suche vergleicht Codes wörtlich, ohne die Hierarchie des CodeSystems: Ohne `annotated` findet eine Suche nach `annotated` das Dokument nicht.",
+        "_requirements" : {
+          "extension" : [{
+            "extension" : [{
+              "url" : "lang",
+              "valueCode" : "en"
+            },
+            {
+              "url" : "content",
+              "valueString" : "The description of the extension requires the corresponding Lvl 1 status for every Lvl 2 status: without `annotated`, `deid` could be misunderstood as a fully de-identified document. The search compares codes literally, without the hierarchy of the code system: without `annotated`, a search for `annotated` does not find the document."
+            }],
+            "url" : "http://hl7.org/fhir/StructureDefinition/translation"
+          }]
+        },
+        "severity" : "warning",
+        "human" : "Die Status `preanno`, `deid` und `semantic` MÜSSEN zusammen mit dem übergeordneten Status `annotated` angegeben werden.",
+        "_human" : {
+          "extension" : [{
+            "extension" : [{
+              "url" : "lang",
+              "valueCode" : "en"
+            },
+            {
+              "url" : "content",
+              "valueString" : "The statuses `preanno`, `deid` and `semantic` SHALL be given together with their parent status `annotated`."
+            }],
+            "url" : "http://hl7.org/fhir/StructureDefinition/translation"
+          }]
+        },
+        "expression" : "extension('https://www.medizininformatik-initiative.de/fhir/ext/modul-dokument/StructureDefinition/mii-ex-dokument-nlp-processing-status').value.coding.code.where($this in ('preanno' | 'deid' | 'semantic')).exists() implies (extension('https://www.medizininformatik-initiative.de/fhir/ext/modul-dokument/StructureDefinition/mii-ex-dokument-nlp-processing-status').value.coding.code contains 'annotated')",
+        "source" : "https://www.medizininformatik-initiative.de/fhir/ext/modul-dokument/StructureDefinition/mii-pr-dokument-dokument"
+      },
+      {
+        "extension" : [{
+          "url" : "http://hl7.org/fhir/StructureDefinition/elementdefinition-bestpractice",
+          "valueBoolean" : true
+        }],
+        "key" : "mii-iv-dokument-nlp-5",
+        "requirements" : "`preanno` gibt an, dass die Annotationen maschinell entstanden sind; `deid` und `semantic` geben an, worauf sie sich beziehen. Erst beides zusammen sagt Empfängern, was vorannotiert wurde. `annotated` mit `preanno` allein bleibt nach dem CodeSystem eine zulässige Angabe.",
+        "_requirements" : {
+          "extension" : [{
+            "extension" : [{
+              "url" : "lang",
+              "valueCode" : "en"
+            },
+            {
+              "url" : "content",
+              "valueString" : "`preanno` states that the annotations were made by machine; `deid` and `semantic` state what they refer to. Only both together tell receivers what was pre-annotated. `annotated` with `preanno` alone remains a permitted statement according to the code system."
+            }],
+            "url" : "http://hl7.org/fhir/StructureDefinition/translation"
+          }]
+        },
+        "severity" : "warning",
+        "human" : "Empfehlung: Der Status `preanno` SOLLTE zusammen mit `deid` oder `semantic` angegeben werden.",
+        "_human" : {
+          "extension" : [{
+            "extension" : [{
+              "url" : "lang",
+              "valueCode" : "en"
+            },
+            {
+              "url" : "content",
+              "valueString" : "Recommendation: the status `preanno` SHOULD be given together with `deid` or `semantic`."
+            }],
+            "url" : "http://hl7.org/fhir/StructureDefinition/translation"
+          }]
+        },
+        "expression" : "(extension('https://www.medizininformatik-initiative.de/fhir/ext/modul-dokument/StructureDefinition/mii-ex-dokument-nlp-processing-status').value.coding.code contains 'preanno') implies extension('https://www.medizininformatik-initiative.de/fhir/ext/modul-dokument/StructureDefinition/mii-ex-dokument-nlp-processing-status').value.coding.code.where($this in ('deid' | 'semantic')).exists()",
+        "source" : "https://www.medizininformatik-initiative.de/fhir/ext/modul-dokument/StructureDefinition/mii-pr-dokument-dokument"
+      }]
     },
     {
       "id" : "DocumentReference.meta",
@@ -120,6 +298,67 @@ Other representations of profile: [CSV](../StructureDefinition-mii-pr-dokument-d
       "id" : "DocumentReference.meta.profile",
       "path" : "DocumentReference.meta.profile",
       "mustSupport" : true
+    },
+    {
+      "id" : "DocumentReference.meta.tag",
+      "path" : "DocumentReference.meta.tag",
+      "slicing" : {
+        "discriminator" : [{
+          "type" : "value",
+          "path" : "system"
+        }],
+        "rules" : "open"
+      }
+    },
+    {
+      "id" : "DocumentReference.meta.tag:herkunftsprojekt",
+      "path" : "DocumentReference.meta.tag",
+      "sliceName" : "herkunftsprojekt",
+      "short" : "Herkunftsprojekt",
+      "_short" : {
+        "extension" : [{
+          "extension" : [{
+            "url" : "lang",
+            "valueCode" : "en"
+          },
+          {
+            "url" : "content",
+            "valueString" : "Origin project"
+          }],
+          "url" : "http://hl7.org/fhir/StructureDefinition/translation"
+        }]
+      },
+      "definition" : "Projekt, in dessen Rahmen die Dokumentenressource erzeugt oder aufbereitet wurde, unabhängig von der fördernden Initiative. Nicht gemeint ist das Datennutzungsprojekt, für das Daten bereitgestellt werden. Die Angabe ist optional [MAY].",
+      "_definition" : {
+        "extension" : [{
+          "extension" : [{
+            "url" : "lang",
+            "valueCode" : "en"
+          },
+          {
+            "url" : "content",
+            "valueString" : "Project in which the document resource was created or prepared. The project may belong to any funding initiative. This is not the data-use project for which data are provided. The element is optional [MAY]."
+          }],
+          "url" : "http://hl7.org/fhir/StructureDefinition/translation"
+        }]
+      },
+      "min" : 0,
+      "max" : "*",
+      "binding" : {
+        "strength" : "required",
+        "valueSet" : "https://www.medizininformatik-initiative.de/fhir/ext/modul-dokument/ValueSet/mii-vs-dokument-herkunftsprojekt"
+      }
+    },
+    {
+      "id" : "DocumentReference.meta.tag:herkunftsprojekt.system",
+      "path" : "DocumentReference.meta.tag.system",
+      "min" : 1,
+      "patternUri" : "https://www.medizininformatik-initiative.de/fhir/modul-meta/CodeSystem/mii-cs-meta-herkunftsprojekt"
+    },
+    {
+      "id" : "DocumentReference.meta.tag:herkunftsprojekt.code",
+      "path" : "DocumentReference.meta.tag.code",
+      "min" : 1
     },
     {
       "id" : "DocumentReference.extension",
@@ -165,7 +404,7 @@ Other representations of profile: [CSV](../StructureDefinition-mii-pr-dokument-d
           "url" : "http://hl7.org/fhir/StructureDefinition/translation"
         }]
       },
-      "comment" : "Alle Codings aller Wiederholungen beschreiben zusammen den erreichten Verarbeitungsstand; ihre Reihenfolge trägt keine Bedeutung.",
+      "comment" : "Alle Codings aller Wiederholungen beschreiben zusammen den erreichten Verarbeitungsstand; ihre Reihenfolge trägt keine Bedeutung. Die Regeln mii-iv-dokument-nlp-1 bis mii-iv-dokument-nlp-5 prüfen die Kombination der Status als Best Practice.",
       "_comment" : {
         "extension" : [{
           "extension" : [{
@@ -174,7 +413,7 @@ Other representations of profile: [CSV](../StructureDefinition-mii-pr-dokument-d
           },
           {
             "url" : "content",
-            "valueString" : "All codings of all repetitions together describe the processing state reached; their order carries no meaning."
+            "valueString" : "All codings of all repetitions together describe the processing state reached; their order carries no meaning. The rules mii-iv-dokument-nlp-1 to mii-iv-dokument-nlp-5 check the combination of statuses as best practice."
           }],
           "url" : "http://hl7.org/fhir/StructureDefinition/translation"
         }]

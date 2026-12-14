@@ -1,8 +1,5 @@
 # Translation Information - MII IG Dokument v2027.0.0-ballot.2
 
-* [**Table of Contents**](toc.md)
-* **Translation Information**
-
 ## Translation Information
 
 This guide is **English-language** (default language); **German** is the translation. German is therefore both the base rendering of the guide and the `/de/` rendering; use the language switcher at the top right to change between `/de/` and `/en/`.

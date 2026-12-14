@@ -1,8 +1,5 @@
 # Logische Modelle - MII IG Dokument v2027.0.0-ballot.2
 
-* [**Table of Contents**](toc.md)
-* **Logische Modelle**
-
 ## Logische Modelle
 
 Diese Seite enthält Übersetzungen aus der Originalsprache, in der der Leitfaden verfasst wurde. Informationen zu diesen Übersetzungen und Anweisungen zum Abgeben von Feedback zu den Übersetzungen finden Sie [hier](translationinfo.md).
@@ -12,6 +9,8 @@ Die logischen Datenmodelle des Moduls **Dokument** beschreiben den fachlichen Da
 Das vom Nationalen Steuerungsgremium (NSG) der MII beschlossene Informationsmodell steht auf der Seite [UML-Diagramme](uml-diagrams.md); es ist für dieses Modul maßgeblich. Das Logical Model bildet es als FHIR Logical Model ab, das FHIR-Profil setzt es um:
 
 [MII LM Dokument](StructureDefinition-mii-lm-dokument.md)
+
+Das Element **Herkunftsprojekt** ist die Ausnahme: Es ist eine vorgeschlagene Ergänzung, die beim NSG eingereicht, aber noch nicht beschlossen ist; das Diagramm zeigt es bereits als Vorschlag (siehe [Herkunftsprojekt](implementer-guidance.md#herkunftsprojekt)).
 
 ### Elementverzeichnis
 
@@ -29,6 +28,7 @@ Der IG-Publisher rendert dieses Element-zu-Ressource-Mapping auf der Artefaktsei
 | :--- | :--- | :--- |
 | Logischer Datensatz | FHIR-Mapping | Beschreibung |
 | Dokument | DocumentReference | Klinisches Dokument inkl. Metadaten, Inhalt, Erzeugungskontext und Beziehungen |
+| Dokument.Herkunftsprojekt | DocumentReference.meta.tag:herkunftsprojekt | Projekt, in dessen Rahmen die Dokumentenressource erzeugt oder aufbereitet wurde, unabhängig von der fördernden Initiative |
 | Dokument.Erweiterung | DocumentReference.extension | Zusätzliche Angaben zum Dokument, die über die Basisressource hinausgehen, z. B. der NLP-Verarbeitungsstatus |
 | Dokument.Masteridentifikator | DocumentReference.masterIdentifier | Versionsspezifische eindeutige Kennung, die dem Dokument durch die Dokumentenquelle zugewiesen wurde |
 | Dokument.Businessidentifikator | DocumentReference.identifier | Andere versionsunabhängige Kennung, die dem Dokument (z.B. durch weitere dokumentenverarbeitende Systeme) zugewiesen wurde |
@@ -68,5 +68,6 @@ Das FHIR-Profil ist derzeit an folgenden Elementen offener als das Informationsm
 | **Gesundheitseinrichtungskontakt**verweist auf einen Kontakt des Moduls Fall (Basismodul) | `context.encounter`erlaubt auch jeden`Encounter` |
 | **Beziehungsreferenz**verweist auf ein**Dokument** | `relatesTo.target`erlaubt jede`DocumentReference` |
 | keine Entsprechung;**Dokumentenformat**ist der MIME-Typ | `content.format`ist ein zusätzliches Must-Support-Element |
+| **Herkunftsprojekt**0..*, eine beim NSG eingereichte Ergänzung | optionaler Slice`meta.tag:herkunftsprojekt`(siehe[Herkunftsprojekt](implementer-guidance.md#herkunftsprojekt)) |
 | **NLP Processing Status**0..**, je ein *Status** | mehrere Status dürfen auch als mehrere Codings einer`nlp-processing-status`-Extension angegeben werden (siehe[Mehrere Status](StructureDefinition-mii-ex-dokument-nlp-processing-status.md#mehrere-status)) |
 

@@ -1,9 +1,5 @@
 # Annotiertes Dokument - MII IG Dokument v2027.0.0-ballot.2
 
-* [**Table of Contents**](toc.md)
-* [**Artefaktübersicht**](artifacts.md)
-* **Annotiertes Dokument**
-
 ## Beispiel DocumentReference: Annotiertes Dokument
 
 -------
@@ -14,13 +10,15 @@
 
 Profil: [MII PR Dokument Dokument](StructureDefinition-mii-pr-dokument-dokument.md)
 
+Tag: [GeMTeX (Details: MII CS Meta Herkunftsprojekt code GEMTEX = 'GeMTeX')](CodeSystem-mii-cs-meta-herkunftsprojekt.md)
+
 **MII EX Dokument NLP Processing Status**: Annotiertes Dokument
 
 **status**: Current
 
 **docStatus**: Final
 
-**type**: Durchgangsarztbericht
+**type**: Verlegungsbericht
 
 **category**: Brief
 
@@ -29,7 +27,7 @@ Profil: [MII PR Dokument Dokument](StructureDefinition-mii-pr-dokument-dokument.
 | | | |
 | :--- | :--- | :--- |
 | - | **Code** | **Target** |
-| * | Appends | [DocumentReference: extension = Vorverarbeitetes Dokument; status = current; docStatus = final; type = Durchgangsarztbericht; category = Brief; securityLabel = low](DocumentReference-AmandaAlzheimerDeIdentifiziertesDokument.md) |
+| * | Appends | [DocumentReference: extension = Vorverarbeitetes Dokument; status = current; docStatus = final; type = Verlegungsbericht; category = Brief; securityLabel = low](DocumentReference-AmandaAlzheimerDeIdentifiziertesDokument.md) |
 
 **securityLabel**: low
 
@@ -53,7 +51,11 @@ Profil: [MII PR Dokument Dokument](StructureDefinition-mii-pr-dokument-dokument.
   "resourceType" : "DocumentReference",
   "id" : "AmandaAlzheimerAnnotiertesDokument",
   "meta" : {
-    "profile" : ["https://www.medizininformatik-initiative.de/fhir/ext/modul-dokument/StructureDefinition/mii-pr-dokument-dokument"]
+    "profile" : ["https://www.medizininformatik-initiative.de/fhir/ext/modul-dokument/StructureDefinition/mii-pr-dokument-dokument"],
+    "tag" : [{
+      "system" : "https://www.medizininformatik-initiative.de/fhir/modul-meta/CodeSystem/mii-cs-meta-herkunftsprojekt",
+      "code" : "GEMTEX"
+    }]
   },
   "extension" : [{
     "url" : "https://www.medizininformatik-initiative.de/fhir/ext/modul-dokument/StructureDefinition/mii-ex-dokument-nlp-processing-status",
@@ -85,15 +87,16 @@ Profil: [MII PR Dokument Dokument](StructureDefinition-mii-pr-dokument-dokument.
   "type" : {
     "coding" : [{
       "system" : "http://dvmd.de/fhir/CodeSystem/kdl",
-      "code" : "AD010110",
-      "display" : "Ärztlicher Verlaufsbericht"
+      "version" : "2026.0.0",
+      "code" : "AD010116",
+      "display" : "Verlegungsbericht"
     },
     {
       "system" : "http://ihe-d.de/CodeSystems/IHEXDStypeCode",
       "code" : "BERI",
       "display" : "Arztberichte"
     }],
-    "text" : "Durchgangsarztbericht"
+    "text" : "Verlegungsbericht"
   },
   "category" : [{
     "coding" : [{

@@ -1,9 +1,5 @@
 # Klartext-Dokument - MII IG Dokument v2027.0.0-ballot.2
 
-* [**Table of Contents**](toc.md)
-* [**Artefaktübersicht**](artifacts.md)
-* **Klartext-Dokument**
-
 ## Beispiel DocumentReference: Klartext-Dokument
 
 -------
@@ -14,17 +10,19 @@
 
 Profil: [MII PR Dokument Dokument](StructureDefinition-mii-pr-dokument-dokument.md)
 
+Tag: [GeMTeX (Details: MII CS Meta Herkunftsprojekt code GEMTEX = 'GeMTeX')](CodeSystem-mii-cs-meta-herkunftsprojekt.md)
+
 **MII EX Dokument NLP Processing Status**: Vorverarbeitetes Dokument
 
-**masterIdentifier**: [Uniform Resource Identifier (URI)](http://terminology.hl7.org/6.5.0/NamingSystem-uri.html)/urn:oid:1.2.840.113556.1.8000.2554.58783.21864.3474.19410.44358.58254.41281.46340
+**masterIdentifier**: [Uniform Resource Identifier (URI)](http://terminology.hl7.org/7.1.0/NamingSystem-uri.html)/urn:oid:1.2.840.113556.1.8000.2554.58783.21864.3474.19410.44358.58254.41281.46340
 
-**identifier**: [Uniform Resource Identifier (URI)](http://terminology.hl7.org/6.5.0/NamingSystem-uri.html)/urn:uuid:0c287d32-01e3-4d87-9953-9fcc9404eb21 (use: official)
+**identifier**: [Uniform Resource Identifier (URI)](http://terminology.hl7.org/7.1.0/NamingSystem-uri.html)/urn:uuid:0c287d32-01e3-4d87-9953-9fcc9404eb21 (use: official)
 
 **status**: Current
 
 **docStatus**: Final
 
-**type**: Durchgangsarztbericht
+**type**: Verlegungsbericht
 
 **category**: Brief
 
@@ -35,7 +33,7 @@ Profil: [MII PR Dokument Dokument](StructureDefinition-mii-pr-dokument-dokument.
 | | | |
 | :--- | :--- | :--- |
 | - | **Code** | **Target** |
-| * | Transforms | [DocumentReference: extension = Original; masterIdentifier = OID:1.2.840.113556.1.8000.2554.58783.21864.3474.19410.44358.58254.41281.46341; identifier = UUID:4f8a2e7c-5b3d-4a12-9f87-3c2e9a1d5f04 (use: official); status = current; docStatus = final; type = Durchgangsarztbericht; category = Brief; securityLabel = normal](DocumentReference-AmandaAlzheimerOriginalDokument.md) |
+| * | Transforms | [DocumentReference: extension = Original; masterIdentifier = OID:1.2.840.113556.1.8000.2554.58783.21864.3474.19410.44358.58254.41281.46341; identifier = UUID:4f8a2e7c-5b3d-4a12-9f87-3c2e9a1d5f04 (use: official); status = current; docStatus = final; type = Verlegungsbericht; category = Brief; securityLabel = normal](DocumentReference-AmandaAlzheimerOriginalDokument.md) |
 
 **securityLabel**: normal
 
@@ -66,7 +64,11 @@ Profil: [MII PR Dokument Dokument](StructureDefinition-mii-pr-dokument-dokument.
   "resourceType" : "DocumentReference",
   "id" : "AmandaAlzheimerKlartextDokument",
   "meta" : {
-    "profile" : ["https://www.medizininformatik-initiative.de/fhir/ext/modul-dokument/StructureDefinition/mii-pr-dokument-dokument"]
+    "profile" : ["https://www.medizininformatik-initiative.de/fhir/ext/modul-dokument/StructureDefinition/mii-pr-dokument-dokument"],
+    "tag" : [{
+      "system" : "https://www.medizininformatik-initiative.de/fhir/modul-meta/CodeSystem/mii-cs-meta-herkunftsprojekt",
+      "code" : "GEMTEX"
+    }]
   },
   "extension" : [{
     "url" : "https://www.medizininformatik-initiative.de/fhir/ext/modul-dokument/StructureDefinition/mii-ex-dokument-nlp-processing-status",
@@ -95,15 +97,16 @@ Profil: [MII PR Dokument Dokument](StructureDefinition-mii-pr-dokument-dokument.
   "type" : {
     "coding" : [{
       "system" : "http://dvmd.de/fhir/CodeSystem/kdl",
-      "code" : "AD010110",
-      "display" : "Ärztlicher Verlaufsbericht"
+      "version" : "2026.0.0",
+      "code" : "AD010116",
+      "display" : "Verlegungsbericht"
     },
     {
       "system" : "http://ihe-d.de/CodeSystems/IHEXDStypeCode",
       "code" : "BERI",
       "display" : "Arztberichte"
     }],
-    "text" : "Durchgangsarztbericht"
+    "text" : "Verlegungsbericht"
   },
   "category" : [{
     "coding" : [{

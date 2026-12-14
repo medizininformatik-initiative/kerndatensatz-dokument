@@ -1,9 +1,5 @@
 # Patientin Amanda Alzheimer - MII IG Dokument v2027.0.0-ballot.2
 
-* [**Table of Contents**](toc.md)
-* [**Artefaktübersicht**](artifacts.md)
-* **Patientin Amanda Alzheimer**
-
 ## Beispiel Patient: Patientin Amanda Alzheimer
 
 -------

@@ -1,18 +1,6 @@
 # MII LM Dokument - MII IG Dokument v2027.0.0-ballot.2
 
-* [**Table of Contents**](toc.md)
-* [**Artefaktübersicht**](artifacts.md)
-* **MII LM Dokument**
-
 ## Logisches Modell: MII LM Dokument 
-
-| | |
-| :--- | :--- |
-| *Offizielle URL*:https://www.medizininformatik-initiative.de/fhir/ext/modul-dokument/StructureDefinition/mii-lm-dokument | *Version*:2027.0.0-ballot.2 |
-| Active Stand: 2026-12-14 | *Maschinenlesbarer Name*:MII_LM_Dokument |
-
- 
-MII Logical Model KDS-Modul Dokument 
 
 **Usages:**
 
@@ -24,14 +12,11 @@ You can also check for [usages in the FHIR IG Statistics](https://packages2.fhir
 
  [Beschreibung von Profilen, Differentials, Snapshots und deren Repräsentationen](http://build.fhir.org/ig/FHIR/ig-guidance/readingIgs.html#structure-definitions). 
 
-*  [Schlüsselelemente-Tabelle](#tabs-key) 
 *  [Differential-Tabelle](#tabs-diff) 
 *  [Snapshot-Tabelle](#tabs-snap) 
 *  [Statistiken/Referenzen](#tabs-summ) 
 *  [Alle](#tabs-all) 
 
-#### Constraints
-
 Diese Struktur ist abgeleitet von [Element](http://hl7.org/fhir/R4/datatypes.html#Element) 
 
 #### Constraints
@@ -39,10 +24,6 @@ Diese Struktur ist abgeleitet von [Element](http://hl7.org/fhir/R4/datatypes.htm
 #### Constraints
 
 Diese Struktur ist abgeleitet von [Element](http://hl7.org/fhir/R4/datatypes.html#Element) 
-
- **Schlüsselelemente-Ansicht** 
-
-#### Constraints
 
  **Differential-Ansicht** 
 
@@ -73,7 +54,7 @@ Weitere Repräsentationen des Profils: [CSV](../StructureDefinition-mii-lm-dokum
   "name" : "MII_LM_Dokument",
   "title" : "MII LM Dokument",
   "status" : "active",
-  "date" : "2026-12-14T14:31:05+00:00",
+  "date" : "2026-12-14T18:34:53+00:00",
   "publisher" : "NUM-DIZ",
   "contact" : [{
     "name" : "NUM-DIZ",
@@ -121,6 +102,21 @@ Weitere Repräsentationen des Profils: [CSV](../StructureDefinition-mii-lm-dokum
       "mapping" : [{
         "identity" : "mii-map-dokument",
         "map" : "DocumentReference"
+      }]
+    },
+    {
+      "id" : "mii-lm-dokument.Dokument.Herkunftsprojekt",
+      "path" : "mii-lm-dokument.Dokument.Herkunftsprojekt",
+      "short" : "Herkunftsprojekt",
+      "definition" : "Projekt, in dessen Rahmen die Dokumentenressource erzeugt oder aufbereitet wurde, unabhängig von der fördernden Initiative",
+      "min" : 0,
+      "max" : "*",
+      "type" : [{
+        "code" : "code"
+      }],
+      "mapping" : [{
+        "identity" : "mii-map-dokument",
+        "map" : "DocumentReference.meta.tag:herkunftsprojekt"
       }]
     },
     {

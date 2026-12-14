@@ -1,18 +1,6 @@
 # MII VS Dokument NLP Processing Status - MII IG Dokument v2027.0.0-ballot.2
 
-* [**Table of Contents**](toc.md)
-* [**Artefaktübersicht**](artifacts.md)
-* **MII VS Dokument NLP Processing Status**
-
 ## ValueSet: MII VS Dokument NLP Processing Status 
-
-| | |
-| :--- | :--- |
-| *Offizielle URL*:https://www.medizininformatik-initiative.de/fhir/ext/modul-dokument/ValueSet/mii-vs-dokument-nlp-processing-status | *Version*:2027.0.0-ballot.2 |
-| Active Stand: 2026-12-14 | *Maschinenlesbarer Name*:MII_VS_Dokument_NLP_Processing_Status |
-
- 
-ValueSet zum Status der NLP-Verarbeitung des referenzierten Dokuments 
 
  **References** 
 
@@ -46,7 +34,7 @@ ValueSet zum Status der NLP-Verarbeitung des referenzierten Dokuments
   "title" : "MII VS Dokument NLP Processing Status",
   "status" : "active",
   "experimental" : false,
-  "date" : "2026-12-14T14:31:05+00:00",
+  "date" : "2026-12-14T18:34:53+00:00",
   "publisher" : "NUM-DIZ",
   "contact" : [{
     "name" : "NUM-DIZ",

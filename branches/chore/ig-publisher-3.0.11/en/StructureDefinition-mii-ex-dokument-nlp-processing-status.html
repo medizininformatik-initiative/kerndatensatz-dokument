@@ -3,6 +3,7 @@
 <!DOCTYPE HTML>
 
 
+
 <html xml:lang="en" xmlns="http://www.w3.org/1999/xhtml" lang="en" dir="ltr">
   <head>
     <meta content="text/html;charset=utf-8" http-equiv="Content-Type"/>
@@ -20,9 +21,9 @@
     <link href="assets/css/pygments-manni.css" rel="stylesheet"/>
     <link href="assets/css/jquery-ui.css" rel="stylesheet"/>
   	<link href="assets/css/prism.css" rel="stylesheet" />
+    <link href="assets/css/liquid.css" rel="stylesheet" />
     <link href="assets/css/project.css" rel="stylesheet"/>
-  	<link href="assets/css/cqf.css" rel="stylesheet" />
-    <!-- MODULE OVERRIDE of the template's includes/fragment-css.html (ig-template-mii-kds 1.3.4).
+  	<!-- MODULE OVERRIDE of the template's includes/fragment-css.html (ig-template-mii-kds 1.3.4).
      The template occupies the base's CSS extension point, so a module that needs
      one more rule has to carry the template's include verbatim and append to it.
      Everything above the <style> block is the template's file, unchanged.
@@ -78,6 +79,7 @@
 
 
     <script type="text/javascript" src="fhir-table-scripts.js"> </script>
+    <script type="text/javascript" src="fhir-publisher-scripts.js"> </script>
     <script type="text/javascript" src="assets/js/direction-management.js"> </script>
 
     <!-- HTML5 shim and Respond.js IE8 support of HTML5 elements and media queries -->
@@ -93,10 +95,11 @@
     <link rel="fhir-logo" href="assets/ico/icon-fhir-57.png"/>
     <link rel="shortcut icon" href="assets/ico/favicon.png"/>
   </head>
-  <body onload="document.body.style.opacity='1'">
+  <body>
 
-	  <script src="assets/js/prism.js"></script>
-    <script type="text/javascript" src="assets/js/mermaid.js"></script>
+	  <script type="text/javascript" src="assets/js/prism.js"></script>
+	  <script type="text/javascript" src="assets/js/prism-fhirpath.js"></script>
+	  <script type="text/javascript" src="assets/js/prism-cql.js"></script>
     <script type="text/javascript" src="assets/js/mermaid-init.js"></script>
     <style type="text/css">h2{--heading-prefix:"18.4"}
     h3,h4,h5,h6{--heading-prefix:"18.4"}</style>
@@ -169,14 +172,14 @@
 <script src="assets/js/back-to-top.js" defer></script>
 
 
-        <div id="ig-status">
+        <div id="ig-status" data-fhir="generated">
           <p><span style="font-size:12pt;font-weight:bold">MII IG Dokument</span>
             <br/>
-            <span style="display:inline-block;">2027.0.0-ballot.2 - 
+            <span style="display:inline-block;">2027.0.0-ballot.2 - ballot
 
 
 
-  <img alt="Germany flag" src="assets/images/deu.svg" height="16" title="Germany"/>
+  <img alt="Germany flag" src="../assets/images/deu.svg" height="16" title="Germany"/>
 
 
             </span>
@@ -185,7 +188,7 @@
       </div> <!-- /container -->
     </div>  <!-- /segment-header -->
 
-    <div id="segment-navbar" class="segment">  <!-- segment-navbar -->
+    <div id="segment-navbar" class="segment" data-fhir="generated">  <!-- segment-navbar -->
       <div id="stripe"> </div>
       <div class="container">  <!-- container -->
         <!-- HEADER CONTENT -->
@@ -270,7 +273,7 @@
 
 <div style="float: var(--ig-right);padding: 8px 0px;" id="language">
   <div id="select_flg" class="flaglist" style="background-image: url(assets/images/icon_arrow_down.png);background-position: 133px 3px;">
-    <div><img class="flag" alt="flag en" src="assets/images/lang-en.png"/>English</div>
+    <div><img class="flag" alt="flag English" src="assets/images/lang-en.png"/>English</div>
   </div>
   <div style="float: var(--ig-right); margin: 2px 0px; padding: 1px 0;color: var(--btn-text-color);font-size:12px">Language:</div>
  	<div id="flaglist" class="flaglist" style="display: none;position: absolute;right: 0;z-index: 100;background-image: url(assets/images/icon_arrow_up.png);background-position: 133px 3px;">
@@ -291,7 +294,7 @@
     </div>  <!-- /segment-navbar -->
     <!--status-bar-->
 
-    <div id="segment-breadcrumb" class="segment">  <!-- segment-breadcrumb -->
+    <div id="segment-breadcrumb" class="segment" data-fhir="generated">  <!-- segment-breadcrumb -->
       <div class="container">  <!-- container -->
         <ul class="breadcrumb">
           <li><a href='toc.html'><b>Table of Contents</b></a></li><li><a href='artifacts.html'><b>Artifacts Summary</b></a></li><li><b>MII EX Dokument NLP Processing Status</b></li>
@@ -370,13 +373,20 @@
 
   </h2>
 
-  <table class="colsi">
+  <table class="colsi" data-fhir="generated">
 
     <tr>
       <td colspan="4"><i>Official URL</i>: <span class="copy-text">https://www.medizininformatik-initiative.de/fhir/ext/modul-dokument/StructureDefinition/mii-ex-dokument-nlp-processing-status<button title="Click to copy URL" class="btn-copy" data-clipboard-text="https://www.medizininformatik-initiative.de/fhir/ext/modul-dokument/StructureDefinition/mii-ex-dokument-nlp-processing-status"/></span>
       </td>
       <td><i>Version</i>:
       <span class="copy-text">2027.0.0-ballot.2<button title="Click to copy versioned URL" class="btn-copy" data-clipboard-text="https://www.medizininformatik-initiative.de/fhir/ext/modul-dokument/StructureDefinition/mii-ex-dokument-nlp-processing-status|2027.0.0-ballot.2"/></span>
+      </td>
+      <td style="text-align: right;border-left-style: hidden" title="Enable this to see changes since the last official release">
+        <span id="toggle-change-display"><label style="margin:0;font-weight:normal" for="showChanges">Highlight text changes?</label>
+  
+        <input style="margin:0" type="checkbox" id="showChanges" data-fhir-action="toggle-changes"/>
+  
+      </span>
       </td>
     </tr>
 
@@ -388,7 +398,7 @@
 
 
 
-      <td colspan="4">
+      <td colspan="5">
         
           Active
           
@@ -410,8 +420,8 @@
 
   </table>
 
-<p>Status der NLP-Verarbeitung des referenzierten Dokuments</p>
-
+<div data-fhir="generated"><p>Status der NLP-Verarbeitung des referenzierten Dokuments</p>
+</div>
 
 
   <p><b>Context of Use</b></p>
@@ -450,7 +460,7 @@
 <p>The code system of the NLP extension is hierarchical and comprises two levels: level 1 (Lvl 1) and level 2 (Lvl 2). Lvl 1 describes a superordinate process status, for example annotated. Lvl 2 serves to specify that status. One example is the combination Lvl 1: <code class="language-plaintext highlighter-rouge">annotated</code>, Lvl 2: <code class="language-plaintext highlighter-rouge">deid</code>, which indicates that a document has been furnished with de-identifying annotations.</p>
 
 <p>Using both hierarchy levels is not mandatory. Depending on the respective application scenario, it can be decided freely whether only the superordinate status (Lvl 1) or additionally a specific differentiation via Lvl 2 is used.
-Please note: if a Lvl 2 specification such as <code class="language-plaintext highlighter-rouge">deid</code> is used, the corresponding Lvl 1 <code class="language-plaintext highlighter-rouge">annotated</code> must also be used. Otherwise <code class="language-plaintext highlighter-rouge">deid</code> could be misunderstood as a fully de-identified document.</p>
+Please note: if a Lvl 2 specification such as <code class="language-plaintext highlighter-rouge">deid</code> is used, the corresponding Lvl 1 <code class="language-plaintext highlighter-rouge">annotated</code> must also be used. Otherwise <code class="language-plaintext highlighter-rouge">deid</code> could be misunderstood as a fully de-identified document. The rules in the section <a href="#combination-rules">Combination rules</a> check this.</p>
 
 <p>An exemplary use case is a document within an annotation project that has already been extracted from a source system and anonymised. Several processing steps may have taken place up to the current processing state, for example:</p>
 
@@ -476,6 +486,51 @@ Please note: if a Lvl 2 specification such as <code class="language-plaintext hi
 <p>All codings of all repetitions together describe the processing state the document has reached; receivers evaluate all of them. Their order carries no meaning. The order of the processing steps is expressed by the relations between the documents (<code class="language-plaintext highlighter-rouge">relatesTo</code>).</p>
 
 <p>In FHIR, several codings of one <code class="language-plaintext highlighter-rouge">CodeableConcept</code> usually represent the same concept. In this extension they stand for different statuses reached together. This form stays valid so that documents already produced following the examples remain valid.</p>
+
+<h3 id="combination-rules">Combination rules</h3>
+
+<p>Five rules check how the statuses of a document are combined. They are defined on the <a href="StructureDefinition-mii-pr-dokument-dokument.html">Dokument profile</a>, apply across all codings and repetitions and appear there in the table of constraints. The rules do not all have the same basis: <code class="language-plaintext highlighter-rouge">mii-iv-dokument-nlp-3</code> and <code class="language-plaintext highlighter-rouge">-4</code> restate the requirement from the description above (a Lvl 2 status needs its Lvl 1 status), <code class="language-plaintext highlighter-rouge">mii-iv-dokument-nlp-1</code> follows from the definition of the code <code class="language-plaintext highlighter-rouge">unprocessed</code>, and <code class="language-plaintext highlighter-rouge">mii-iv-dokument-nlp-2</code> and <code class="language-plaintext highlighter-rouge">-5</code> are recommendations.</p>
+
+<table class="grid">
+  <thead>
+    <tr>
+      <th>Rule</th>
+      <th>Content</th>
+      <th>Basis</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">mii-iv-dokument-nlp-1</code></td>
+      <td><code class="language-plaintext highlighter-rouge">unprocessed</code> SHALL NOT be given together with any other status.</td>
+      <td>Definition of the code: <code class="language-plaintext highlighter-rouge">unprocessed</code> is the document in its original form. Every other status states processing that has taken place; the two statements contradict each other.</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">mii-iv-dokument-nlp-2</code></td>
+      <td>Each status SHOULD be given only once.</td>
+      <td>Recommendation: all codings of all repetitions together describe the state reached (see <a href="#several-statuses">Several statuses</a>), so a repeated status adds nothing.</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">mii-iv-dokument-nlp-3</code></td>
+      <td><code class="language-plaintext highlighter-rouge">format-change</code> and <code class="language-plaintext highlighter-rouge">content-change</code> SHALL be given together with <code class="language-plaintext highlighter-rouge">preprocessed</code>.</td>
+      <td>Requirement from the description above: a Lvl 2 status needs its Lvl 1 status. The search compares codes literally (see <a href="#searching">Searching</a>); without <code class="language-plaintext highlighter-rouge">preprocessed</code>, a search for <code class="language-plaintext highlighter-rouge">preprocessed</code> does not find the document.</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">mii-iv-dokument-nlp-4</code></td>
+      <td><code class="language-plaintext highlighter-rouge">preanno</code>, <code class="language-plaintext highlighter-rouge">deid</code> and <code class="language-plaintext highlighter-rouge">semantic</code> SHALL be given together with <code class="language-plaintext highlighter-rouge">annotated</code>.</td>
+      <td>Requirement from the description above: without <code class="language-plaintext highlighter-rouge">annotated</code>, <code class="language-plaintext highlighter-rouge">deid</code> could be misunderstood as a fully de-identified document. Without <code class="language-plaintext highlighter-rouge">annotated</code>, a search for <code class="language-plaintext highlighter-rouge">annotated</code> does not find the document either.</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">mii-iv-dokument-nlp-5</code></td>
+      <td><code class="language-plaintext highlighter-rouge">preanno</code> SHOULD be given together with <code class="language-plaintext highlighter-rouge">deid</code> or <code class="language-plaintext highlighter-rouge">semantic</code>.</td>
+      <td>Recommendation: <code class="language-plaintext highlighter-rouge">preanno</code> states that the annotations were made by machine, <code class="language-plaintext highlighter-rouge">deid</code> and <code class="language-plaintext highlighter-rouge">semantic</code> state what they refer to, as in the example "machine pre-annotation of identifying structures" above. <code class="language-plaintext highlighter-rouge">annotated</code> with <code class="language-plaintext highlighter-rouge">preanno</code> alone remains a permitted statement.</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>The profile carries the same reasons with each rule (<code class="language-plaintext highlighter-rouge">constraint.requirements</code>).</p>
+
+<p>The rules are checked as best practice: validators report a violation as a warning and do not reject the resource. This also applies to the rules stated with SHALL or SHALL NOT (<code class="language-plaintext highlighter-rouge">mii-iv-dokument-nlp-1</code>, <code class="language-plaintext highlighter-rouge">-3</code> and <code class="language-plaintext highlighter-rouge">-4</code>): they state what the data has to meet, but are only checked as best practice so that existing data is not rejected. The examples of the versions 2026.0.0 and 2026.0.1, for instance, give <code class="language-plaintext highlighter-rouge">deid</code> without <code class="language-plaintext highlighter-rouge">annotated</code> and <code class="language-plaintext highlighter-rouge">format-change</code> without <code class="language-plaintext highlighter-rouge">preprocessed</code>. With the HL7 FHIR Validator, the option <code class="language-plaintext highlighter-rouge">-best-practice</code> sets how strictly the rules are reported (<code class="language-plaintext highlighter-rouge">hint</code>, <code class="language-plaintext highlighter-rouge">warning</code>, the default, <code class="language-plaintext highlighter-rouge">error</code> or <code class="language-plaintext highlighter-rouge">ignore</code>); it applies to all best-practice rules at once.</p>
 
 <h3 id="searching">Searching</h3>
 
@@ -516,7 +571,7 @@ with its two-level hierarchy; the extension is bound via the value set
   <a name="profile"> </a>
   <h3 id="profile">Formal Views of Extension Content</h3>
   <p>
-    <a href="http://build.fhir.org/ig/FHIR/ig-guidance/readingIgs.html#structure-definitions">Description of Profiles, Differentials, Snapshots, and their representations</a>.
+    <a href="http://build.fhir.org/ig/FHIR/ig-guidance/readingIgs.html#structure-definitions">Description Differentials, Snapshots, and other representations</a>.
   </p>
   <div id="tabs">
     <ul>
@@ -542,14 +597,16 @@ with its two-level hierarchy; the extension is bound via the value set
         <a href="#tabs-summ">Statistics/References</a>
       </li>
       <li>
-        <a href="#tabs-all">AllAll</a>
+        <a href="#tabs-all">All</a>
       </li>
     </ul>
     
     <a name="tabs-diff"> </a>
     <div id="tabs-diff">
       <div id="tbl-diff">
-        <p></p>
+        <p>This structure is derived from 
+      <a href="http://hl7.org/fhir/R4/extensibility.html#Extension">Extension</a>
+    </p>
         <div id="tbl-diff-inner">
           <table border="0" fhir="generated-heirarchy" cellpadding="0" cellspacing="0" data-fhir-ht-filters="binding constraint obligation" id="mii-ex-dokument-nlp-processing-statusD" class="xhtTableBorder0" data-fhir="generated-heirarchy" data-fhir-ht-table="mii-ex-dokument-nlp-processing-statusD"><tr fhir="generated-heirarchy" class="xhtRowBorder1" data-fhir="generated-heirarchy"><th scope="col" style="" class="hierarchy xhtCellBorder0"><a no-external="true" href="https://build.fhir.org/ig/FHIR/ig-guidance/readingIgs.html#table-views" title="The logical name of the element" data-no-external="true">Name</a></th><th scope="col" style="" class="hierarchy xhtCellBorder0"><a no-external="true" href="https://build.fhir.org/ig/FHIR/ig-guidance/readingIgs.html#table-views" title="Information about the use of the element" data-no-external="true">Flags</a></th><th scope="col" style="" class="hierarchy xhtCellBorder0"><a no-external="true" href="https://build.fhir.org/ig/FHIR/ig-guidance/readingIgs.html#table-views" title="Minimum and Maximum # of times the element can appear in the instance" data-no-external="true">Card.</a></th><th scope="col" style="; width: 100px" class="hierarchy xhtCellBorder0"><a no-external="true" href="https://build.fhir.org/ig/FHIR/ig-guidance/readingIgs.html#table-views" title="Reference to the type of the element" data-no-external="true">Type</a></th><th scope="col" style="" class="hierarchy xhtCellBorder0"><a no-external="true" href="https://build.fhir.org/ig/FHIR/ig-guidance/readingIgs.html#table-views" title="Additional information about the element" data-no-external="true">Description &amp; Constraints</a>&nbsp;&nbsp;&nbsp;&nbsp;<span style="font-weight: normal">Filter: <input data-fhir-table="mii-ex-dokument-nlp-processing-statusD" size="10" data-fhir-action="ht-filter" name="filter" style="border: 1px #F0F0F0 solid; background-color: rgb(254, 254, 231);" type="text" aria-label="Filter"/> <button data-fhir-table="mii-ex-dokument-nlp-processing-statusD" data-fhir-action="ht-filter-panel" aria-controls="ppmii-ex-dokument-nlp-processing-statusD" style="background: none; border: 0; padding: 0; margin: 0; cursor: pointer" type="button" title="Filters" aria-label="Filters"><img src="tree-filter.png" alt=""/></button><div style="display: none; position: fixed; opacity : 1.0; background-color: rgb(254, 254, 231); border: 1px solid #ccc; padding: 10px; boxShadow: 0 2px 5px rgba(0,0,0,0.2); zIndex: 1000; borderRadius: 4px" id="ppmii-ex-dokument-nlp-processing-statusD"><label>Bindings <input data-fhir-table="mii-ex-dokument-nlp-processing-statusD" size="1" data-fhir-action="ht-filter-desc" name="binding" checked="true" id="cbmii-ex-dokument-nlp-processing-statusD-binding" data-fhir-value="binding" type="checkbox" aria-label="binding"/></label><br/><label>Constraints <input data-fhir-table="mii-ex-dokument-nlp-processing-statusD" size="1" data-fhir-action="ht-filter-desc" name="constraint" checked="true" id="cbmii-ex-dokument-nlp-processing-statusD-constraint" data-fhir-value="constraint" type="checkbox" aria-label="constraint"/></label><br/><label>Obligations <input data-fhir-table="mii-ex-dokument-nlp-processing-statusD" size="1" data-fhir-action="ht-filter-desc" name="obligation" checked="true" id="cbmii-ex-dokument-nlp-processing-statusD-obligation" data-fhir-value="obligation" type="checkbox" aria-label="obligation"/></label><br/></div></span><span style="float: right"><a no-external="true" href="https://build.fhir.org/ig/FHIR/ig-guidance/readingIgs.html#table-views" title="Legend for this format" data-no-external="true"><img src="https://hl7.org/fhir/R4/help16.png" alt="doco" style="background-color: inherit" data-fhir-table-init="true"/></a></span></th></tr>
 <tr fhir="generated-heirarchy" id="a" class="xhtRowBorder0 xhtRowEven" data-fhir="generated-heirarchy"><td role="rowheader" style="background-image: url(tbl_bck1.png)" class="hierarchy xhtCellBorder0 xhtCellNoWrap"><img src="tbl_spacer.png" alt="" style="background-color: inherit" class="hierarchy"/><img src="icon_element.gif" alt="" style="background-color: white; background-color: inherit" title="Element" class="hierarchy"/> <a no-external="true" href="StructureDefinition-mii-ex-dokument-nlp-processing-status-definitions.html#Extension" title="Status der NLP-Verarbeitung des referenzierten Dokuments" data-no-external="true">Extension</a><a name="Extension"> </a></td>
@@ -863,7 +920,9 @@ with its two-level hierarchy; the extension is bound via the value set
     <a name="tabs-summ"> </a>
     <div id="tabs-summ">
       <div id="tbl-summ">
-        <p></p>
+        <p>This structure is derived from 
+      <a href="http://hl7.org/fhir/R4/extensibility.html#Extension">Extension</a>
+    </p>
         <div id="tbl-summ-inner">
           <a name="summary"> </a>
           <div data-fhir="generated"><a name="s-summary"> </a>
@@ -878,9 +937,11 @@ Summary
     <div id="tabs-all">
       <div id="all-tbl-diff">
         <p>
-          <b>Differential ViewDifferential View</b>
+          <b>Differential View</b>
         </p>
-        <p></p>
+        <p>This structure is derived from 
+      <a href="http://hl7.org/fhir/R4/extensibility.html#Extension">Extension</a>
+    </p>
         <div id="all-tbl-diff-inner">
           <table border="0" fhir="generated-heirarchy" cellpadding="0" cellspacing="0" data-fhir-ht-filters="binding constraint obligation" id="mii-ex-dokument-nlp-processing-statusDA" class="xhtTableBorder0" data-fhir="generated-heirarchy" data-fhir-ht-table="mii-ex-dokument-nlp-processing-statusDA"><tr fhir="generated-heirarchy" class="xhtRowBorder1" data-fhir="generated-heirarchy"><th scope="col" style="" class="hierarchy xhtCellBorder0"><a no-external="true" href="https://build.fhir.org/ig/FHIR/ig-guidance/readingIgs.html#table-views" title="The logical name of the element" data-no-external="true">Name</a></th><th scope="col" style="" class="hierarchy xhtCellBorder0"><a no-external="true" href="https://build.fhir.org/ig/FHIR/ig-guidance/readingIgs.html#table-views" title="Information about the use of the element" data-no-external="true">Flags</a></th><th scope="col" style="" class="hierarchy xhtCellBorder0"><a no-external="true" href="https://build.fhir.org/ig/FHIR/ig-guidance/readingIgs.html#table-views" title="Minimum and Maximum # of times the element can appear in the instance" data-no-external="true">Card.</a></th><th scope="col" style="; width: 100px" class="hierarchy xhtCellBorder0"><a no-external="true" href="https://build.fhir.org/ig/FHIR/ig-guidance/readingIgs.html#table-views" title="Reference to the type of the element" data-no-external="true">Type</a></th><th scope="col" style="" class="hierarchy xhtCellBorder0"><a no-external="true" href="https://build.fhir.org/ig/FHIR/ig-guidance/readingIgs.html#table-views" title="Additional information about the element" data-no-external="true">Description &amp; Constraints</a>&nbsp;&nbsp;&nbsp;&nbsp;<span style="font-weight: normal">Filter: <input data-fhir-table="mii-ex-dokument-nlp-processing-statusDA" size="10" data-fhir-action="ht-filter" name="filter" style="border: 1px #F0F0F0 solid; background-color: rgb(254, 254, 231);" type="text" aria-label="Filter"/> <button data-fhir-table="mii-ex-dokument-nlp-processing-statusDA" data-fhir-action="ht-filter-panel" aria-controls="ppmii-ex-dokument-nlp-processing-statusDA" style="background: none; border: 0; padding: 0; margin: 0; cursor: pointer" type="button" title="Filters" aria-label="Filters"><img src="tree-filter.png" alt=""/></button><div style="display: none; position: fixed; opacity : 1.0; background-color: rgb(254, 254, 231); border: 1px solid #ccc; padding: 10px; boxShadow: 0 2px 5px rgba(0,0,0,0.2); zIndex: 1000; borderRadius: 4px" id="ppmii-ex-dokument-nlp-processing-statusDA"><label>Bindings <input data-fhir-table="mii-ex-dokument-nlp-processing-statusDA" size="1" data-fhir-action="ht-filter-desc" name="binding" checked="true" id="cbmii-ex-dokument-nlp-processing-statusDA-binding" data-fhir-value="binding" type="checkbox" aria-label="binding"/></label><br/><label>Constraints <input data-fhir-table="mii-ex-dokument-nlp-processing-statusDA" size="1" data-fhir-action="ht-filter-desc" name="constraint" checked="true" id="cbmii-ex-dokument-nlp-processing-statusDA-constraint" data-fhir-value="constraint" type="checkbox" aria-label="constraint"/></label><br/><label>Obligations <input data-fhir-table="mii-ex-dokument-nlp-processing-statusDA" size="1" data-fhir-action="ht-filter-desc" name="obligation" checked="true" id="cbmii-ex-dokument-nlp-processing-statusDA-obligation" data-fhir-value="obligation" type="checkbox" aria-label="obligation"/></label><br/></div></span><span style="float: right"><a no-external="true" href="https://build.fhir.org/ig/FHIR/ig-guidance/readingIgs.html#table-views" title="Legend for this format" data-no-external="true"><img src="https://hl7.org/fhir/R4/help16.png" alt="doco" style="background-color: inherit" data-fhir-table-init="true"/></a></span></th></tr>
 <tr fhir="generated-heirarchy" id="a-a" class="xhtRowBorder0 xhtRowEven" data-fhir="generated-heirarchy"><td role="rowheader" style="background-image: url(tbl_bck1.png)" class="hierarchy xhtCellBorder0 xhtCellNoWrap"><img src="tbl_spacer.png" alt="" style="background-color: inherit" class="hierarchy"/><img src="icon_element.gif" alt="" style="background-color: white; background-color: inherit" title="Element" class="hierarchy"/> <a no-external="true" href="StructureDefinition-mii-ex-dokument-nlp-processing-status-definitions.html#Extension" title="Status der NLP-Verarbeitung des referenzierten Dokuments" data-no-external="true">Extension</a><a name="a-Extension"> </a></td>
@@ -1185,8 +1246,9 @@ Summary
 
 
       <div id="all-summ">
-        <p></p>
-        </p>
+        <p>This structure is derived from 
+      <a href="http://hl7.org/fhir/R4/extensibility.html#Extension">Extension</a>
+    </p>
         <div id="all-summ-inner">
           <div data-fhir="generated"><a name="a-summary"> </a>
 <p><b>
@@ -1220,9 +1282,11 @@ Summary
   <script type="text/javascript" src="assets/js/tabs.js"> </script>
 
   <script type="text/javascript" src="assets/js/window-hash.js"> </script>
+  <script type="text/javascript" src="assets/js/togglechanges.js"> </script>
+  <script type="text/javascript" src="assets/js/requirements-table.js"> </script>
   <a name="bottom"> </a>
   <div id="segment-footer" igtool="footer" class="segment">  <!-- segment-footer -->
-    <div class="container">  <!-- container -->
+    <div class="container" data-fhir="generated">  <!-- container -->
 
       <div class="inner-wrapper">
         <p>
@@ -1231,7 +1295,11 @@ Summary
 
           IG © 2026+ <a style="color:var(--footer-hyperlink-text-color)" href="https://www.netzwerk-universitaetsmedizin.de">NUM-DIZ</a>.  
           Package de.medizininformatikinitiative.kerndatensatz.dokument#2027.0.0-ballot.2 based on <a style="color: var(--footer-hyperlink-text-color)" href="http://hl7.org/fhir/R4/">FHIR 4.0.1</a>.
-          Generated <span title="Mon, Dec 14, 2026 14:31+0000">2026-12-14</span>
+          Generated 
+  <span title="2026-12-14 18:34:00 +0000">
+    2026-12-14
+  </span>
+
           <br/>
           <span style="color: var(--footer-highlight-text-color)">
             <!-- Branding override for the fhir2.base.template footer fragment.
@@ -1241,9 +1309,8 @@ Summary
      reason this override supplies its own is the Imprint label: the base ships no
      stringsBase key for it and a child template cannot add one (docs/styleguide.md
      section 6), and the same include.lang branch then has to carry the other
-     labels too. (The blank-label problem that first motivated this is separately
-     mitigated: this repo vendors the base's own German catalogs into
-     translations/ — see translations/README.md.) The override preserves the base
+     labels too. (The blank-label problem that first motivated this is gone: the
+     base ships German catalogs since 1.0.0.) The override preserves the base
      links (TOC, QA, feedback dashboards) and appends the project information links.
      NUM-DIZ takes over IG development and maintenance when MII funding ends
      (end-2026), so the NUM-DIZ website link renders BEFORE the MII website link —
@@ -1265,7 +1332,9 @@ Summary
      The QA link is root-relative and carries the rootpath prefix: '../'
      from a language-folder page, '' on a root page such as the root copy of
      validate.html - a '../' from the site root would escape the output
-     folder and the publisher's HTML check aborts the build. -->
+     folder and the publisher's HTML check aborts the build.
+     Base 1.1.1: values from the IG are escaped and feedback-dashboard links are
+     limited to http, https, mailto or relative, as in the base fragment. -->
 
 
           Links: <a style="color: var(--footer-hyperlink-text-color)" href="toc.html">Table of Contents</a> |
