@@ -1,18 +1,6 @@
 # MII VS Dokument Format Code - MII IG Dokument v2027.0.0-ballot.2
 
-* [**Table of Contents**](toc.md)
-* [**Artifacts Summary**](artifacts.md)
-* **MII VS Dokument Format Code**
-
 ## ValueSet: MII VS Dokument Format Code 
-
-| | |
-| :--- | :--- |
-| *Official URL*:https://www.medizininformatik-initiative.de/fhir/ext/modul-dokument/ValueSet/mii-vs-dokument-format-code | *Version*:2027.0.0-ballot.2 |
-| Active as of 2026-12-14 | *Computable Name*:MII_VS_Dokument_Format_Code |
-
- 
-ValueSet zum (komplexen) Format Code eines Dokuments 
 
  **References** 
 
@@ -48,7 +36,7 @@ No Expansion for this valueset (Unknown Code System)
   "title" : "MII VS Dokument Format Code",
   "status" : "active",
   "experimental" : false,
-  "date" : "2026-12-14T17:15:42+00:00",
+  "date" : "2026-12-14T19:59:43+00:00",
   "publisher" : "NUM-DIZ",
   "contact" : [{
     "name" : "NUM-DIZ",

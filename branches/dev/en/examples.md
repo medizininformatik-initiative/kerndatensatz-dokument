@@ -1,8 +1,5 @@
 # Examples - MII IG Dokument v2027.0.0-ballot.2
 
-* [**Table of Contents**](toc.md)
-* **Examples**
-
 ## Examples
 
 This page lists the example instances of the **Dokument** module.

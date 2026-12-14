@@ -1,17 +1,17 @@
 MII_IG_Dokument : Validation Results
 =========================================
 
-err = 4, warn = 51, info = 484, broken links = 0
-IG Publisher Version: 3.0.7 Out of date - current version is 3.0.11
-Generated Mon Dec 14 17:17:56 UTC 2026. FHIR version 4.0.1 for de.medizininformatikinitiative.kerndatensatz.dokument#2027.0.0-ballot.2 (canonical = https://www.medizininformatik-initiative.de/fhir/ext/modul-dokument)
- Build Errors : 3 / 10 / 0
- /home/runner/work/kerndatensatz-dokument/kerndatensatz-dokument/fsh-generated/resources/CapabilityStatement-mii-cps-dokument-capabilitystatement : 0 / 2 / 27
+err = 2, warn = 52, info = 480, broken links = 1
+IG Publisher Version: 3.0.11
+Generated Mon Dec 14 20:02:07 UTC 2026. FHIR version 4.0.1 for de.medizininformatikinitiative.kerndatensatz.dokument#2027.0.0-ballot.2 (canonical = https://www.medizininformatik-initiative.de/fhir/ext/modul-dokument)
+ Build Errors : 2 / 13 / 0
+ /home/runner/work/kerndatensatz-dokument/kerndatensatz-dokument/fsh-generated/resources/CapabilityStatement-mii-cps-dokument-capabilitystatement : 0 / 0 / 27
  /home/runner/work/kerndatensatz-dokument/kerndatensatz-dokument/fsh-generated/resources/CodeSystem-mii-cs-dokument-nlp-processing-status : 0 / 2 / 22
  /home/runner/work/kerndatensatz-dokument/kerndatensatz-dokument/fsh-generated/resources/CodeSystem-mii-cs-meta-herkunftsprojekt : 0 / 2 / 4
- /home/runner/work/kerndatensatz-dokument/kerndatensatz-dokument/fsh-generated/resources/DocumentReference-AmandaAlzheimerAnnotiertesDokument : 0 / 1 / 6
- /home/runner/work/kerndatensatz-dokument/kerndatensatz-dokument/fsh-generated/resources/DocumentReference-AmandaAlzheimerDeIdentifiziertesDokument : 0 / 1 / 6
- /home/runner/work/kerndatensatz-dokument/kerndatensatz-dokument/fsh-generated/resources/DocumentReference-AmandaAlzheimerKlartextDokument : 0 / 1 / 6
- /home/runner/work/kerndatensatz-dokument/kerndatensatz-dokument/fsh-generated/resources/DocumentReference-AmandaAlzheimerOriginalDokument : 0 / 1 / 6
+ /home/runner/work/kerndatensatz-dokument/kerndatensatz-dokument/fsh-generated/resources/DocumentReference-AmandaAlzheimerAnnotiertesDokument : 0 / 1 / 5
+ /home/runner/work/kerndatensatz-dokument/kerndatensatz-dokument/fsh-generated/resources/DocumentReference-AmandaAlzheimerDeIdentifiziertesDokument : 0 / 1 / 5
+ /home/runner/work/kerndatensatz-dokument/kerndatensatz-dokument/fsh-generated/resources/DocumentReference-AmandaAlzheimerKlartextDokument : 0 / 1 / 5
+ /home/runner/work/kerndatensatz-dokument/kerndatensatz-dokument/fsh-generated/resources/DocumentReference-AmandaAlzheimerOriginalDokument : 0 / 1 / 5
  /home/runner/work/kerndatensatz-dokument/kerndatensatz-dokument/fsh-generated/resources/Encounter-AmandaAlzheimerAbteilungskontakt : 0 / 2 / 2
  /home/runner/work/kerndatensatz-dokument/kerndatensatz-dokument/fsh-generated/resources/Encounter-AmandaAlzheimerEinrichtungskontakt : 0 / 2 / 2
  /home/runner/work/kerndatensatz-dokument/kerndatensatz-dokument/fsh-generated/resources/Encounter-AmandaAlzheimerVersorgungsstellenKontakt : 0 / 2 / 2
@@ -38,14 +38,16 @@ WARNING: ImplementationGuide: The IG's repository has 16 scripts or programs in 
 ERROR: ImplementationGuide/mii-ig-dokument: This IG is for FHIR version 4.0.1, while the package 'hl7.fhir.uv.subscriptions-backport.r4#1.1.0' is for FHIR version 4.0.0
 WARNING: ImplementationGuide.dependency[2].url: The canonical URL for an Implementation Guide must point directly to the implementation guide resource, not to the Implementation Guide as a whole
 WARNING: ImplementationGuide.id: The Implementation Guide Resource id should be de.medizininformatikinitiative.kerndatensatz.dokument
-ERROR: /home/runner/work/kerndatensatz-dokument/kerndatensatz-dokument/output/de/ExampleScenario-NlpPipelineAmandaAlzheimer.html: The page skips a heading level: <h4> 'Akteure' follows <h2> 'ExampleScenario: NLP-Pipeline „Amanda Alzheimer“' (id=root), so it should be <h3>. Heading levels must not skip a level going down (WCAG compliance test)
-WARNING: /home/runner/work/kerndatensatz-dokument/kerndatensatz-dokument/output/de/StructureDefinition-mii-ex-dokument-nlp-processing-status.html: The html source is not well formed: Found "</p>" expecting "</div>" at line 1268 column 13
-WARNING: /home/runner/work/kerndatensatz-dokument/kerndatensatz-dokument/output/de/StructureDefinition-mii-lm-dokument.html: The html source is not well formed: Found "</p>" expecting "</div>" at line 2362 column 13
-WARNING: /home/runner/work/kerndatensatz-dokument/kerndatensatz-dokument/output/de/StructureDefinition-mii-pr-dokument-dokument.html: The html source is not well formed: Found "</p>" expecting "</div>" at line 9251 column 13
-ERROR: /home/runner/work/kerndatensatz-dokument/kerndatensatz-dokument/output/en/ExampleScenario-NlpPipelineAmandaAlzheimer.html: The page skips a heading level: <h4> 'Actors' follows <h2> 'ExampleScenario: NLP-Pipeline „Amanda Alzheimer“' (id=root), so it should be <h3>. Heading levels must not skip a level going down (WCAG compliance test)
-WARNING: /home/runner/work/kerndatensatz-dokument/kerndatensatz-dokument/output/en/StructureDefinition-mii-ex-dokument-nlp-processing-status.html: The html source is not well formed: Found "</p>" expecting "</div>" at line 1262 column 13
-WARNING: /home/runner/work/kerndatensatz-dokument/kerndatensatz-dokument/output/en/StructureDefinition-mii-lm-dokument.html: The html source is not well formed: Found "</p>" expecting "</div>" at line 2358 column 13
-WARNING: /home/runner/work/kerndatensatz-dokument/kerndatensatz-dokument/output/en/StructureDefinition-mii-pr-dokument-dokument.html: The html source is not well formed: Found "</p>" expecting "</div>" at line 9244 column 13
+WARNING: /home/runner/work/kerndatensatz-dokument/kerndatensatz-dokument/output/StructureDefinition-mii-ex-dokument-nlp-processing-status-intro.md: This file starts with '<', and its extension doesn't give it a type, so a browser may read it as html (and run any script in it). Give it an .html extension (so it's checked as a page), or a .txt one (this is not allowed on the ci-build)
+WARNING: /home/runner/work/kerndatensatz-dokument/kerndatensatz-dokument/output/ExampleScenario-NlpPipelineAmandaAlzheimer-intro.md: This file starts with '<', and its extension doesn't give it a type, so a browser may read it as html (and run any script in it). Give it an .html extension (so it's checked as a page), or a .txt one (this is not allowed on the ci-build)
+WARNING: /home/runner/work/kerndatensatz-dokument/kerndatensatz-dokument/output/de/StructureDefinition-mii-ex-dokument-nlp-processing-status-intro.md: This file starts with '<', and its extension doesn't give it a type, so a browser may read it as html (and run any script in it). Give it an .html extension (so it's checked as a page), or a .txt one (this is not allowed on the ci-build)
+WARNING: /home/runner/work/kerndatensatz-dokument/kerndatensatz-dokument/output/de/ExampleScenario-NlpPipelineAmandaAlzheimer-intro.md: This file starts with '<', and its extension doesn't give it a type, so a browser may read it as html (and run any script in it). Give it an .html extension (so it's checked as a page), or a .txt one (this is not allowed on the ci-build)
+WARNING: /home/runner/work/kerndatensatz-dokument/kerndatensatz-dokument/output/de/StructureDefinition-mii-pr-dokument-dokument-intro.md: This file starts with '<', and its extension doesn't give it a type, so a browser may read it as html (and run any script in it). Give it an .html extension (so it's checked as a page), or a .txt one (this is not allowed on the ci-build)
+WARNING: /home/runner/work/kerndatensatz-dokument/kerndatensatz-dokument/output/en/StructureDefinition-mii-ex-dokument-nlp-processing-status-intro.md: This file starts with '<', and its extension doesn't give it a type, so a browser may read it as html (and run any script in it). Give it an .html extension (so it's checked as a page), or a .txt one (this is not allowed on the ci-build)
+WARNING: /home/runner/work/kerndatensatz-dokument/kerndatensatz-dokument/output/en/ExampleScenario-NlpPipelineAmandaAlzheimer-intro.md: This file starts with '<', and its extension doesn't give it a type, so a browser may read it as html (and run any script in it). Give it an .html extension (so it's checked as a page), or a .txt one (this is not allowed on the ci-build)
+WARNING: /home/runner/work/kerndatensatz-dokument/kerndatensatz-dokument/output/en/StructureDefinition-mii-pr-dokument-dokument-intro.md: This file starts with '<', and its extension doesn't give it a type, so a browser may read it as html (and run any script in it). Give it an .html extension (so it's checked as a page), or a .txt one (this is not allowed on the ci-build)
+WARNING: /home/runner/work/kerndatensatz-dokument/kerndatensatz-dokument/output/StructureDefinition-mii-pr-dokument-dokument-intro.md: This file starts with '<', and its extension doesn't give it a type, so a browser may read it as html (and run any script in it). Give it an .html extension (so it's checked as a page), or a .txt one (this is not allowed on the ci-build)
+ERROR: validate.html#/html/body/div/div/div/p/span/img at Line 192, column 4: The image source '../assets/images/deu.svg' cannot be resolved
 WARNING: 5: An HTML fragment from the set [expansion-params.xhtml, expansion-params.xhtml] is not included anywhere in the produced implementation guide
 
 
@@ -75,8 +77,6 @@ INFORMATION: CapabilityStatement.rest[0].resource[0].searchParam[20].definition:
 INFORMATION: CapabilityStatement.rest[0].resource[0].searchParam[21].definition: Pinned the version of http://hl7.org/fhir/SearchParameter/DocumentReference-facility to 4.0.1
 INFORMATION: CapabilityStatement.rest[0].resource[0].searchParam[22].definition: Pinned the version of http://hl7.org/fhir/SearchParameter/DocumentReference-setting to 4.0.1
 INFORMATION: CapabilityStatement.rest[0].resource[0].searchParam[23].definition: Pinned the version of https://www.medizininformatik-initiative.de/fhir/modul-meta/SearchParameter/mii-sp-meta-dokument-documentreference-nlp-processing-status to 2027.0.0-ballot
-WARNING: CapabilityStatement/mii-cps-dokument-capabilitystatement: CapabilityStatement.format[0].code: Unknown Code 'xml' in the CodeSystem 'urn:ietf:bcp:13' version '6.0.0' - note that the code system is labeled as a fragment, so the code may be valid in some other fragment
-WARNING: CapabilityStatement/mii-cps-dokument-capabilitystatement: CapabilityStatement.format[1].code: Unknown Code 'json' in the CodeSystem 'urn:ietf:bcp:13' version '6.0.0' - note that the code system is labeled as a fragment, so the code may be valid in some other fragment
 INFORMATION: Resource: The resource CapabilityStatement/mii-cps-dokument-capabilitystatement could usefully have an OID assigned (OIDs are easy to assign - see https://build.fhir.org/ig/FHIR/ig-guidance/oids.html)
 
 
@@ -115,7 +115,6 @@ WARNING: CodeSystem/mii-cs-meta-herkunftsprojekt: CodeSystem: Resource has a lan
 == fsh-generated/resources/DocumentReference-AmandaAlzheimerAnnotiertesDokument.json ==
 INFORMATION: DocumentReference/AmandaAlzheimerAnnotiertesDokument: DocumentReference.type.coding[0].display: There are no valid display names found for the code http://dvmd.de/fhir/CodeSystem/kdl#AD010116 for language(s) 'en'. The display is 'Verlegungsbericht' which is a valid display for the default language
 INFORMATION: DocumentReference/AmandaAlzheimerAnnotiertesDokument: DocumentReference.type: None of the codings provided are in the value set 'Document Type Value Set' (http://hl7.org/fhir/ValueSet/c80-doc-typecodes|4.0.1), and a coding is recommended to come from this value set (codes = http://dvmd.de/fhir/CodeSystem/kdl#AD010116, http://ihe-d.de/CodeSystems/IHEXDStypeCode#BERI)
-INFORMATION: DocumentReference/AmandaAlzheimerAnnotiertesDokument: DocumentReference.type.coding[0]: There are no valid display names found for the code http://dvmd.de/fhir/CodeSystem/kdl#AD010116 for language(s) 'en'. The display is 'Verlegungsbericht' which is a valid display for the default language
 WARNING: DocumentReference/AmandaAlzheimerAnnotiertesDokument: DocumentReference.content[0].attachment.contentType.code: Unknown Code 'application/zip' in the CodeSystem 'urn:ietf:bcp:13' version '6.0.0' - note that the code system is labeled as a fragment, so the code may be valid in some other fragment
 INFORMATION: DocumentReference/AmandaAlzheimerAnnotiertesDokument: DocumentReference.content[0].attachment.language: Reference to draft ValueSet http://hl7.org/fhir/ValueSet/languages|4.0.1
 INFORMATION: DocumentReference/AmandaAlzheimerAnnotiertesDokument: DocumentReference.content[0].attachment.language: Reference to trial-use ValueSet http://hl7.org/fhir/ValueSet/languages|4.0.1
@@ -124,7 +123,6 @@ INFORMATION: DocumentReference/AmandaAlzheimerAnnotiertesDokument: DocumentRefer
 == fsh-generated/resources/DocumentReference-AmandaAlzheimerDeIdentifiziertesDokument.json ==
 INFORMATION: DocumentReference/AmandaAlzheimerDeIdentifiziertesDokument: DocumentReference.type.coding[0].display: There are no valid display names found for the code http://dvmd.de/fhir/CodeSystem/kdl#AD010116 for language(s) 'en'. The display is 'Verlegungsbericht' which is a valid display for the default language
 INFORMATION: DocumentReference/AmandaAlzheimerDeIdentifiziertesDokument: DocumentReference.type: None of the codings provided are in the value set 'Document Type Value Set' (http://hl7.org/fhir/ValueSet/c80-doc-typecodes|4.0.1), and a coding is recommended to come from this value set (codes = http://dvmd.de/fhir/CodeSystem/kdl#AD010116, http://ihe-d.de/CodeSystems/IHEXDStypeCode#BERI)
-INFORMATION: DocumentReference/AmandaAlzheimerDeIdentifiziertesDokument: DocumentReference.type.coding[0]: There are no valid display names found for the code http://dvmd.de/fhir/CodeSystem/kdl#AD010116 for language(s) 'en'. The display is 'Verlegungsbericht' which is a valid display for the default language
 WARNING: DocumentReference/AmandaAlzheimerDeIdentifiziertesDokument: DocumentReference.content[0].attachment.contentType.code: Unknown Code 'text/plain' in the CodeSystem 'urn:ietf:bcp:13' version '6.0.0' - note that the code system is labeled as a fragment, so the code may be valid in some other fragment
 INFORMATION: DocumentReference/AmandaAlzheimerDeIdentifiziertesDokument: DocumentReference.content[0].attachment.language: Reference to draft ValueSet http://hl7.org/fhir/ValueSet/languages|4.0.1
 INFORMATION: DocumentReference/AmandaAlzheimerDeIdentifiziertesDokument: DocumentReference.content[0].attachment.language: Reference to trial-use ValueSet http://hl7.org/fhir/ValueSet/languages|4.0.1
@@ -133,7 +131,6 @@ INFORMATION: DocumentReference/AmandaAlzheimerDeIdentifiziertesDokument: Documen
 == fsh-generated/resources/DocumentReference-AmandaAlzheimerKlartextDokument.json ==
 INFORMATION: DocumentReference/AmandaAlzheimerKlartextDokument: DocumentReference.type.coding[0].display: There are no valid display names found for the code http://dvmd.de/fhir/CodeSystem/kdl#AD010116 for language(s) 'en'. The display is 'Verlegungsbericht' which is a valid display for the default language
 INFORMATION: DocumentReference/AmandaAlzheimerKlartextDokument: DocumentReference.type: None of the codings provided are in the value set 'Document Type Value Set' (http://hl7.org/fhir/ValueSet/c80-doc-typecodes|4.0.1), and a coding is recommended to come from this value set (codes = http://dvmd.de/fhir/CodeSystem/kdl#AD010116, http://ihe-d.de/CodeSystems/IHEXDStypeCode#BERI)
-INFORMATION: DocumentReference/AmandaAlzheimerKlartextDokument: DocumentReference.type.coding[0]: There are no valid display names found for the code http://dvmd.de/fhir/CodeSystem/kdl#AD010116 for language(s) 'en'. The display is 'Verlegungsbericht' which is a valid display for the default language
 WARNING: DocumentReference/AmandaAlzheimerKlartextDokument: DocumentReference.content[0].attachment.contentType.code: Unknown Code 'text/plain' in the CodeSystem 'urn:ietf:bcp:13' version '6.0.0' - note that the code system is labeled as a fragment, so the code may be valid in some other fragment
 INFORMATION: DocumentReference/AmandaAlzheimerKlartextDokument: DocumentReference.content[0].attachment.language: Reference to draft ValueSet http://hl7.org/fhir/ValueSet/languages|4.0.1
 INFORMATION: DocumentReference/AmandaAlzheimerKlartextDokument: DocumentReference.content[0].attachment.language: Reference to trial-use ValueSet http://hl7.org/fhir/ValueSet/languages|4.0.1
@@ -142,7 +139,6 @@ INFORMATION: DocumentReference/AmandaAlzheimerKlartextDokument: DocumentReferenc
 == fsh-generated/resources/DocumentReference-AmandaAlzheimerOriginalDokument.json ==
 INFORMATION: DocumentReference/AmandaAlzheimerOriginalDokument: DocumentReference.type.coding[0].display: There are no valid display names found for the code http://dvmd.de/fhir/CodeSystem/kdl#AD010116 for language(s) 'en'. The display is 'Verlegungsbericht' which is a valid display for the default language
 INFORMATION: DocumentReference/AmandaAlzheimerOriginalDokument: DocumentReference.type: None of the codings provided are in the value set 'Document Type Value Set' (http://hl7.org/fhir/ValueSet/c80-doc-typecodes|4.0.1), and a coding is recommended to come from this value set (codes = http://dvmd.de/fhir/CodeSystem/kdl#AD010116, http://ihe-d.de/CodeSystems/IHEXDStypeCode#BERI)
-INFORMATION: DocumentReference/AmandaAlzheimerOriginalDokument: DocumentReference.type.coding[0]: There are no valid display names found for the code http://dvmd.de/fhir/CodeSystem/kdl#AD010116 for language(s) 'en'. The display is 'Verlegungsbericht' which is a valid display for the default language
 WARNING: DocumentReference/AmandaAlzheimerOriginalDokument: DocumentReference.content[0].attachment.contentType.code: Unknown Code 'application/vnd.openxmlformats-officedocument.wordprocessingml.document' in the CodeSystem 'urn:ietf:bcp:13' version '6.0.0' - note that the code system is labeled as a fragment, so the code may be valid in some other fragment
 INFORMATION: DocumentReference/AmandaAlzheimerOriginalDokument: DocumentReference.content[0].attachment.language: Reference to draft ValueSet http://hl7.org/fhir/ValueSet/languages|4.0.1
 INFORMATION: DocumentReference/AmandaAlzheimerOriginalDokument: DocumentReference.content[0].attachment.language: Reference to trial-use ValueSet http://hl7.org/fhir/ValueSet/languages|4.0.1
@@ -610,11 +606,11 @@ INFORMATION: ValueSet/mii-vs-dokument-format-code: ValueSet.language: Reference 
 INFORMATION: ValueSet/mii-vs-dokument-format-code: ValueSet.language: Reference to trial-use ValueSet http://hl7.org/fhir/ValueSet/languages|4.0.1
 WARNING: ValueSet/mii-vs-dokument-format-code: ValueSet: Resource has a language (de), and the XHTML has a lang (en), but they differ
 WARNING: ValueSet.where(id = 'mii-vs-dokument-format-code'): Unable to expand included value set 'http://ihe-d.de/ValueSets/IHEXDSformatCodeDE': Unable to expand included value set 'http://ihe-d.de/ValueSets/IHEXDSformatCodeINTL': Error from http://127.0.0.1:8090/fhir: Error: [f8e5fac1-5042-4148-8c95-46c2826d510c]: A usable code system with URL urn:dicom:uid could not be resolved.
-Information: X-Request-Id: ca5f5474-5e24-4c14-a046-a447c4e22e28 (and Error from http://127.0.0.1:8090/fhir: Error: [0eba4afb-1df1-49e8-8ec7-62d9c9e3cfd9]: A usable code system with URL urn:dicom:uid could not be resolved.
-Information: X-Request-Id: 5feab4f7-0fa4-4440-8f56-2a0b3351c146)
+Information: X-Request-Id: b5d3eb7d-5c68-4eeb-a8ea-46fb7d6b4cc9 (and Error from http://127.0.0.1:8090/fhir: Error: [67c0ebe5-0208-482c-8e03-ce1cce27cf00]: A usable code system with URL urn:dicom:uid could not be resolved.
+Information: X-Request-Id: 04ee4043-fe9b-46fc-b737-b11627d19c5b)
 WARNING: ValueSet.where(id = 'mii-vs-dokument-format-code'): Unable to expand included value set 'http://ihe-d.de/ValueSets/IHEXDSformatCodeDE': Unable to expand included value set 'http://ihe-d.de/ValueSets/IHEXDSformatCodeINTL': Error from http://127.0.0.1:8090/fhir: Error: [f8e5fac1-5042-4148-8c95-46c2826d510c]: A usable code system with URL urn:dicom:uid could not be resolved.
-Information: X-Request-Id: ca5f5474-5e24-4c14-a046-a447c4e22e28 (and Error from http://127.0.0.1:8090/fhir: Error: [069c4461-624a-418c-9191-b0ca6853aa7a]: A usable code system with URL urn:dicom:uid could not be resolved.
-Information: X-Request-Id: 1c9058a8-6a54-4a8b-8e59-01fb2f1328ad)
+Information: X-Request-Id: b5d3eb7d-5c68-4eeb-a8ea-46fb7d6b4cc9 (and Error from http://127.0.0.1:8090/fhir: Error: [e7eae365-15ed-4bd4-8103-6feebaf20971]: A usable code system with URL urn:dicom:uid could not be resolved.
+Information: X-Request-Id: 67709317-b9a2-424c-88d1-15d670a475cb)
 
 
 == fsh-generated/resources/ValueSet-mii-vs-dokument-herkunftsprojekt.json ==

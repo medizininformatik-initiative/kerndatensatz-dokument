@@ -1,18 +1,6 @@
 # MII PR Dokument Dokument - MII IG Dokument v2027.0.0-ballot.2
 
-* [**Table of Contents**](toc.md)
-* [**Artefaktübersicht**](artifacts.md)
-* **MII PR Dokument Dokument**
-
 ## Ressourcenprofil: MII PR Dokument Dokument 
-
-| | |
-| :--- | :--- |
-| *Offizielle URL*:https://www.medizininformatik-initiative.de/fhir/ext/modul-dokument/StructureDefinition/mii-pr-dokument-dokument | *Version*:2027.0.0-ballot.2 |
-| Active Stand: 2026-12-14 | *Maschinenlesbarer Name*:MII_PR_Dokument_Dokument |
-
- 
-Klinisches Dokument mit zugehörigen Metadaten 
 
 Dieses Profil beschreibt die Metadaten zu einem klinischen Dokument. Eine ausführliche Beschreibung und Empfehlungen zur Verwendung des Profils befinden sich in der [Beschreibung des Moduls](index.md).
 
@@ -102,7 +90,7 @@ Weitere Repräsentationen des Profils: [CSV](../StructureDefinition-mii-pr-dokum
   "name" : "MII_PR_Dokument_Dokument",
   "title" : "MII PR Dokument Dokument",
   "status" : "active",
-  "date" : "2026-12-14T17:15:42+00:00",
+  "date" : "2026-12-14T19:59:43+00:00",
   "publisher" : "NUM-DIZ",
   "contact" : [{
     "name" : "NUM-DIZ",

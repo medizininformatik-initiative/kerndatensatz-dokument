@@ -1,9 +1,5 @@
 # UML Diagrams - MII IG Dokument v2027.0.0-ballot.2
 
-* [**Table of Contents**](toc.md)
-* [**Guidance**](guidance.md)
-* **UML Diagrams**
-
 ## UML Diagrams
 
 The information model of the module is specified in the following diagram in the Unified Modeling Language (UML). It shows the domain concepts, their relationships and the connection to other MII KDS modules. The information model was decided by the MII National Steering Committee (NSG); the [logical model](logical-models.md) and the FHIR profiles implement it.

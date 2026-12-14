@@ -1,8 +1,5 @@
 # Logical Models - MII IG Dokument v2027.0.0-ballot.2
 
-* [**Table of Contents**](toc.md)
-* **Logical Models**
-
 ## Logical Models
 
 The logical data models of the **Dokument** module describe the domain dataset independently of its concrete FHIR representation.

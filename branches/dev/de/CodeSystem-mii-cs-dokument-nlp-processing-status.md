@@ -1,18 +1,6 @@
 # MII CS Dokument NLP Processing Status - MII IG Dokument v2027.0.0-ballot.2
 
-* [**Table of Contents**](toc.md)
-* [**Artefaktübersicht**](artifacts.md)
-* **MII CS Dokument NLP Processing Status**
-
 ## CodeSystem: MII CS Dokument NLP Processing Status 
-
-| | |
-| :--- | :--- |
-| *Offizielle URL*:https://www.medizininformatik-initiative.de/fhir/ext/modul-dokument/CodeSystem/mii-cs-dokument-nlp-processing-status | *Version*:2027.0.0-ballot.2 |
-| Active Stand: 2026-12-14 | *Maschinenlesbarer Name*:MII_CS_Dokument_NLP_Processing_Status |
-
- 
-Status der NLP-Verarbeitung des referenzierten Dokuments 
 
 Dieses CodeSystem wird in der Definition der folgenden ValueSets referenziert:
 
@@ -40,7 +28,7 @@ Dieses CodeSystem wird in der Definition der folgenden ValueSets referenziert:
   "title" : "MII CS Dokument NLP Processing Status",
   "status" : "active",
   "experimental" : false,
-  "date" : "2026-12-14T17:15:42+00:00",
+  "date" : "2026-12-14T19:59:43+00:00",
   "publisher" : "NUM-DIZ",
   "contact" : [{
     "name" : "NUM-DIZ",

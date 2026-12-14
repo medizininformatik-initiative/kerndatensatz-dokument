@@ -1,14 +1,6 @@
 # Home - MII IG Dokument v2027.0.0-ballot.2
 
-* [**Table of Contents**](toc.md)
-* **Home**
-
 ## Home
-
-| | |
-| :--- | :--- |
-| *Official URL*:https://www.medizininformatik-initiative.de/fhir/ext/modul-dokument/ImplementationGuide/mii-ig-dokument | *Version*:2027.0.0-ballot.2 |
-| Draft as of 2026-09-14 | *Computable Name*:MII_IG_Dokument |
 
 ### Introduction
 

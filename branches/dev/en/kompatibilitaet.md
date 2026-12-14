@@ -1,10 +1,5 @@
 # Compatibility with Other Specifications - MII IG Dokument v2027.0.0-ballot.2
 
-* [**Table of Contents**](toc.md)
-* [**Guidance**](guidance.md)
-* [**Guidance for Implementers**](implementer-guidance.md)
-* **Compatibility with Other Specifications**
-
 ## Compatibility with Other Specifications
 
 This page compares the FHIR DocumentReference profiles from gematik ISiK document exchange (`ISiKDokumentenMetadaten`), KBV MIO Basis (`KBV_PR_Base_DocumentReference`) and IHE MHD (`IHE.MHD.UnContained.Comprehensive.DocumentReference`) with this module's profile.

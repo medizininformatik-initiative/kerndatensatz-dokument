@@ -1,8 +1,5 @@
 # Extensions - MII IG Dokument v2027.0.0-ballot.2
 
-* [**Table of Contents**](toc.md)
-* **Extensions**
-
 ## Extensions
 
 This page lists the FHIR extensions defined by the **Dokument** module Extensions carry information the base resources and profiles cannot express; the profiles that use them are on the [Profiles](profiles.md) page.
