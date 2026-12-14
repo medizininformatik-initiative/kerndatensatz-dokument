@@ -22,7 +22,7 @@ CI and docs come from
 
 The **look** of the IG comes from a separate template package,
 [`de.medizininformatikinitiative.template`](https://github.com/medizininformatik-initiative/ig-template-mii-kds)
-(release v1.4.1). `ig.ini` references it in one of two forms; this repository
+(release v1.4.2). `ig.ini` references it in one of two forms; this repository
 uses the first:
 
 - **Interim URL (used here):**
