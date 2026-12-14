@@ -1,16 +1,16 @@
 MII_IG_Dokument : Validation Results
 =========================================
 
-err = 4, warn = 57, info = 453, broken links = 0
+err = 4, warn = 49, info = 457, broken links = 0
 $--
 Generated $--. FHIR version $-- for de.medizininformatikinitiative.kerndatensatz.dokument#$-- (canonical = https://www.medizininformatik-initiative.de/fhir/ext/modul-dokument)
  Build Errors : 3 / 10 / 0
  /home/runner/work/kerndatensatz-dokument/kerndatensatz-dokument/fsh-generated/resources/CapabilityStatement-mii-cps-dokument-capabilitystatement : 0 / 2 / 27
  /home/runner/work/kerndatensatz-dokument/kerndatensatz-dokument/fsh-generated/resources/CodeSystem-mii-cs-dokument-nlp-processing-status : 0 / 2 / 22
- /home/runner/work/kerndatensatz-dokument/kerndatensatz-dokument/fsh-generated/resources/DocumentReference-AmandaAlzheimerAnnotiertesDokument : 0 / 3 / 5
- /home/runner/work/kerndatensatz-dokument/kerndatensatz-dokument/fsh-generated/resources/DocumentReference-AmandaAlzheimerDeIdentifiziertesDokument : 0 / 3 / 5
- /home/runner/work/kerndatensatz-dokument/kerndatensatz-dokument/fsh-generated/resources/DocumentReference-AmandaAlzheimerKlartextDokument : 0 / 3 / 5
- /home/runner/work/kerndatensatz-dokument/kerndatensatz-dokument/fsh-generated/resources/DocumentReference-AmandaAlzheimerOriginalDokument : 0 / 3 / 5
+ /home/runner/work/kerndatensatz-dokument/kerndatensatz-dokument/fsh-generated/resources/DocumentReference-AmandaAlzheimerAnnotiertesDokument : 0 / 1 / 6
+ /home/runner/work/kerndatensatz-dokument/kerndatensatz-dokument/fsh-generated/resources/DocumentReference-AmandaAlzheimerDeIdentifiziertesDokument : 0 / 1 / 6
+ /home/runner/work/kerndatensatz-dokument/kerndatensatz-dokument/fsh-generated/resources/DocumentReference-AmandaAlzheimerKlartextDokument : 0 / 1 / 6
+ /home/runner/work/kerndatensatz-dokument/kerndatensatz-dokument/fsh-generated/resources/DocumentReference-AmandaAlzheimerOriginalDokument : 0 / 1 / 6
  /home/runner/work/kerndatensatz-dokument/kerndatensatz-dokument/fsh-generated/resources/Encounter-AmandaAlzheimerAbteilungskontakt : 0 / 2 / 2
  /home/runner/work/kerndatensatz-dokument/kerndatensatz-dokument/fsh-generated/resources/Encounter-AmandaAlzheimerEinrichtungskontakt : 0 / 2 / 2
  /home/runner/work/kerndatensatz-dokument/kerndatensatz-dokument/fsh-generated/resources/Encounter-AmandaAlzheimerVersorgungsstellenKontakt : 0 / 2 / 2
@@ -104,40 +104,36 @@ WARNING: CodeSystem/mii-cs-dokument-nlp-processing-status: CodeSystem: Resource 
 
 
 == fsh-generated/resources/DocumentReference-AmandaAlzheimerAnnotiertesDokument.json ==
-WARNING: DocumentReference/AmandaAlzheimerAnnotiertesDokument: DocumentReference.type.coding[0].version: The code system 'http://dvmd.de/fhir/CodeSystem/kdl' says that a version must be specified when it is referenced (versionNeeded = true), but this coding has no version
-INFORMATION: DocumentReference/AmandaAlzheimerAnnotiertesDokument: DocumentReference.type.coding[0].display: There are no valid display names found for the code http://dvmd.de/fhir/CodeSystem/kdl#AD010110 for language(s) 'en'. The display is 'Ärztlicher Verlaufsbericht' which is a valid display for the default language
-INFORMATION: DocumentReference/AmandaAlzheimerAnnotiertesDokument: DocumentReference.type: None of the codings provided are in the value set 'Document Type Value Set' (http://hl7.org/fhir/ValueSet/c80-doc-typecodes|4.0.1), and a coding is recommended to come from this value set (codes = http://dvmd.de/fhir/CodeSystem/kdl#AD010110, http://ihe-d.de/CodeSystems/IHEXDStypeCode#BERI)
-WARNING: DocumentReference/AmandaAlzheimerAnnotiertesDokument: DocumentReference.type.coding[0]: The code system 'http://dvmd.de/fhir/CodeSystem/kdl' says that a version must be specified when it is referenced (versionNeeded = true), but this coding has no version
+INFORMATION: DocumentReference/AmandaAlzheimerAnnotiertesDokument: DocumentReference.type.coding[0].display: There are no valid display names found for the code http://dvmd.de/fhir/CodeSystem/kdl#AD010116 for language(s) 'en'. The display is 'Verlegungsbericht' which is a valid display for the default language
+INFORMATION: DocumentReference/AmandaAlzheimerAnnotiertesDokument: DocumentReference.type: None of the codings provided are in the value set 'Document Type Value Set' (http://hl7.org/fhir/ValueSet/c80-doc-typecodes|4.0.1), and a coding is recommended to come from this value set (codes = http://dvmd.de/fhir/CodeSystem/kdl#AD010116, http://ihe-d.de/CodeSystems/IHEXDStypeCode#BERI)
+INFORMATION: DocumentReference/AmandaAlzheimerAnnotiertesDokument: DocumentReference.type.coding[0]: There are no valid display names found for the code http://dvmd.de/fhir/CodeSystem/kdl#AD010116 for language(s) 'en'. The display is 'Verlegungsbericht' which is a valid display for the default language
 WARNING: DocumentReference/AmandaAlzheimerAnnotiertesDokument: DocumentReference.content[0].attachment.contentType.code: Unknown Code 'application/zip' in the CodeSystem 'urn:ietf:bcp:13' version '6.0.0' - note that the code system is labeled as a fragment, so the code may be valid in some other fragment
 INFORMATION: DocumentReference/AmandaAlzheimerAnnotiertesDokument: DocumentReference.content[0].attachment.language: Reference to draft ValueSet http://hl7.org/fhir/ValueSet/languages|4.0.1
 INFORMATION: DocumentReference/AmandaAlzheimerAnnotiertesDokument: DocumentReference.content[0].attachment.language: Reference to trial-use ValueSet http://hl7.org/fhir/ValueSet/languages|4.0.1
 
 
 == fsh-generated/resources/DocumentReference-AmandaAlzheimerDeIdentifiziertesDokument.json ==
-WARNING: DocumentReference/AmandaAlzheimerDeIdentifiziertesDokument: DocumentReference.type.coding[0].version: The code system 'http://dvmd.de/fhir/CodeSystem/kdl' says that a version must be specified when it is referenced (versionNeeded = true), but this coding has no version
-INFORMATION: DocumentReference/AmandaAlzheimerDeIdentifiziertesDokument: DocumentReference.type.coding[0].display: There are no valid display names found for the code http://dvmd.de/fhir/CodeSystem/kdl#AD010110 for language(s) 'en'. The display is 'Ärztlicher Verlaufsbericht' which is a valid display for the default language
-INFORMATION: DocumentReference/AmandaAlzheimerDeIdentifiziertesDokument: DocumentReference.type: None of the codings provided are in the value set 'Document Type Value Set' (http://hl7.org/fhir/ValueSet/c80-doc-typecodes|4.0.1), and a coding is recommended to come from this value set (codes = http://dvmd.de/fhir/CodeSystem/kdl#AD010110, http://ihe-d.de/CodeSystems/IHEXDStypeCode#BERI)
-WARNING: DocumentReference/AmandaAlzheimerDeIdentifiziertesDokument: DocumentReference.type.coding[0]: The code system 'http://dvmd.de/fhir/CodeSystem/kdl' says that a version must be specified when it is referenced (versionNeeded = true), but this coding has no version
+INFORMATION: DocumentReference/AmandaAlzheimerDeIdentifiziertesDokument: DocumentReference.type.coding[0].display: There are no valid display names found for the code http://dvmd.de/fhir/CodeSystem/kdl#AD010116 for language(s) 'en'. The display is 'Verlegungsbericht' which is a valid display for the default language
+INFORMATION: DocumentReference/AmandaAlzheimerDeIdentifiziertesDokument: DocumentReference.type: None of the codings provided are in the value set 'Document Type Value Set' (http://hl7.org/fhir/ValueSet/c80-doc-typecodes|4.0.1), and a coding is recommended to come from this value set (codes = http://dvmd.de/fhir/CodeSystem/kdl#AD010116, http://ihe-d.de/CodeSystems/IHEXDStypeCode#BERI)
+INFORMATION: DocumentReference/AmandaAlzheimerDeIdentifiziertesDokument: DocumentReference.type.coding[0]: There are no valid display names found for the code http://dvmd.de/fhir/CodeSystem/kdl#AD010116 for language(s) 'en'. The display is 'Verlegungsbericht' which is a valid display for the default language
 WARNING: DocumentReference/AmandaAlzheimerDeIdentifiziertesDokument: DocumentReference.content[0].attachment.contentType.code: Unknown Code 'text/plain' in the CodeSystem 'urn:ietf:bcp:13' version '6.0.0' - note that the code system is labeled as a fragment, so the code may be valid in some other fragment
 INFORMATION: DocumentReference/AmandaAlzheimerDeIdentifiziertesDokument: DocumentReference.content[0].attachment.language: Reference to draft ValueSet http://hl7.org/fhir/ValueSet/languages|4.0.1
 INFORMATION: DocumentReference/AmandaAlzheimerDeIdentifiziertesDokument: DocumentReference.content[0].attachment.language: Reference to trial-use ValueSet http://hl7.org/fhir/ValueSet/languages|4.0.1
 
 
 == fsh-generated/resources/DocumentReference-AmandaAlzheimerKlartextDokument.json ==
-WARNING: DocumentReference/AmandaAlzheimerKlartextDokument: DocumentReference.type.coding[0].version: The code system 'http://dvmd.de/fhir/CodeSystem/kdl' says that a version must be specified when it is referenced (versionNeeded = true), but this coding has no version
-INFORMATION: DocumentReference/AmandaAlzheimerKlartextDokument: DocumentReference.type.coding[0].display: There are no valid display names found for the code http://dvmd.de/fhir/CodeSystem/kdl#AD010110 for language(s) 'en'. The display is 'Ärztlicher Verlaufsbericht' which is a valid display for the default language
-INFORMATION: DocumentReference/AmandaAlzheimerKlartextDokument: DocumentReference.type: None of the codings provided are in the value set 'Document Type Value Set' (http://hl7.org/fhir/ValueSet/c80-doc-typecodes|4.0.1), and a coding is recommended to come from this value set (codes = http://dvmd.de/fhir/CodeSystem/kdl#AD010110, http://ihe-d.de/CodeSystems/IHEXDStypeCode#BERI)
-WARNING: DocumentReference/AmandaAlzheimerKlartextDokument: DocumentReference.type.coding[0]: The code system 'http://dvmd.de/fhir/CodeSystem/kdl' says that a version must be specified when it is referenced (versionNeeded = true), but this coding has no version
+INFORMATION: DocumentReference/AmandaAlzheimerKlartextDokument: DocumentReference.type.coding[0].display: There are no valid display names found for the code http://dvmd.de/fhir/CodeSystem/kdl#AD010116 for language(s) 'en'. The display is 'Verlegungsbericht' which is a valid display for the default language
+INFORMATION: DocumentReference/AmandaAlzheimerKlartextDokument: DocumentReference.type: None of the codings provided are in the value set 'Document Type Value Set' (http://hl7.org/fhir/ValueSet/c80-doc-typecodes|4.0.1), and a coding is recommended to come from this value set (codes = http://dvmd.de/fhir/CodeSystem/kdl#AD010116, http://ihe-d.de/CodeSystems/IHEXDStypeCode#BERI)
+INFORMATION: DocumentReference/AmandaAlzheimerKlartextDokument: DocumentReference.type.coding[0]: There are no valid display names found for the code http://dvmd.de/fhir/CodeSystem/kdl#AD010116 for language(s) 'en'. The display is 'Verlegungsbericht' which is a valid display for the default language
 WARNING: DocumentReference/AmandaAlzheimerKlartextDokument: DocumentReference.content[0].attachment.contentType.code: Unknown Code 'text/plain' in the CodeSystem 'urn:ietf:bcp:13' version '6.0.0' - note that the code system is labeled as a fragment, so the code may be valid in some other fragment
 INFORMATION: DocumentReference/AmandaAlzheimerKlartextDokument: DocumentReference.content[0].attachment.language: Reference to draft ValueSet http://hl7.org/fhir/ValueSet/languages|4.0.1
 INFORMATION: DocumentReference/AmandaAlzheimerKlartextDokument: DocumentReference.content[0].attachment.language: Reference to trial-use ValueSet http://hl7.org/fhir/ValueSet/languages|4.0.1
 
 
 == fsh-generated/resources/DocumentReference-AmandaAlzheimerOriginalDokument.json ==
-WARNING: DocumentReference/AmandaAlzheimerOriginalDokument: DocumentReference.type.coding[0].version: The code system 'http://dvmd.de/fhir/CodeSystem/kdl' says that a version must be specified when it is referenced (versionNeeded = true), but this coding has no version
-INFORMATION: DocumentReference/AmandaAlzheimerOriginalDokument: DocumentReference.type.coding[0].display: There are no valid display names found for the code http://dvmd.de/fhir/CodeSystem/kdl#AD010110 for language(s) 'en'. The display is 'Ärztlicher Verlaufsbericht' which is a valid display for the default language
-INFORMATION: DocumentReference/AmandaAlzheimerOriginalDokument: DocumentReference.type: None of the codings provided are in the value set 'Document Type Value Set' (http://hl7.org/fhir/ValueSet/c80-doc-typecodes|4.0.1), and a coding is recommended to come from this value set (codes = http://dvmd.de/fhir/CodeSystem/kdl#AD010110, http://ihe-d.de/CodeSystems/IHEXDStypeCode#BERI)
-WARNING: DocumentReference/AmandaAlzheimerOriginalDokument: DocumentReference.type.coding[0]: The code system 'http://dvmd.de/fhir/CodeSystem/kdl' says that a version must be specified when it is referenced (versionNeeded = true), but this coding has no version
+INFORMATION: DocumentReference/AmandaAlzheimerOriginalDokument: DocumentReference.type.coding[0].display: There are no valid display names found for the code http://dvmd.de/fhir/CodeSystem/kdl#AD010116 for language(s) 'en'. The display is 'Verlegungsbericht' which is a valid display for the default language
+INFORMATION: DocumentReference/AmandaAlzheimerOriginalDokument: DocumentReference.type: None of the codings provided are in the value set 'Document Type Value Set' (http://hl7.org/fhir/ValueSet/c80-doc-typecodes|4.0.1), and a coding is recommended to come from this value set (codes = http://dvmd.de/fhir/CodeSystem/kdl#AD010116, http://ihe-d.de/CodeSystems/IHEXDStypeCode#BERI)
+INFORMATION: DocumentReference/AmandaAlzheimerOriginalDokument: DocumentReference.type.coding[0]: There are no valid display names found for the code http://dvmd.de/fhir/CodeSystem/kdl#AD010116 for language(s) 'en'. The display is 'Verlegungsbericht' which is a valid display for the default language
 WARNING: DocumentReference/AmandaAlzheimerOriginalDokument: DocumentReference.content[0].attachment.contentType.code: Unknown Code 'application/vnd.openxmlformats-officedocument.wordprocessingml.document' in the CodeSystem 'urn:ietf:bcp:13' version '6.0.0' - note that the code system is labeled as a fragment, so the code may be valid in some other fragment
 INFORMATION: DocumentReference/AmandaAlzheimerOriginalDokument: DocumentReference.content[0].attachment.language: Reference to draft ValueSet http://hl7.org/fhir/ValueSet/languages|4.0.1
 INFORMATION: DocumentReference/AmandaAlzheimerOriginalDokument: DocumentReference.content[0].attachment.language: Reference to trial-use ValueSet http://hl7.org/fhir/ValueSet/languages|4.0.1
@@ -584,12 +580,12 @@ INFORMATION: ValueSet.compose.include[1].valueSet[0]: Pinned the version of http
 INFORMATION: ValueSet/mii-vs-dokument-format-code: ValueSet.language: Reference to draft ValueSet http://hl7.org/fhir/ValueSet/languages|4.0.1
 INFORMATION: ValueSet/mii-vs-dokument-format-code: ValueSet.language: Reference to trial-use ValueSet http://hl7.org/fhir/ValueSet/languages|4.0.1
 WARNING: ValueSet/mii-vs-dokument-format-code: ValueSet: Resource has a language (de), and the XHTML has a lang (en), but they differ
-WARNING: ValueSet.where(id = 'mii-vs-dokument-format-code'): Unable to expand included value set 'http://ihe-d.de/ValueSets/IHEXDSformatCodeDE': Unable to expand included value set 'http://ihe-d.de/ValueSets/IHEXDSformatCodeINTL': Error from http://127.0.0.1:8090/fhir: Error: [72d3d2d1-0ad3-48da-859c-10c710d1a1e8]: A usable code system with URL urn:dicom:uid could not be resolved.
-Information: X-Request-Id: 1992639e-8d8b-47a0-9d58-17c122d0f868 (and Error from http://127.0.0.1:8090/fhir: Error: [7e3385f7-2c93-4b5c-a5fc-f9e943c3c0c6]: A usable code system with URL urn:dicom:uid could not be resolved.
-Information: X-Request-Id: d0215610-4366-446a-ab52-b613b712a28d)
-WARNING: ValueSet.where(id = 'mii-vs-dokument-format-code'): Unable to expand included value set 'http://ihe-d.de/ValueSets/IHEXDSformatCodeDE': Unable to expand included value set 'http://ihe-d.de/ValueSets/IHEXDSformatCodeINTL': Error from http://127.0.0.1:8090/fhir: Error: [72d3d2d1-0ad3-48da-859c-10c710d1a1e8]: A usable code system with URL urn:dicom:uid could not be resolved.
-Information: X-Request-Id: 1992639e-8d8b-47a0-9d58-17c122d0f868 (and Error from http://127.0.0.1:8090/fhir: Error: [6613c352-b9e4-43e7-a459-46990e77d79a]: A usable code system with URL urn:dicom:uid could not be resolved.
-Information: X-Request-Id: 1a91a25c-08df-4444-af46-b35281bc0624)
+WARNING: ValueSet.where(id = 'mii-vs-dokument-format-code'): Unable to expand included value set 'http://ihe-d.de/ValueSets/IHEXDSformatCodeDE': Unable to expand included value set 'http://ihe-d.de/ValueSets/IHEXDSformatCodeINTL': Error from http://127.0.0.1:8090/fhir: Error: [a53e6afc-8800-42b3-96d7-ab19eb642170]: A usable code system with URL urn:dicom:uid could not be resolved.
+Information: X-Request-Id: 115eca86-8c83-49cc-ae6c-42cc1e15e3be (and Error from http://127.0.0.1:8090/fhir: Error: [048e2e35-0b52-48e9-a868-1bbab0669d53]: A usable code system with URL urn:dicom:uid could not be resolved.
+Information: X-Request-Id: 15e2b8d2-14e2-4c85-bcc7-b4fb230703ec)
+WARNING: ValueSet.where(id = 'mii-vs-dokument-format-code'): Unable to expand included value set 'http://ihe-d.de/ValueSets/IHEXDSformatCodeDE': Unable to expand included value set 'http://ihe-d.de/ValueSets/IHEXDSformatCodeINTL': Error from http://127.0.0.1:8090/fhir: Error: [a53e6afc-8800-42b3-96d7-ab19eb642170]: A usable code system with URL urn:dicom:uid could not be resolved.
+Information: X-Request-Id: 115eca86-8c83-49cc-ae6c-42cc1e15e3be (and Error from http://127.0.0.1:8090/fhir: Error: [bd6dd6e3-43ac-473c-aa33-da5d1085175e]: A usable code system with URL urn:dicom:uid could not be resolved.
+Information: X-Request-Id: 1edcc115-4715-449c-b17c-77feffccb02f)
 
 
 == fsh-generated/resources/ValueSet-mii-vs-dokument-nlp-processing-status.json ==

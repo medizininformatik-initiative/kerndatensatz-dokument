@@ -20,7 +20,7 @@ Profile: [MII PR Dokument Dokument](StructureDefinition-mii-pr-dokument-dokument
 
 **docStatus**: Final
 
-**type**: Durchgangsarztbericht
+**type**: Verlegungsbericht
 
 **category**: Brief
 
@@ -29,7 +29,7 @@ Profile: [MII PR Dokument Dokument](StructureDefinition-mii-pr-dokument-dokument
 | | | |
 | :--- | :--- | :--- |
 | - | **Code** | **Target** |
-| * | Appends | [DocumentReference: extension = Preprocessed document; status = current; docStatus = final; type = Durchgangsarztbericht; category = Brief; securityLabel = low](DocumentReference-AmandaAlzheimerDeIdentifiziertesDokument.md) |
+| * | Appends | [DocumentReference: extension = Preprocessed document; status = current; docStatus = final; type = Verlegungsbericht; category = Brief; securityLabel = low](DocumentReference-AmandaAlzheimerDeIdentifiziertesDokument.md) |
 
 **securityLabel**: low
 
@@ -85,15 +85,16 @@ Profile: [MII PR Dokument Dokument](StructureDefinition-mii-pr-dokument-dokument
   "type" : {
     "coding" : [{
       "system" : "http://dvmd.de/fhir/CodeSystem/kdl",
-      "code" : "AD010110",
-      "display" : "Ärztlicher Verlaufsbericht"
+      "version" : "2026.0.0",
+      "code" : "AD010116",
+      "display" : "Verlegungsbericht"
     },
     {
       "system" : "http://ihe-d.de/CodeSystems/IHEXDStypeCode",
       "code" : "BERI",
       "display" : "Arztberichte"
     }],
-    "text" : "Durchgangsarztbericht"
+    "text" : "Verlegungsbericht"
   },
   "category" : [{
     "coding" : [{
