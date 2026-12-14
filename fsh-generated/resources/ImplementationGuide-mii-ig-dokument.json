@@ -230,13 +230,13 @@
     },
     {
       "packageId": "hl7.fhir.uv.extensions.r4",
-      "version": "5.2.0",
+      "version": "5.4.1",
       "uri": "http://hl7.org/fhir/extensions/ImplementationGuide/hl7.fhir.uv.extensions",
       "id": "hl7_fhir_uv_extensions_r4"
     },
     {
       "packageId": "hl7.terminology.r4",
-      "version": "7.1.0",
+      "version": "7.5.0",
       "uri": "http://terminology.hl7.org/ImplementationGuide/hl7.terminology",
       "id": "hl7_terminology_r4"
     },
@@ -248,7 +248,7 @@
     },
     {
       "packageId": "hl7.fhir.uv.crmi",
-      "version": "2.0.0",
+      "version": "3.0.0-ballot",
       "uri": "http://hl7.org/fhir/uv/crmi/ImplementationGuide/hl7.fhir.uv.crmi",
       "id": "hl7_fhir_uv_crmi"
     },
@@ -335,6 +335,14 @@
       },
       {
         "reference": {
+          "reference": "CodeSystem/mii-cs-meta-herkunftsprojekt"
+        },
+        "name": "MII CS Meta Herkunftsprojekt",
+        "description": "Herkunftsprojekte: Projekte, in deren Rahmen Ressourcen erzeugt oder aufbereitet werden, unabhängig von der fördernden Initiative. Den Erstbestand bilden die konsortienübergreifenden Projekte, wie sie die Website der Medizininformatik-Initiative unter „Use Cases und Projekte“ führte (Stand 09.12.2026); Konsortien, konsortienspezifische Use Cases und Nachwuchsgruppen sind nicht enthalten. Weitere Projekte, auch anderer Initiativen, werden bei Bedarf mit einer neuen Version ergänzt. Der Code ist das Akronym in Großbuchstaben (A-Z, 0-9, Bindestrich), die Definition der offizielle Projekttitel. Ein Code bleibt bestehen, wenn sein Projekt umbenannt wird, in eine neue Förderphase geht oder die Initiative wechselt; frühere und abweichende Kurznamen stehen als Designation. Ein Folgeprojekt, das als eigenes Projekt neben seinem Vorgänger geführt wird, erhält einen eigenen Code. Codes bleiben nach dem Ende eines Projekts gültig.",
+        "exampleBoolean": false
+      },
+      {
+        "reference": {
           "reference": "StructureDefinition/mii-ex-dokument-nlp-processing-status"
         },
         "name": "MII EX Dokument NLP Processing Status",
@@ -383,6 +391,14 @@
       },
       {
         "reference": {
+          "reference": "ValueSet/mii-vs-dokument-herkunftsprojekt"
+        },
+        "name": "MII VS Dokument Herkunftsprojekt",
+        "description": "Projekte, die als Herkunftsprojekt einer Dokumentenressource angegeben werden können",
+        "exampleBoolean": false
+      },
+      {
+        "reference": {
           "reference": "ValueSet/mii-vs-dokument-nlp-processing-status"
         },
         "name": "MII VS Dokument NLP Processing Status",
@@ -410,7 +426,7 @@
           "reference": "ExampleScenario/NlpPipelineAmandaAlzheimer"
         },
         "name": "NLP-Pipeline „Amanda Alzheimer“",
-        "description": "Beispielszenario: Verarbeitung eines synthetischen ärztlichen Entlassbriefs durch eine NLP-Pipeline — Ingestion, Preprocessing, De-Identification und Annotation — mit den Dokumentreferenzen jedes Verarbeitungsschritts und ihren NLP-Verarbeitungsstatus.",
+        "description": "Beispielszenario: Verarbeitung eines synthetischen ärztlichen Verlegungsberichts durch eine NLP-Pipeline — Ingestion, Preprocessing, De-Identification und Annotation — mit den Dokumentreferenzen jedes Verarbeitungsschritts und ihren NLP-Verarbeitungsstatus.",
         "exampleBoolean": false
       },
       {
@@ -418,7 +434,7 @@
           "reference": "DocumentReference/AmandaAlzheimerOriginalDokument"
         },
         "name": "Original-Dokument (DOCX)",
-        "description": "Beispiel der NLP-Pipeline „Amanda Alzheimer“, Schritt Ingestion: Dokumentreferenz auf den synthetischen Entlassbrief `Amanda_Alzheimer.docx`, NLP-Verarbeitungsstatus `unprocessed`.",
+        "description": "Beispiel der NLP-Pipeline „Amanda Alzheimer“, Schritt Ingestion: Dokumentreferenz auf den synthetischen Verlegungsbericht `Amanda_Alzheimer.docx`, NLP-Verarbeitungsstatus `unprocessed`.",
         "exampleCanonical": "https://www.medizininformatik-initiative.de/fhir/ext/modul-dokument/StructureDefinition/mii-pr-dokument-dokument"
       },
       {
@@ -426,7 +442,7 @@
           "reference": "Patient/AmandaAlzheimer"
         },
         "name": "Patientin Amanda Alzheimer",
-        "description": "Synthetische Patientin des NLP-Pipeline-Beispiels; wird nur vom Original-Dokument und dessen Dokumentreferenz verwendet.",
+        "description": "Synthetische Patientin des NLP-Pipeline-Beispiels; `subject` des Original- und des Klartext-Dokuments sowie der drei Kontakte.",
         "exampleBoolean": true
       },
       {
@@ -573,6 +589,10 @@
       {
         "code": "special-url",
         "value": "http://unstats.un.org/unsd/methods/m49/m49.htm"
+      },
+      {
+        "code": "special-url",
+        "value": "https://www.medizininformatik-initiative.de/fhir/modul-meta/CodeSystem/mii-cs-meta-herkunftsprojekt"
       },
       {
         "code": "path-resource",

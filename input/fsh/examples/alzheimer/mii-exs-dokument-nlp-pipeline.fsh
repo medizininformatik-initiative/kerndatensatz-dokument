@@ -6,7 +6,7 @@
 Instance: NlpPipelineAmandaAlzheimer
 InstanceOf: ExampleScenario
 Title: "NLP-Pipeline „Amanda Alzheimer“"
-Description: "Beispielszenario: Verarbeitung eines synthetischen ärztlichen Entlassbriefs durch eine NLP-Pipeline — Ingestion, Preprocessing, De-Identification und Annotation — mit den Dokumentreferenzen jedes Verarbeitungsschritts und ihren NLP-Verarbeitungsstatus."
+Description: "Beispielszenario: Verarbeitung eines synthetischen ärztlichen Verlegungsberichts durch eine NLP-Pipeline — Ingestion, Preprocessing, De-Identification und Annotation — mit den Dokumentreferenzen jedes Verarbeitungsschritts und ihren NLP-Verarbeitungsstatus."
 Usage: #definition
 * insert Version
 * insert SP_Publisher
@@ -18,7 +18,7 @@ Usage: #definition
   * actorId = "source"
   * type = #entity
   * name = "Dokumentenquelle"
-  * description = "System oder Bestand, aus dem die zu verarbeitenden Dokumente stammen — im Beispiel der synthetische Korpus GraSCCo (Graz Synthetic Clinical text Corpus, DOI 10.5281/zenodo.6539130), aus dem der Entlassbrief `Amanda_Alzheimer.docx` stammt; in der Praxis etwa ein Dokumentenarchiv oder Dokumentenmanagementsystem, ein Krankenhausinformationssystem, eine Forschungsdatenbank oder ein Dateispeicher."
+  * description = "System oder Bestand, aus dem die zu verarbeitenden Dokumente stammen — im Beispiel der synthetische Korpus GraSCCo (Graz Synthetic Clinical text Corpus, DOI 10.5281/zenodo.6539130), aus dem der Verlegungsbericht `Amanda_Alzheimer.docx` stammt; in der Praxis etwa ein Dokumentenarchiv oder Dokumentenmanagementsystem, ein Krankenhausinformationssystem, eine Forschungsdatenbank oder ein Dateispeicher."
 * actor[+]
   * actorId = "nlp"
   * type = #entity
@@ -66,7 +66,7 @@ Usage: #definition
   * resourceId = "AmandaAlzheimer"
   * resourceType = #Patient
   * name = "Patientin Amanda Alzheimer"
-  * description = "Synthetische Patientin; `subject` des Original- und des Klartext-Dokuments. Ab der De-Identifikation wird sie nicht mehr referenziert."
+  * description = "Synthetische Patientin; `subject` des Original- und des Klartext-Dokuments sowie der drei Kontakte. Ab der De-Identifikation verweist keine Dokumentreferenz mehr auf sie."
   * extension[$exs-instance-content].valueReference = Reference(AmandaAlzheimer)
 * instance[+]
   * resourceId = "AmandaAlzheimerEinrichtungskontakt"
@@ -93,9 +93,9 @@ Usage: #definition
 // only after a request/response payload, so a step without one is glued onto the next line —
 // two steps in one arrow label, a literal "nlp -> repo:" in the diagram and a width beyond the page.
 * process[+]
-  * title = "NLP-Verarbeitung eines Entlassbriefs"
+  * title = "NLP-Verarbeitung eines Verlegungsberichts"
   * description = "Vier Verarbeitungsschritte der NLP-Pipeline (teil- oder vollautomatisch, mit Prüfung durch Annotierende); die FHIR-DocumentReference-Ressourcen dokumentieren nur die Ergebnisse dieser Schritte, kumulieren den NLP-Verarbeitungsstatus und verknüpfen die Ergebnisdokumente über `relatesTo`. Das Dokumentenrepository transformiert nichts — es speichert die Dokumentreferenzen."
-  * preConditions = "Der Entlassbrief `Amanda_Alzheimer.docx` liegt in der Dokumentenquelle vor; Patientin und Einrichtungskontakt sind als FHIR-Ressourcen vorhanden."
+  * preConditions = "Der Verlegungsbericht `Amanda_Alzheimer.docx` liegt in der Dokumentenquelle vor; Patientin und Einrichtungskontakt sind als FHIR-Ressourcen vorhanden."
   * postConditions = "Vier Dokumentreferenzen (Original, Klartext, de-identifiziert, annotiert) mit `relatesTo`-Kette und NLP-Verarbeitungsstatus liegen im Repository; die Ergebnisdokumente selbst liegen als Anhang oder Verweis in der jeweiligen Dokumentreferenz."
   * step[+].operation
     * number = "1"

@@ -53,6 +53,12 @@ further code system your module's value sets expand against — e.g. basis also
 pins `http://hl7.org/fhir/encounter-status|4.0.1` because its Encounter profile
 binds to it.
 
+The file claims the CRMI profile with its version,
+`crmi-manifestparameters|3.0.0-ballot`. The released Meta and Base packages
+still bring CRMI 2.0.0 into the dependency tree, and the unversioned URL matched
+both versions (QA warning "multiple different potential matches"). When the
+`hl7.fhir.uv.crmi` pin in `sushi-config.yaml` moves, move this version with it.
+
 The policy governs **ValueSet expansion**. MII profiles do not currently require
 `Coding.version` for SNOMED CT in instance data (they do for ICD-10-GM, OPS and
 ATC).
