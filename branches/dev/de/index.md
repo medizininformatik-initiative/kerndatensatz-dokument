@@ -68,7 +68,7 @@ Formale Abhängigkeiten dieses Moduls (siehe `dependencies` in `sushi-config.yam
 | de.gematik.isik | 6.0.0 |
 | de.ihe-d.terminology | 3.0.1 |
 | de.medizininformatikinitiative.kerndatensatz.base | 2027.0.0-ballot |
-| de.medizininformatikinitiative.kerndatensatz.meta | 2027.0.0-ballot |
+| de.medizininformatikinitiative.kerndatensatz.meta | 2027.0.0 |
 | dvmd.kdl.r4 | 2026.0.0 |
 | hl7.fhir.uv.extensions.r4 | 5.4.1 |
 | hl7.terminology.r4 | 7.5.0 |
