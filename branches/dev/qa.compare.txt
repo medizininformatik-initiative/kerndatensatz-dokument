@@ -1,7 +1,7 @@
 MII_IG_Dokument : Validation Results
 =========================================
 
-err = 4, warn = 49, info = 457, broken links = 0
+err = 4, warn = 49, info = 467, broken links = 0
 $--
 Generated $--. FHIR version $-- for de.medizininformatikinitiative.kerndatensatz.dokument#$-- (canonical = https://www.medizininformatik-initiative.de/fhir/ext/modul-dokument)
  Build Errors : 3 / 10 / 0
@@ -19,7 +19,7 @@ Generated $--. FHIR version $-- for de.medizininformatikinitiative.kerndatensatz
  /home/runner/work/kerndatensatz-dokument/kerndatensatz-dokument/fsh-generated/resources/Patient-AmandaAlzheimer : 0 / 2 / 1
  /home/runner/work/kerndatensatz-dokument/kerndatensatz-dokument/fsh-generated/resources/StructureDefinition-mii-ex-dokument-nlp-processing-status : 0 / 0 / 21
  /home/runner/work/kerndatensatz-dokument/kerndatensatz-dokument/fsh-generated/resources/StructureDefinition-mii-lm-dokument : 0 / 75 / 33
- /home/runner/work/kerndatensatz-dokument/kerndatensatz-dokument/fsh-generated/resources/StructureDefinition-mii-pr-dokument-dokument : 0 / 8 / 267
+ /home/runner/work/kerndatensatz-dokument/kerndatensatz-dokument/fsh-generated/resources/StructureDefinition-mii-pr-dokument-dokument : 0 / 8 / 277
  /home/runner/work/kerndatensatz-dokument/kerndatensatz-dokument/fsh-generated/resources/ValueSet-mii-vs-dokument-einrichtungsart : 0 / 2 / 5
  /home/runner/work/kerndatensatz-dokument/kerndatensatz-dokument/fsh-generated/resources/ValueSet-mii-vs-dokument-fachgebiet : 0 / 2 / 5
  /home/runner/work/kerndatensatz-dokument/kerndatensatz-dokument/fsh-generated/resources/ValueSet-mii-vs-dokument-format-code : 0 / 5 / 6
@@ -37,13 +37,13 @@ ERROR: ImplementationGuide/mii-ig-dokument: This IG is for FHIR version 4.0.1, w
 WARNING: ImplementationGuide.dependency[2].url: The canonical URL for an Implementation Guide must point directly to the implementation guide resource, not to the Implementation Guide as a whole
 WARNING: ImplementationGuide.id: The Implementation Guide Resource id should be de.medizininformatikinitiative.kerndatensatz.dokument
 ERROR: /home/runner/work/kerndatensatz-dokument/kerndatensatz-dokument/output/de/ExampleScenario-NlpPipelineAmandaAlzheimer.html: The page skips a heading level: <h4> 'Akteure' follows <h2> 'ExampleScenario: NLP-Pipeline „Amanda Alzheimer“' (id=root), so it should be <h3>. Heading levels must not skip a level going down (WCAG compliance test)
-WARNING: /home/runner/work/kerndatensatz-dokument/kerndatensatz-dokument/output/de/StructureDefinition-mii-ex-dokument-nlp-processing-status.html: The html source is not well formed: Found "</p>" expecting "</div>" at line 1223 column 13
+WARNING: /home/runner/work/kerndatensatz-dokument/kerndatensatz-dokument/output/de/StructureDefinition-mii-ex-dokument-nlp-processing-status.html: The html source is not well formed: Found "</p>" expecting "</div>" at line 1268 column 13
 WARNING: /home/runner/work/kerndatensatz-dokument/kerndatensatz-dokument/output/de/StructureDefinition-mii-lm-dokument.html: The html source is not well formed: Found "</p>" expecting "</div>" at line 2330 column 13
-WARNING: /home/runner/work/kerndatensatz-dokument/kerndatensatz-dokument/output/de/StructureDefinition-mii-pr-dokument-dokument.html: The html source is not well formed: Found "</p>" expecting "</div>" at line 8344 column 13
+WARNING: /home/runner/work/kerndatensatz-dokument/kerndatensatz-dokument/output/de/StructureDefinition-mii-pr-dokument-dokument.html: The html source is not well formed: Found "</p>" expecting "</div>" at line 8944 column 13
 ERROR: /home/runner/work/kerndatensatz-dokument/kerndatensatz-dokument/output/en/ExampleScenario-NlpPipelineAmandaAlzheimer.html: The page skips a heading level: <h4> 'Actors' follows <h2> 'ExampleScenario: NLP-Pipeline „Amanda Alzheimer“' (id=root), so it should be <h3>. Heading levels must not skip a level going down (WCAG compliance test)
-WARNING: /home/runner/work/kerndatensatz-dokument/kerndatensatz-dokument/output/en/StructureDefinition-mii-ex-dokument-nlp-processing-status.html: The html source is not well formed: Found "</p>" expecting "</div>" at line 1217 column 13
+WARNING: /home/runner/work/kerndatensatz-dokument/kerndatensatz-dokument/output/en/StructureDefinition-mii-ex-dokument-nlp-processing-status.html: The html source is not well formed: Found "</p>" expecting "</div>" at line 1262 column 13
 WARNING: /home/runner/work/kerndatensatz-dokument/kerndatensatz-dokument/output/en/StructureDefinition-mii-lm-dokument.html: The html source is not well formed: Found "</p>" expecting "</div>" at line 2326 column 13
-WARNING: /home/runner/work/kerndatensatz-dokument/kerndatensatz-dokument/output/en/StructureDefinition-mii-pr-dokument-dokument.html: The html source is not well formed: Found "</p>" expecting "</div>" at line 8337 column 13
+WARNING: /home/runner/work/kerndatensatz-dokument/kerndatensatz-dokument/output/en/StructureDefinition-mii-pr-dokument-dokument.html: The html source is not well formed: Found "</p>" expecting "</div>" at line 8937 column 13
 WARNING: 5: An HTML fragment from the set [expansion-params.xhtml, expansion-params.xhtml] is not included anywhere in the produced implementation guide
 
 
@@ -287,6 +287,11 @@ INFORMATION: StructureDefinition.snapshot.element[0].constraint[1].source: Pinne
 INFORMATION: StructureDefinition.snapshot.element[0].constraint[2].source: Pinned the version of http://hl7.org/fhir/StructureDefinition/DomainResource to 4.0.1
 INFORMATION: StructureDefinition.snapshot.element[0].constraint[3].source: Pinned the version of http://hl7.org/fhir/StructureDefinition/DomainResource to 4.0.1
 INFORMATION: StructureDefinition.snapshot.element[0].constraint[4].source: Pinned the version of http://hl7.org/fhir/StructureDefinition/DomainResource to 4.0.1
+INFORMATION: StructureDefinition.snapshot.element[0].constraint[5].source: Pinned the version of https://www.medizininformatik-initiative.de/fhir/ext/modul-dokument/StructureDefinition/mii-pr-dokument-dokument to 2027.0.0-ballot.2
+INFORMATION: StructureDefinition.snapshot.element[0].constraint[6].source: Pinned the version of https://www.medizininformatik-initiative.de/fhir/ext/modul-dokument/StructureDefinition/mii-pr-dokument-dokument to 2027.0.0-ballot.2
+INFORMATION: StructureDefinition.snapshot.element[0].constraint[7].source: Pinned the version of https://www.medizininformatik-initiative.de/fhir/ext/modul-dokument/StructureDefinition/mii-pr-dokument-dokument to 2027.0.0-ballot.2
+INFORMATION: StructureDefinition.snapshot.element[0].constraint[8].source: Pinned the version of https://www.medizininformatik-initiative.de/fhir/ext/modul-dokument/StructureDefinition/mii-pr-dokument-dokument to 2027.0.0-ballot.2
+INFORMATION: StructureDefinition.snapshot.element[0].constraint[9].source: Pinned the version of https://www.medizininformatik-initiative.de/fhir/ext/modul-dokument/StructureDefinition/mii-pr-dokument-dokument to 2027.0.0-ballot.2
 INFORMATION: StructureDefinition.snapshot.element[2].constraint[0].source: Pinned the version of http://hl7.org/fhir/StructureDefinition/Element to 4.0.1
 INFORMATION: StructureDefinition.snapshot.element[4].constraint[0].source: Pinned the version of http://hl7.org/fhir/StructureDefinition/Element to 4.0.1
 INFORMATION: StructureDefinition.snapshot.element[4].constraint[1].source: Pinned the version of http://hl7.org/fhir/StructureDefinition/Extension to 4.0.1
@@ -524,6 +529,11 @@ INFORMATION: StructureDefinition.snapshot.element[203].constraint[0].source: Pin
 INFORMATION: StructureDefinition.snapshot.element[204].constraint[0].source: Pinned the version of http://hl7.org/fhir/StructureDefinition/Element to 4.0.1
 INFORMATION: StructureDefinition.snapshot.element[205].constraint[0].source: Pinned the version of http://hl7.org/fhir/StructureDefinition/Element to 4.0.1
 INFORMATION: StructureDefinition.snapshot.element[206].constraint[0].source: Pinned the version of http://hl7.org/fhir/StructureDefinition/Element to 4.0.1
+INFORMATION: StructureDefinition.differential.element[0].constraint[0].source: Pinned the version of https://www.medizininformatik-initiative.de/fhir/ext/modul-dokument/StructureDefinition/mii-pr-dokument-dokument to 2027.0.0-ballot.2
+INFORMATION: StructureDefinition.differential.element[0].constraint[1].source: Pinned the version of https://www.medizininformatik-initiative.de/fhir/ext/modul-dokument/StructureDefinition/mii-pr-dokument-dokument to 2027.0.0-ballot.2
+INFORMATION: StructureDefinition.differential.element[0].constraint[2].source: Pinned the version of https://www.medizininformatik-initiative.de/fhir/ext/modul-dokument/StructureDefinition/mii-pr-dokument-dokument to 2027.0.0-ballot.2
+INFORMATION: StructureDefinition.differential.element[0].constraint[3].source: Pinned the version of https://www.medizininformatik-initiative.de/fhir/ext/modul-dokument/StructureDefinition/mii-pr-dokument-dokument to 2027.0.0-ballot.2
+INFORMATION: StructureDefinition.differential.element[0].constraint[4].source: Pinned the version of https://www.medizininformatik-initiative.de/fhir/ext/modul-dokument/StructureDefinition/mii-pr-dokument-dokument to 2027.0.0-ballot.2
 INFORMATION: StructureDefinition.differential.element[4].type[0].profile[0]: Pinned the version of https://www.medizininformatik-initiative.de/fhir/ext/modul-dokument/StructureDefinition/mii-ex-dokument-nlp-processing-status to 2027.0.0-ballot.2
 INFORMATION: StructureDefinition.differential.element[9].constraint[0].source: Pinned the version of https://www.medizininformatik-initiative.de/fhir/ext/modul-dokument/StructureDefinition/mii-pr-dokument-dokument to 2027.0.0-ballot.2
 INFORMATION: StructureDefinition.differential.element[13].binding.valueSet: Pinned the version of http://dvmd.de/fhir/ValueSet/kdl to 2026.0.0
@@ -581,11 +591,11 @@ INFORMATION: ValueSet/mii-vs-dokument-format-code: ValueSet.language: Reference 
 INFORMATION: ValueSet/mii-vs-dokument-format-code: ValueSet.language: Reference to trial-use ValueSet http://hl7.org/fhir/ValueSet/languages|4.0.1
 WARNING: ValueSet/mii-vs-dokument-format-code: ValueSet: Resource has a language (de), and the XHTML has a lang (en), but they differ
 WARNING: ValueSet.where(id = 'mii-vs-dokument-format-code'): Unable to expand included value set 'http://ihe-d.de/ValueSets/IHEXDSformatCodeDE': Unable to expand included value set 'http://ihe-d.de/ValueSets/IHEXDSformatCodeINTL': Error from http://127.0.0.1:8090/fhir: Error: [a53e6afc-8800-42b3-96d7-ab19eb642170]: A usable code system with URL urn:dicom:uid could not be resolved.
-Information: X-Request-Id: 115eca86-8c83-49cc-ae6c-42cc1e15e3be (and Error from http://127.0.0.1:8090/fhir: Error: [048e2e35-0b52-48e9-a868-1bbab0669d53]: A usable code system with URL urn:dicom:uid could not be resolved.
-Information: X-Request-Id: 15e2b8d2-14e2-4c85-bcc7-b4fb230703ec)
+Information: X-Request-Id: 9df1a34a-2f26-4313-b89d-9f3b7799a9bf (and Error from http://127.0.0.1:8090/fhir: Error: [0c5d5864-9d21-4c16-b216-447a4afd8681]: A usable code system with URL urn:dicom:uid could not be resolved.
+Information: X-Request-Id: 705f6a5b-2c59-4ed7-818f-958fb41d137e)
 WARNING: ValueSet.where(id = 'mii-vs-dokument-format-code'): Unable to expand included value set 'http://ihe-d.de/ValueSets/IHEXDSformatCodeDE': Unable to expand included value set 'http://ihe-d.de/ValueSets/IHEXDSformatCodeINTL': Error from http://127.0.0.1:8090/fhir: Error: [a53e6afc-8800-42b3-96d7-ab19eb642170]: A usable code system with URL urn:dicom:uid could not be resolved.
-Information: X-Request-Id: 115eca86-8c83-49cc-ae6c-42cc1e15e3be (and Error from http://127.0.0.1:8090/fhir: Error: [bd6dd6e3-43ac-473c-aa33-da5d1085175e]: A usable code system with URL urn:dicom:uid could not be resolved.
-Information: X-Request-Id: 1edcc115-4715-449c-b17c-77feffccb02f)
+Information: X-Request-Id: 9df1a34a-2f26-4313-b89d-9f3b7799a9bf (and Error from http://127.0.0.1:8090/fhir: Error: [6f3d3ff5-43f0-4dfb-b59d-d84ff64c8f0d]: A usable code system with URL urn:dicom:uid could not be resolved.
+Information: X-Request-Id: 39b1e319-7a68-4ca7-820b-18e42693fa43)
 
 
 == fsh-generated/resources/ValueSet-mii-vs-dokument-nlp-processing-status.json ==
