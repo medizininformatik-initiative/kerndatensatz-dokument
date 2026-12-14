@@ -29,7 +29,7 @@ Other representations of profile: [CSV](../StructureDefinition-mii-lm-dokument.c
   "name" : "MII_LM_Dokument",
   "title" : "MII LM Dokument",
   "status" : "active",
-  "date" : "2026-12-14T20:06:45+00:00",
+  "date" : "2026-12-14T20:25:03+00:00",
   "publisher" : "NUM-DIZ",
   "contact" : [{
     "name" : "NUM-DIZ",
