@@ -20,10 +20,12 @@
 > repos exist today.
 
 **Ownership (Option A).** The KDS module IG **page structure** — which pages
-exist and the navigation menu — lives **here, in the module template**,
-alongside the page content. The IG template (`ig-template-mii-kds`) is
-**presentation-only** (header, footer, CSS, logo); it does not define or own
-the page set.
+exist and the navigation menu — lives **in the module** (here; it came with
+the module template), alongside the page content. The IG template
+(`ig-template-mii-kds`) supplies the **presentation** (header, footer, CSS,
+logo, page layouts) and, since its release 1.4.0, one page of its own,
+`validate.html` (*Validate an instance*), linked in its page footer; it does
+not define or own the module's page set or menu.
 
 > **Why:** this is standard FHIR practice — a template provides *presentation*,
 > an IG provides *content and structure*. It is also the simplest: everything a
