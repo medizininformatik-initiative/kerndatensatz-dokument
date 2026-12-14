@@ -350,7 +350,7 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
      Der IG-Publisher listet die ValueSets auf den Artefakt-Seiten automatisch;
      hier stehen die MII-Hinweise dazu sowie die Abschnitte zu den definierten
      und den verwendeten ValueSets (von code-systems.md hierher verschoben).
-     Inline gerendert werden nur die beiden kleinen modul-eigenen ValueSets,
+     Inline gerendert werden nur die drei kleinen modul-eigenen ValueSets,
      und zwar als Content Logical Definition (-cld) statt als Expansion, weil
      Expansionen vom Terminologieserver der Build-Umgebung abhängen. -->
 
@@ -363,16 +363,23 @@ zugrunde liegenden CodeSystems beschreibt die Seite
 <blockquote class="ig-highlight ig-highlight-blue">
   <p><strong>Expansionen:</strong> ValueSet-Expansionen dieses Leitfadens werden über einen
 FHIR-Terminologieserver erzeugt — über SU-TermServ, sofern das
-Client-Zertifikat konfiguriert ist, sonst über den öffentlichen HL7-Server
-<code class="language-plaintext highlighter-rouge">tx.fhir.org</code> (dann expandieren einige KDS-spezifische ValueSets ggf. nicht
-vollständig).</p>
+Client-Zertifikat konfiguriert ist, sonst über den öffentlichen Server von
+HL7 Deutschland, <code class="language-plaintext highlighter-rouge">tx.fhir.de</code> (dann expandieren einige KDS-spezifische
+ValueSets ggf. nicht vollständig).</p>
 </blockquote>
 
-<p>SNOMED-CT-Inhalte dieses Moduls verwenden die <strong>International Edition,
-Version 20260701</strong> (<code class="language-plaintext highlighter-rouge">http://snomed.info/sct/900000000000207008/version/20260701</code>)
-gemäß der MII Terminology Version Policy; die Festlegung ist im
+<p>SNOMED-CT-Inhalte dieses Moduls verwenden die <strong>German Edition, Version
+20261115</strong> (<code class="language-plaintext highlighter-rouge">http://snomed.info/sct/11000274103/version/20261115</code>), die vom BfArM
+herausgegebene nationale Edition von SNOMED CT für Deutschland; sie enthält die
+Inhalte der International Edition. Die Version ist fest, wie es die MII
+Terminology Version Policy für ein Release verlangt; die Festlegung ist im
 Expansion-Manifest (<code class="language-plaintext highlighter-rouge">Parameters/mii-param-dokument-manifest</code>) sowie in den
 ValueSet-Definitionen selbst verankert.</p>
+
+<p>Die Tabelle der Policy nennt für die Releases 2027 noch die International
+Edition 20260701. Dieses Modul weicht davon bewusst ab: Die German Edition ist
+die nationale Edition, und der MII-Terminologieserver SU-TermServ stellt sie
+bereit; die Anpassung der Policy verfolgt <a href="https://github.com/medizininformatik-initiative/kerndatensatz-dokument/issues/97">Issue 97</a>.</p>
 
 <hr />
 
@@ -383,6 +390,7 @@ ValueSet-Definitionen selbst verankert.</p>
 <table class="grid sql-table"><tr><td style="background-color: #eeeeee">ValueSet</td><td style="background-color: #eeeeee">Status</td><td style="background-color: #eeeeee">Beschreibung</td></tr><tr><td><a href="ValueSet-mii-vs-dokument-einrichtungsart.html">MII_VS_Dokument_Einrichtungsart</a></td><td>active</td><td><div><p>ValueSet zur Art der erzeugenden Einrichtung eines Dokuments</p>
 </div></td></tr><tr><td><a href="ValueSet-mii-vs-dokument-fachgebiet.html">MII_VS_Dokument_Fachgebiet</a></td><td>active</td><td><div><p>ValueSet zum erzeugenden Fachgebiet eines Dokuments</p>
 </div></td></tr><tr><td><a href="ValueSet-mii-vs-dokument-format-code.html">MII_VS_Dokument_Format_Code</a></td><td>active</td><td><div><p>ValueSet zum (komplexen) Format Code eines Dokuments</p>
+</div></td></tr><tr><td><a href="ValueSet-mii-vs-dokument-herkunftsprojekt.html">MII_VS_Dokument_Herkunftsprojekt</a></td><td>active</td><td><div><p>Projekte, die als Herkunftsprojekt einer Dokumentenressource angegeben werden können</p>
 </div></td></tr><tr><td><a href="ValueSet-mii-vs-dokument-nlp-processing-status.html">MII_VS_Dokument_NLP_Processing_Status</a></td><td>active</td><td><div><p>ValueSet zum Status der NLP-Verarbeitung des referenzierten Dokuments</p>
 </div></td></tr><tr><td><a href="ValueSet-mii-vs-dokument-sct-dokument-kategorie.html">MII_VS_Dokument_SCT_Dokument_Kategorie</a></td><td>active</td><td><div><p>SNOMED CT ValueSet zur Kategorie (oder Klasse) eines Dokuments</p>
 </div></td></tr><tr><td><a href="ValueSet-mii-vs-dokument-sct-dokument-typ.html">MII_VS_Dokument_SCT_Dokument_Typ</a></td><td>active</td><td><div><p>SNOMED CT ValueSet zum Typ eines Dokuments</p>
@@ -427,7 +435,7 @@ ValueSet-Definitionen selbst verankert.</p>
 
 <h3>Logical Definition (CLD)</h3>
 <div xmlns="http://www.w3.org/1999/xhtml" xml:lang="de" lang="de" data-fhir="generated"><p class="res-header-id"></p><a name="mii-vs-dokument-format-code"> </a><a name="hcmii-vs-dokument-format-code"> </a>
-<div style="display: inline-block; background-color: #d9e0e7; padding: 6px; margin: 4px; border: 1px solid #8da1b4; border-radius: 5px; line-height: 60%"><p style="margin-bottom: 0px">Language: de</p><p style="margin-bottom: 0px">Profile: <a href="http://hl7.org/fhir/uv/crmi/STU2/StructureDefinition-shareablevalueset.html">Shareable ValueSet</a></p></div><p>This value set includes codes based on the following rules:</p>
+<div style="display: inline-block; background-color: #fbffeb; padding: 6px; margin: 4px; border: 1px solid #8da1b4; border-radius: 5px; line-height: 60%"><p style="margin-bottom: 0px">Language: de</p><p style="margin-bottom: 0px">Profil: <a href="http://hl7.org/fhir/uv/crmi/3.0.0-202701-ballot/StructureDefinition-shareablevalueset.html">Shareable ValueSet</a></p></div><p>This value set includes codes based on the following rules:</p>
 <ul><li>Import all the codes that are contained in <a href="https://profiles.ihe.net/fhir/ihe.formatcode.fhir/1.4.0/ValueSet-formatcode.html">IHE ValueSet of Format Codes for use with Document Sharing</a></li>
 <li>Import all the codes that are contained in <a href="https://simplifier.net/resolve?scope=de.gematik.isik@6.0.0&amp;canonical=http://ihe-d.de/ValueSets/IHEXDSformatCodeDE">IHE XDS formatCode</a></li></ul></div>
 
@@ -471,8 +479,22 @@ gebunden.</p>
 
 <h3>Logical Definition (CLD)</h3>
 <div xmlns="http://www.w3.org/1999/xhtml" xml:lang="de" lang="de" data-fhir="generated"><p class="res-header-id"></p><a name="mii-vs-dokument-nlp-processing-status"> </a><a name="hcmii-vs-dokument-nlp-processing-status"> </a>
-<div style="display: inline-block; background-color: #d9e0e7; padding: 6px; margin: 4px; border: 1px solid #8da1b4; border-radius: 5px; line-height: 60%"><p style="margin-bottom: 0px">Language: de</p><p style="margin-bottom: 0px">Profile: <a href="http://hl7.org/fhir/uv/crmi/STU2/StructureDefinition-shareablevalueset.html">Shareable ValueSet</a></p></div>
+<div style="display: inline-block; background-color: #fbffeb; padding: 6px; margin: 4px; border: 1px solid #8da1b4; border-radius: 5px; line-height: 60%"><p style="margin-bottom: 0px">Language: de</p><p style="margin-bottom: 0px">Profil: <a href="http://hl7.org/fhir/uv/crmi/3.0.0-202701-ballot/StructureDefinition-shareablevalueset.html">Shareable ValueSet</a></p></div>
 <ul><li>Include all codes defined in <a href="CodeSystem-mii-cs-dokument-nlp-processing-status.html"><code>https://www.medizininformatik-initiative.de/fhir/ext/modul-dokument/CodeSystem/mii-cs-dokument-nlp-processing-status</code></a><span title="Version is not explicitly stated, which means it is fixed to the version provided in this specification"> version &#x1F4E6;2027.0.0-ballot.2</span></li></ul></div>
+
+<h4 id="herkunftsprojekt">Herkunftsprojekt</h4>
+
+<p>Das ValueSet
+<a href="ValueSet-mii-vs-dokument-herkunftsprojekt.html">MII VS Dokument Herkunftsprojekt</a>
+enthält alle Codes des CodeSystems
+<a href="CodeSystem-mii-cs-meta-herkunftsprojekt.html">MII CS Meta Herkunftsprojekt</a>. Das Profil bindet es
+(required) an den optionalen Slice <code class="language-plaintext highlighter-rouge">meta.tag:herkunftsprojekt</code> (siehe
+<a href="implementer-guidance.html#herkunftsprojekt">Herkunftsprojekt</a>).</p>
+
+<h3>Logical Definition (CLD)</h3>
+<div xmlns="http://www.w3.org/1999/xhtml" xml:lang="de" lang="de" data-fhir="generated"><p class="res-header-id"></p><a name="mii-vs-dokument-herkunftsprojekt"> </a><a name="hcmii-vs-dokument-herkunftsprojekt"> </a>
+<div style="display: inline-block; background-color: #fbffeb; padding: 6px; margin: 4px; border: 1px solid #8da1b4; border-radius: 5px; line-height: 60%"><p style="margin-bottom: 0px">Language: de</p><p style="margin-bottom: 0px">Profil: <a href="http://hl7.org/fhir/uv/crmi/3.0.0-202701-ballot/StructureDefinition-shareablevalueset.html">Shareable ValueSet</a></p></div>
+<ul><li>Include all codes defined in <a href="CodeSystem-mii-cs-meta-herkunftsprojekt.html"><code>https://www.medizininformatik-initiative.de/fhir/modul-meta/CodeSystem/mii-cs-meta-herkunftsprojekt</code></a><span title="Version is not explicitly stated, which means it is fixed to the version provided in this specification"> version &#x1F4E6;2027.0.0-ballot.2</span></li></ul></div>
 
 <hr />
 
@@ -568,7 +590,7 @@ gebunden.</p>
 
           IG © 2026+ <a style="color:var(--footer-hyperlink-text-color)" href="https://www.netzwerk-universitaetsmedizin.de">NUM-DIZ</a>.  
           Package de.medizininformatikinitiative.kerndatensatz.dokument#2027.0.0-ballot.2 basiert auf <a style="color: var(--footer-hyperlink-text-color)" href="http://hl7.org/fhir/R4/">FHIR 4.0.1</a>.
-          Erstellt <span title="Fri, Dec 11, 2026 17:21+0000">2026-12-11</span>
+          Erstellt <span title="Mon, Dec 14, 2026 16:57+0000">2026-12-14</span>
           <br/>
           <span style="color: var(--footer-highlight-text-color)">
             <!-- Branding override for the fhir2.base.template footer fragment.

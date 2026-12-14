@@ -54,7 +54,7 @@ Für den Datentransport wird empfohlen den Dokumentkörper in die Ressource einz
 ### Weiterführende Seiten
 
 * **[Datensätze und Beschreibungen](logical-models.md)** — die Datenelemente des Moduls, beschrieben als logische Modelle.
-* **[UML-Diagramme](uml-diagrams.md)** — visuelle Darstellung der Datenmodelle und ihrer Beziehungen.
+* **[UML-Diagramme](uml-diagrams.md)** — das vom Nationalen Steuerungsgremium (NSG) der MII beschlossene Informationsmodell, das Logical Model und Profile umsetzen.
 * **[Anleitung für Implementierende](implementer-guidance.md)** — technische Hinweise für DIZ-Implementierende.
 
 Für die KDS-weiten Konformitätsanforderungen siehe die [Konformitätsregeln des Meta-Moduls](https://github.com/medizininformatik-initiative/kerndatensatz-meta/wiki/Conformance); für die technischen Artefakte siehe [Profile](profiles.md).

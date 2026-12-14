@@ -12,9 +12,9 @@
 
 -------
 
-Profile: [MII PR Person Patient](https://medizininformatik-initiative.github.io/kerndatensatz-basis/2027.0.0-ballot/StructureDefinition-mii-pr-person-patient.html)
+Profil: [MII PR Person Patient](https://medizininformatik-initiative.github.io/kerndatensatz-basis/2027.0.0-ballot/StructureDefinition-mii-pr-person-patient.html)
 
-Alzheimer Amanda (official) Female, DoB Unknown ( Krankenaktennummer (use: usual, ))
+Amanda Alzheimer (official) Female, DoB Unknown ( Krankenaktennummer: 123456 (use: usual))
 
 -------
 
@@ -42,8 +42,8 @@ Alzheimer Amanda (official) Female, DoB Unknown ( Krankenaktennummer (use: usu
   }],
   "name" : [{
     "use" : "official",
-    "family" : "Amanda",
-    "given" : ["Alzheimer"]
+    "family" : "Alzheimer",
+    "given" : ["Amanda"]
   }],
   "gender" : "female"
 }

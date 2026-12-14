@@ -52,7 +52,7 @@ For data transport, it is recommended to embed the document body in the resource
 ### Further Reading
 
 * **[Datasets and Descriptions](logical-models.md)** — the module's data elements, described as logical models.
-* **[UML Diagrams](uml-diagrams.md)** — visual representation of the data models and their relationships.
+* **[UML Diagrams](uml-diagrams.md)** — the information model decided by the MII National Steering Committee (NSG), which the logical model and the profiles implement.
 * **[Guidance for Implementers](implementer-guidance.md)** — technical guidance for DIC implementers.
 
 For the KDS-wide conformance requirements see the [Conformance rules of the Meta module](https://github.com/medizininformatik-initiative/kerndatensatz-meta/wiki/Conformance); for the technical artifacts see [Profiles](profiles.md).

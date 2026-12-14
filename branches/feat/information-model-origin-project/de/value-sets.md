@@ -9,9 +9,11 @@ Diese Seite enthält Übersetzungen aus der Originalsprache, in der der Leitfade
 
 Diese Seite beschreibt die ValueSets des Moduls **Dokument**. Allgemeine Hinweise zur Verwendung von Codes: siehe [FHIR Terminology](http://hl7.org/fhir/R4/terminologies.html); die zugrunde liegenden CodeSystems beschreibt die Seite [CodeSystems](code-systems.md).
 
-> **Expansionen:** ValueSet-Expansionen dieses Leitfadens werden über einen FHIR-Terminologieserver erzeugt — über SU-TermServ, sofern das Client-Zertifikat konfiguriert ist, sonst über den öffentlichen HL7-Server `tx.fhir.org` (dann expandieren einige KDS-spezifische ValueSets ggf. nicht vollständig).
+> **Expansionen:** ValueSet-Expansionen dieses Leitfadens werden über einen FHIR-Terminologieserver erzeugt — über SU-TermServ, sofern das Client-Zertifikat konfiguriert ist, sonst über den öffentlichen Server von HL7 Deutschland, `tx.fhir.de` (dann expandieren einige KDS-spezifische ValueSets ggf. nicht vollständig).
 
-SNOMED-CT-Inhalte dieses Moduls verwenden die **International Edition, Version 20260701** (`http://snomed.info/sct/900000000000207008/version/20260701`) gemäß der MII Terminology Version Policy; die Festlegung ist im Expansion-Manifest (`Parameters/mii-param-dokument-manifest`) sowie in den ValueSet-Definitionen selbst verankert.
+SNOMED-CT-Inhalte dieses Moduls verwenden die **German Edition, Version 20261115** (`http://snomed.info/sct/11000274103/version/20261115`), die vom BfArM herausgegebene nationale Edition von SNOMED CT für Deutschland; sie enthält die Inhalte der International Edition. Die Version ist fest, wie es die MII Terminology Version Policy für ein Release verlangt; die Festlegung ist im Expansion-Manifest (`Parameters/mii-param-dokument-manifest`) sowie in den ValueSet-Definitionen selbst verankert.
+
+Die Tabelle der Policy nennt für die Releases 2027 noch die International Edition 20260701. Dieses Modul weicht davon bewusst ab: Die German Edition ist die nationale Edition, und der MII-Terminologieserver SU-TermServ stellt sie bereit; die Anpassung der Policy verfolgt [Issue 97](https://github.com/medizininformatik-initiative/kerndatensatz-dokument/issues/97).
 
 -------
 
@@ -25,6 +27,7 @@ SNOMED-CT-Inhalte dieses Moduls verwenden die **International Edition, Version 2
 | [MII_VS_Dokument_Einrichtungsart](ValueSet-mii-vs-dokument-einrichtungsart.md) | active | ValueSet zur Art der erzeugenden Einrichtung eines Dokuments |
 | [MII_VS_Dokument_Fachgebiet](ValueSet-mii-vs-dokument-fachgebiet.md) | active | ValueSet zum erzeugenden Fachgebiet eines Dokuments |
 | [MII_VS_Dokument_Format_Code](ValueSet-mii-vs-dokument-format-code.md) | active | ValueSet zum (komplexen) Format Code eines Dokuments |
+| [MII_VS_Dokument_Herkunftsprojekt](ValueSet-mii-vs-dokument-herkunftsprojekt.md) | active | Projekte, die als Herkunftsprojekt einer Dokumentenressource angegeben werden können |
 | [MII_VS_Dokument_NLP_Processing_Status](ValueSet-mii-vs-dokument-nlp-processing-status.md) | active | ValueSet zum Status der NLP-Verarbeitung des referenzierten Dokuments |
 | [MII_VS_Dokument_SCT_Dokument_Kategorie](ValueSet-mii-vs-dokument-sct-dokument-kategorie.md) | active | SNOMED CT ValueSet zur Kategorie (oder Klasse) eines Dokuments |
 | [MII_VS_Dokument_SCT_Dokument_Typ](ValueSet-mii-vs-dokument-sct-dokument-typ.md) | active | SNOMED CT ValueSet zum Typ eines Dokuments |
@@ -89,6 +92,12 @@ Siehe [MII VS Dokument Fachgebiet](ValueSet-mii-vs-dokument-fachgebiet.md).
 #### NLP-Verarbeitungsstatus
 
 Das ValueSet [MII VS Dokument NLP Processing Status](ValueSet-mii-vs-dokument-nlp-processing-status.md) fasst die Konzepte des modul-eigenen CodeSystems [MII CS Dokument NLP Processing Status](CodeSystem-mii-cs-dokument-nlp-processing-status.md) zusammen; es wird von der Extension [NLP Processing Status](StructureDefinition-mii-ex-dokument-nlp-processing-status.md) gebunden.
+
+### Logical Definition (CLD)
+
+#### Herkunftsprojekt
+
+Das ValueSet [MII VS Dokument Herkunftsprojekt](ValueSet-mii-vs-dokument-herkunftsprojekt.md) enthält alle Codes des CodeSystems [MII CS Meta Herkunftsprojekt](CodeSystem-mii-cs-meta-herkunftsprojekt.md). Das Profil bindet es (required) an den optionalen Slice `meta.tag:herkunftsprojekt` (siehe [Herkunftsprojekt](implementer-guidance.md#herkunftsprojekt)).
 
 ### Logical Definition (CLD)
 
