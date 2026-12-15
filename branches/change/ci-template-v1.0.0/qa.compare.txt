@@ -1,7 +1,7 @@
 MII_IG_Dokument : Validation Results
 =========================================
 
-err = 2, warn = 144, info = 480, broken links = 1
+err = 2, warn = 143, info = 480, broken links = 1
 $--
 Generated $--. FHIR version $-- for de.medizininformatikinitiative.kerndatensatz.dokument#$-- (canonical = https://www.medizininformatik-initiative.de/fhir/ext/modul-dokument)
  Build Errors : 2 / 13 / 0
@@ -16,7 +16,7 @@ Generated $--. FHIR version $-- for de.medizininformatikinitiative.kerndatensatz
  /home/runner/work/kerndatensatz-dokument/kerndatensatz-dokument/fsh-generated/resources/Encounter-AmandaAlzheimerEinrichtungskontakt : 0 / 2 / 2
  /home/runner/work/kerndatensatz-dokument/kerndatensatz-dokument/fsh-generated/resources/Encounter-AmandaAlzheimerVersorgungsstellenKontakt : 0 / 2 / 2
  /home/runner/work/kerndatensatz-dokument/kerndatensatz-dokument/fsh-generated/resources/ExampleScenario-NlpPipelineAmandaAlzheimer : 0 / 0 / 2
- /home/runner/work/kerndatensatz-dokument/kerndatensatz-dokument/fsh-generated/resources/ImplementationGuide-mii-ig-dokument : 1 / 12 / 48
+ /home/runner/work/kerndatensatz-dokument/kerndatensatz-dokument/fsh-generated/resources/ImplementationGuide-mii-ig-dokument : 1 / 11 / 48
  /home/runner/work/kerndatensatz-dokument/kerndatensatz-dokument/fsh-generated/resources/Patient-AmandaAlzheimer : 0 / 2 / 1
  /home/runner/work/kerndatensatz-dokument/kerndatensatz-dokument/fsh-generated/resources/StructureDefinition-mii-ex-dokument-nlp-processing-status : 0 / 0 / 21
  /home/runner/work/kerndatensatz-dokument/kerndatensatz-dokument/fsh-generated/resources/StructureDefinition-mii-lm-dokument : 0 / 77 / 33
@@ -47,7 +47,7 @@ WARNING: /home/runner/work/kerndatensatz-dokument/kerndatensatz-dokument/output/
 WARNING: /home/runner/work/kerndatensatz-dokument/kerndatensatz-dokument/output/en/ExampleScenario-NlpPipelineAmandaAlzheimer-intro.md: This file starts with '<', and its extension doesn't give it a type, so a browser may read it as html (and run any script in it). Give it an .html extension (so it's checked as a page), or a .txt one (this is not allowed on the ci-build)
 WARNING: /home/runner/work/kerndatensatz-dokument/kerndatensatz-dokument/output/en/StructureDefinition-mii-pr-dokument-dokument-intro.md: This file starts with '<', and its extension doesn't give it a type, so a browser may read it as html (and run any script in it). Give it an .html extension (so it's checked as a page), or a .txt one (this is not allowed on the ci-build)
 WARNING: /home/runner/work/kerndatensatz-dokument/kerndatensatz-dokument/output/StructureDefinition-mii-pr-dokument-dokument-intro.md: This file starts with '<', and its extension doesn't give it a type, so a browser may read it as html (and run any script in it). Give it an .html extension (so it's checked as a page), or a .txt one (this is not allowed on the ci-build)
-ERROR: validate.html#/html/body/div/div/div/p/span/img at Line 192, column 4: The image source '../assets/images/deu.svg' cannot be resolved
+ERROR: validate.html#/html/body/div/div/div/p/span/img at Line 184, column 4: The image source '../assets/images/deu.svg' cannot be resolved
 WARNING: 5: An HTML fragment from the set [expansion-params.xhtml, expansion-params.xhtml] is not included anywhere in the produced implementation guide
 
 
@@ -57,7 +57,7 @@ INFORMATION: CapabilityStatement.rest[0].resource[0].searchParam[0].definition: 
 INFORMATION: CapabilityStatement.rest[0].resource[0].searchParam[1].definition: Pinned the version of http://hl7.org/fhir/SearchParameter/Resource-profile to 4.0.1
 INFORMATION: CapabilityStatement.rest[0].resource[0].searchParam[2].definition: Pinned the version of http://hl7.org/fhir/SearchParameter/clinical-identifier to 4.0.1
 INFORMATION: CapabilityStatement.rest[0].resource[0].searchParam[3].definition: Pinned the version of http://hl7.org/fhir/SearchParameter/DocumentReference-status to 4.0.1
-INFORMATION: CapabilityStatement.rest[0].resource[0].searchParam[4].definition: Pinned the version of https://www.medizininformatik-initiative.de/fhir/modul-meta/SearchParameter/mii-sp-meta-dokument-documentreference-doc-status to 2027.0.0-ballot
+INFORMATION: CapabilityStatement.rest[0].resource[0].searchParam[4].definition: Pinned the version of https://www.medizininformatik-initiative.de/fhir/modul-meta/SearchParameter/mii-sp-meta-dokument-documentreference-doc-status to 2027.0.0
 INFORMATION: CapabilityStatement.rest[0].resource[0].searchParam[5].definition: Pinned the version of http://hl7.org/fhir/SearchParameter/clinical-type to 4.0.1
 INFORMATION: CapabilityStatement.rest[0].resource[0].searchParam[6].definition: Pinned the version of http://hl7.org/fhir/SearchParameter/DocumentReference-category to 4.0.1
 INFORMATION: CapabilityStatement.rest[0].resource[0].searchParam[7].definition: Pinned the version of http://hl7.org/fhir/SearchParameter/clinical-patient to 4.0.1
@@ -69,14 +69,14 @@ INFORMATION: CapabilityStatement.rest[0].resource[0].searchParam[12].definition:
 INFORMATION: CapabilityStatement.rest[0].resource[0].searchParam[13].definition: Pinned the version of http://hl7.org/fhir/SearchParameter/DocumentReference-contenttype to 4.0.1
 INFORMATION: CapabilityStatement.rest[0].resource[0].searchParam[14].definition: Pinned the version of http://hl7.org/fhir/SearchParameter/DocumentReference-language to 4.0.1
 INFORMATION: CapabilityStatement.rest[0].resource[0].searchParam[15].definition: Pinned the version of http://hl7.org/fhir/SearchParameter/DocumentReference-location to 4.0.1
-INFORMATION: CapabilityStatement.rest[0].resource[0].searchParam[16].definition: Pinned the version of https://www.medizininformatik-initiative.de/fhir/modul-meta/SearchParameter/mii-sp-meta-dokument-documentreference-attachment-creation to 2027.0.0-ballot
+INFORMATION: CapabilityStatement.rest[0].resource[0].searchParam[16].definition: Pinned the version of https://www.medizininformatik-initiative.de/fhir/modul-meta/SearchParameter/mii-sp-meta-dokument-documentreference-attachment-creation to 2027.0.0
 INFORMATION: CapabilityStatement.rest[0].resource[0].searchParam[17].definition: Pinned the version of http://hl7.org/fhir/SearchParameter/DocumentReference-format to 4.0.1
 INFORMATION: CapabilityStatement.rest[0].resource[0].searchParam[18].definition: Pinned the version of http://hl7.org/fhir/SearchParameter/clinical-encounter to 4.0.1
 INFORMATION: CapabilityStatement.rest[0].resource[0].searchParam[19].definition: Pinned the version of http://hl7.org/fhir/SearchParameter/DocumentReference-event to 4.0.1
 INFORMATION: CapabilityStatement.rest[0].resource[0].searchParam[20].definition: Pinned the version of http://hl7.org/fhir/SearchParameter/DocumentReference-period to 4.0.1
 INFORMATION: CapabilityStatement.rest[0].resource[0].searchParam[21].definition: Pinned the version of http://hl7.org/fhir/SearchParameter/DocumentReference-facility to 4.0.1
 INFORMATION: CapabilityStatement.rest[0].resource[0].searchParam[22].definition: Pinned the version of http://hl7.org/fhir/SearchParameter/DocumentReference-setting to 4.0.1
-INFORMATION: CapabilityStatement.rest[0].resource[0].searchParam[23].definition: Pinned the version of https://www.medizininformatik-initiative.de/fhir/modul-meta/SearchParameter/mii-sp-meta-dokument-documentreference-nlp-processing-status to 2027.0.0-ballot
+INFORMATION: CapabilityStatement.rest[0].resource[0].searchParam[23].definition: Pinned the version of https://www.medizininformatik-initiative.de/fhir/modul-meta/SearchParameter/mii-sp-meta-dokument-documentreference-nlp-processing-status to 2027.0.0
 INFORMATION: Resource: The resource CapabilityStatement/mii-cps-dokument-capabilitystatement could usefully have an OID assigned (OIDs are easy to assign - see https://build.fhir.org/ig/FHIR/ig-guidance/oids.html)
 
 
@@ -189,7 +189,6 @@ WARNING: ImplementationGuide/mii-ig-dokument: ImplementationGuide.dependsOn[1]: 
 ERROR: ImplementationGuide/mii-ig-dokument: ImplementationGuide.dependsOn[2]: The URL should refer directly to the ImplementationGuide resource (e.g. include '/ImplementationGuide/')
 WARNING: ImplementationGuide/mii-ig-dokument: ImplementationGuide.dependsOn[2]: The canonical URL http://fhir.de/packages/de.ihe-d.terminology doesn't point to an actual ImplementationGuide resource
 WARNING: ImplementationGuide/mii-ig-dokument: ImplementationGuide.dependsOn[3]: The ImplementationGuide uses package de.medizininformatikinitiative.kerndatensatz.base#2027.0.0-ballot released on 2026-09-10, but the most recent appropriate version is 2026.0.1. This reference is getting old and the more recent version should be considered
-WARNING: ImplementationGuide/mii-ig-dokument: ImplementationGuide.dependsOn[4]: The ImplementationGuide uses package de.medizininformatikinitiative.kerndatensatz.meta#2027.0.0-ballot released on 2026-09-10, but the most recent appropriate version is 2026.0.0. This reference is getting old and the more recent version should be considered
 WARNING: ImplementationGuide/mii-ig-dokument: ImplementationGuide.dependsOn[5]: The canonical URL http://fhir.org/packages/dvmd.kdl.r4/ImplementationGuide/dvmd.kdl.r4 doesn't point to an actual ImplementationGuide resource
 WARNING: ImplementationGuide/mii-ig-dokument: ImplementationGuide.dependsOn[8]: The ImplementationGuide uses package ihe.formatcode.fhir#1.4.0 released on 2025-05-20, but the most recent appropriate version is 1.6.0. This reference is getting old and the more recent version should be considered
 INFORMATION: ImplementationGuide/mii-ig-dokument: ImplementationGuide.extension[0]: This element does not match any known slice defined in the profile http://hl7.org/fhir/uv/crmi/StructureDefinition/crmi-shareableimplementationguide|3.0.0-ballot (this may not be a problem, but you should check that it's not intended to match a slice)
@@ -692,11 +691,11 @@ INFORMATION: ValueSet/mii-vs-dokument-format-code: ValueSet.language: Reference 
 WARNING: ValueSet/mii-vs-dokument-format-code: ValueSet: Resource has a language (de), and the XHTML has a lang (en), but they differ
 WARNING: Resource: The resource ValueSet/mii-vs-dokument-format-code should have an OID assigned to cater for possible use with OID based terminology systems e.g. CDA usage (OIDs are easy to assign - see https://build.fhir.org/ig/FHIR/ig-guidance/oids.html)
 WARNING: ValueSet.where(id = 'mii-vs-dokument-format-code'): Unable to expand included value set 'http://ihe-d.de/ValueSets/IHEXDSformatCodeDE': Unable to expand included value set 'http://ihe-d.de/ValueSets/IHEXDSformatCodeINTL': Error from http://127.0.0.1:8090/fhir: Error: [f8e5fac1-5042-4148-8c95-46c2826d510c]: A usable code system with URL urn:dicom:uid could not be resolved.
-Information: X-Request-Id: 39885037-a1fb-4582-b710-37f8c20e7259 (and Error from http://127.0.0.1:8090/fhir: Error: [c87b8f45-8ae1-4f31-8b8d-0c691560f0a8]: A usable code system with URL urn:dicom:uid could not be resolved.
-Information: X-Request-Id: 5795ac82-df97-4a72-9d0c-7f6fd9f0ab81)
+Information: X-Request-Id: 738b30eb-8e2c-4251-b9e6-a45ccf6948c2 (and Error from http://127.0.0.1:8090/fhir: Error: [1d4769c8-ef6c-49d1-a270-6abca058e3fe]: A usable code system with URL urn:dicom:uid could not be resolved.
+Information: X-Request-Id: 93de1aba-1fda-4264-a246-2fda7d3313a6)
 WARNING: ValueSet.where(id = 'mii-vs-dokument-format-code'): Unable to expand included value set 'http://ihe-d.de/ValueSets/IHEXDSformatCodeDE': Unable to expand included value set 'http://ihe-d.de/ValueSets/IHEXDSformatCodeINTL': Error from http://127.0.0.1:8090/fhir: Error: [f8e5fac1-5042-4148-8c95-46c2826d510c]: A usable code system with URL urn:dicom:uid could not be resolved.
-Information: X-Request-Id: 39885037-a1fb-4582-b710-37f8c20e7259 (and Error from http://127.0.0.1:8090/fhir: Error: [b8a34cc4-a238-4e58-9460-5dedd3dd8fb2]: A usable code system with URL urn:dicom:uid could not be resolved.
-Information: X-Request-Id: f9ba0d96-3321-4c0d-87de-b5e9b3267786)
+Information: X-Request-Id: 738b30eb-8e2c-4251-b9e6-a45ccf6948c2 (and Error from http://127.0.0.1:8090/fhir: Error: [2c0e43ed-39f2-4c02-9250-4480d1a5e21c]: A usable code system with URL urn:dicom:uid could not be resolved.
+Information: X-Request-Id: 2ee7a1e0-23db-4edc-93bf-96ad56465fe8)
 
 
 == fsh-generated/resources/ValueSet-mii-vs-dokument-herkunftsprojekt.json ==
