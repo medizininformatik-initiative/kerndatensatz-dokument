@@ -1,48 +1,41 @@
-# Security Policy
+# Security policy
+
+This repository holds the FHIR Implementation Guide of the MII core data set
+module Dokument and the tooling that builds and publishes it. It processes no
+patient data; all examples are fictitious.
 
 ## Reporting a vulnerability
 
-Please report vulnerabilities **privately** via GitHub's private vulnerability
-reporting: **on the repository you are reading this in**, open the **Security**
-tab and choose **Report a vulnerability**.
+Report a vulnerability privately: open the **Security** tab of this repository
+and choose **Report a vulnerability**. Do not open a public issue for a
+security problem.
 
-Do **not** open a public issue for a security problem.
+If you cannot use GitHub, write to the coordination office; it forwards the
+report to the module team:
 
-> **Why private reporting:** a public issue discloses the problem before a fix
-> exists. GitHub's private vulnerability reporting keeps the report between
-> you and the maintainers until a fix is released, and is enabled for this
-> repository.
-
-If you cannot use GitHub, report to the owning organisation's coordination
-office (the ownership handover is recorded in
-[docs/org-move.md](docs/org-move.md); contact data researched 2026-08-28):
-
-- **Until 2026-12-31 — the MII:** Koordinationsstelle der
-  Medizininformatik-Initiative at TMF e.V., Charlottenstr. 42, 10117 Berlin —
-  <info@medizininformatik-initiative.de>, +49 30 2200247-0.
-- **From 2027-01-01 — NUM-DIZ:** NUM-Koordinierungsstelle at Charité – (head: Ralf Heyder; NUM-DIZ project coordination: Annalena Herzog)
-  Universitätsmedizin Berlin, Luisenstraße 13, 10117 Berlin —
-  <forschungsnetzwerk-unimedizin@charite.de>.
-
-Please do not open a public issue for a vulnerability in either case.
+- until 2026-12-31: Koordinationsstelle der Medizininformatik-Initiative,
+  TMF e.V., Charlottenstr. 42, 10117 Berlin,
+  <info@medizininformatik-initiative.de>
+- from 2027-01-01: NUM-Koordinierungsstelle, Charité – Universitätsmedizin
+  Berlin, Luisenstraße 13, 10117 Berlin,
+  <forschungsnetzwerk-unimedizin@charite.de>
 
 ## Scope
 
-This is a template repository for FHIR Implementation Guide tooling. It
-processes **no patient data**. In scope are, in particular:
+In scope are, in particular:
 
-- the CI/CD workflows in `.github/workflows/` — e.g. injection via untrusted
-  inputs, excessive token permissions, unpinned actions;
-- the scripts in `scripts/`;
-- the dev container definition in `.devcontainer/`;
-- supply-chain issues in pinned dependencies (SUSHI, IG Publisher, actions).
+- the workflows in `.github/workflows/`, for example injection through
+  untrusted inputs, excessive token permissions or unpinned actions;
+- the scripts in `scripts/` and the dev container in `.devcontainer/`;
+- supply-chain problems in the pinned tools and dependencies (SUSHI, IG
+  Publisher, GitHub Actions, FHIR packages).
 
-Vulnerabilities in a **module created from this template** should be reported
-to that module's own repository; report them here as well if the root cause is
-in the template.
+Report a vulnerability in the IG Publisher, SUSHI or the MII IG template to
+that project. Problems in the specification itself (profiles, value sets,
+pages) go to the issue tracker, unless a public report would put data at risk.
 
 ## What to expect
 
-- Acknowledgement of your report within 14 days.
-- Coordinated disclosure: we ask you to keep the report private until a fix or
+- The module team acknowledges a report within 14 days.
+- Coordinated disclosure: please keep the report private until a fix or a
   mitigation is available.
