@@ -106,8 +106,11 @@ noch ein Förderkennzeichen.
 - **Provenance-Konzept.** Der Tag ist das erste Referenzbeispiel für das
   Provenance-Konzept der Taskforce Metadaten, das Aussagen über eine Ressource
   als Tags aus zentral gepflegten Vokabularen festhält.
-- **Beispiel.** Das Klartext-Dokument der NLP-Pipeline trägt den Tag:
-  [DocumentReference AmandaAlzheimerKlartextDokument](DocumentReference-AmandaAlzheimerKlartextDokument.html).
+- **Beispiele.** Die drei Dokumente, die die NLP-Pipeline aus dem Original
+  ableitet, tragen den Tag:
+  [Klartext-Dokument](DocumentReference-AmandaAlzheimerKlartextDokument.html),
+  [deidentifiziertes Dokument](DocumentReference-AmandaAlzheimerDeIdentifiziertesDokument.html)
+  und [annotiertes Dokument](DocumentReference-AmandaAlzheimerAnnotiertesDokument.html).
 
 Das Attribut *Herkunftsprojekt* ist eine vorgeschlagene Ergänzung des
 Informationsmodells. Es ist beim NSG eingereicht; der Beschluss steht aus

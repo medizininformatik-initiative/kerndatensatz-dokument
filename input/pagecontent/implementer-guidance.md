@@ -98,8 +98,11 @@ not a funding reference number (Förderkennzeichen).
 - **Provenance concept.** The tag is the first reference example of the
   provenance concept of the Taskforce Metadaten, which records statements about
   a resource as tags from centrally maintained vocabularies.
-- **Example.** The plain-text document of the NLP pipeline carries the tag:
-  [DocumentReference AmandaAlzheimerKlartextDokument](DocumentReference-AmandaAlzheimerKlartextDokument.html).
+- **Examples.** The three documents that the NLP pipeline derives from the
+  original carry the tag:
+  [plain-text document](DocumentReference-AmandaAlzheimerKlartextDokument.html),
+  [de-identified document](DocumentReference-AmandaAlzheimerDeIdentifiziertesDokument.html)
+  and [annotated document](DocumentReference-AmandaAlzheimerAnnotiertesDokument.html).
 
 The attribute *Herkunftsprojekt* is a proposed addition to the information
 model. It has been submitted to the NSG; the decision is pending

@@ -71,6 +71,17 @@ Codes der Erweiterung NLP-Processing Status
 ([MII EX Dokument NLP Processing Status](StructureDefinition-mii-ex-dokument-nlp-processing-status.html))
 ausdrücken.
 
+Außerdem lässt sich das Herkunftsprojekt einer Dokumentenressource angeben:
+das Projekt, in dessen Rahmen die Ressource erzeugt oder aufbereitet wurde
+(zum Beispiel die Methodenplattform GeMTeX), unabhängig von der Initiative,
+die das Projekt fördert. Es wird als Tag (`meta.tag`) mit einem Code aus dem
+CodeSystem
+[MII CS Meta Herkunftsprojekt](CodeSystem-mii-cs-meta-herkunftsprojekt.html)
+angegeben (siehe [Herkunftsprojekt](implementer-guidance.html#herkunftsprojekt)).
+Das Attribut *Herkunftsprojekt* ist eine vorgeschlagene Ergänzung des
+Informationsmodells. Es ist beim Nationalen Steuerungsgremium (NSG) der MII
+eingereicht; der Beschluss steht aus.
+
 ### Zielgruppe
 
 Dieser Implementierungsleitfaden richtet sich an:
