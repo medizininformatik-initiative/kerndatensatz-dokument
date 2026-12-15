@@ -38,7 +38,10 @@ Create a working branch off `dev` (e.g. `chore/bump-<artifact>`). Bump exactly
 one artifact per PR (keep diffs reviewable) — in every place that artifact is
 pinned. Every pin's location is listed in [`docs/maintenance.md` → Where each
 pin lives](../maintenance.md#where-each-pin-lives-single-source-of-truth); look
-it up there, because several artifacts are pinned in more than one file.
+it up there, because several artifacts are pinned in more than one file. A FHIR
+package dependency, for example, sits in the `dependencies:` block of
+`sushi-config.yaml` **and** in the `dependencies` map of the root
+`package.json`; the convention check (M12) fails until both agree.
 
 The two that catch reviewers out (excerpt — the full list is in
 `maintenance.md`):
