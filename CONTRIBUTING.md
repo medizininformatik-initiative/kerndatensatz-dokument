@@ -14,13 +14,15 @@ Two long-lived branches, short-lived working branches:
 
 - **`main` — stable release branch.** Always in a released, buildable state;
   every commit on `main` corresponds to a released (or release-ready) version.
-  Protected: no direct pushes, pull requests require one approval. `main` is
-  the **default branch**, so it is what visitors see first.
+  Protected by a ruleset: changes arrive only via pull request (no approving
+  review required), force pushes and deletion are blocked. `main` is the
+  **default branch**, so it is what visitors see first.
   > **Why main is default:** a visitor should land on, and start from, the
   > released state — not work-in-progress.
 - **`dev` — integration branch, unstable.** Where reviewed changes accumulate
-  between releases; may be temporarily broken. Protected: changes arrive only
-  via pull request. CI preview builds run here.
+  between releases; may be temporarily broken. Protected by a ruleset: force
+  pushes and deletion are blocked. Changes arrive via pull request by
+  convention; the ruleset does not enforce that. CI preview builds run here.
   > **Back-merge rule:** if anything ever lands on `main` without going through
   > `dev` (a hotfix, a release commit), `main` must be merged back into `dev`
   > before the next `dev → main` merge — otherwise the two drift apart.

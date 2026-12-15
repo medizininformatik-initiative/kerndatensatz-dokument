@@ -30,7 +30,7 @@ Dieser IG enthält die folgenden Abhängigkeiten von anderen IGs.
 {% include dependency-table-de.xhtml %}
 
 > **Woher die Versionen kommen.** Jedes Paket der Tabelle ist direkt in
-> [`sushi-config.yaml`](https://github.com/medizininformatik-initiative/kerndatensatz-dokument/blob/master/sushi-config.yaml)
+> [`sushi-config.yaml`](https://github.com/medizininformatik-initiative/kerndatensatz-dokument/blob/main/sushi-config.yaml)
 > (`dependencies:`) gepinnt — auch `hl7.terminology.r4` (THO) und
 > `hl7.fhir.uv.extensions.r4`, und diese beiden mit Bedacht: Die
 > [Automatik des IG Publishers](https://build.fhir.org/ig/FHIR/ig-guidance/versions.html#automatic-packages)
@@ -63,7 +63,7 @@ expandiert wird — also wie die vollständige Liste der Codes aus der
 ValueSet-Definition erzeugt wird. Die für diesen IG verwendeten
 [IG-Parameter](https://hl7.org/fhir/tools/en/CodeSystem-ig-parameters.html)
 sind in
-[`sushi-config.yaml`](https://github.com/medizininformatik-initiative/kerndatensatz-dokument/blob/master/sushi-config.yaml)
+[`sushi-config.yaml`](https://github.com/medizininformatik-initiative/kerndatensatz-dokument/blob/main/sushi-config.yaml)
 (`parameters:`) deklariert. Dieser Leitfaden pinnt seine Expansionsparameter
 zusätzlich über ein CRMI-Manifest: die Ressource
 [`Parameters/mii-param-dokument-manifest`](Parameters-mii-param-dokument-manifest.html)
