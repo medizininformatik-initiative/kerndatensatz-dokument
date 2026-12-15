@@ -32,10 +32,8 @@ Terminology Version Policy für ein Release verlangt; die Festlegung ist im
 Expansion-Manifest (`Parameters/mii-param-dokument-manifest`) sowie in den
 ValueSet-Definitionen selbst verankert.
 
-Die Tabelle der Policy nennt für die Releases 2027 noch die International
-Edition 20260701. Dieses Modul weicht davon bewusst ab: Die German Edition ist
-die nationale Edition, und der MII-Terminologieserver SU-TermServ stellt sie
-bereit; die Anpassung der Policy verfolgt [Issue 97](https://github.com/medizininformatik-initiative/kerndatensatz-dokument/issues/97).
+Die [Policy](https://github.com/medizininformatik-initiative/kerndatensatz-meta/wiki/Terminology-Version-Policy)
+nennt für die Releases 2027 die German Edition 20261115; dieses Modul folgt ihr.
 
 ---
 

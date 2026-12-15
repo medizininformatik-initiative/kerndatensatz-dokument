@@ -28,9 +28,8 @@ line, starting with the release after `2027.0.0-ballot.2` (which still pins the
 International Edition `20260701`); the switch from the
 International Edition is tracked in
 [#70](https://github.com/medizininformatik-initiative/kerndatensatz-dokument/issues/70).
-The wiki table still lists the International Edition `20260701` for the 2027
-line; this module deviates from it deliberately until the table is updated
-([#97](https://github.com/medizininformatik-initiative/kerndatensatz-dokument/issues/97)).
+The policy names the German Edition `20261115` for the 2027 releases
+(`v2027.*`); this module follows it.
 When your module moves to a later CalVer line, look the version up in the wiki
 table and update **both** pin sites:
 
