@@ -1,14 +1,13 @@
 # =============================================================================
 # validation.yml — the MII reusable FHIR validation (the org-wide error gate)
 #
-# Purpose:   Runs the two validation workflows the MII Kerndatensatz
-#            organisation maintains centrally in `kerndatensatz-meta`, against
-#            the conformance resources and examples in `fsh-generated/resources`
-#            (which this module commits, per the org CI convention):
+# Purpose:   Runs the two reusable validation workflows of
+#            `mii-kds-module-template` against the conformance resources and
+#            examples in `fsh-generated/resources` (which this module commits):
 #              - ci_dotnet_validation.yml — SUSHI + Firely Terminal, including
 #                the Simplifier quality-control rules in `qc/custom.rules.yaml`.
-#                Configured upstream to always pass: a naming violation shows up
-#                in its log, never as a red check.
+#                It lists its .NET validation in EXPECTED_FAILS, so a naming
+#                violation shows up in its log, never as a red check.
 #              - ci_java_validation.yml — the official HL7 Java validator, with
 #                the known-error suppressions in `advisor.json`. THIS is the
 #                error gate that can go red.
@@ -26,29 +25,28 @@
 #            to 'false' to make both jobs skip without editing YAML.
 #
 # Secrets:   - The .NET job inherits SIMPLIFIER_USERNAME / SIMPLIFIER_PASSWORD
-#              (no local equivalent, so `secrets: inherit`). Missing sign-in
-#              credentials leave the job green and complain only in its log.
+#              (no local equivalent, so `secrets: inherit`). The reusable
+#              workflow declares both as required: without them the call fails
+#              before any step runs.
 #            - The Java job needs an SU-TermServ client certificate. This repo
 #              stores it ONCE under SU_TERMSERV_CLIENT_{CERT,KEY,PASSWORD}; the
 #              reusable workflow declares it under CDS_DEV_CLIENT_{CERT,KEY,
 #              CERT_PASSWORD}, so the names are mapped here at the call site
-#              (docs/secrets.md). The upstream workflow has NO tx.fhir.org
-#              fallback: without the certificate this job fails rather than
-#              degrades — remove the mapping's job, or the secrets, knowingly.
+#              (docs/secrets.md). The reusable workflow has NO fallback
+#              terminology server: without the certificate this job fails.
 #
-# Pins:      Both reusable workflows are pinned to a commit SHA. They live only
-#            on `kerndatensatz-meta`'s default branch — the repo's release tags
-#            do not carry `.github/workflows/ci_*_validation.yml` (checked:
-#            v2027.0.0-ballot.rc3 has no such file, v2026.0.0's copy predates
-#            the VALIDATION_REPORT_* inputs used below) — so the pin is a
-#            master commit, re-resolved by hand. The trailing comment records
-#            which branch and date it was resolved from (docs/maintenance.md).
+# Pins:      Both reusable workflows are pinned to the commit SHA of a
+#            `mii-kds-module-template` release; the trailing comment names the
+#            release. The Dependabot group `mii-kds-module-template`
+#            (.github/dependabot.yml) proposes the SHA of a newer release.
 #            The three `vars.*` inputs are OVERRIDES with a literal fallback:
 #            unset variable -> the pinned default here, never an empty string
 #            (an empty JAVA_VALIDATION_OPTIONS would silently drop
 #            `-advisor-file advisor.json` and fail the build on known errors).
-#            SUSHI_VERSION's fallback must equal the `env:` pin in the build
-#            workflows — scripts/toolchain-pins.test.mjs asserts exactly that.
+#            An organisation variable of the same name overrides as well.
+#            SUSHI_VERSION's fallback must equal the `env:` pin in
+#            go-publish.yml and module-release.yml —
+#            scripts/toolchain-pins.test.mjs asserts exactly that.
 #
 # Human-gated steps: none. This workflow only validates; it publishes nothing.
 # =============================================================================
@@ -63,8 +61,9 @@ on:
 jobs:
   # ---------------------------------------------------------------------------
   # dotnet-validation — SUSHI + Firely Terminal + Simplifier quality control.
-  # Needs `contents: write`: on a pull request the upstream workflow commits the
-  # regenerated `fsh-generated/resources/` back onto the PR branch.
+  # Needs `contents: write`: on a pull request the reusable workflow commits the
+  # regenerated `fsh-generated/resources/` back onto the PR branch (its input
+  # COMMIT_GENERATED, default true, is not set here).
   # ---------------------------------------------------------------------------
   dotnet-validation:
     if: ${{ vars.ENABLE_VALIDATION != 'false' }} # toggle: ON by default
@@ -78,15 +77,13 @@ jobs:
 
   # ---------------------------------------------------------------------------
   # java-validation — the official HL7 Java validator. The error gate.
-  # VALIDATION_REPORT_FILTERS suppresses the two IHE-D eventCodeList findings on
-  # the DocumentReference examples that are a known upstream issue, not a defect
-  # of this module (see the module's known-issues note). NOTE: at the pinned
-  # SHA the reusable workflow renders that report from `validation.json` but
-  # never writes it (it only captures the validator's stdout), so the two
-  # VALIDATION_REPORT_* inputs stay inert until either upstream writes the file
-  # or `-output validation.json` is added to JAVA_VALIDATION_OPTIONS. Left as
-  # upstream has it — changing the validator's invocation is a separate,
-  # verifiable change, not part of the main.yml -> validation.yml rework.
+  # The reusable workflow renders the validator's `validation.json` in the job
+  # summary; VALIDATION_REPORT_FILTERS drops known findings from that report
+  # (one `filename|messageId|detailsWildcard|location` per line). The two
+  # entries below are meant for the IHE-D eventCodeList findings on the
+  # DocumentReference examples, a known upstream issue, not a defect of this
+  # module (see the module's known-issues note). As written they match
+  # nothing: the second field is compared as an exact messageId.
   # ---------------------------------------------------------------------------
   java-validation:
     if: ${{ vars.ENABLE_VALIDATION != 'false' }} # toggle: ON by default

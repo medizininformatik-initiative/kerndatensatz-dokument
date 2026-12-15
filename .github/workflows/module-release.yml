@@ -57,7 +57,8 @@
 #   secrets SU_TERMSERV_CLIENT_CERT / _KEY / _PASSWORD are configured, and
 #   otherwise falls back to https://tx.fhir.de/fhir (HL7 Deutschland) with a
 #   ::notice — the same selection idiom as the preview / go-publish workflows.
-#   The build must not hard-fail without the certificate.
+#   The build must not hard-fail without the certificate. The preview build
+#   (the template's ci_build.yml) falls back to https://tx.fhir.org instead.
 #
 # Fixed versions: every action is pinned to a commit SHA; the IG
 #   Publisher jar, SUSHI, Jekyll, the nginx image, and the kerndatensatz-meta
@@ -88,9 +89,11 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  # Pinned toolchain — identical to go-publish.yml and ig-publisher.yml; a
-  # workflow cannot read another workflow's env:, so these are copies and
-  # scripts/toolchain-pins.test.mjs fails the build if they drift apart.
+  # Pinned toolchain — identical to go-publish.yml, whose env: this workflow
+  # cannot read, so these are copies; scripts/toolchain-pins.test.mjs fails
+  # the build if they drift apart. Branch previews build with the pins in
+  # the template's ci_build.yml at the SHA that ig-publisher.yml pins; the
+  # test does not compare those.
   PUBLISHER_VERSION: "3.0.11"
   PUBLISHER_SHA256: "7aa946c1f0d8c6fd46d7c3ce6b3fdde467f75030334c9191c11d5c4217b1131b"
   SUSHI_VERSION: "3.21.1"
@@ -164,9 +167,9 @@ jobs:
 
       # The IG Publisher shells out to `jekyll` to render the HTML pages, and it
       # is NOT pre-installed on the runner — without it the build dies with
-      # `Cannot run program "jekyll"`. Mirrors ig-publisher.yml; this also makes
-      # the JEKYLL_VERSION pin above real (it was previously declared but never
-      # installed in this workflow).
+      # `Cannot run program "jekyll"`. These two steps install the
+      # JEKYLL_VERSION pin above on Ruby 3.3, as the template's ci_build.yml
+      # does for the previews.
       - name: Set up Ruby (for Jekyll)
         uses: ruby/setup-ruby@7f797815d8adceb1c412e7abefdd1ab4abc47a5f # v1.335.0
         with:
