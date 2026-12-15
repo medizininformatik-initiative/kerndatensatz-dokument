@@ -15,7 +15,9 @@
 # - The publisher in CI emits these messages in English; copy a message from qa.txt, without the
 #   "<resource>: <location>: " prefix.
 
-# The publisher cannot suppress ERRORs here. A CI build against SU-TermServ has two known errors:
+# The publisher cannot suppress ERRORs reported on a resource, only build-wide ones (qa.txt section
+# "n/a"); this file suppresses no ERROR. A CI build against SU-TermServ has two known errors, the
+# first build-wide, the second on the ImplementationGuide resource:
 #   1x hl7.fhir.uv.subscriptions-backport.r4#1.1.0 is for FHIR 4.0.0 — a direct dependency of
 #      de.gematik.isik 6.0.0 (hl7.fhir.uv.crmi 2.0.0 and 3.0.0-ballot do not depend on it);
 #   1x ImplementationGuide.dependsOn[2] URL shape — de.ihe-d.terminology ships no ImplementationGuide
@@ -36,6 +38,13 @@
 # CI builds without the certificate (e.g. Dependabot builds) fall back to tx.fhir.de and therefore
 # show the two E250 errors. Builds against tx.ontoserver.csiro.au showed eight more errors (MimeType
 # inference for attachment.contentType); whether tx.fhir.de shows them too has not been checked.
+
+# IG Publisher 3.x warns (qa.txt section "n/a") about the scripts git tracks in sub-folders; here
+# they are all in scripts/. Same line as mii-kds-module-template v1.0.0. It matches as long as the
+# first script the warning lists (sorted by path) is in scripts/; scripts in the root folder get an
+# error with a different text, which this line does not hide.
+# The scripts in scripts/ are this repository's CI and maintenance tooling; the IG Publisher does not run them.
+%scripts or programs in sub-folders: scripts/%
 
 # One line per resource, on purpose: a %...% pattern would also hide the warning for a CodeSystem or
 # ValueSet added later. Each line ends in % after "CDA usage": the hint that follows differs between
