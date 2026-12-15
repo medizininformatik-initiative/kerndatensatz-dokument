@@ -48,7 +48,7 @@ Your IG's visible text comes from five places, each with its **own** mechanism:
 |---|---|---|---|---|
 | 1 | **Narrative content** | your page prose | `input/translations/<lang>/pagecontent/<same-filename>.md` | **yes** |
 | 2 | **Menu** | `Home`, `Guidance` | `input/translations/<lang>/includes/menu.xml` | **yes** |
-| 3 | **Base UI chrome** (footer, buttons, boilerplate) | `Generated <date>`, `Table of Contents` | the **IG template**'s `translations/` | **no — inherited** |
+| 3 | **Base UI chrome** (footer, buttons, boilerplate) | `Generated <date>`, `Table of Contents` | the UI-string catalogs of the base template, which the **IG template** pins | **no — inherited** |
 | 4 | **Conformance resources** | a profile's `description` | `input/translations/<lang>/<ResourceType>-<id>.po` | **yes** |
 | 5 | **Page titles, breadcrumbs, table of contents** | the page heading `Guidance`, the breadcrumb trail, the ToC entries | `input/translations/<lang>/ImplementationGuide-<ig-id>.po` | **yes — and the file must be renamed** |
 
@@ -113,14 +113,15 @@ Rules:
 
 The footer's `Links` / table-of-contents / QA-report labels, the copyright line,
 `Package … based on FHIR …`, `Generated <date>` and the page-navigation buttons
-come from the **IG template**, not from your module. You get German and English
-for free.
+come from the base template `fhir2.base.template`, which the **IG template**
+pins, not from your module. The base ships German itself, so you get German and
+English for free.
 
 **Nothing to do here.** If a base label is blank in some language, the
 fix belongs in the template repository
 ([`ig-template-mii-kds`](https://github.com/medizininformatik-initiative/ig-template-mii-kds)),
-which vendors the base UI-string catalogs — see its
-`docs/recipes/add-translation.md` §3. Open an issue there rather than patching
+which pins the base template and lists the offered languages — see its
+`docs/recipes/add-translation.md` §1. Open an issue there rather than patching
 around it here.
 
 > **Keep the template current** so you receive such fixes: with the
@@ -286,7 +287,7 @@ moves between them.
 | Menu stays in one language everywhere | A `menu:` property crept into `sushi-config.yaml`, or the per-language menu file is missing | Remove the property; add `input/translations/<lang>/includes/menu.xml` (§2) |
 | Menu QA error about `href="#"` | A dropdown parent has no real target | Point it at a real page (§2) |
 | Navigation differs between languages | An entry was added to one menu file only | Keep both menu files in step (§2) |
-| Base/footer labels blank in some language | The template lacks that language's UI-string catalog | Fix in the template repo (§3); rebuild once released — the URL reference in `ig.ini` fetches it |
+| Base/footer labels blank in some language | Neither the pinned base template nor the IG template has a UI-string catalog for that language | Fix in the template repo (§3); rebuild once released — the URL reference in `ig.ini` fetches it |
 | A translated page does not appear on `/de/` | It is a `<name>-en.md` sibling, or the file name differs from the English source page | Move it to `input/translations/de/pagecontent/<same-filename>` (§1) |
 | A resource supplement does nothing | `msgid` mismatch, wrong file name, or an untranslatable field | Copy the `msgid` from `fsh-generated/resources/…`; check §4 |
 | **Page content is English but the title, breadcrumb and ToC entry stay German** | The IG-level catalogue was never renamed from `ImplementationGuide-mii-ig-{{MODULE_SLUG}}.po` to your IG id, so the publisher never matched it to the resource | Rename it to `ImplementationGuide-<your-ig-id>.po` (§5) |
@@ -306,8 +307,10 @@ moves between them.
    `input/translations/<lang>/ImplementationGuide-<your-ig-id>.po` and translate
    its `msgstr` lines (§5) — otherwise that language's page titles, breadcrumbs
    and table of contents stay German.
-4. Ask the template repo to vendor that language's base UI-string catalogs (§3),
-   otherwise the footer/base labels render blank in the new language.
+4. Ask the template repo to add the language (§3): its header, footer and
+   language selector list the offered languages explicitly, and a language the
+   pinned base template has no UI-string catalog for renders blank footer/base
+   labels until the template adds one.
 
 ## Toolchain note
 
