@@ -207,7 +207,7 @@ repository is:
   rule-set overview.
 - **`qc/custom.rules.yaml`** — the `version-filled` rule accepts exactly one
   version (`version in ('<version>')`).
-- **`input/pagecontent/metadata.md`** and its German twin — besides the
+- **`input/pagecontent/metadata.md`** and its translated twin — besides the
   version, the *Resource Approval Date* row prints the approval date; keep it
   equal to the `resource-approvalDate` extension.
 - **Repository texts** — the current version in `README.md`, in `AGENTS.md`
