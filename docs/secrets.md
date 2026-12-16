@@ -5,7 +5,9 @@ public terminology server of HL7 Deutschland, `tx.fhir.de`; announcements skip
 cleanly). This page lists the
 optional secrets that turn on the human-gated features, with the exact commands.
 The workflows are already wired — adding the secret is the only step. Replace
-`<owner>/<module-repo>` with this repository.
+`<owner>/<module-repo>` with this repository. One section is not optional:
+since Base 2027.0.0 the build needs two variables for packages from the BfArM
+ZTS ([BfArM ZTS packages](#bfarm-zts-packages-required-since-base-202700)).
 
 ```sh
 gh secret set NAME --repo <owner>/<module-repo> < value.txt
@@ -181,6 +183,37 @@ MII bot — ask them for it rather than creating a second bot. Without the secre
 the job **skips with a `::notice`; it never fails the release**. Setting the
 `ENABLE_ZULIP_ANNOUNCE` variable to `false` turns the job off entirely. See
 [release.md § 7](release.md#7-finalize-and-publish-the-github-release--human).
+
+## BfArM ZTS packages (required since Base 2027.0.0)
+
+Not a secret, but two variables without which the build, the validation and
+the release stop: Base 2027.0.0 depends on `kbv.all.terminology.allergyintolerance`
+1.0.0 and `bfarm.terminologien.icdo3` 2019.0.0, which exist only on the BfArM
+ZTS. What the variables do and why both are needed is in
+[workflows.md](workflows.md#fhir-packages-from-the-bfarm-zts).
+
+Setting the first variable accepts the BfArM download conditions on behalf of
+the organisation. Do it only after the TF KDS decision for both packages is
+recorded (template ADR 0013). The validation workflows keep the packages in
+the Actions cache, an exception this module accepts
+([workflows.md](workflows.md#fhir-packages-from-the-bfarm-zts)). Then, in this
+order:
+
+```sh
+# 1. Accepted download conditions — a repository value replaces the
+#    organisation value, so it lists both names (skip it if the organisation
+#    variable already lists both).
+gh variable set ZTS_ACCEPTED_DOWNLOAD_CONDITIONS --repo <owner>/<module-repo> \
+  --body "kbv.all.terminology.allergyintolerance,bfarm.terminologien.icdo3"
+# 2. The transitive packages to install.
+gh variable set ZTS_PACKAGES --repo <owner>/<module-repo> \
+  --body "kbv.all.terminology.allergyintolerance#1.0.0,bfarm.terminologien.icdo3#2019.0.0"
+```
+
+**Verify:** the log of the step *Install ZTS-only FHIR packages* (preview
+build, both validation jobs, release build) shows both packages as installed
+from the BfArM ZTS. Without `ZTS_PACKAGES` it reports that no dependency needs
+the ZTS, and the IG Publisher then stops with `Unable to resolve package id`.
 
 ## Verifying a gate after you enable it
 

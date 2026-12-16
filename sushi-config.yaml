@@ -62,9 +62,10 @@ extension:
           # version pinned: 'package' exists in the THO copy of this CS (3.0.0, the
           # expansion-manifest pin), not in the copy of hl7.fhir.uv.extensions.r4
           # 5.2.0 (version 5.2.0), which the validator resolved before (CI fix
-          # 2026-08-30). Extensions 5.4.1 ships no copy, but the Base package
-          # (2027.0.0-ballot) and de.basisprofil.r4 1.6.0 still depend on 5.2.0,
-          # so the pin stays.
+          # 2026-08-30). Extensions 5.4.1 ships no copy, but de.basisprofil.r4
+          # 1.6.0, ihe.formatcode.fhir 1.4.0, hl7.fhir.uv.xver-r5.r4 0.1.0 and
+          # hl7.fhir.eu.laboratory 2.0.0 (through Base 2027.0.0) still depend
+          # on 5.2.0, so the pin stays.
           version: "3.0.0"
           code: package
           display: Package
@@ -145,7 +146,14 @@ dependencies:
   de.basisprofil.r4: 1.6.0
   de.gematik.isik: 6.0.0
   de.ihe-d.terminology: 3.0.1
-  de.medizininformatikinitiative.kerndatensatz.base: 2027.0.0-ballot
+  # Base and Meta: deliberate deviation from the template cycle (template
+  # ADR 0017). The pinned template release v1.0.0 still names the 2026
+  # cycle; by maintainer decision, release 2027 builds on the released Base
+  # 2027.0.0 and Meta 2027.0.0. Base 2027.0.0 depends on two packages that
+  # exist only on the BfArM ZTS (kbv.all.terminology.allergyintolerance
+  # 1.0.0, bfarm.terminologien.icdo3 2019.0.0); CI installs them through the
+  # repository variable ZTS_PACKAGES (docs/workflows.md).
+  de.medizininformatikinitiative.kerndatensatz.base: 2027.0.0
   de.medizininformatikinitiative.kerndatensatz.meta: 2027.0.0
   dvmd.kdl.r4: 2026.0.0
   hl7.fhir.uv.extensions.r4: 5.4.1

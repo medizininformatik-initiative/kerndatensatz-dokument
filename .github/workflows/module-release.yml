@@ -60,6 +60,14 @@
 #   The build must not hard-fail without the certificate. The preview build
 #   (the template's ci_build.yml) falls back to https://tx.fhir.org instead.
 #
+# ZTS packages: FHIR packages that exist only on the BfArM ZTS (this module
+#   needs kbv.all.terminology.allergyintolerance and
+#   bfarm.terminologien.icdo3 transitively through Base 2027.0.0) are
+#   installed into the package cache by the template's zts-packages action
+#   before SUSHI runs, controlled by vars.ZTS_ACCEPTED_DOWNLOAD_CONDITIONS and
+#   vars.ZTS_PACKAGES. A no-op without ZTS-only dependencies. See
+#   docs/workflows.md § FHIR packages from the BfArM ZTS.
+#
 # Fixed versions: every action is pinned to a commit SHA; the IG
 #   Publisher jar, SUSHI, Jekyll, the nginx image, and the kerndatensatz-meta
 #   ref are pinned by exact version + SHA-256/commit — identical to
@@ -200,6 +208,21 @@ jobs:
             printf -- '- FHIR IG Publisher: `%s` (SHA-256 `%s`)\n' "${PUBLISHER_VERSION}" "${PUBLISHER_SHA256}"
             printf -- '- SUSHI: `%s`\n' "$(sushi --version)"
           } >> "${GITHUB_STEP_SUMMARY}"
+
+      # FHIR packages that exist only on the BfArM ZTS (this module needs
+      # kbv.all.terminology.allergyintolerance and bfarm.terminologien.icdo3
+      # through Base 2027.0.0) must be in the package cache before SUSHI and
+      # the IG Publisher need them; the publisher loads dependencies of
+      # dependencies and stops on a package it cannot resolve. Copied from
+      # the template's module-release.yml at v1.0.0. No-op without ZTS-only
+      # dependencies. Never upload or cache ~/.fhir/packages: the BfArM
+      # conditions forbid redistribution.
+      # See docs/workflows.md § FHIR packages from the BfArM ZTS.
+      - name: Install ZTS-only FHIR packages
+        uses: medizininformatik-initiative/mii-kds-module-template/.github/actions/zts-packages@0b9d3e449fff140d23f2c1facc2540e799d4f507 # v1.0.0
+        with:
+          accepted-download-conditions: ${{ vars.ZTS_ACCEPTED_DOWNLOAD_CONDITIONS }}
+          packages: ${{ vars.ZTS_PACKAGES }}
 
       - name: Select terminology server (SU-TermServ if cert present, else HL7)
         id: terminology
