@@ -137,10 +137,10 @@ should re-check them.
   documents the `§…§` marker and the `§§§` table but names no Expectation
   column. To settle it, run one build with a German-marked statement and record
   what the table shows in this file.
-- **The `de-DE` Translation extension on `^title` does not reach the artifacts
-  index.** The German `^description` renders on the artifact's own page; the
-  German `^title` renders nowhere, and `artifacts.html` keeps the
-  default-language text. Recorded where the mechanism is documented.
+- **A Translation extension on `^title` (here `en`) does not reach the
+  artifacts index.** A translated `^description` renders on the artifact's own
+  page; a translated `^title` renders nowhere, and `artifacts.html` keeps the
+  default-language (German) text. Recorded where the mechanism is documented.
 
 ### Known limits of the guards
 
@@ -156,9 +156,13 @@ rather than assumed.
   that reads it is configured upstream to pass regardless of findings, so a
   mis-scoped glob costs coverage silently, not a red check — read its log.
 - **`scripts/language-model-check.sh` is curated, not exhaustive.** It matches
-  line by line, so a claim split across a line break passes. It was tested
-  against 20 phrasings and catches every wording that has actually occurred
-  here. If you add a phrasing, add the pattern; do not weaken the existing ones.
+  the phrases in its lists on single lines and on adjacent-line pairs, scans
+  `input/translations/en/**` with a list of its own, and checks the language
+  settings in `sushi-config.yaml`, that git tracks no file in a German
+  translation folder, and the header of every English page and intro note and
+  of the English menu. A wording outside the lists passes, and so does a
+  claim spread over more than two lines. When a new wording occurs, add a
+  pattern; do not weaken the existing ones.
 - **Three SHA-pinned support repositories are not watched by the dependency
   checker** (`HL7/fhir-ig-history-template`, `HL7/fhir-web-templates`,
   `medizininformatik-initiative/kerndatensatz-meta`). They are re-resolved by

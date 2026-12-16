@@ -10,10 +10,17 @@
 #   comment with a one-line justification.
 # - A pattern matches a message case-insensitively, either exactly or with % at its start and/or end
 #   (%...% matches anywhere in the message; a % in the middle is taken literally).
-# - IG Publisher versions word some messages differently (3.0.x appends " at <element>" to constraint
-#   failures and links another OID guide): end a pattern with % before the part that varies.
-# - The publisher in CI emits these messages in English; copy a message from qa.txt, without the
-#   "<resource>: <location>: " prefix.
+# - IG Publisher versions word some messages differently (from IG Publisher 2.3.5 on, a constraint
+#   failure on an element the validator can name, such as eld-20 on a StructureDefinition element,
+#   ends in " at <element>", and the OID hint links another guide): end a pattern with % before the
+#   part that varies.
+# - The publisher writes validator messages in the guide's default language (i18n-default-lang: de)
+#   where the validator it bundles (org.hl7.fhir.core) has a German text, and in English where it
+#   has none; its own messages, such as the OID warnings below, are English. With IG Publisher
+#   3.0.11 the Musterstadt URL warnings come in German and eld-20 in English. A publisher update
+#   can add or drop a German text, so suppressed validator messages are listed in both languages;
+#   the line for the other language shows 0 uses in qa.html. Copy a message from qa.txt, without
+#   the "<resource>: <location>: " prefix.
 
 # The publisher cannot suppress ERRORs reported on a resource, only build-wide ones (qa.txt section
 # "n/a"); this file suppresses no ERROR. A CI build against SU-TermServ has two known errors, the
@@ -64,6 +71,8 @@ The resource CodeSystem/iso3166-2-fragment should have an OID assigned to cater 
 The resource CodeSystem/unsd-m49-fragment should have an OID assigned to cater for possible use with OID based terminology systems e.g. CDA usage%
 
 # Synthetic example identifier namespaces of the fictitious 'Universitätsklinikum Musterstadt' (Encounter and Patient identifier.system).
+URL-Wert 'http://uk-musterstadt.de/fid' löst nicht auf
+URL-Wert 'https://uk-musterstadt.de/pid' löst nicht auf
 No definition could be found for URL value 'http://uk-musterstadt.de/fid'
 No definition could be found for URL value 'https://uk-musterstadt.de/pid'
 
@@ -73,7 +82,14 @@ No definition could be found for URL value 'https://uk-musterstadt.de/pid'
 # has to follow. eld-20 is a warning for code generators, not a conformance rule, and FHIR exempts logical
 # models from this naming convention ("logical models are not required to do so", R4 ElementDefinition).
 # The pattern applies to the whole guide; only the logical model raises eld-20. Labor and Mikrobiologie
-# use the same line without the trailing %; that form no longer matches under 3.0.x.
-# The trailing % keeps the line working with IG Publisher 3.0.x, which appends " at <element>".
+# use the same line without the trailing %; that form no longer matches from IG Publisher 2.3.5 on.
+# The trailing % keeps the line working with IG Publisher 2.3.5 and later, which append " at <element>".
+# In this German-default guide, IG Publisher 3.0.11 (org.hl7.fhir.core 7.0.10) reports eld-20 in
+# English too: from IG Publisher 2.3.5 on, the validator words the failure with the element ("... at
+# <element>") and has no German text for that wording, so the English line does the suppressing. The
+# German line is the wording of IG Publisher 2.3.x up to 2.3.4 ("Regel eld-20 fehlgeschlagen", without
+# the rule's text); with 3.0.11 it shows 0 uses. It stays because a validator update can add or drop a
+# German text; the validator's German translation file marks both German texts used here as stale.
 # Logical model element names follow the NSG information model; FHIR does not require logical models to meet the eld-20 naming convention.
+Regel eld-20 fehlgeschlagen%
 Constraint failed: eld-20: 'Element names should be simple alphanumerics with a max of 64 characters, or code generation tools may be broken (path.matches('[A-Za-z][A-Za-z0-9]*(\\.[a-z][A-Za-z0-9]*(\\[x])?)*'))'%

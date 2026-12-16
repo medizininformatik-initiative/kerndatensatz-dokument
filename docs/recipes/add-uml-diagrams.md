@@ -31,7 +31,7 @@ scaffold treats that as the default and gives you `input/images-source/` for it.
 
 3. Always write a meaningful `alt` text — it is what screen readers and search
    engines get, and the checklist expects it.
-4. Reference the same image from the German mirror page; images are shared, only
+4. Reference the same image from the English mirror page; images are shared, only
    the surrounding prose is translated.
 5. Build and check the page.
 
