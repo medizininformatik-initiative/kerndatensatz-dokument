@@ -135,6 +135,14 @@ adopted by the National Steering Committee and linked from the
 - **Who may comment, and for how long.** Anyone may comment; the round is
   announced in advance and runs for a defined window (§3.5.4). Voting on an HL7
   ballot is a separate matter and is restricted to HL7 Deutschland members.
+- **Who maintains the module.** A module team maintains the module and reports
+  to the Taskforce Kerndatensatz (TF KDS), which appoints the team's
+  coordinator (§2.1). The team decides with the TF KDS which changes go into
+  the next version; larger changes are coordinated in the TF KDS and approved
+  by the NSG, small releases and bug fixes can go in directly (§3.5.6). In
+  this repository the code owners in [`.github/CODEOWNERS`](.github/CODEOWNERS),
+  the maintainer and the TF KDS team (`taskforce-kerndatensatz`), are asked to
+  review every pull request.
 - **The module team must answer.** Every comment is answered — accepted or
   rejected, with a reason (§3.5.4).
 - **Comments are public by default.** A commenter may ask for their identity to

@@ -1,22 +1,14 @@
 # Code owners are requested for review automatically on every pull request.
 #
-# No active rule YET — deliberately. Ownership IS decided (2026-08-28, the
-# funded handover recorded in the ig-template-mii-kds repository; contact data researched
-# 2026-08-28):
+# Under the KDS governance (version 4.0 of 7 May 2026, sections 2.1 and 3.5.6)
+# a module team maintains the module and reports to the Taskforce
+# Kerndatensatz (TF KDS); the team decides with the TF KDS which changes go
+# into the next version, and larger changes are coordinated in the TF KDS and
+# approved by the NSG. See "How this relates to the MII process" in
+# CONTRIBUTING.md.
 #
-#   * until 2026-12-31: the MII — Koordinationsstelle der
-#     Medizininformatik-Initiative at TMF e.V.
-#     (info@medizininformatik-initiative.de)
-#   * from 2027-01-01: NUM-DIZ — NUM-Koordinierungsstelle at Charité –
-#     Universitätsmedizin Berlin (forschungsnetzwerk-unimedizin@charite.de;
-#     NUM-DIZ project coordination: Annalena Herzog)
-#
-# But neither owner has a GitHub team in this organisation yet, so there is
-# nothing an ownership rule could name. Add the rule once a maintaining team
-# exists:
-#
-#   * @medizininformatik-initiative/<team-name>
-#
-# A team survives personnel changes and holidays; an individual owner blocks
-# reviews whenever they are unavailable — so the rule waits for the team, and
-# reviews are requested by hand until then.
+# A team listed here needs write access to this repository, otherwise GitHub
+# ignores the entry. The TF KDS team (taskforce-kerndatensatz) has write access
+# for this reason.
+
+* @msusky @medizininformatik-initiative/taskforce-kerndatensatz
