@@ -105,11 +105,13 @@ env:
   EXPECTED_PUBLICATION_BASE: "https://medizininformatik-initiative.github.io/kerndatensatz-dokument"
   EXPECTED_PACKAGE_ID: "de.medizininformatikinitiative.kerndatensatz.dokument"
   # Pinned toolchain (bumped by the scheduled dependency check, never floating).
-  # Must stay identical to ig-publisher.yml and module-release.yml —
-  # scripts/toolchain-pins.test.mjs fails the build if they drift apart.
+  # Must stay identical to module-release.yml — scripts/toolchain-pins.test.mjs
+  # fails the build if they drift apart. Branch previews build with the pins
+  # in the template's ci_build.yml at the SHA that ig-publisher.yml pins; the
+  # test does not compare those.
   PUBLISHER_VERSION: "3.0.11"
   PUBLISHER_SHA256: "7aa946c1f0d8c6fd46d7c3ce6b3fdde467f75030334c9191c11d5c4217b1131b"
-  SUSHI_VERSION: "3.21.0"
+  SUSHI_VERSION: "3.21.1"
   JEKYLL_VERSION: "4.4.1"
   JEKYLL_GEM_SHA256: "4c1144d857a5b2b80d45b8cf5138289579a9f8136aadfa6dd684b31fe2bc18c1"
 

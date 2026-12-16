@@ -7,8 +7,8 @@
 // container image that bundles SUSHI plus every IG-Publisher dependency, a
 // bind mount of the host's `~/.fhir` package cache, and the IG Publisher jar
 // NOT baked into the image (it is fetched, pinned, by the CI workflows and
-// the recipe — see docs/recipes/first-build-in-devcontainer.md — so the
-// dependency checker governs its version).
+// the recipe — see docs/recipes/first-build-in-devcontainer.md — so a
+// publisher bump needs no image rebuild).
 //
 // Deviation from the wiki, on purpose: the wiki's prebuilt image
 // `ghcr.io/cybernop/vscode-ig-publisher` only exists up to tag
@@ -59,7 +59,8 @@
   ],
 
   // Toolchain installs, all pinned:
-  // - fsh-sushi 3.21.0 = the pin of kerndatensatz-meta (re-verified 2026-11-25)
+  // - fsh-sushi 3.21.1 = the SUSHI_VERSION pin of the build workflows
+  //   (go-publish.yml, module-release.yml, the template's ci_build.yml)
   // NOTE on Node/Ruby: the features below pin EXACT versions for container
   // reproducibility, while CI deliberately floats the patch level
   // (setup-node "22", setup-ruby "3.3") — on divergence, CI wins.
@@ -69,7 +70,7 @@
   // The IG Publisher jar is deliberately NOT installed here: the CI
   // workflows and the first-build recipe fetch it pinned to an exact
   // version, keeping this container decoupled from publisher releases.
-  "postCreateCommand": "npm install -g fsh-sushi@3.21.0 && gem install jekyll -v 4.4.1 && sudo apt-get update && sudo apt-get install -y graphviz",
+  "postCreateCommand": "npm install -g fsh-sushi@3.21.1 && gem install jekyll -v 4.4.1 && sudo apt-get update && sudo apt-get install -y graphviz",
 
   "customizations": {
     "vscode": {

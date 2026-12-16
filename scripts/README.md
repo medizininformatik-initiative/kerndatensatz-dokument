@@ -60,9 +60,12 @@ node --test scripts/*.template-test.mjs   # scaffold contract — template repo 
 ```
 
 Two of these test the repository rather than a script:
-`toolchain-pins.test.mjs` fails when the `env:` pin blocks of the four build
-workflows stop agreeing (they must be copies — a workflow cannot read another
-workflow's `env:`; `release-demo.yml` is tolerated as absent because the
-bootstrap removes it from a module), and
-`publication-url-consistency.template-test.mjs` asserts the placeholder metadata
-contract.
+`toolchain-pins.test.mjs` fails when the `env:` pin blocks of `go-publish.yml`
+and `module-release.yml` stop agreeing (they must be copies — a workflow
+cannot read another workflow's `env:`) or when `validation.yml`'s SUSHI
+fallback differs from their `SUSHI_VERSION`. It skips `ig-publisher.yml`,
+which calls the template's reusable `ci_build.yml`, so the preview pins are
+not compared; `release-demo.yml` is tolerated as absent because the bootstrap
+removes it from a module. The other,
+`publication-url-consistency.template-test.mjs`, asserts the placeholder
+metadata contract.
