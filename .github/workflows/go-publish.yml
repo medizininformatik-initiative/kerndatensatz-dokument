@@ -659,7 +659,7 @@ jobs:
             echo
             echo "QA counts are reported for review and are not required to be zero."
             echo "Known expected messages are documented in \`input/ignoreWarnings.txt\`;"
-            echo "IG Publisher \`-go-publish\` performs its own comparison with the previous publication."
+            echo "IG Publisher \`-go-publish\` rebuilds the guide and aborts if errors, warnings or hints rise above these counts."
           } >> "${GITHUB_STEP_SUMMARY}"
 
           if [[ "${errors}" != "0" ]]; then
