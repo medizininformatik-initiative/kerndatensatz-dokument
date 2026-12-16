@@ -31,6 +31,8 @@ The information model separates information about the reference itself from the 
 
 The document body can contain a wide range of identifying data and/or metadata (e.g. names, patient ID). The data holder can express that such data has been de-identified via an appropriate `securityLabel` and/or codes of the NLP Processing Status extension ([MII EX Dokument NLP Processing Status](StructureDefinition-mii-ex-dokument-nlp-processing-status.md)).
 
+The origin project (**Herkunftsprojekt**) of a document resource can also be stated: the project in which the resource was created or prepared (for example the method platform GeMTeX), whichever initiative funds the project. It is carried as a tag (`meta.tag`) with a code from the CodeSystem [MII CS Meta Herkunftsprojekt](CodeSystem-mii-cs-meta-herkunftsprojekt.md) (see [Origin project](implementer-guidance.md#origin-project)). The attribute **Herkunftsprojekt** is a proposed addition to the information model. It has been submitted to the MII National Steering Committee (NSG); the decision is pending.
+
 ### Target audience
 
 This implementation guide is aimed at:
@@ -65,7 +67,7 @@ Formal dependencies of this module (see `dependencies` in `sushi-config.yaml`): 
 | de.basisprofil.r4 | 1.6.0 |
 | de.gematik.isik | 6.0.0 |
 | de.ihe-d.terminology | 3.0.1 |
-| de.medizininformatikinitiative.kerndatensatz.base | 2027.0.0-ballot |
+| de.medizininformatikinitiative.kerndatensatz.base | 2027.0.0 |
 | de.medizininformatikinitiative.kerndatensatz.meta | 2027.0.0 |
 | dvmd.kdl.r4 | 2026.0.0 |
 | hl7.fhir.uv.extensions.r4 | 5.4.1 |

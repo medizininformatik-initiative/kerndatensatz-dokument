@@ -8,7 +8,7 @@ This page describes the ValueSets of the **Dokument** module. For general guidan
 
 SNOMED CT content of this module uses the **German Edition, version 20261115** (`http://snomed.info/sct/11000274103/version/20261115`), the national edition of SNOMED CT for Germany published by BfArM; it contains the content of the International Edition. The version is fixed, as the MII Terminology Version Policy requires for a release; the pin is anchored in the expansion manifest (`Parameters/mii-param-dokument-manifest`) and in the ValueSet definitions themselves.
 
-The policy's table still lists the International Edition 20260701 for the 2027 releases. This module deviates from it deliberately: the German Edition is the national edition, and the MII terminology server SU-TermServ provides it; the update of the policy is tracked in [issue 97](https://github.com/medizininformatik-initiative/kerndatensatz-dokument/issues/97).
+The [policy](https://github.com/medizininformatik-initiative/kerndatensatz-meta/wiki/Terminology-Version-Policy) names the German Edition 20261115 for the 2027 releases; this module follows it.
 
 -------
 

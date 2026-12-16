@@ -10,7 +10,7 @@ Das vom Nationalen Steuerungsgremium (NSG) der MII beschlossene Informationsmode
 
 [MII LM Dokument](StructureDefinition-mii-lm-dokument.md)
 
-Das Element **Herkunftsprojekt** ist die Ausnahme: Es ist eine vorgeschlagene Ergänzung, die beim NSG eingereicht, aber noch nicht beschlossen ist; das Diagramm zeigt es bereits als Vorschlag (siehe [Herkunftsprojekt](implementer-guidance.md#herkunftsprojekt)).
+Das Element **Herkunftsprojekt** ist die Ausnahme: Es ist eine vorgeschlagene Ergänzung, die beim NSG eingereicht, aber noch nicht beschlossen ist; das Diagramm enthält es bereits (siehe [Herkunftsprojekt](implementer-guidance.md#herkunftsprojekt)).
 
 ### Elementverzeichnis
 
@@ -59,15 +59,15 @@ Der IG-Publisher rendert dieses Element-zu-Ressource-Mapping auf der Artefaktsei
 
 ### Abweichungen des FHIR-Profils vom Informationsmodell
 
-Das FHIR-Profil ist derzeit an folgenden Elementen offener als das Informationsmodell (siehe auch die Seite [Kompatibilität](kompatibilitaet.md)):
+Das FHIR-Profil weicht an folgenden Elementen vom Informationsmodell ab (siehe auch die Seite [Kompatibilität](kompatibilitaet.md)). Die letzte Spalte nennt die Entscheidung zu jeder Abweichung:
 
-| | |
-| :--- | :--- |
-| **Businessidentifikator**0..1 | `identifier`0..* |
-| **Patient**verweist auf Patient oder PatientPseudonymisiert des Moduls Person (Basismodul) | `subject`erlaubt auch jeden`Patient` |
-| **Gesundheitseinrichtungskontakt**verweist auf einen Kontakt des Moduls Fall (Basismodul) | `context.encounter`erlaubt auch jeden`Encounter` |
-| **Beziehungsreferenz**verweist auf ein**Dokument** | `relatesTo.target`erlaubt jede`DocumentReference` |
-| keine Entsprechung;**Dokumentenformat**ist der MIME-Typ | `content.format`ist ein zusätzliches Must-Support-Element |
-| **Herkunftsprojekt**0..*, eine beim NSG eingereichte Ergänzung | optionaler Slice`meta.tag:herkunftsprojekt`(siehe[Herkunftsprojekt](implementer-guidance.md#herkunftsprojekt)) |
-| **NLP Processing Status**0..**, je ein *Status** | mehrere Status dürfen auch als mehrere Codings einer`nlp-processing-status`-Extension angegeben werden (siehe[Mehrere Status](StructureDefinition-mii-ex-dokument-nlp-processing-status.md#mehrere-status)) |
+| | | |
+| :--- | :--- | :--- |
+| **Businessidentifikator**0..1 | `identifier`0..* | Das Profil bleibt bei 0..*: Eine Einschränkung auf 0..1 würde Daten mit mehreren Identifikatoren ungültig machen. Dem NSG soll vorgeschlagen werden, das Informationsmodell auf 0..* zu ändern. |
+| **Patient**verweist auf Patient oder PatientPseudonymisiert des Moduls Person (Basismodul) | `subject`erlaubt auch jeden`Patient` | Beabsichtigt: Bestandsdaten, die auf andere`Patient`-Ressourcen verweisen, bleiben gültig. |
+| **Gesundheitseinrichtungskontakt**verweist auf einen Kontakt des Moduls Fall (Basismodul) | `context.encounter`erlaubt auch jeden`Encounter` | Beabsichtigt: Bestandsdaten, die auf andere`Encounter`-Ressourcen verweisen, bleiben gültig. |
+| **Beziehungsreferenz**verweist auf ein**Dokument** | `relatesTo.target`erlaubt jede`DocumentReference` | Beabsichtigt: Bestandsdaten, die auf andere`DocumentReference`-Ressourcen verweisen, bleiben gültig. |
+| keine Entsprechung;**Dokumentenformat**ist der MIME-Typ | `content.format`ist ein zusätzliches Must-Support-Element | Das Profil behält das Element. Dem NSG soll ein Modellelement für den Formatcode vorgeschlagen werden. |
+| **Herkunftsprojekt**0..*, eine vorgeschlagene Ergänzung | optionaler Slice`meta.tag:herkunftsprojekt`(siehe[Herkunftsprojekt](implementer-guidance.md#herkunftsprojekt)) | Beim NSG eingereicht; der Beschluss steht aus. |
+| **NLP Processing Status**0..*, je ein**Status** | mehrere Status dürfen auch als mehrere Codings einer`nlp-processing-status`-Extension angegeben werden (siehe[Mehrere Status](StructureDefinition-mii-ex-dokument-nlp-processing-status.md#mehrere-status)) | Beide Formen bleiben gültig. |
 

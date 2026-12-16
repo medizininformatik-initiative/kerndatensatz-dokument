@@ -10,6 +10,8 @@ The package file is an NPM-format FHIR package used by most FHIR tooling. It con
 
 * [Package (compressed folder)](../package.tgz)
 
+Loading this package together with its dependencies (for example in a validator) also needs `kbv.all.terminology.allergyintolerance` 1.0.0 and `bfarm.terminologien.icdo3` 2019.0.0. They come in through the base module (`de.medizininformatikinitiative.kerndatensatz.base` 2027.0.0) and are available only from the BfArM central terminology server ([terminologien.bfarm.de](https://terminologien.bfarm.de)), after accepting its download conditions; package registries and Simplifier do not carry them. The download conditions do not allow passing the packages on.
+
 ### Downloadable copy of this guide
 
 A downloadable copy of the rendered guide, for hosting locally:

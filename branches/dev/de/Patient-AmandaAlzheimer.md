@@ -8,7 +8,7 @@
 
 -------
 
-Profil: [MII PR Person Patient](https://medizininformatik-initiative.github.io/kerndatensatz-basis/2027.0.0-ballot/StructureDefinition-mii-pr-person-patient.html)
+Profil: [MII PR Person Patient](https://medizininformatik-initiative.github.io/kerndatensatz-basis/2027.0.0/StructureDefinition-mii-pr-person-patient.html)
 
 Amanda Alzheimer (official) Female, DoB Unknown ( Krankenaktennummer: 123456 (use: usual))
 

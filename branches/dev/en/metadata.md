@@ -32,7 +32,7 @@ This guide defines no `CRMIManifestLibrary`, no CRMI artifact-repository operati
 
 ### CRMI metadata declared by this guide
 
-The following CRMI-related metadata is set in [`sushi-config.yaml`](https://github.com/medizininformatik-initiative/kerndatensatz-dokument/blob/master/sushi-config.yaml) and ends up in the generated `ImplementationGuide` resource.
+The following CRMI-related metadata is set in [`sushi-config.yaml`](https://github.com/medizininformatik-initiative/kerndatensatz-dokument/blob/main/sushi-config.yaml) and ends up in the generated `ImplementationGuide` resource.
 
 | | | | |
 | :--- | :--- | :--- | :--- |
@@ -53,7 +53,7 @@ Not used by this guide:
 
 * [Artifact Related Artifact](http://hl7.org/fhir/extensions/5.4.1/StructureDefinition-artifact-relatedArtifact.html) — a literature citation for the module; this module carries none.
 
-> **CRMI profiles at artifact level.** This module claims the CRMI shareable/publishable profiles on the `ImplementationGuide` resource. Its StructureDefinitions, CapabilityStatements, CodeSystems and ValueSets do not carry them; the CodeSystems and ValueSets claim the HL7 base profiles **ShareableCodeSystem** and **ShareableValueSet**. For artifact-level use, the `kerndatensatz-basis` idiom is available as a shared `RuleSet` in [`input/fsh/rulesets/crmi.fsh`](https://github.com/medizininformatik-initiative/kerndatensatz-dokument/blob/master/input/fsh/rulesets/crmi.fsh).
+> **CRMI profiles at artifact level.** This module claims the CRMI shareable/publishable profiles on the `ImplementationGuide` resource. Its StructureDefinitions, CapabilityStatements, CodeSystems and ValueSets do not carry them; the CodeSystems and ValueSets claim the HL7 base profiles **ShareableCodeSystem** and **ShareableValueSet**. For artifact-level use, the `kerndatensatz-basis` idiom is available as a shared `RuleSet` in [`input/fsh/rulesets/crmi.fsh`](https://github.com/medizininformatik-initiative/kerndatensatz-dokument/blob/main/input/fsh/rulesets/crmi.fsh).
 
 #### CodeSystem supplements
 
