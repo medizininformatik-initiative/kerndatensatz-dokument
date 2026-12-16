@@ -2,6 +2,8 @@
 
 ## Guidance
 
+This page includes translations from the original source language in which the guide was authored. Information on these translations and instructions on how to provide feedback on the translations can be found [here](translationinfo.md).
+
 This section collects the domain guidance for implementing and using the **Dokument** module.
 
 The [Dokument profile](StructureDefinition-mii-pr-dokument-dokument.md) is intended to enable the interoperable use of documents from clinical routine, both internally and externally. The defined metadata supports the discoverability, selection and further processing of these documents. However, documents from clinical routine form a very heterogeneous group. A large number of different source systems, historically grown structures and terminologies — for example internal in-house codes for categorizing document types — prevent effective use both locally and across sites.

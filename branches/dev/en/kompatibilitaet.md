@@ -2,6 +2,8 @@
 
 ## Compatibility with Other Specifications
 
+This page includes translations from the original source language in which the guide was authored. Information on these translations and instructions on how to provide feedback on the translations can be found [here](translationinfo.md).
+
 This page compares the FHIR DocumentReference profiles from gematik ISiK document exchange (`ISiKDokumentenMetadaten`), KBV MIO Basis (`KBV_PR_Base_DocumentReference`) and IHE MHD (`IHE.MHD.UnContained.Comprehensive.DocumentReference`) with this module's profile.
 
 > **How to read this:** the MII KDS Dokument profile is throughout the **target** of the comparison. Every table puts the source profile on the left and the MII profile on the right, and answers one question: what does it take to carry a DocumentReference from ISiK, KBV MIO Basis or IHE MHD **into** MII KDS Dokument? Statements about the opposite direction are marked as such where they occur.

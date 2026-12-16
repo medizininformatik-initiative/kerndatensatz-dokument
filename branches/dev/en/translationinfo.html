@@ -196,12 +196,8 @@
             </button>
             <a class="navbar-brand hidden" href="http://hl7.org/fhir/R4/index.html">FHIR</a>
             <div class="nav-collapse collapse navbar-inverse-collapse">
-              <!-- Menu in the IG's DEFAULT language (English); the German translation is
-     input/translations/de/includes/menu.xml.
-     The IG Publisher renders the navigation from this file. To translate it,
-     ship a per-language copy at input/translations/<lang>/includes/menu.xml —
-     the `menu:` property in sushi-config.yaml generates a single menu.xml and
-     cannot be translated. -->
+              <!-- English translation of the German default page input/includes/menu.xml.
+     Keep the href targets IDENTICAL to the source menu; translate only labels. -->
 <ul xmlns="http://www.w3.org/1999/xhtml" class="nav navbar-nav">
   <li><a href="index.html">Home</a></li>
   <li class="dropdown">
@@ -210,14 +206,14 @@
       <li><a href="guidance.html">Guidance</a></li>
       <li><a href="implementer-guidance.html">Guidance for Implementers</a></li>
       <li><a href="kompatibilitaet.html">Compatibility with Other Specifications</a></li>
-      <!-- link-only entry: Logical-Models section of the Artifacts Summary (see header note) -->
+      <!-- link-only entry: Logical-Models section of the Artifacts Summary (see docs/page-structure.md) -->
       <li><a href="logical-models.html">Datasets and Descriptions</a></li>
       <li><a href="uml-diagrams.html">UML Diagrams</a></li>
     </ul>
   </li>
   <li class="dropdown">
     <!-- The parent and the first four entries link to the KDS-wide conformance
-         rules of the Meta module (INTERIM: meta-wiki; see header note). -->
+         rules of the Meta module (INTERIM: meta-wiki; see docs/page-structure.md). -->
     <a data-toggle="dropdown" href="https://github.com/medizininformatik-initiative/kerndatensatz-meta/wiki/Conformance" class="dropdown-toggle">Conformance<b class="caret"> </b></a>
     <ul class="dropdown-menu">
       <li><a href="https://github.com/medizininformatik-initiative/kerndatensatz-meta/wiki/Conformance">Conformance</a></li>
@@ -316,6 +312,13 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
 
 
 
+<div class="ig-highlight ig-highlight-grey">
+
+<p>This page includes translations from the original source language in which the guide was authored.  Information on these translations and instructions on how to provide feedback on the translations can be found <a href="translationinfo.html">here</a>.</p>
+
+
+</div>
+
 
 
 
@@ -330,25 +333,30 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
 <!-- do not remove - needed to prevent Jekyll from adding a p tag to any non block level element in the markdown.-->
 </div>
 <!-- markdownlint-disable MD041 -->
-<!-- English translation of input/pagecontent/translationinfo.md (German is
-     the default language of this IG — EN-first per the MII meta wiki,
-     release 2027). Mechanics: docs/recipes/add-translation.md. -->
-<p>This guide is <strong>English-language</strong> (default language); <strong>German</strong> is the
-translation. German is therefore both the base rendering of the guide and the
-<code class="language-plaintext highlighter-rouge">/de/</code> rendering; use the language switcher at the top right to change between
-<code class="language-plaintext highlighter-rouge">/de/</code> and <code class="language-plaintext highlighter-rouge">/en/</code>.</p>
+<!-- English translation of the German default page
+     input/pagecontent/translationinfo.md (DE-first per KDS governance v4.0,
+     section 4.4). Mechanics: docs/recipes/add-translation.md. -->
+<p>This guide is <strong>German-language</strong> (default language); <strong>English</strong> is the
+translation. This follows the
+<a href="https://www.medizininformatik-initiative.de/sites/default/files/2026-07/KDS-Governance-v4.pdf">KDS governance</a>
+(version 4.0, section 4.4), under which implementation guides are written
+primarily in German. Addresses without a language folder redirect to <code class="language-plaintext highlighter-rouge">/de/</code> or
+<code class="language-plaintext highlighter-rouge">/en/</code> by browser language; browsers in any other language land on <code class="language-plaintext highlighter-rouge">/de/</code>. Use
+the language switcher at the top right to change between <code class="language-plaintext highlighter-rouge">/de/</code> and <code class="language-plaintext highlighter-rouge">/en/</code>.</p>
 
-<p>Translated pages live under <code class="language-plaintext highlighter-rouge">input/translations/de/pagecontent/</code> (same file
+<p>Translated pages live under <code class="language-plaintext highlighter-rouge">input/translations/en/pagecontent/</code> (same file
 name as the German page); resource translations are <code class="language-plaintext highlighter-rouge">.po</code> files under
-<code class="language-plaintext highlighter-rouge">input/translations/de/</code>. Details:
+<code class="language-plaintext highlighter-rouge">input/translations/en/</code>. Details:
 <a href="https://github.com/medizininformatik-initiative/kerndatensatz-dokument/blob/main/docs/recipes/add-translation.md"><code class="language-plaintext highlighter-rouge">docs/recipes/add-translation.md</code></a> in this repository.</p>
 
 <p>The German pages carry over the text of the previous Simplifier guide verbatim
 wherever the source had a corresponding page; the remaining pages (Downloads,
 Metadata, Versioning, Changelog, Examples) come from the KDS module
 template. The English pages are machine translations of the German version and
-are reviewed bilingually before publication. The FHIR artifacts themselves carry
-German designations with translation extensions for the English rendering.</p>
+are reviewed bilingually before publication. The FHIR artifacts carry German
+texts; English texts come from translation extensions in the FSH and from the
+<code class="language-plaintext highlighter-rouge">.po</code> catalogues under <code class="language-plaintext highlighter-rouge">input/translations/en/</code>. Not every artifact and text is
+translated yet.</p>
 
 
 
@@ -378,7 +386,7 @@ German designations with translation extensions for the English rendering.</p>
           IG © 2026+ <a style="color:var(--footer-hyperlink-text-color)" href="https://www.netzwerk-universitaetsmedizin.de">NUM-DIZ</a>.  
           Package de.medizininformatikinitiative.kerndatensatz.dokument#2027.0.0-ballot.2 based on <a style="color: var(--footer-hyperlink-text-color)" href="http://hl7.org/fhir/R4/">FHIR 4.0.1</a>.
           Generated 
-  <span title="2026-12-16 18:40:00 +0000">
+  <span title="2026-12-16 19:01:00 +0000">
     2026-12-16
   </span>
 

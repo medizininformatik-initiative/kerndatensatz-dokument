@@ -192,8 +192,12 @@
             </button>
             <a href="http://hl7.org/fhir/R4/index.html" class="navbar-brand hidden">FHIR</a>
             <div class="nav-collapse collapse navbar-inverse-collapse">
-              <!-- German translation of input/includes/menu.xml (the English default menu).
-     Keep the href targets IDENTICAL to the source menu; translate only labels. -->
+              <!-- Menu in the IG's DEFAULT language (German); the English translation is
+     input/translations/en/includes/menu.xml.
+     The IG Publisher renders the navigation from this file. To translate it,
+     ship a per-language copy at input/translations/<lang>/includes/menu.xml —
+     the `menu:` property in sushi-config.yaml generates a single menu.xml and
+     cannot be translated. -->
 <ul class="nav navbar-nav">
   <li><a href="index.html">Startseite</a></li>
   <li class="dropdown">
@@ -202,7 +206,7 @@
       <li><a href="guidance.html">Anleitung</a></li>
       <li><a href="implementer-guidance.html">Anleitung für Implementierende</a></li>
       <li><a href="kompatibilitaet.html">Kompatibilität zu anderen Spezifikationen</a></li>
-      <!-- Nur-Link-Eintrag: die Seite "Logische Modelle" (Begründung im Quell-Menü) -->
+      <!-- Nur-Link-Eintrag: die Seite "Logische Modelle" (Begründung in docs/page-structure.md) -->
       <li><a href="logical-models.html">Datensätze und Beschreibungen</a></li>
       <li><a href="uml-diagrams.html">UML-Diagramme</a></li>
     </ul>
@@ -210,7 +214,7 @@
   <li class="dropdown">
     <!-- Eltern-Eintrag und die ersten vier Einträge verlinken die KDS-weiten
          Konformitätsregeln des Meta-Moduls (INTERIM: Meta-Wiki; siehe
-         Quell-Menü). -->
+         docs/page-structure.md). -->
     <a data-toggle="dropdown" href="https://github.com/medizininformatik-initiative/kerndatensatz-meta/wiki/Conformance" class="dropdown-toggle">Konformität<b class="caret"> </b></a>
     <ul class="dropdown-menu">
       <li><a href="https://github.com/medizininformatik-initiative/kerndatensatz-meta/wiki/Conformance">Konformität</a></li>
@@ -466,7 +470,7 @@
           IG &copy; 2026+ <a style="color:var(--footer-hyperlink-text-color)" href="https://www.netzwerk-universitaetsmedizin.de">NUM-DIZ</a>.  
           Package de.medizininformatikinitiative.kerndatensatz.dokument#2027.0.0-ballot.2 basiert auf <a style="color: var(--footer-hyperlink-text-color)" href="http://hl7.org/fhir/R4/">FHIR 4.0.1</a>.
           Erstellt 
-  <span title="2026-12-16 18:40:00 +0000">
+  <span title="2026-12-16 19:01:00 +0000">
     2026-12-16
   </span>
 

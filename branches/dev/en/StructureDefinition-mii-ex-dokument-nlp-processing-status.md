@@ -93,9 +93,35 @@ Other representations of profile: [CSV](../StructureDefinition-mii-ex-dokument-n
   "url" : "https://www.medizininformatik-initiative.de/fhir/ext/modul-dokument/StructureDefinition/mii-ex-dokument-nlp-processing-status",
   "version" : "2027.0.0-ballot.2",
   "name" : "MII_EX_Dokument_NLP_Processing_Status",
+  "_name" : {
+    "extension" : [{
+      "extension" : [{
+        "url" : "lang",
+        "valueCode" : "en"
+      },
+      {
+        "url" : "content",
+        "valueString" : "MII_EX_Dokument_NLP_Processing_Status"
+      }],
+      "url" : "http://hl7.org/fhir/StructureDefinition/translation"
+    }]
+  },
   "title" : "MII EX Dokument NLP Processing Status",
+  "_title" : {
+    "extension" : [{
+      "extension" : [{
+        "url" : "lang",
+        "valueCode" : "en"
+      },
+      {
+        "url" : "content",
+        "valueString" : "MII EX Dokument NLP Processing Status"
+      }],
+      "url" : "http://hl7.org/fhir/StructureDefinition/translation"
+    }]
+  },
   "status" : "active",
-  "date" : "2026-12-16T18:40:21+00:00",
+  "date" : "2026-12-16T19:01:55+00:00",
   "publisher" : "NUM-DIZ",
   "contact" : [{
     "name" : "NUM-DIZ",
@@ -127,7 +153,33 @@ Other representations of profile: [CSV](../StructureDefinition-mii-ex-dokument-n
       "id" : "Extension",
       "path" : "Extension",
       "short" : "MII EX Dokument NLP Processing Status",
-      "definition" : "Status der NLP-Verarbeitung des referenzierten Dokuments"
+      "_short" : {
+        "extension" : [{
+          "extension" : [{
+            "url" : "lang",
+            "valueCode" : "en"
+          },
+          {
+            "url" : "content",
+            "valueString" : "MII EX Dokument NLP Processing Status"
+          }],
+          "url" : "http://hl7.org/fhir/StructureDefinition/translation"
+        }]
+      },
+      "definition" : "Status der NLP-Verarbeitung des referenzierten Dokuments",
+      "_definition" : {
+        "extension" : [{
+          "extension" : [{
+            "url" : "lang",
+            "valueCode" : "en"
+          },
+          {
+            "url" : "content",
+            "valueString" : "Status of the NLP processing of the referenced document"
+          }],
+          "url" : "http://hl7.org/fhir/StructureDefinition/translation"
+        }]
+      }
     },
     {
       "id" : "Extension.extension",

@@ -197,12 +197,8 @@
             </button>
             <a class="navbar-brand hidden" href="http://hl7.org/fhir/R4/index.html">FHIR</a>
             <div class="nav-collapse collapse navbar-inverse-collapse">
-              <!-- Menu in the IG's DEFAULT language (English); the German translation is
-     input/translations/de/includes/menu.xml.
-     The IG Publisher renders the navigation from this file. To translate it,
-     ship a per-language copy at input/translations/<lang>/includes/menu.xml —
-     the `menu:` property in sushi-config.yaml generates a single menu.xml and
-     cannot be translated. -->
+              <!-- English translation of the German default page input/includes/menu.xml.
+     Keep the href targets IDENTICAL to the source menu; translate only labels. -->
 <ul xmlns="http://www.w3.org/1999/xhtml" class="nav navbar-nav">
   <li><a href="index.html">Home</a></li>
   <li class="dropdown">
@@ -211,14 +207,14 @@
       <li><a href="guidance.html">Guidance</a></li>
       <li><a href="implementer-guidance.html">Guidance for Implementers</a></li>
       <li><a href="kompatibilitaet.html">Compatibility with Other Specifications</a></li>
-      <!-- link-only entry: Logical-Models section of the Artifacts Summary (see header note) -->
+      <!-- link-only entry: Logical-Models section of the Artifacts Summary (see docs/page-structure.md) -->
       <li><a href="logical-models.html">Datasets and Descriptions</a></li>
       <li><a href="uml-diagrams.html">UML Diagrams</a></li>
     </ul>
   </li>
   <li class="dropdown">
     <!-- The parent and the first four entries link to the KDS-wide conformance
-         rules of the Meta module (INTERIM: meta-wiki; see header note). -->
+         rules of the Meta module (INTERIM: meta-wiki; see docs/page-structure.md). -->
     <a data-toggle="dropdown" href="https://github.com/medizininformatik-initiative/kerndatensatz-meta/wiki/Conformance" class="dropdown-toggle">Conformance<b class="caret"> </b></a>
     <ul class="dropdown-menu">
       <li><a href="https://github.com/medizininformatik-initiative/kerndatensatz-meta/wiki/Conformance">Conformance</a></li>
@@ -396,7 +392,7 @@
   </table>
 
 <div data-fhir="generated">
-<p>Status der NLP-Verarbeitung des referenzierten Dokuments</p>
+<p>Status of the NLP processing of the referenced document</p>
 
 </div>
 
@@ -419,47 +415,47 @@
 <tr><td>1</td>
 <td style="white-space:nowrap">unprocessed<a name="mii-cs-dokument-nlp-processing-status-unprocessed"> </a></td>
 <td>Original</td>
-<td>Dokument im Original</td>
+<td>Document in its original form</td>
 <td>Original document</td></tr>
 <tr><td>1</td>
 <td style="white-space:nowrap">preprocessed<a name="mii-cs-dokument-nlp-processing-status-preprocessed"> </a></td>
 <td>Vorverarbeitetes Dokument</td>
-<td>Aufbereitung und Bearbeitung von Textinformation zur weiteren Verarbeitung</td>
+<td>Preparation and editing of textual information for further processing</td>
 <td>Preprocessed document</td></tr>
 <tr><td>2</td>
 <td style="white-space:nowrap">&nbsp;&nbsp;format-change<a name="mii-cs-dokument-nlp-processing-status-format-change"> </a></td>
 <td>Formatänderung</td>
-<td>Vorverarbeitung mit Transformation des Formats</td>
+<td>Preprocessing with a transformation of the format</td>
 <td>Format changed</td></tr>
 <tr><td>2</td>
 <td style="white-space:nowrap">&nbsp;&nbsp;content-change<a name="mii-cs-dokument-nlp-processing-status-content-change"> </a></td>
 <td>Inhaltsänderung</td>
-<td>Vorverarbeitung mit inhaltlicher Änderung, z.B. Headerentfernung</td>
+<td>Preprocessing with a change of content, e.g. removal of the document header</td>
 <td>Content changed</td></tr>
 <tr><td>1</td>
 <td style="white-space:nowrap">annotated<a name="mii-cs-dokument-nlp-processing-status-annotated"> </a></td>
 <td>Annotiertes Dokument</td>
-<td>Dokument mit Annotationen in Bezug auf deidentifizierende oder semantische Inhalte oder automatisierte Verfahren</td>
+<td>Document with annotations relating to de-identifying or semantic content or to automated procedures</td>
 <td>Annotated document</td></tr>
 <tr><td>2</td>
 <td style="white-space:nowrap">&nbsp;&nbsp;preanno<a name="mii-cs-dokument-nlp-processing-status-preanno"> </a></td>
 <td>Vorannotiertes Dokument</td>
-<td>Maschinelle Vorannotation</td>
+<td>Machine pre-annotation</td>
 <td>Pre-annotated document</td></tr>
 <tr><td>2</td>
 <td style="white-space:nowrap">&nbsp;&nbsp;deid<a name="mii-cs-dokument-nlp-processing-status-deid"> </a></td>
 <td>Deidentifiziertes Dokument</td>
-<td>Annotationen zum Zwecke einer Deidentifizierung</td>
+<td>Annotations for the purpose of de-identification</td>
 <td>De-identified document</td></tr>
 <tr><td>2</td>
 <td style="white-space:nowrap">&nbsp;&nbsp;semantic<a name="mii-cs-dokument-nlp-processing-status-semantic"> </a></td>
 <td>Semantisch annotiertes Dokument</td>
-<td>Semantische Annotationen</td>
+<td>Semantic annotations</td>
 <td>Semantically annotated document</td></tr>
 <tr><td>1</td>
 <td style="white-space:nowrap">surrogated<a name="mii-cs-dokument-nlp-processing-status-surrogated"> </a></td>
 <td>Surrogiertes Dokument</td>
-<td>Ausgewählte Informationen des Dokuments wurden mit neuen Informationen ersetzt. In aller Regel im Zuge einer Pseudonymisierung. Zuvor annotierte Personal Identifier Konzepte werden beispielsweise durch fiktive Konzepte ersetzt.</td>
+<td>Selected information in the document has been replaced with new information. As a rule this happens in the course of pseudonymisation. Previously annotated personal identifier concepts are replaced, for example, by fictitious concepts.</td>
 <td>Surrogated document</td></tr></table></div>
 
   <hr/>
@@ -500,7 +496,7 @@
           IG © 2026+ <a style="color:var(--footer-hyperlink-text-color)" href="https://www.netzwerk-universitaetsmedizin.de">NUM-DIZ</a>.  
           Package de.medizininformatikinitiative.kerndatensatz.dokument#2027.0.0-ballot.2 based on <a style="color: var(--footer-hyperlink-text-color)" href="http://hl7.org/fhir/R4/">FHIR 4.0.1</a>.
           Generated 
-  <span title="2026-12-16 18:40:00 +0000">
+  <span title="2026-12-16 19:01:00 +0000">
     2026-12-16
   </span>
 

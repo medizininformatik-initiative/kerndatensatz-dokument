@@ -196,12 +196,8 @@
             </button>
             <a class="navbar-brand hidden" href="http://hl7.org/fhir/R4/index.html">FHIR</a>
             <div class="nav-collapse collapse navbar-inverse-collapse">
-              <!-- Menu in the IG's DEFAULT language (English); the German translation is
-     input/translations/de/includes/menu.xml.
-     The IG Publisher renders the navigation from this file. To translate it,
-     ship a per-language copy at input/translations/<lang>/includes/menu.xml —
-     the `menu:` property in sushi-config.yaml generates a single menu.xml and
-     cannot be translated. -->
+              <!-- English translation of the German default page input/includes/menu.xml.
+     Keep the href targets IDENTICAL to the source menu; translate only labels. -->
 <ul xmlns="http://www.w3.org/1999/xhtml" class="nav navbar-nav">
   <li><a href="index.html">Home</a></li>
   <li class="dropdown">
@@ -210,14 +206,14 @@
       <li><a href="guidance.html">Guidance</a></li>
       <li><a href="implementer-guidance.html">Guidance for Implementers</a></li>
       <li><a href="kompatibilitaet.html">Compatibility with Other Specifications</a></li>
-      <!-- link-only entry: Logical-Models section of the Artifacts Summary (see header note) -->
+      <!-- link-only entry: Logical-Models section of the Artifacts Summary (see docs/page-structure.md) -->
       <li><a href="logical-models.html">Datasets and Descriptions</a></li>
       <li><a href="uml-diagrams.html">UML Diagrams</a></li>
     </ul>
   </li>
   <li class="dropdown">
     <!-- The parent and the first four entries link to the KDS-wide conformance
-         rules of the Meta module (INTERIM: meta-wiki; see header note). -->
+         rules of the Meta module (INTERIM: meta-wiki; see docs/page-structure.md). -->
     <a data-toggle="dropdown" href="https://github.com/medizininformatik-initiative/kerndatensatz-meta/wiki/Conformance" class="dropdown-toggle">Conformance<b class="caret"> </b></a>
     <ul class="dropdown-menu">
       <li><a href="https://github.com/medizininformatik-initiative/kerndatensatz-meta/wiki/Conformance">Conformance</a></li>
@@ -316,6 +312,13 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
 
 
 
+<div class="ig-highlight ig-highlight-grey">
+
+<p>This page includes translations from the original source language in which the guide was authored.  Information on these translations and instructions on how to provide feedback on the translations can be found <a href="translationinfo.html">here</a>.</p>
+
+
+</div>
+
 
 
 
@@ -335,6 +338,8 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
 
 </div>
 <!-- markdownlint-disable MD041 -->
+<!-- English translation of the German default page input/pagecontent/security-and-privacy.md.
+     Keep structure, headings and links 1:1 with the source; translate only the text. -->
 
 <p>This section addresses security and privacy experts. General requirements are in
 the FHIR core specification —
@@ -449,7 +454,7 @@ project-specific DIMP configuration.</p>
           IG © 2026+ <a style="color:var(--footer-hyperlink-text-color)" href="https://www.netzwerk-universitaetsmedizin.de">NUM-DIZ</a>.  
           Package de.medizininformatikinitiative.kerndatensatz.dokument#2027.0.0-ballot.2 based on <a style="color: var(--footer-hyperlink-text-color)" href="http://hl7.org/fhir/R4/">FHIR 4.0.1</a>.
           Generated 
-  <span title="2026-12-16 18:40:00 +0000">
+  <span title="2026-12-16 19:01:00 +0000">
     2026-12-16
   </span>
 

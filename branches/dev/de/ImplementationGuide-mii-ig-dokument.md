@@ -2,8 +2,6 @@
 
 ## MII-ImplementationGuide-Ressource
 
-Diese Seite enthält Übersetzungen aus der Originalsprache, in der der Leitfaden verfasst wurde. Informationen zu diesen Übersetzungen und Anweisungen zum Abgeben von Feedback zu den Übersetzungen finden Sie [hier](translationinfo.md).
-
 Diese ImplementationGuide-Ressource definiert die technischen Details dieser Publikation, einschließlich Abhängigkeiten und Veröffentlichungsparametern.
 
 * [XML](../ImplementationGuide-mii-ig-dokument.xml)
@@ -116,7 +114,7 @@ Expansionsparameter sind Query-Parameter, die an eine `ValueSet`- `$expand`-Oper
     "http://hl7.org/fhir/uv/crmi/StructureDefinition/crmi-publishableimplementationguide",
     "http://hl7.org/fhir/uv/crmi/StructureDefinition/crmi-implementationguide"]
   },
-  "language" : "en",
+  "language" : "de",
   "extension" : [{
     "url" : "http://hl7.org/fhir/StructureDefinition/resource-approvalDate",
     "valueDate" : "2026-09-01"
@@ -411,7 +409,7 @@ Expansionsparameter sind Query-Parameter, die an eine `ValueSet`- `$expand`-Oper
       },
       {
         "url" : "value",
-        "valueString" : "en"
+        "valueString" : "de"
       }],
       "url" : "http://hl7.org/fhir/tools/StructureDefinition/ig-parameter"
     },
@@ -422,7 +420,7 @@ Expansionsparameter sind Query-Parameter, die an eine `ValueSet`- `$expand`-Oper
       },
       {
         "url" : "value",
-        "valueString" : "de"
+        "valueString" : "en"
       }],
       "url" : "http://hl7.org/fhir/tools/StructureDefinition/ig-parameter"
     },
@@ -433,7 +431,7 @@ Expansionsparameter sind Query-Parameter, die an eine `ValueSet`- `$expand`-Oper
       },
       {
         "url" : "value",
-        "valueString" : "input/translations/de"
+        "valueString" : "input/translations/en"
       }],
       "url" : "http://hl7.org/fhir/tools/StructureDefinition/ig-parameter"
     },
@@ -1295,7 +1293,7 @@ Expansionsparameter sind Query-Parameter, die an eine `ValueSet`- `$expand`-Oper
         "extension" : [{
           "extension" : [{
             "url" : "lang",
-            "valueCode" : "de"
+            "valueCode" : "en"
           },
           {
             "url" : "content",
@@ -1307,16 +1305,16 @@ Expansionsparameter sind Query-Parameter, die an eine `ValueSet`- `$expand`-Oper
       "generation" : "html",
       "page" : [{
         "nameUrl" : "index.html",
-        "title" : "Home",
+        "title" : "Startseite",
         "_title" : {
           "extension" : [{
             "extension" : [{
               "url" : "lang",
-              "valueCode" : "de"
+              "valueCode" : "en"
             },
             {
               "url" : "content",
-              "valueString" : "Startseite"
+              "valueString" : "Home"
             }],
             "url" : "http://hl7.org/fhir/StructureDefinition/translation"
           }]
@@ -1325,16 +1323,16 @@ Expansionsparameter sind Query-Parameter, die an eine `ValueSet`- `$expand`-Oper
       },
       {
         "nameUrl" : "guidance.html",
-        "title" : "Guidance",
+        "title" : "Anleitung",
         "_title" : {
           "extension" : [{
             "extension" : [{
               "url" : "lang",
-              "valueCode" : "de"
+              "valueCode" : "en"
             },
             {
               "url" : "content",
-              "valueString" : "Anleitung"
+              "valueString" : "Guidance"
             }],
             "url" : "http://hl7.org/fhir/StructureDefinition/translation"
           }]
@@ -1342,16 +1340,16 @@ Expansionsparameter sind Query-Parameter, die an eine `ValueSet`- `$expand`-Oper
         "generation" : "markdown",
         "page" : [{
           "nameUrl" : "implementer-guidance.html",
-          "title" : "Guidance for Implementers",
+          "title" : "Anleitung für Implementierende",
           "_title" : {
             "extension" : [{
               "extension" : [{
                 "url" : "lang",
-                "valueCode" : "de"
+                "valueCode" : "en"
               },
               {
                 "url" : "content",
-                "valueString" : "Anleitung für Implementierende"
+                "valueString" : "Guidance for Implementers"
               }],
               "url" : "http://hl7.org/fhir/StructureDefinition/translation"
             }]
@@ -1359,16 +1357,16 @@ Expansionsparameter sind Query-Parameter, die an eine `ValueSet`- `$expand`-Oper
           "generation" : "markdown",
           "page" : [{
             "nameUrl" : "kompatibilitaet.html",
-            "title" : "Compatibility with Other Specifications",
+            "title" : "Kompatibilität zu anderen Spezifikationen",
             "_title" : {
               "extension" : [{
                 "extension" : [{
                   "url" : "lang",
-                  "valueCode" : "de"
+                  "valueCode" : "en"
                 },
                 {
                   "url" : "content",
-                  "valueString" : "Kompatibilität zu anderen Spezifikationen"
+                  "valueString" : "Compatibility with Other Specifications"
                 }],
                 "url" : "http://hl7.org/fhir/StructureDefinition/translation"
               }]
@@ -1378,16 +1376,16 @@ Expansionsparameter sind Query-Parameter, die an eine `ValueSet`- `$expand`-Oper
         },
         {
           "nameUrl" : "uml-diagrams.html",
-          "title" : "UML Diagrams",
+          "title" : "UML-Diagramme",
           "_title" : {
             "extension" : [{
               "extension" : [{
                 "url" : "lang",
-                "valueCode" : "de"
+                "valueCode" : "en"
               },
               {
                 "url" : "content",
-                "valueString" : "UML-Diagramme"
+                "valueString" : "UML Diagrams"
               }],
               "url" : "http://hl7.org/fhir/StructureDefinition/translation"
             }]
@@ -1397,16 +1395,16 @@ Expansionsparameter sind Query-Parameter, die an eine `ValueSet`- `$expand`-Oper
       },
       {
         "nameUrl" : "security-and-privacy.html",
-        "title" : "Security and Privacy",
+        "title" : "Sicherheit und Datenschutz",
         "_title" : {
           "extension" : [{
             "extension" : [{
               "url" : "lang",
-              "valueCode" : "de"
+              "valueCode" : "en"
             },
             {
               "url" : "content",
-              "valueString" : "Sicherheit und Datenschutz"
+              "valueString" : "Security and Privacy"
             }],
             "url" : "http://hl7.org/fhir/StructureDefinition/translation"
           }]
@@ -1415,16 +1413,16 @@ Expansionsparameter sind Query-Parameter, die an eine `ValueSet`- `$expand`-Oper
       },
       {
         "nameUrl" : "profiles.html",
-        "title" : "Profiles",
+        "title" : "Profile",
         "_title" : {
           "extension" : [{
             "extension" : [{
               "url" : "lang",
-              "valueCode" : "de"
+              "valueCode" : "en"
             },
             {
               "url" : "content",
-              "valueString" : "Profile"
+              "valueString" : "Profiles"
             }],
             "url" : "http://hl7.org/fhir/StructureDefinition/translation"
           }]
@@ -1438,7 +1436,7 @@ Expansionsparameter sind Query-Parameter, die an eine `ValueSet`- `$expand`-Oper
           "extension" : [{
             "extension" : [{
               "url" : "lang",
-              "valueCode" : "de"
+              "valueCode" : "en"
             },
             {
               "url" : "content",
@@ -1451,16 +1449,16 @@ Expansionsparameter sind Query-Parameter, die an eine `ValueSet`- `$expand`-Oper
       },
       {
         "nameUrl" : "capability-statements.html",
-        "title" : "Capability Statements",
+        "title" : "CapabilityStatements",
         "_title" : {
           "extension" : [{
             "extension" : [{
               "url" : "lang",
-              "valueCode" : "de"
+              "valueCode" : "en"
             },
             {
               "url" : "content",
-              "valueString" : "CapabilityStatements"
+              "valueString" : "Capability Statements"
             }],
             "url" : "http://hl7.org/fhir/StructureDefinition/translation"
           }]
@@ -1469,16 +1467,16 @@ Expansionsparameter sind Query-Parameter, die an eine `ValueSet`- `$expand`-Oper
       },
       {
         "nameUrl" : "search-parameters.html",
-        "title" : "Search Parameters",
+        "title" : "Suchparameter",
         "_title" : {
           "extension" : [{
             "extension" : [{
               "url" : "lang",
-              "valueCode" : "de"
+              "valueCode" : "en"
             },
             {
               "url" : "content",
-              "valueString" : "Suchparameter"
+              "valueString" : "Search Parameters"
             }],
             "url" : "http://hl7.org/fhir/StructureDefinition/translation"
           }]
@@ -1487,16 +1485,16 @@ Expansionsparameter sind Query-Parameter, die an eine `ValueSet`- `$expand`-Oper
       },
       {
         "nameUrl" : "logical-models.html",
-        "title" : "Logical Models",
+        "title" : "Logische Modelle",
         "_title" : {
           "extension" : [{
             "extension" : [{
               "url" : "lang",
-              "valueCode" : "de"
+              "valueCode" : "en"
             },
             {
               "url" : "content",
-              "valueString" : "Logische Modelle"
+              "valueString" : "Logical Models"
             }],
             "url" : "http://hl7.org/fhir/StructureDefinition/translation"
           }]
@@ -1505,16 +1503,16 @@ Expansionsparameter sind Query-Parameter, die an eine `ValueSet`- `$expand`-Oper
       },
       {
         "nameUrl" : "value-sets.html",
-        "title" : "Value Sets",
+        "title" : "ValueSets",
         "_title" : {
           "extension" : [{
             "extension" : [{
               "url" : "lang",
-              "valueCode" : "de"
+              "valueCode" : "en"
             },
             {
               "url" : "content",
-              "valueString" : "ValueSets"
+              "valueString" : "Value Sets"
             }],
             "url" : "http://hl7.org/fhir/StructureDefinition/translation"
           }]
@@ -1523,16 +1521,16 @@ Expansionsparameter sind Query-Parameter, die an eine `ValueSet`- `$expand`-Oper
       },
       {
         "nameUrl" : "code-systems.html",
-        "title" : "Code Systems",
+        "title" : "CodeSystems",
         "_title" : {
           "extension" : [{
             "extension" : [{
               "url" : "lang",
-              "valueCode" : "de"
+              "valueCode" : "en"
             },
             {
               "url" : "content",
-              "valueString" : "CodeSystems"
+              "valueString" : "Code Systems"
             }],
             "url" : "http://hl7.org/fhir/StructureDefinition/translation"
           }]
@@ -1541,16 +1539,16 @@ Expansionsparameter sind Query-Parameter, die an eine `ValueSet`- `$expand`-Oper
       },
       {
         "nameUrl" : "examples.html",
-        "title" : "Examples",
+        "title" : "Beispiele",
         "_title" : {
           "extension" : [{
             "extension" : [{
               "url" : "lang",
-              "valueCode" : "de"
+              "valueCode" : "en"
             },
             {
               "url" : "content",
-              "valueString" : "Beispiele"
+              "valueString" : "Examples"
             }],
             "url" : "http://hl7.org/fhir/StructureDefinition/translation"
           }]
@@ -1564,7 +1562,7 @@ Expansionsparameter sind Query-Parameter, die an eine `ValueSet`- `$expand`-Oper
           "extension" : [{
             "extension" : [{
               "url" : "lang",
-              "valueCode" : "de"
+              "valueCode" : "en"
             },
             {
               "url" : "content",
@@ -1577,16 +1575,16 @@ Expansionsparameter sind Query-Parameter, die an eine `ValueSet`- `$expand`-Oper
       },
       {
         "nameUrl" : "changes.html",
-        "title" : "Changelog",
+        "title" : "Änderungshistorie",
         "_title" : {
           "extension" : [{
             "extension" : [{
               "url" : "lang",
-              "valueCode" : "de"
+              "valueCode" : "en"
             },
             {
               "url" : "content",
-              "valueString" : "Änderungshistorie"
+              "valueString" : "Changelog"
             }],
             "url" : "http://hl7.org/fhir/StructureDefinition/translation"
           }]
@@ -1595,16 +1593,16 @@ Expansionsparameter sind Query-Parameter, die an eine `ValueSet`- `$expand`-Oper
       },
       {
         "nameUrl" : "metadata.html",
-        "title" : "Metadata Overview",
+        "title" : "Metadaten-Übersicht",
         "_title" : {
           "extension" : [{
             "extension" : [{
               "url" : "lang",
-              "valueCode" : "de"
+              "valueCode" : "en"
             },
             {
               "url" : "content",
-              "valueString" : "Metadaten-Übersicht"
+              "valueString" : "Metadata Overview"
             }],
             "url" : "http://hl7.org/fhir/StructureDefinition/translation"
           }]
@@ -1613,16 +1611,16 @@ Expansionsparameter sind Query-Parameter, die an eine `ValueSet`- `$expand`-Oper
       },
       {
         "nameUrl" : "version-history.html",
-        "title" : "Versioning",
+        "title" : "Versionierung",
         "_title" : {
           "extension" : [{
             "extension" : [{
               "url" : "lang",
-              "valueCode" : "de"
+              "valueCode" : "en"
             },
             {
               "url" : "content",
-              "valueString" : "Versionierung"
+              "valueString" : "Versioning"
             }],
             "url" : "http://hl7.org/fhir/StructureDefinition/translation"
           }]
@@ -1631,16 +1629,16 @@ Expansionsparameter sind Query-Parameter, die an eine `ValueSet`- `$expand`-Oper
       },
       {
         "nameUrl" : "ImplementationGuide-mii-ig-dokument.html",
-        "title" : "MII ImplementationGuide Resource",
+        "title" : "MII-ImplementationGuide-Ressource",
         "_title" : {
           "extension" : [{
             "extension" : [{
               "url" : "lang",
-              "valueCode" : "de"
+              "valueCode" : "en"
             },
             {
               "url" : "content",
-              "valueString" : "MII-ImplementationGuide-Ressource"
+              "valueString" : "MII ImplementationGuide Resource"
             }],
             "url" : "http://hl7.org/fhir/StructureDefinition/translation"
           }]
@@ -1649,16 +1647,16 @@ Expansionsparameter sind Query-Parameter, die an eine `ValueSet`- `$expand`-Oper
       },
       {
         "nameUrl" : "translationinfo.html",
-        "title" : "Translation Information",
+        "title" : "Übersetzungsinformationen",
         "_title" : {
           "extension" : [{
             "extension" : [{
               "url" : "lang",
-              "valueCode" : "de"
+              "valueCode" : "en"
             },
             {
               "url" : "content",
-              "valueString" : "Übersetzungsinformationen"
+              "valueString" : "Translation Information"
             }],
             "url" : "http://hl7.org/fhir/StructureDefinition/translation"
           }]

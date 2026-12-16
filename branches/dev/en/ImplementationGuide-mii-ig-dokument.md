@@ -2,6 +2,8 @@
 
 ## MII ImplementationGuide Resource
 
+This page includes translations from the original source language in which the guide was authored. Information on these translations and instructions on how to provide feedback on the translations can be found [here](translationinfo.md).
+
 This ImplementationGuide resource defines the technical details of this publication, including dependencies and publishing parameters.
 
 * [XML](../ImplementationGuide-mii-ig-dokument.xml)
@@ -114,7 +116,7 @@ Expansion parameters are query parameters that can be passed to a `ValueSet` `$e
     "http://hl7.org/fhir/uv/crmi/StructureDefinition/crmi-publishableimplementationguide",
     "http://hl7.org/fhir/uv/crmi/StructureDefinition/crmi-implementationguide"]
   },
-  "language" : "en",
+  "language" : "de",
   "extension" : [{
     "url" : "http://hl7.org/fhir/StructureDefinition/resource-approvalDate",
     "valueDate" : "2026-09-01"
@@ -409,7 +411,7 @@ Expansion parameters are query parameters that can be passed to a `ValueSet` `$e
       },
       {
         "url" : "value",
-        "valueString" : "en"
+        "valueString" : "de"
       }],
       "url" : "http://hl7.org/fhir/tools/StructureDefinition/ig-parameter"
     },
@@ -420,7 +422,7 @@ Expansion parameters are query parameters that can be passed to a `ValueSet` `$e
       },
       {
         "url" : "value",
-        "valueString" : "de"
+        "valueString" : "en"
       }],
       "url" : "http://hl7.org/fhir/tools/StructureDefinition/ig-parameter"
     },
@@ -431,7 +433,7 @@ Expansion parameters are query parameters that can be passed to a `ValueSet` `$e
       },
       {
         "url" : "value",
-        "valueString" : "input/translations/de"
+        "valueString" : "input/translations/en"
       }],
       "url" : "http://hl7.org/fhir/tools/StructureDefinition/ig-parameter"
     },
@@ -1293,7 +1295,7 @@ Expansion parameters are query parameters that can be passed to a `ValueSet` `$e
         "extension" : [{
           "extension" : [{
             "url" : "lang",
-            "valueCode" : "de"
+            "valueCode" : "en"
           },
           {
             "url" : "content",
@@ -1305,16 +1307,16 @@ Expansion parameters are query parameters that can be passed to a `ValueSet` `$e
       "generation" : "html",
       "page" : [{
         "nameUrl" : "index.html",
-        "title" : "Home",
+        "title" : "Startseite",
         "_title" : {
           "extension" : [{
             "extension" : [{
               "url" : "lang",
-              "valueCode" : "de"
+              "valueCode" : "en"
             },
             {
               "url" : "content",
-              "valueString" : "Startseite"
+              "valueString" : "Home"
             }],
             "url" : "http://hl7.org/fhir/StructureDefinition/translation"
           }]
@@ -1323,16 +1325,16 @@ Expansion parameters are query parameters that can be passed to a `ValueSet` `$e
       },
       {
         "nameUrl" : "guidance.html",
-        "title" : "Guidance",
+        "title" : "Anleitung",
         "_title" : {
           "extension" : [{
             "extension" : [{
               "url" : "lang",
-              "valueCode" : "de"
+              "valueCode" : "en"
             },
             {
               "url" : "content",
-              "valueString" : "Anleitung"
+              "valueString" : "Guidance"
             }],
             "url" : "http://hl7.org/fhir/StructureDefinition/translation"
           }]
@@ -1340,16 +1342,16 @@ Expansion parameters are query parameters that can be passed to a `ValueSet` `$e
         "generation" : "markdown",
         "page" : [{
           "nameUrl" : "implementer-guidance.html",
-          "title" : "Guidance for Implementers",
+          "title" : "Anleitung für Implementierende",
           "_title" : {
             "extension" : [{
               "extension" : [{
                 "url" : "lang",
-                "valueCode" : "de"
+                "valueCode" : "en"
               },
               {
                 "url" : "content",
-                "valueString" : "Anleitung für Implementierende"
+                "valueString" : "Guidance for Implementers"
               }],
               "url" : "http://hl7.org/fhir/StructureDefinition/translation"
             }]
@@ -1357,16 +1359,16 @@ Expansion parameters are query parameters that can be passed to a `ValueSet` `$e
           "generation" : "markdown",
           "page" : [{
             "nameUrl" : "kompatibilitaet.html",
-            "title" : "Compatibility with Other Specifications",
+            "title" : "Kompatibilität zu anderen Spezifikationen",
             "_title" : {
               "extension" : [{
                 "extension" : [{
                   "url" : "lang",
-                  "valueCode" : "de"
+                  "valueCode" : "en"
                 },
                 {
                   "url" : "content",
-                  "valueString" : "Kompatibilität zu anderen Spezifikationen"
+                  "valueString" : "Compatibility with Other Specifications"
                 }],
                 "url" : "http://hl7.org/fhir/StructureDefinition/translation"
               }]
@@ -1376,16 +1378,16 @@ Expansion parameters are query parameters that can be passed to a `ValueSet` `$e
         },
         {
           "nameUrl" : "uml-diagrams.html",
-          "title" : "UML Diagrams",
+          "title" : "UML-Diagramme",
           "_title" : {
             "extension" : [{
               "extension" : [{
                 "url" : "lang",
-                "valueCode" : "de"
+                "valueCode" : "en"
               },
               {
                 "url" : "content",
-                "valueString" : "UML-Diagramme"
+                "valueString" : "UML Diagrams"
               }],
               "url" : "http://hl7.org/fhir/StructureDefinition/translation"
             }]
@@ -1395,16 +1397,16 @@ Expansion parameters are query parameters that can be passed to a `ValueSet` `$e
       },
       {
         "nameUrl" : "security-and-privacy.html",
-        "title" : "Security and Privacy",
+        "title" : "Sicherheit und Datenschutz",
         "_title" : {
           "extension" : [{
             "extension" : [{
               "url" : "lang",
-              "valueCode" : "de"
+              "valueCode" : "en"
             },
             {
               "url" : "content",
-              "valueString" : "Sicherheit und Datenschutz"
+              "valueString" : "Security and Privacy"
             }],
             "url" : "http://hl7.org/fhir/StructureDefinition/translation"
           }]
@@ -1413,16 +1415,16 @@ Expansion parameters are query parameters that can be passed to a `ValueSet` `$e
       },
       {
         "nameUrl" : "profiles.html",
-        "title" : "Profiles",
+        "title" : "Profile",
         "_title" : {
           "extension" : [{
             "extension" : [{
               "url" : "lang",
-              "valueCode" : "de"
+              "valueCode" : "en"
             },
             {
               "url" : "content",
-              "valueString" : "Profile"
+              "valueString" : "Profiles"
             }],
             "url" : "http://hl7.org/fhir/StructureDefinition/translation"
           }]
@@ -1436,7 +1438,7 @@ Expansion parameters are query parameters that can be passed to a `ValueSet` `$e
           "extension" : [{
             "extension" : [{
               "url" : "lang",
-              "valueCode" : "de"
+              "valueCode" : "en"
             },
             {
               "url" : "content",
@@ -1449,16 +1451,16 @@ Expansion parameters are query parameters that can be passed to a `ValueSet` `$e
       },
       {
         "nameUrl" : "capability-statements.html",
-        "title" : "Capability Statements",
+        "title" : "CapabilityStatements",
         "_title" : {
           "extension" : [{
             "extension" : [{
               "url" : "lang",
-              "valueCode" : "de"
+              "valueCode" : "en"
             },
             {
               "url" : "content",
-              "valueString" : "CapabilityStatements"
+              "valueString" : "Capability Statements"
             }],
             "url" : "http://hl7.org/fhir/StructureDefinition/translation"
           }]
@@ -1467,16 +1469,16 @@ Expansion parameters are query parameters that can be passed to a `ValueSet` `$e
       },
       {
         "nameUrl" : "search-parameters.html",
-        "title" : "Search Parameters",
+        "title" : "Suchparameter",
         "_title" : {
           "extension" : [{
             "extension" : [{
               "url" : "lang",
-              "valueCode" : "de"
+              "valueCode" : "en"
             },
             {
               "url" : "content",
-              "valueString" : "Suchparameter"
+              "valueString" : "Search Parameters"
             }],
             "url" : "http://hl7.org/fhir/StructureDefinition/translation"
           }]
@@ -1485,16 +1487,16 @@ Expansion parameters are query parameters that can be passed to a `ValueSet` `$e
       },
       {
         "nameUrl" : "logical-models.html",
-        "title" : "Logical Models",
+        "title" : "Logische Modelle",
         "_title" : {
           "extension" : [{
             "extension" : [{
               "url" : "lang",
-              "valueCode" : "de"
+              "valueCode" : "en"
             },
             {
               "url" : "content",
-              "valueString" : "Logische Modelle"
+              "valueString" : "Logical Models"
             }],
             "url" : "http://hl7.org/fhir/StructureDefinition/translation"
           }]
@@ -1503,16 +1505,16 @@ Expansion parameters are query parameters that can be passed to a `ValueSet` `$e
       },
       {
         "nameUrl" : "value-sets.html",
-        "title" : "Value Sets",
+        "title" : "ValueSets",
         "_title" : {
           "extension" : [{
             "extension" : [{
               "url" : "lang",
-              "valueCode" : "de"
+              "valueCode" : "en"
             },
             {
               "url" : "content",
-              "valueString" : "ValueSets"
+              "valueString" : "Value Sets"
             }],
             "url" : "http://hl7.org/fhir/StructureDefinition/translation"
           }]
@@ -1521,16 +1523,16 @@ Expansion parameters are query parameters that can be passed to a `ValueSet` `$e
       },
       {
         "nameUrl" : "code-systems.html",
-        "title" : "Code Systems",
+        "title" : "CodeSystems",
         "_title" : {
           "extension" : [{
             "extension" : [{
               "url" : "lang",
-              "valueCode" : "de"
+              "valueCode" : "en"
             },
             {
               "url" : "content",
-              "valueString" : "CodeSystems"
+              "valueString" : "Code Systems"
             }],
             "url" : "http://hl7.org/fhir/StructureDefinition/translation"
           }]
@@ -1539,16 +1541,16 @@ Expansion parameters are query parameters that can be passed to a `ValueSet` `$e
       },
       {
         "nameUrl" : "examples.html",
-        "title" : "Examples",
+        "title" : "Beispiele",
         "_title" : {
           "extension" : [{
             "extension" : [{
               "url" : "lang",
-              "valueCode" : "de"
+              "valueCode" : "en"
             },
             {
               "url" : "content",
-              "valueString" : "Beispiele"
+              "valueString" : "Examples"
             }],
             "url" : "http://hl7.org/fhir/StructureDefinition/translation"
           }]
@@ -1562,7 +1564,7 @@ Expansion parameters are query parameters that can be passed to a `ValueSet` `$e
           "extension" : [{
             "extension" : [{
               "url" : "lang",
-              "valueCode" : "de"
+              "valueCode" : "en"
             },
             {
               "url" : "content",
@@ -1575,16 +1577,16 @@ Expansion parameters are query parameters that can be passed to a `ValueSet` `$e
       },
       {
         "nameUrl" : "changes.html",
-        "title" : "Changelog",
+        "title" : "Änderungshistorie",
         "_title" : {
           "extension" : [{
             "extension" : [{
               "url" : "lang",
-              "valueCode" : "de"
+              "valueCode" : "en"
             },
             {
               "url" : "content",
-              "valueString" : "Änderungshistorie"
+              "valueString" : "Changelog"
             }],
             "url" : "http://hl7.org/fhir/StructureDefinition/translation"
           }]
@@ -1593,16 +1595,16 @@ Expansion parameters are query parameters that can be passed to a `ValueSet` `$e
       },
       {
         "nameUrl" : "metadata.html",
-        "title" : "Metadata Overview",
+        "title" : "Metadaten-Übersicht",
         "_title" : {
           "extension" : [{
             "extension" : [{
               "url" : "lang",
-              "valueCode" : "de"
+              "valueCode" : "en"
             },
             {
               "url" : "content",
-              "valueString" : "Metadaten-Übersicht"
+              "valueString" : "Metadata Overview"
             }],
             "url" : "http://hl7.org/fhir/StructureDefinition/translation"
           }]
@@ -1611,16 +1613,16 @@ Expansion parameters are query parameters that can be passed to a `ValueSet` `$e
       },
       {
         "nameUrl" : "version-history.html",
-        "title" : "Versioning",
+        "title" : "Versionierung",
         "_title" : {
           "extension" : [{
             "extension" : [{
               "url" : "lang",
-              "valueCode" : "de"
+              "valueCode" : "en"
             },
             {
               "url" : "content",
-              "valueString" : "Versionierung"
+              "valueString" : "Versioning"
             }],
             "url" : "http://hl7.org/fhir/StructureDefinition/translation"
           }]
@@ -1629,16 +1631,16 @@ Expansion parameters are query parameters that can be passed to a `ValueSet` `$e
       },
       {
         "nameUrl" : "ImplementationGuide-mii-ig-dokument.html",
-        "title" : "MII ImplementationGuide Resource",
+        "title" : "MII-ImplementationGuide-Ressource",
         "_title" : {
           "extension" : [{
             "extension" : [{
               "url" : "lang",
-              "valueCode" : "de"
+              "valueCode" : "en"
             },
             {
               "url" : "content",
-              "valueString" : "MII-ImplementationGuide-Ressource"
+              "valueString" : "MII ImplementationGuide Resource"
             }],
             "url" : "http://hl7.org/fhir/StructureDefinition/translation"
           }]
@@ -1647,16 +1649,16 @@ Expansion parameters are query parameters that can be passed to a `ValueSet` `$e
       },
       {
         "nameUrl" : "translationinfo.html",
-        "title" : "Translation Information",
+        "title" : "Übersetzungsinformationen",
         "_title" : {
           "extension" : [{
             "extension" : [{
               "url" : "lang",
-              "valueCode" : "de"
+              "valueCode" : "en"
             },
             {
               "url" : "content",
-              "valueString" : "Übersetzungsinformationen"
+              "valueString" : "Translation Information"
             }],
             "url" : "http://hl7.org/fhir/StructureDefinition/translation"
           }]
