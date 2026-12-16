@@ -50,7 +50,7 @@ For data transport, it is recommended to embed the document body in the resource
 <!-- Note (repo-internal): "Datasets and Descriptions" shares its target with
      *Artifacts → Logical Models*; none of the Artifacts-Summary anchors is
      usable as a link target — see docs/page-structure.md in this repository:
-     https://github.com/medizininformatik-initiative/kerndatensatz-dokument/blob/master/docs/page-structure.md -->
+     https://github.com/medizininformatik-initiative/kerndatensatz-dokument/blob/main/docs/page-structure.md -->
 * **[Datasets and Descriptions](logical-models.html)** — the module's data
   elements, described as logical models.
 * **[UML Diagrams](uml-diagrams.html)** — the information model decided by

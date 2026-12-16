@@ -70,7 +70,7 @@ Release-Workflow aufgreifen.
 ### Von diesem Leitfaden deklarierte CRMI-Metadaten
 
 Die folgenden CRMI-Metadaten werden in
-[`sushi-config.yaml`](https://github.com/medizininformatik-initiative/kerndatensatz-dokument/blob/master/sushi-config.yaml)
+[`sushi-config.yaml`](https://github.com/medizininformatik-initiative/kerndatensatz-dokument/blob/main/sushi-config.yaml)
 gesetzt und landen in der erzeugten `ImplementationGuide`-Ressource.
 
 | Metadaten-Artefakt | CRMI-Bereich | Ort in diesem Leitfaden | Rolle im Artefaktmanagement |
@@ -99,7 +99,7 @@ Von diesem Leitfaden nicht genutzt:
 > sie nicht; CodeSysteme und ValueSets beanspruchen die HL7-Basisprofile
 > *ShareableCodeSystem* bzw. *ShareableValueSet*. Für die artefaktweise
 > Anwendung liegt das Idiom aus `kerndatensatz-basis` als gemeinsames `RuleSet`
-> in [`input/fsh/rulesets/crmi.fsh`](https://github.com/medizininformatik-initiative/kerndatensatz-dokument/blob/master/input/fsh/rulesets/crmi.fsh)
+> in [`input/fsh/rulesets/crmi.fsh`](https://github.com/medizininformatik-initiative/kerndatensatz-dokument/blob/main/input/fsh/rulesets/crmi.fsh)
 > bereit.
 {: .ig-highlight .ig-highlight-grey}
 

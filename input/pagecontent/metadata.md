@@ -55,7 +55,7 @@ These may be considered in future release-workflow work.
 ### CRMI metadata declared by this guide
 
 The following CRMI-related metadata is set in
-[`sushi-config.yaml`](https://github.com/medizininformatik-initiative/kerndatensatz-dokument/blob/master/sushi-config.yaml)
+[`sushi-config.yaml`](https://github.com/medizininformatik-initiative/kerndatensatz-dokument/blob/main/sushi-config.yaml)
 and ends up in the generated `ImplementationGuide` resource.
 
 | Metadata artifact | CRMI area | Location in this guide | Role in artifact management |
@@ -84,7 +84,7 @@ Not used by this guide:
 > carry them; the CodeSystems and ValueSets claim the HL7 base profiles
 > *ShareableCodeSystem* and *ShareableValueSet*. For artifact-level use, the
 > `kerndatensatz-basis` idiom is available as a shared `RuleSet` in
-> [`input/fsh/rulesets/crmi.fsh`](https://github.com/medizininformatik-initiative/kerndatensatz-dokument/blob/master/input/fsh/rulesets/crmi.fsh).
+> [`input/fsh/rulesets/crmi.fsh`](https://github.com/medizininformatik-initiative/kerndatensatz-dokument/blob/main/input/fsh/rulesets/crmi.fsh).
 {: .ig-highlight .ig-highlight-grey}
 
 #### CodeSystem supplements
