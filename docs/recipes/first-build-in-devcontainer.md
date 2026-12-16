@@ -117,6 +117,16 @@ access (the first build downloads the base image and tools):
    The rendered IG appears in `output/` — open `output/index.html` in a
    browser and read `output/qa.html` (the QA report).
 
+   > **Two packages you have to fetch yourself:** Base 2027.0.0 depends on
+   > `kbv.all.terminology.allergyintolerance` 1.0.0 and
+   > `bfarm.terminologien.icdo3` 2019.0.0, which exist only on the BfArM ZTS.
+   > The IG Publisher and the HL7 validator load them transitively and stop
+   > without them (SUSHI does not need them). CI installs them through the
+   > repository variable `ZTS_PACKAGES`
+   > ([workflows.md](../workflows.md#fhir-packages-from-the-bfarm-zts)); a
+   > local run needs both in `~/.fhir/packages` — see the row
+   > `Unable to resolve package id` under *Common errors & fixes*.
+
    > **Why the IG Publisher is not pre-installed in the container:** the
    > publisher version is governed by the repository's CI pin and dependency
    > checker, not by the container image. Baking it in would mean rebuilding
@@ -156,6 +166,7 @@ access (the first build downloads the base image and tools):
 | Toast never appears; no "Reopen in Container" command | The Dev Containers extension is missing. | Install `ms-vscode-remote.remote-containers`, then reload VS Code. |
 | Container start fails with a bind-mount error mentioning `.fhir` | The container mounts `~/.fhir` (the FHIR package cache) from your host, and your Docker setup refuses to auto-create it. | Create it once on the **host**: `mkdir ~/.fhir` — then rebuild. |
 | First build seems stuck at the Ruby feature | Ruby is compiling from source; this is the slow step. | Wait — it can take several minutes. Do not cancel. |
+| Publisher or validator stops with `Unable to resolve package id kbv.all.terminology.allergyintolerance#1.0.0` (or `bfarm.terminologien.icdo3#2019.0.0`) | Base 2027.0.0 depends on these two packages, and they exist only on the BfArM ZTS, not on any package registry. | Download both on <https://terminologien.bfarm.de> after accepting the BfArM download conditions there, and unpack each tarball so that `~/.fhir/packages/<name>#<version>/package/package.json` exists (on the **host** when you work in the container — it mounts `~/.fhir`). The conditions forbid redistribution: never commit, upload or share the packages. |
 | Publisher dies with `java.lang.OutOfMemoryError: Java heap space` | The IG Publisher needs more heap than the JVM default; KDS builds with many dependencies are memory-hungry. | Run it with an explicit heap limit: `java -Xmx6g -jar publisher.jar -ig ig.ini -tx https://tx.fhir.de/fhir -fhir-settings .github/fhir-settings.json` (raise to `-Xmx8g` if your machine has the RAM; also raise Docker Desktop's memory limit if the container itself is capped). |
 | Publisher hangs or fails while "Fetching" / "Loading" packages; or errors mention a corrupt package | The FHIR package cache (`~/.fhir/packages`) has a truncated download from an interrupted run. | Delete the offending package directory from `~/.fhir/packages` on the host (or the whole `packages` folder in the worst case) and rebuild — the cache repopulates. |
 | QA report notes that value sets could not be expanded; in CI the log also shows a fallback notice about `tx.fhir.de` | The build used the public server of HL7 Deutschland (locally through `-tx`, in CI because no SU-TermServ client certificate is configured), which does not carry every MII-specific value set. | Expected fallback behavior, not a failure — see the terminology note in step 8. For full expansion a maintainer configures the SU-TermServ client-certificate secret (Germany-only access). |

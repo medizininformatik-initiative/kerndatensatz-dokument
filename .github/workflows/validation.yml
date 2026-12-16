@@ -48,6 +48,20 @@
 #            go-publish.yml and module-release.yml —
 #            scripts/toolchain-pins.test.mjs asserts exactly that.
 #
+# ZTS packages: both jobs pass vars.ZTS_ACCEPTED_DOWNLOAD_CONDITIONS and
+#            vars.ZTS_PACKAGES, without a fallback: the reusable workflows
+#            install FHIR packages that exist only on the BfArM ZTS before
+#            SUSHI and the validators run, and an empty value is a no-op.
+#            This module needs them transitively through Base 2027.0.0
+#            (docs/workflows.md § FHIR packages from the BfArM ZTS).
+#            Accepted exception: at the pinned v1.0.0 both reusable
+#            workflows run Gefyra/fhir-pkg-tool after the ZTS step with its
+#            Actions cache on (default), so they save ~/.fhir/packages, ZTS
+#            packages included, to this repository's Actions cache. By
+#            maintainer decision (2026-12-16) this module accepts that as
+#            Base and Meta do; when a template release changes it, re-pin
+#            both `uses:` lines below and drop this note.
+#
 # Human-gated steps: none. This workflow only validates; it publishes nothing.
 # =============================================================================
 name: validation
@@ -73,6 +87,9 @@ jobs:
     with:
       ref: ${{ github.event.pull_request.head.ref || github.ref }}
       SUSHI_VERSION: ${{ vars.SUSHI_VERSION || '3.21.1' }}
+      # FHIR packages that exist only on the BfArM ZTS; empty = no-op.
+      ZTS_ACCEPTED_DOWNLOAD_CONDITIONS: ${{ vars.ZTS_ACCEPTED_DOWNLOAD_CONDITIONS }}
+      ZTS_PACKAGES: ${{ vars.ZTS_PACKAGES }}
     secrets: inherit
 
   # ---------------------------------------------------------------------------
@@ -97,6 +114,9 @@ jobs:
       JAVA_VALIDATION_ENABLED: true
       JAVA_VALIDATION_OPTIONS: ${{ vars.JAVA_VALIDATION_OPTIONS || '-advisor-file advisor.json -resolution-context file:fsh-generated/resources/ -show-message-ids -output-style compact' }}
       JAVA_VALIDATOR_VERSION: ${{ vars.JAVA_VALIDATOR_VERSION || '6.5.7' }}
+      # FHIR packages that exist only on the BfArM ZTS; empty = no-op.
+      ZTS_ACCEPTED_DOWNLOAD_CONDITIONS: ${{ vars.ZTS_ACCEPTED_DOWNLOAD_CONDITIONS }}
+      ZTS_PACKAGES: ${{ vars.ZTS_PACKAGES }}
       VALIDATION_REPORT_INCLUDE: errors # errors|warnings|all
       VALIDATION_REPORT_FILTERS: |
         DocumentReference-AmandaAlzheimerOriginalDokument.json|*IHEXDSeventCodeList*
