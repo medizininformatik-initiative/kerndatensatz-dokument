@@ -19,19 +19,18 @@ canonical: https://www.medizininformatik-initiative.de/fhir/ext/modul-dokument
 name: MII_IG_Dokument
 title: "MII IG Dokument"
 description: "Medizininformatik Initiative - KDS-Modul Dokument"
-status: draft # ballot release candidate — source value carried
-version: 2027.0.0-ballot.2
+status: draft # release candidate of Release 2027; the final 2027.0.0 decides the status
+version: 2027.0.0-rc.1
 packageId: de.medizininformatikinitiative.kerndatensatz.dokument
 fhirVersion: 4.0.1 # https://www.hl7.org/fhir/valueset-FHIR-version.html
 copyrightYear: 2026+
 releaseLabel: ballot
 license: CC-BY-4.0 # owner decision 2026-08-30 (was CC0-1.0; guide already claimed CC BY 4.0)
-# Formal IG publication date — owner decision 2026-08-30: meta wiki researched
-# (Release-2027, Module-Release-Workflow, version overview) — no actual date
-# stated, so the owner's fallback 2026-09-01 applies. go-publish.yml requires
-# this to equal the publication_date at Gate D. (Package registry release of
-# the RC was 2026-08-28.)
-date: "2026-09-14"
+# Formal IG publication date of 2027.0.0-rc.1: the day of the release merge,
+# the tag and the publication. go-publish.yml requires it to equal the
+# publication date (pass publication_date explicitly if those days differ,
+# see docs/release.md step 2).
+date: "2026-12-17"
 jurisdiction: urn:iso:std:iso:3166#DE "Germany" # https://www.hl7.org/fhir/valueset-jurisdiction.html
 # IG-level publisher = NUM-DIZ (owner decision 2026-08-30, template default;
 # resource-level publisher stays "Medizininformatik Initiative" per the
@@ -46,11 +45,12 @@ meta:
     - http://hl7.org/fhir/uv/crmi/StructureDefinition/crmi-implementationguide
 experimental: false
 extension:
-  # approvalDate aligned to the formal publication date 2026-09-01 (owner
-  # fallback, meta wiki states no actual date); replace with the real TF-KDS/NSG
-  # approval date if one is minuted later.
+  # approvalDate of 2027.0.0-rc.1: the date the release was decided
+  # (= the publication date), as docs/release.md allows when no formal approval
+  # date applies; replace with a minuted TF-KDS/NSG approval date if one exists.
+  # input/pagecontent/metadata.md and its English twin print the same date.
   - url: http://hl7.org/fhir/StructureDefinition/resource-approvalDate
-    valueDate: "2026-09-01"
+    valueDate: "2026-12-17"
   - url: http://hl7.org/fhir/StructureDefinition/cqf-knowledgeCapability
     valueCode: shareable
   - url: http://hl7.org/fhir/StructureDefinition/cqf-knowledgeCapability
@@ -74,7 +74,7 @@ extension:
       - url: packageId
         valueId: de.medizininformatikinitiative.kerndatensatz.dokument
       - url: version
-        valueString: 2027.0.0-ballot.2
+        valueString: 2027.0.0-rc.1
       - url: uri
         valueUri: https://www.medizininformatik-initiative.de/fhir/ext/modul-dokument
   - url: http://hl7.org/fhir/StructureDefinition/resource-effectivePeriod
