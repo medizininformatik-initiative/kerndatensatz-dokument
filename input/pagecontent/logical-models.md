@@ -6,7 +6,7 @@ The information model decided by the MII National Steering Committee (NSG) is sh
 
 [MII LM Dokument](StructureDefinition-mii-lm-dokument.html)
 
-The element *Herkunftsprojekt* is the exception: it is a proposed addition that has been submitted to the NSG but not yet decided; the diagram already shows it as proposed (see [Origin project](implementer-guidance.html#origin-project)).
+The element *Herkunftsprojekt* is the exception: it is a proposed addition that has been submitted to the NSG but not yet decided; the diagram already includes it (see [Origin project](implementer-guidance.html#origin-project)).
 
 ### Element dictionary
 
@@ -35,15 +35,15 @@ The IG Publisher does not render this element-to-resource mapping on the Logical
 
 ### Where the FHIR profile differs from the information model
 
-The FHIR profile is currently more open than the information model at the following elements (see also the [Compatibility](kompatibilitaet.html) page):
+The FHIR profile differs from the information model at the following elements (see also the [Compatibility](kompatibilitaet.html) page). The last column states the decision on each difference:
 
-| Information model | FHIR profile |
-| --- | --- |
-| *Businessidentifikator* 0..1 | `identifier` 0..* |
-| *Patient* refers to Patient or PatientPseudonymisiert of the Person module (base module) | `subject` also allows any `Patient` |
-| *Gesundheitseinrichtungskontakt* refers to an encounter of the Fall module (base module) | `context.encounter` also allows any `Encounter` |
-| *Beziehungsreferenz* refers to a *Dokument* | `relatesTo.target` allows any `DocumentReference` |
-| no counterpart; *Dokumentenformat* is the MIME type | `content.format` is an additional Must Support element |
-| *Herkunftsprojekt* 0..*, a proposed addition submitted to the NSG | optional slice `meta.tag:herkunftsprojekt` (see [Origin project](implementer-guidance.html#origin-project)) |
-| *NLP Processing Status* 0..*, one *Status* each | several statuses may also be given as several codings of one `nlp-processing-status` extension (see [Several statuses](StructureDefinition-mii-ex-dokument-nlp-processing-status.html#several-statuses)) |
+| Information model | FHIR profile | Decision |
+| --- | --- | --- |
+| *Businessidentifikator* 0..1 | `identifier` 0..* | The profile stays at 0..\*: restricting it to 0..1 would make data with several identifiers invalid. A change of the information model to 0..\* is to be proposed to the NSG. |
+| *Patient* refers to Patient or PatientPseudonymisiert of the Person module (base module) | `subject` also allows any `Patient` | Intended: existing data that refer to other `Patient` resources stay valid. |
+| *Gesundheitseinrichtungskontakt* refers to an encounter of the Fall module (base module) | `context.encounter` also allows any `Encounter` | Intended: existing data that refer to other `Encounter` resources stay valid. |
+| *Beziehungsreferenz* refers to a *Dokument* | `relatesTo.target` allows any `DocumentReference` | Intended: existing data that refer to other `DocumentReference` resources stay valid. |
+| no counterpart; *Dokumentenformat* is the MIME type | `content.format` is an additional Must Support element | The profile keeps the element. A model element for the format code is to be proposed to the NSG. |
+| *Herkunftsprojekt* 0..*, a proposed addition | optional slice `meta.tag:herkunftsprojekt` (see [Origin project](implementer-guidance.html#origin-project)) | Submitted to the NSG; the decision is pending. |
+| *NLP Processing Status* 0..\*, one *Status* each | several statuses may also be given as several codings of one `nlp-processing-status` extension (see [Several statuses](StructureDefinition-mii-ex-dokument-nlp-processing-status.html#several-statuses)) | Both forms stay valid. |
 {: .grid}
