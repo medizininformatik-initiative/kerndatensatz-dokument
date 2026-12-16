@@ -34,7 +34,7 @@
   "title" : "MII VS Dokument SCT Dokument Kategorie",
   "status" : "active",
   "experimental" : false,
-  "date" : "2026-12-15T12:08:21+00:00",
+  "date" : "2026-12-16T14:36:23+00:00",
   "publisher" : "NUM-DIZ",
   "contact" : [{
     "name" : "NUM-DIZ",

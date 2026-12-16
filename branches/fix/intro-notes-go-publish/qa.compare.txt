@@ -179,7 +179,7 @@ WARNING: ImplementationGuide/mii-ig-dokument: ImplementationGuide.dependsOn[0]: 
 WARNING: ImplementationGuide/mii-ig-dokument: ImplementationGuide.dependsOn[1]: The canonical URL http://fhir.org/packages/de.gematik.isik/ImplementationGuide/de.gematik.isik doesn't point to an actual ImplementationGuide resource
 ERROR: ImplementationGuide/mii-ig-dokument: ImplementationGuide.dependsOn[2]: The URL should refer directly to the ImplementationGuide resource (e.g. include '/ImplementationGuide/')
 WARNING: ImplementationGuide/mii-ig-dokument: ImplementationGuide.dependsOn[2]: The canonical URL http://fhir.de/packages/de.ihe-d.terminology doesn't point to an actual ImplementationGuide resource
-WARNING: ImplementationGuide/mii-ig-dokument: ImplementationGuide.dependsOn[3]: The ImplementationGuide uses package de.medizininformatikinitiative.kerndatensatz.base#2027.0.0-ballot released on 2026-09-10, but the most recent appropriate version is 2026.0.1. This reference is getting old and the more recent version should be considered
+WARNING: ImplementationGuide/mii-ig-dokument: ImplementationGuide.dependsOn[3]: The ImplementationGuide uses package de.medizininformatikinitiative.kerndatensatz.base#2027.0.0-ballot released on 2026-09-10, but the most recent appropriate version is 2027.0.0. This reference is getting old and the more recent version should be considered
 WARNING: ImplementationGuide/mii-ig-dokument: ImplementationGuide.dependsOn[5]: The canonical URL http://fhir.org/packages/dvmd.kdl.r4/ImplementationGuide/dvmd.kdl.r4 doesn't point to an actual ImplementationGuide resource
 WARNING: ImplementationGuide/mii-ig-dokument: ImplementationGuide.dependsOn[8]: The ImplementationGuide uses package ihe.formatcode.fhir#1.4.0 released on 2025-05-20, but the most recent appropriate version is 1.6.0. This reference is getting old and the more recent version should be considered
 INFORMATION: ImplementationGuide/mii-ig-dokument: ImplementationGuide.extension[0]: This element does not match any known slice defined in the profile http://hl7.org/fhir/uv/crmi/StructureDefinition/crmi-shareableimplementationguide|3.0.0-ballot (this may not be a problem, but you should check that it's not intended to match a slice)
@@ -682,11 +682,11 @@ INFORMATION: ValueSet/mii-vs-dokument-format-code: ValueSet.language: Reference 
 WARNING: ValueSet/mii-vs-dokument-format-code: ValueSet: Resource has a language (de), and the XHTML has a lang (en), but they differ
 WARNING: Resource: The resource ValueSet/mii-vs-dokument-format-code should have an OID assigned to cater for possible use with OID based terminology systems e.g. CDA usage (OIDs are easy to assign - see https://build.fhir.org/ig/FHIR/ig-guidance/oids.html)
 WARNING: ValueSet.where(id = 'mii-vs-dokument-format-code'): Unable to expand included value set 'http://ihe-d.de/ValueSets/IHEXDSformatCodeDE': Unable to expand included value set 'http://ihe-d.de/ValueSets/IHEXDSformatCodeINTL': Error from http://127.0.0.1:8090/fhir: Error: [f8e5fac1-5042-4148-8c95-46c2826d510c]: A usable code system with URL urn:dicom:uid could not be resolved.
-Information: X-Request-Id: 4db3443a-7f1e-4db8-9274-4e700af9ff64 (and Error from http://127.0.0.1:8090/fhir: Error: [d2f9d6f0-ddc6-4693-adf0-a4f6176250b3]: A usable code system with URL urn:dicom:uid could not be resolved.
-Information: X-Request-Id: 524bd9f5-5dd4-4ce1-9f4d-4599c240fc19)
+Information: X-Request-Id: 0867269e-f661-4828-8eff-44d14c23c770 (and Error from http://127.0.0.1:8090/fhir: Error: [56ceef5a-1de3-4558-9716-72a958fa0b8b]: A usable code system with URL urn:dicom:uid could not be resolved.
+Information: X-Request-Id: 076d74eb-2662-4078-b889-6eea01d50b1a)
 WARNING: ValueSet.where(id = 'mii-vs-dokument-format-code'): Unable to expand included value set 'http://ihe-d.de/ValueSets/IHEXDSformatCodeDE': Unable to expand included value set 'http://ihe-d.de/ValueSets/IHEXDSformatCodeINTL': Error from http://127.0.0.1:8090/fhir: Error: [f8e5fac1-5042-4148-8c95-46c2826d510c]: A usable code system with URL urn:dicom:uid could not be resolved.
-Information: X-Request-Id: 4db3443a-7f1e-4db8-9274-4e700af9ff64 (and Error from http://127.0.0.1:8090/fhir: Error: [7c4411ca-a3ee-452e-ba03-ac5ee78c2716]: A usable code system with URL urn:dicom:uid could not be resolved.
-Information: X-Request-Id: fb5e011c-ca5d-467b-b09a-5e6f722d9241)
+Information: X-Request-Id: 0867269e-f661-4828-8eff-44d14c23c770 (and Error from http://127.0.0.1:8090/fhir: Error: [9aa8e848-ef6b-437e-8229-328dc4d78275]: A usable code system with URL urn:dicom:uid could not be resolved.
+Information: X-Request-Id: 8538e020-9721-4ad0-b867-3eab4a9ecfeb)
 
 
 == fsh-generated/resources/ValueSet-mii-vs-dokument-herkunftsprojekt.json ==
