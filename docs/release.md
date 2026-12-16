@@ -48,6 +48,35 @@ prerelease, and the preview build labels itself `2027.0.0-draft.1` this way).
 
 ---
 
+## Release 2027: the transition rule
+
+For Release 2027 the wiki page
+[Module Release Workflow](https://github.com/medizininformatik-initiative/kerndatensatz-meta/wiki/Module-Release-Workflow)
+sets a transition rule; after the transition each module releases on its own
+through the release workflow again. For this module it means:
+
+- **The TF KDS (MII Taskforce Kerndatensatz) publishes the package.** It
+  uploads the module packages to Simplifier centrally with the Simplifier CLI;
+  the Simplifier package release page (wiki step 6) is not used.
+  `module-release.yml` attaches the `package.tgz` the IG Publisher built from
+  the tag to the GitHub Release.
+- **The IG website is still published here**, with the gated `go-publish.yml`
+  (steps 5a and 8). Its exported `ig-registry.patch` is not submitted for this
+  release: only the Base and Soziodemographische Daten modules release
+  directly into the FHIR IG registry.
+- **A release candidate comes first.** The next release is `2027.0.0-rc.1`
+  (tag `v2027.0.0-rc.1`; `module-release.yml` marks it as a prerelease because
+  the version contains `-`). The final `2027.0.0` follows on the date the TF
+  KDS sets.
+- **No version comparison** for `2027.0.0-rc.1` and `2027.0.0`: its
+  prerequisite is missing (see the note in step 2).
+- **Nothing is built or published from `main` before the release merge.**
+  Until the `dev` → `main` merge of this release, `main` still carries the old
+  toolchain pins (IG Publisher 2.3.2), and `go-publish.yml` takes its pins
+  from the branch it is started from.
+
+---
+
 ## What is automated vs. human-gated (at a glance)
 
 | Release step | Who | Where |
@@ -56,14 +85,17 @@ prerelease, and the preview build labels itself `2027.0.0-draft.1` this way).
 | Reusable FHIR validation on the release PR (error gate) | Automated | `validation.yml` |
 | Push the CalVer tag | **Human** | `git push origin v2026.0.1` |
 | Build the IG from the tagged commit (buildability gate) | Automated | `module-release.yml` → `build` |
-| Create the **draft** GitHub Release with generated notes | Automated | `module-release.yml` → `release` |
-| Edit notes, attach the package, **publish** the draft | **Human** | GitHub Releases |
+| Create the **draft** GitHub Release with generated notes and `package.tgz` attached | Automated | `module-release.yml` → `release` |
+| Dry run of the formal publication on the tag (`publish = false`) | **Human** | `go-publish.yml` (manual) |
+| Edit notes, check the attached package, **publish** the draft | **Human** | GitHub Releases |
 | Announce the published release on the MII Zulip (topic `Releases`) | Automated | `module-release.yml` → `notify_zulip` |
-| Formal FHIR publication (`-go-publish`) — dry run, then real | **Human** | `go-publish.yml` (manual) |
+| Formal FHIR publication of the IG website (`publish = true`, started from `main`) | **Human**, approved by the maintainer in the `publication` environment | `go-publish.yml` (manual) |
+| Release 2027: upload the package to Simplifier | **TF KDS** | Simplifier CLI |
 
 > **Why a *draft* release, not a published one:** the automation cuts a draft so
-> a human always reviews the notes and attaches the package before anything goes
-> public. Publishing is the deliberate human act that fires the announcement.
+> a human always reviews the notes, checks the attached package and dry-runs the
+> formal publication before anything goes public. Publishing is the deliberate
+> human act that fires the announcement.
 
 > **Why the build gate:** a tag that does not build never becomes a release, and
 > the build captures `package.tgz` as a workflow artifact. QA *counts* are
@@ -98,17 +130,24 @@ git checkout -b release/v2026.0.1   # release/** arms the strict convention chec
 
 ### 2. Update the version — *human*
 
-> **From the second formal publication on: enable the version comparison.**
-> Set `version-comparison: "<previous released version>"` in
-> `sushi-config.yaml` (the commented block explains the two prerequisites —
-> the canonical must serve `package-list.json`, which the first formal
-> publication provides, and the previous package must be loadable, which
-> `scripts/seed-comparison-cache.sh` covers from the GitHub Release assets).
-> The build then publishes a machine-generated delta at
+> **Version comparison: not possible yet.** The IG Publisher compares with a
+> previous version only through `<canonical>/package-list.json`, here
+> `https://www.medizininformatik-initiative.de/fhir/ext/modul-dokument/package-list.json`.
+> The MII website answers 404 there, as it does for the other MII modules
+> (Meta 2027.0.0 included; checked 2026-12-15); only the publication site on
+> `github.io` serves the file. So `2027.0.0-rc.1` and `2027.0.0` get no
+> comparison. Once the canonical serves the file, set
+> `version-comparison: "<previous released version>"` under `parameters:` in
+> `sushi-config.yaml` (the file has no prepared block for it). The previous
+> package must load as well: `scripts/seed-comparison-cache.sh` fetches it
+> from the GitHub Release asset named exactly `package.tgz`, which
+> `module-release.yml` attaches to every release it drafts. Release
+> `v2026.0.1` ships `de.medizininformatikinitiative.kerndatensatz.dokument-2026.0.1.tgz`
+> instead, so a comparison against 2026.0.1 needs that package attached as
+> `package.tgz` first. The build then publishes a machine-generated delta at
 > `comparison-v<previous>/index.html` and annotates changed elements on the
 > artifact pages — link that report from the version's changelog section,
-> next to the prose explanation of any breaking change. Until the first
-> formal publication the comparator has no version history to read.
+> next to the prose explanation of any breaking change.
 
 > **What the convention check hard-fails on a `release/**` branch.** The
 > template's demonstration page (`rendering-artifacts.md`) must be absent — it
@@ -126,12 +165,18 @@ repository is:
 
 - **`sushi-config.yaml`**
   - `version:` — the module version (e.g. `version: "2026.0.1"`).
+  - `status:` and `releaseLabel:` — the guide's status and release label
+    (today `draft` and `ballot`); decide both for each release.
   - the `package-source` extension's `version` sub-extension (`valueString`) —
     keep it equal to `version`.
   - the sequence `start:` year — the `YYYY` part (e.g. `2026`).
   - `date:` — the ISO publication date (`YYYY-MM-DD`). `go-publish.yml`
     hard-fails when it does not equal the publication date (its
-    *Validate release input and publication request* step).
+    *Validate release input and publication request* step, in the dry run
+    too). The publication date is the run's `publication_date` input or, left
+    blank, the commit date of the tagged commit. When the release merge, the
+    tag and the publication fall on different days, pass `publication_date`
+    explicitly — the same day in the dry run and in the publication run.
   - the `resource-approvalDate` extension's `valueDate` — the date *this*
     release was approved by whoever governs your module (for a KDS module, its
     responsible MII body). If no formal approval step applies, use the date you
@@ -141,6 +186,11 @@ repository is:
 - **`publication-request.json`**
   - `version` — the CalVer version.
   - `path` — ends in the version (`.../<version>`); update it too.
+  - `status` — the publication status of this release (today `ballot`).
+  - `mode` — keep `milestone` (as today): the staged-publication check in
+    `go-publish.yml` expects the new version to become the current one
+    (`current` in `package-list.json`, `milestone` in `package-registry.json`),
+    and a `working` release does not.
   - `sequence` — the `YYYY` sequence year.
   - `desc` — a one-line human description of *this* release.
   - `first` — set to `true` only for a module's very first release; set it to
@@ -155,6 +205,17 @@ repository is:
   - `input/fsh/rulesets/meta-profile.fsh` — `meta.profile[+] = "{canonical}|<version>"`.
   See [`input/fsh/rulesets/README.md`](../input/fsh/rulesets/README.md) for the
   rule-set overview.
+- **`qc/custom.rules.yaml`** — the `version-filled` rule accepts exactly one
+  version (`version in ('<version>')`).
+- **`input/pagecontent/metadata.md`** and its translated twin — besides the
+  version, the *Resource Approval Date* row prints the approval date; keep it
+  equal to the `resource-approvalDate` extension.
+- **Repository texts** — the current version in `README.md`, in `AGENTS.md`
+  (*What this repository is*) and in the placeholder table of
+  `input/fsh/rulesets/README.md`, and the `release_ref` default of
+  `.github/workflows/go-publish.yml` (the tag its run form proposes).
+- **`fsh-generated/`** — committed on purpose (see `.gitignore`): run
+  `sushi .` after the bump and commit the result.
 - **Approval-date call sites** — every `insert CRMIApprovalDate(<date>)` in
   `input/fsh/`. `crmi.fsh` takes the date at the call site, so bumping the rule
   set is not enough.
@@ -188,8 +249,9 @@ Open a PR from `release/v2026.0.1` into `dev` (then promote `dev` → `main` per
 PR and is the authoritative error gate (the wiki's `DOTNET_FHIR_VALIDATION` /
 `JAVA_FHIR_VALIDATION`). Wait for it to pass before merging.
 
-> **Why validate before tagging:** the tag is the point of no return — it drives
-> release creation. Catch FHIR errors on the PR, not after the tag is public.
+> **Why validate before tagging:** the tag drives release creation, and moving
+> it means deleting the draft release and tagging again (step 5a). Catch FHIR
+> errors on the PR, not after the tag is public.
 
 ### 5. Merge, then tag — *human triggers, automation reacts*
 
@@ -208,24 +270,72 @@ Pushing the tag triggers **`module-release.yml`** (automated):
   auto-selected) and uploads `package.tgz` + the QA report as the
   `module-release-build` artifact;
 - the **`release`** job then creates a **draft** GitHub Release named for the tag,
-  with GitHub's auto-generated notes plus a body template to fill in.
+  with GitHub's auto-generated notes plus a body template to fill in, and
+  attaches `package.tgz` to it (a version containing `-` becomes a
+  prerelease).
 
 > **The `guard` job:** it detects unreplaced `{{…}}` placeholders and skips every
 > downstream job with a `::notice`. In this module the placeholders are filled,
 > so the guard passes and the release path runs for real.
 
-### 6. Package publishing — *does not apply*
+### 5a. Dry-run the formal publication on the tag — *human*
 
-The wiki's Simplifier "bake pipeline" step has no counterpart here: the
-authoritative FHIR package is produced by the IG Publisher and published via the
-gated **`go-publish.yml`** in step 8.
+Not a wiki step. Before you publish the draft (step 7), run
+[`.github/workflows/go-publish.yml`](../.github/workflows/go-publish.yml)
+from `main` on the tag with **`publish = false`** — a **complete dry run**
+(build + stage + validate, nothing written anywhere):
+
+```bash
+gh workflow run go-publish.yml --ref main \
+  -f release_ref=v2026.0.1 -f publish=false   # plus -f publication_date=YYYY-MM-DD, see step 2
+```
+
+(or Actions → **"Publish release with IG Publisher"** → **Run workflow**). Review
+the run summary, the QA counts and the `publication-review` artifact. The dry
+run runs the same checks as the publication, including the ones only
+publication mode runs, which no preview build shows:
+
+- that `release_ref` is a tag, that the version is not yet in the published
+  history, and that `date:` equals the publication date (step 2);
+- **the content security policy:** `-go-publish` stops on a page that does not
+  start with the Content-Security-Policy meta tag (*The page doesn't start
+  with the content security policy*). The meta tag comes from the base
+  template `fhir2.base.template` 1.1.x, which the IG template
+  `ig-template-mii-kds` carries from 1.4.2 on and which needs IG Publisher
+  3.0.10 or later — so a release needs both.
+
+**If the dry run fails, do not publish the draft.** Fix the cause on a branch
+→ `dev` → `main`, then delete the draft release and the tag and tag the new
+`main` commit again; `module-release.yml` drafts the release anew:
+
+```bash
+gh release delete v2026.0.1 --cleanup-tag --yes   # the draft and the remote tag
+git tag -d v2026.0.1
+git checkout main && git pull origin main
+git tag v2026.0.1 && git push origin v2026.0.1
+```
+
+> **Why before publishing:** publishing the draft announces the release on the
+> MII Zulip, and a tag that has been announced should not move any more.
+
+### 6. Package publishing — *TF KDS (Release 2027)*
+
+The wiki's Simplifier "bake pipeline" step has no counterpart here: the IG
+Publisher builds the package. For Release 2027 the TF KDS uploads it to
+Simplifier centrally with the Simplifier CLI
+([the transition rule](#release-2027-the-transition-rule)); the maintainer does
+not upload it, and the Simplifier package release page is not used.
+`go-publish.yml` (step 8) publishes the IG website, not the package on
+Simplifier.
 
 ### 7. Finalize and publish the GitHub Release — *human*
 
+Only once the dry run (step 5a) has passed:
+
 1. Open the **draft** release the automation created.
 2. Edit the notes; remove the `<!-- DELETE START/END -->` blocks.
-3. Attach the module's `package.tgz` (from the `module-release-build` artifact
-   the `build` job uploaded).
+3. Check that `package.tgz` is attached — the `release` job attaches it. Leave
+   it in place: the version comparison of later releases fetches it from there.
 4. Change the release from **draft** to **published**.
 
 Publishing fires the **`notify_zulip`** job (automated): it posts to the MII
@@ -243,17 +353,22 @@ Zulip organisation, stream `MII-Kerndatensatz`, **topic `Releases`**.
 
 ### 8. Formal FHIR publication — *human*
 
-The release is now visible on GitHub, but the IG is **not yet formally
+The release is now visible on GitHub, but the IG website is **not yet formally
 published**. Do that through the gated
-[`.github/workflows/go-publish.yml`](../.github/workflows/go-publish.yml):
+[`.github/workflows/go-publish.yml`](../.github/workflows/go-publish.yml) — the
+workflow of the dry run in step 5a, now for real:
 
-1. Actions → **"Publish release with IG Publisher"** → **Run workflow**.
-2. First run: `release_ref = v2026.0.1`, **`publish = false`** — this is a
-   **complete dry run** (build + stage + validate, nothing written anywhere).
-3. Review the dry-run output and the exported `ig-registry.patch`.
-4. Only after review, run it again with **`publish = true`** to commit `gh-pages`
-   and deploy — the FHIR IG Registry change is exported as a patch for a
-   **human-submitted** upstream PR; it is never pushed automatically.
+1. Actions → **"Publish release with IG Publisher"** → **Run workflow** from
+   **`main`**: `release_ref = v2026.0.1`, **`publish = true`**, and the same
+   `publication_date` as in the dry run if you passed one there.
+2. The run waits for the maintainer's approval in the `publication`
+   environment, which accepts runs started from `main` only. (The workflow
+   takes its toolchain pins from the branch it is started from, not from the
+   tag — one more reason to start both runs from `main`.)
+3. After the approval it commits `gh-pages` and deploys. The FHIR IG Registry
+   change is exported as `ig-registry.patch` for a **human-submitted**
+   upstream PR; it is never pushed automatically. For Release 2027 it is not
+   submitted ([the transition rule](#release-2027-the-transition-rule)).
 
 > **Why go-publish stays fully manual:** formal publication is
 > irreversible in practice and touches the public FHIR ecosystem. `module-release.yml`
@@ -263,7 +378,10 @@ published**. Do that through the gated
 ### Post-release checklist (from the wiki)
 
 - [ ] Verify the release is visible on GitHub.
-- [ ] Run `go-publish` (dry run → publish) and submit the IG-registry PR.
+- [ ] Run `go-publish` with `publish = true` (the dry run ran before step 7).
+- [ ] Submit the IG-registry PR from `ig-registry.patch` — not for Release 2027.
+- [ ] Release 2027: once the TF KDS has uploaded the package, check that
+      Simplifier lists the version.
 - [ ] Announce to any other relevant stakeholders.
 - [ ] Update the MII
       [CDS Modules version overview](https://github.com/medizininformatik-initiative/kerndatensatz-meta/wiki/%C3%9Cbersicht-%C3%BCber-Versionen-der-Kerndatensatz%E2%80%90Module).

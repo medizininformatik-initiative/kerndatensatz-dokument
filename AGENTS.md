@@ -59,7 +59,10 @@ Author identity is the configured human committer.
 ## Guardrails
 
 - **One release mechanism: CalVer.** This module releases only with CalVer
-  `YYYY.n.n` via `module-release.yml` and the gated `go-publish.yml`. Never wire
+  `YYYY.n.n` via `module-release.yml` (the GitHub release, with `package.tgz`
+  attached) and the gated `go-publish.yml` (the IG website). For Release 2027
+  the TF KDS uploads the package to Simplifier centrally (the Meta wiki's
+  transition rule, see [`docs/release.md`](docs/release.md)). Never wire
   SemVer tooling (Release Please or similar) into this repository — two release
   systems on one repo corrupt the version history.
 - **Fixed versions only.** Never use `current`/`latest`/`dev`/`cibuild` as a

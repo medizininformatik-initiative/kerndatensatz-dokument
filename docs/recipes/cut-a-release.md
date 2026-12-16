@@ -3,17 +3,22 @@
 **Goal.** Release a version of this module using the MII **CalVer** Module
 Release Workflow.
 
-**Prerequisites.** The module builds green on `main`. See [release.md](../release.md)
+**Prerequisites.** The module builds green on `dev` — nothing is built from
+`main` before the release merge, and the release itself is built from its
+tag. See [release.md](../release.md)
 for the step-by-step mapping to the MII wiki's Module Release Workflow.
 
 ## Steps
 
-0. **From your second formal publication: point `version-comparison` in
-   `sushi-config.yaml` at the version you are superseding** — the build
-   publishes the technical delta at `comparison-v<previous>/index.html`;
-   link it from the new version's changelog section. (Needs the canonical to
-   serve `package-list.json`; the first formal publication provides it — the
-   commented block in `sushi-config.yaml` has the details.)
+0. **Version comparison: only once the canonical serves `package-list.json`.**
+   The IG Publisher reads the version history from there, and the MII website
+   answers 404 for it (only the `github.io` publication site serves it), so
+   leave `version-comparison` unset for now. Once the canonical serves it, add
+   `version-comparison: "<previous version>"` under `parameters:` in
+   `sushi-config.yaml` and link the delta at
+   `comparison-v<previous>/index.html` from the new version's changelog
+   section; both prerequisites are in
+   [release.md § 2](../release.md#2-update-the-version--human).
 1. **Pick the CalVer version** `YYYY.n.n` per the MII scheme (e.g. `2027.0.0`; the
    first number is the release-sequence year). Confirm against the
    [Module Release Workflow wiki page](https://github.com/medizininformatik-initiative/kerndatensatz-meta/wiki/Module-Release-Workflow).
@@ -36,18 +41,29 @@ for the step-by-step mapping to the MII wiki's Module Release Workflow.
 4. **Tag** the release on `main`: `git tag v2027.0.0 && git push origin v2027.0.0`
    (the tag pattern the `module-release.yml` workflow listens for).
 5. `module-release.yml` then **builds** and creates a **draft GitHub
-   Release** with the package attached. **A human reviews and publishes the
-   draft** — publishing is what fires the MII Zulip announcement (topic
-   *Releases*) — and then the gated `go-publish` takes over.
-6. **Production publication is a separate, human step:** run `go-publish.yml`
-   manually via *workflow_dispatch*. It defaults to `publish:false` (a full dry run);
-   only a human sets `publish:true` for the real publication.
+   Release** with `package.tgz` attached (a version containing `-`, such as a
+   release candidate, as a prerelease).
+6. **Dry-run the publication on the tag before you publish the draft:** run
+   `go-publish.yml` from `main` with `release_ref` = the tag and
+   `publish:false` — plus `publication_date` when the merge, the tag and the
+   publication fall on different days
+   ([release.md § 5a](../release.md#5a-dry-run-the-formal-publication-on-the-tag--human)).
+   If it fails, fix the cause via `dev` → `main` and tag again (see the table
+   below). Once it passes, **a human reviews and publishes the draft** —
+   publishing is what fires the MII Zulip announcement (topic *Releases*).
+7. **Production publication is a separate, human step:** run `go-publish.yml`
+   from `main` again, now with `publish:true`. The `publication` environment
+   holds the run until the maintainer approves it and accepts runs from
+   `main` only. For Release 2027 the TF KDS uploads the package to Simplifier
+   centrally and the exported `ig-registry.patch` is not submitted
+   ([release.md](../release.md#release-2027-the-transition-rule)).
 
 ## Expected result
 
-A `v2027.0.0` tag + a **draft** GitHub Release to publish by hand — the Zulip
-announcement (if the key is set) fires on publishing — and a dry-run
-publication ready for a human to promote. **No SemVer tag.**
+A `v2027.0.0` tag, a published GitHub Release with `package.tgz` attached — the
+Zulip announcement (if the key is set) fired on publishing — and, after the
+approved `publish:true` run, the IG website at its versioned path. **No SemVer
+tag.**
 
 ## Common errors & fixes
 
@@ -59,6 +75,10 @@ publication ready for a human to promote. **No SemVer tag.**
 | `convention-check` red on the release branch: M11 | An `ILLUSTRATIVE-EXAMPLE` block from the template is present | Delete the example box + its marker comment in both languages; write the module's own aspects or adopt the section's default text |
 | `convention-check` red on the release branch: M13 | A `TODO:REVIEW` marker or a `DERIVED` review box is still in a narrative source | Adjudicate it — apply, change or drop the text, then delete the marker in both languages |
 | `go-publish` published for real unexpectedly | `publish:true` was set | Keep it `false`; only a human sets it true, once, deliberately |
+| `go-publish` dry run fails on the tag | Something the build or publication mode rejects (rows below) | Do not publish the draft. Fix it on a branch → `dev` → `main`; then `gh release delete <tag> --cleanup-tag --yes`, `git tag -d <tag>`, tag the new `main` commit and push the tag again |
+| `go-publish`: *Publication date … does not match sushi-config.yaml date …* | Without `publication_date` the run takes the commit date of the tagged commit | Pass `publication_date` (the `date:` of `sushi-config.yaml`), the same in both runs |
+| `go-publish`: *The page doesn't start with the content security policy* | The IG template in use carries a base template older than `fhir2.base.template` 1.1.x | IG template `ig-template-mii-kds` 1.4.2 or later together with IG Publisher 3.0.10 or later |
+| `publish:true` run waits or is rejected at *Authorize production publication* | The `publication` environment needs the maintainer's approval and accepts runs from `main` only | Approve the run; start it from `main` |
 | Zulip not posted | `ZULIP_API_KEY` absent | Expected — the job skips with a notice; add the secret to enable |
 
 > **Why CalVer and not SemVer here:** the module and the template tooling have

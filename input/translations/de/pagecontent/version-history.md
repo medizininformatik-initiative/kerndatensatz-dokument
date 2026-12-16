@@ -50,10 +50,14 @@ verzeichnet die [Änderungshistorie](changes.html).
 
 ### Versionsvergleich
 
-Ab der zweiten **formalen Publikation** veröffentlicht dieser Leitfaden
-zusätzlich einen **maschinell erzeugten Versionsvergleich**. Er ergänzt die
-Änderungshistorie: Die Änderungshistorie erklärt *warum* und *was zu tun
-ist*, der Vergleich zeigt, *was sich genau geändert hat*.
+Der IG Publisher kann dem veröffentlichten Leitfaden einen **maschinell
+erzeugten Versionsvergleich** beifügen. Er ergänzt die Änderungshistorie: Die
+Änderungshistorie erklärt *warum* und *was zu tun ist*, der Vergleich zeigt,
+*was sich genau geändert hat*. Dieser Leitfaden enthält bislang keinen: Der
+Vergleich setzt die Publikationshistorie des Leitfadens (`package-list.json`)
+unter seiner kanonischen URL voraus, und die MII-Website stellt diese Datei
+dort nicht bereit; das tut nur die Publikationsseite des Leitfadens auf GitHub
+Pages.
 
 **Wo er liegt.** Der Bericht ist Teil der veröffentlichten Website selbst:
 `comparison-v<Vorversion>/index.html` neben den Seiten des Leitfadens,
