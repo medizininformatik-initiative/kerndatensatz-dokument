@@ -221,6 +221,7 @@ machine-generated version comparison for this version (see
   separate "Constraints" section below the structure tabs (anchor `#invs`),
   like the resource pages of the FHIR specification. The constraints
   themselves are unchanged
+  ([#121](https://github.com/medizininformatik-initiative/kerndatensatz-dokument/pull/121))
 * **Publication** — built with IG Publisher 3.0.11 and the IG template
   `ig-template-mii-kds` 1.4.2
   ([#100](https://github.com/medizininformatik-initiative/kerndatensatz-dokument/pull/100),

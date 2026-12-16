@@ -231,6 +231,7 @@ maschinell erzeugten Versionsvergleich gibt es für diese Version nicht (siehe
   das Artefakt selbst festlegt, in einem eigenen Abschnitt „Constraints
   (Invarianten)“ (Anker `#invs`), wie die Ressourcenseiten der
   FHIR-Spezifikation. Die Invarianten selbst sind unverändert
+  ([#121](https://github.com/medizininformatik-initiative/kerndatensatz-dokument/pull/121))
 * **Veröffentlichung** — gebaut mit IG Publisher 3.0.11 und dem IG-Template
   `ig-template-mii-kds` 1.4.2
   ([#100](https://github.com/medizininformatik-initiative/kerndatensatz-dokument/pull/100),
