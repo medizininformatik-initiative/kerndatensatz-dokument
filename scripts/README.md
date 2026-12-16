@@ -59,13 +59,16 @@ node --test scripts/*.test.mjs            # every unit test (what CI runs on a P
 node --test scripts/*.template-test.mjs   # scaffold contract — template repo only
 ```
 
-Two of these test the repository rather than a script:
+Three of these test the repository rather than a script:
 `toolchain-pins.test.mjs` fails when the `env:` pin blocks of `go-publish.yml`
 and `module-release.yml` stop agreeing (they must be copies — a workflow
 cannot read another workflow's `env:`) or when `validation.yml`'s SUSHI
 fallback differs from their `SUSHI_VERSION`. It skips `ig-publisher.yml`,
 which calls the template's reusable `ci_build.yml`, so the preview pins are
 not compared; `release-demo.yml` is tolerated as absent because the bootstrap
-removes it from a module. The other,
-`publication-url-consistency.template-test.mjs`, asserts the placeholder
-metadata contract.
+removes it from a module.
+`publication-url-consistency.template-test.mjs` asserts the placeholder
+metadata contract, and `intro-notes.test.mjs` fails when a file in
+`input/intro-notes/` or `input/translations/<lang>/intro-notes/` starts with
+`<`, such as a leading HTML comment: IG Publisher 3.x copies these files into
+the output and stops the `-go-publish` run on them (`FILE_MAY_BE_HTML`).
