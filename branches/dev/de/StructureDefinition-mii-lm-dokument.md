@@ -1,4 +1,4 @@
-# MII LM Dokument - MII IG Dokument v2027.0.0-ballot.2
+# MII LM Dokument - MII IG Dokument v2027.0.0-rc.1
 
 ## Logisches Modell: MII LM Dokument 
 
@@ -50,7 +50,7 @@ Weitere Repräsentationen des Profils: [CSV](../StructureDefinition-mii-lm-dokum
   "resourceType" : "StructureDefinition",
   "id" : "mii-lm-dokument",
   "url" : "https://www.medizininformatik-initiative.de/fhir/ext/modul-dokument/StructureDefinition/mii-lm-dokument",
-  "version" : "2027.0.0-ballot.2",
+  "version" : "2027.0.0-rc.1",
   "name" : "MII_LM_Dokument",
   "_name" : {
     "extension" : [{
@@ -80,7 +80,7 @@ Weitere Repräsentationen des Profils: [CSV](../StructureDefinition-mii-lm-dokum
     }]
   },
   "status" : "active",
-  "date" : "2026-12-16T19:01:55+00:00",
+  "date" : "2026-12-16T21:47:00+00:00",
   "publisher" : "NUM-DIZ",
   "contact" : [{
     "name" : "NUM-DIZ",

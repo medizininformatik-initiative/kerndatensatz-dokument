@@ -1,4 +1,4 @@
-# Änderungshistorie - MII IG Dokument v2027.0.0-ballot.2
+# Änderungshistorie - MII IG Dokument v2027.0.0-rc.1
 
 ## Änderungshistorie
 
@@ -36,6 +36,46 @@ Ein Versionsabschnitt mit einer Breaking Change ist erst vollständig, wenn er a
 Kennzeichnen Sie solche Einträge deutlich (zum Beispiel mit dem Präfix **BREAKING:**), damit sie beim Überfliegen des Abschnitts nicht übersehen werden können.
 
 -------
+
+### Version 2027.0.0-rc.1
+
+**Datum** 2026-12-17 · **Status** Release-Kandidat 1 (Release 2027)
+
+Erster Release-Kandidat des Release 2027, gebaut gegen die veröffentlichten Module Meta 2027.0.0 und Basis 2027.0.0. Er löst `2027.0.0-ballot.2` ab; die finale Version `2027.0.0` folgt zu dem Termin, den die TF KDS festlegt. Einen maschinell erzeugten Versionsvergleich gibt es für diese Version nicht (siehe [Versionierung](version-history.md)).
+
+#### Hinzugefügt
+
+* **Herkunftsprojekt** — neues CodeSystem `MII_CS_Meta_Herkunftsprojekt` (`https://www.medizininformatik-initiative.de/fhir/modul-meta/CodeSystem/mii-cs-meta-herkunftsprojekt`, 30 Projekte) und ValueSet `MII_VS_Dokument_Herkunftsprojekt`. Das Profil `MII_PR_Dokument_Dokument` erhält den optionalen Slice `meta.tag:herkunftsprojekt` (0..*, nicht Must Support, Binding required; das Slicing ist offen), das logische Modell und das Informationsmodell das Attribut Herkunftsprojekt (0..*). Die drei abgeleiteten Dokumente des NLP-Beispiels tragen den Tag `GEMTEX`. Das CodeSystem trägt schon die URL im Modul Meta, in das es nach dem Release 2027 umzieht. Bestehende Ressourcen bleiben gültig. Das Attribut ist beim NSG eingereicht, der Beschluss steht aus (siehe Bekannte Probleme) ([#98](https://github.com/medizininformatik-initiative/kerndatensatz-dokument/pull/98), [#92](https://github.com/medizininformatik-initiative/kerndatensatz-dokument/pull/92))
+* **BREAKING: Kombinationsregeln für den NLP-Verarbeitungsstatus** — fünf neue Invarianten an der Wurzel von `MII_PR_Dokument_Dokument`, alle mit Schweregrad Warnung (Best Practice), prüfen die Status über alle Codings und Wiederholungen: `mii-iv-dokument-nlp-1` (`unprocessed` nicht mit einem anderen Status), `-nlp-2` (jeder Status nur einmal), `-nlp-3` (`format-change` und `content-change` nur mit `preprocessed`), `-nlp-4` (`preanno`, `deid` und `semantic` nur mit `annotated`), `-nlp-5` (`preanno` mit `deid` oder `semantic`). Gespeicherte Daten bleiben gültig; Daten nach den Beispielen aus 2026.0.x erhalten Warnungen aus nlp-3 oder nlp-4. Empfehlung: den Oberbegriff (`preprocessed` bzw. `annotated`) zusätzlich angeben ([#90](https://github.com/medizininformatik-initiative/kerndatensatz-dokument/pull/90))
+
+#### Geändert
+
+* **BREAKING: NLP-Verarbeitungsstatus wiederholbar** — die Extension `nlp-processing-status` in `MII_PR_Dokument_Dokument` hat die Kardinalität 0..* statt 0..1, wie im Informationsmodell des NSG. Alle Codings aller Wiederholungen beschreiben zusammen den erreichten Stand, ihre Reihenfolge trägt keine Bedeutung. Gespeicherte Daten bleiben gültig; Implementierungen, die die Extension lesen, müssen alle Wiederholungen auswerten. Im logischen Modell `MII_LM_Dokument` heißt `Dokumentenbeziehung` jetzt `Dokumentenbeziehungen` (die Element-IDs darunter ändern sich); neu sind `Erweiterung`, `NlpProcessingStatus.Status` und die Invariante `mii-iv-dokument-anhang` (genau eines von Daten und DokumentenUrl); die Mapping-Pfade zeigen auf `DocumentReference.content.attachment.*`, für Daten und DokumentenUrl auf die Slices `content:Binaerdaten` und `content:Verweis` ([#87](https://github.com/medizininformatik-initiative/kerndatensatz-dokument/pull/87))
+* **BREAKING: KDL 2026.0.0** — `dvmd.kdl.r4` 2025.0.1 → 2026.0.0. Neu sind AM160114, DG020116 und VL010109, entfernt wird kein Code; AM010103 heißt „Kostenübernahme“ (statt „Kostenübernahmeverlängerung“), das Display von UB140102 ist korrigiert, AM010206 ist abgekündigt. Codings mit dem KDL-2025-Display von AM010103 oder UB140102 bestehen die Display-Prüfung des required-Bindings nicht mehr; das Display ist zu aktualisieren. ISiK 6.0.0 hängt weiter von KDL 2025 ab (siehe [Kompatibilität](kompatibilitaet.md)) ([#77](https://github.com/medizininformatik-initiative/kerndatensatz-dokument/pull/77))
+* **SNOMED CT German Edition 20261115** — die ValueSets Typ, Kategorie, Einrichtungsart und Fachgebiet und das Expansions-Manifest beziehen SNOMED CT aus `http://snomed.info/sct/11000274103/version/20261115` statt aus der International Edition 20260701, wie es die Terminology Version Policy für 2027 vorsieht. Typ, Kategorie und Einrichtungsart expandieren zu denselben Codes, Fachgebiet erhält 1409616001 und 1409617005 ([#94](https://github.com/medizininformatik-initiative/kerndatensatz-dokument/pull/94), [#110](https://github.com/medizininformatik-initiative/kerndatensatz-dokument/pull/110))
+* Canonicals, Namen und Status der drei Profile bleiben gleich, ebenso die Verweise aus `MII_PR_Dokument_Dokument` (`subject`, `context.encounter`).
+* **Neue transitive Abhängigkeiten vom BfArM-ZTS** — über Basis 2027.0.0 braucht das Laden dieses Pakets mit seinen Abhängigkeiten zusätzlich `kbv.all.terminology.allergyintolerance` 1.0.0 und `bfarm.terminologien.icdo3` 2019.0.0. Beide gibt es nur über den Zentralen Terminologieserver des BfArM ([https://terminologien.bfarm.de](https://terminologien.bfarm.de)) nach Annahme seiner Downloadbedingungen, nicht über Paket-Registries oder Simplifier, und sie dürfen nicht weitergegeben werden (siehe [Downloads](downloads.md))
+* **Profil unter IG Publisher 3** — das Differential von `MII_PR_Dokument_Dokument` nennt die Einschränkungen der Slices von `type.coding`, `category.coding` und `content` (`system` und `code` 1..1 Must Support, Binding von `format`, Elementtexte) jetzt ausdrücklich, weil IG Publisher 3 sie nicht mehr in die Slices überträgt; der Snapshot behält die Einschränkungen der Vorversion ([#100](https://github.com/medizininformatik-initiative/kerndatensatz-dokument/pull/100))
+* **Elementbeschreibungen** — die Verpflichtungsgrade in den Elementbeschreibungen von `MII_PR_Dokument_Dokument` passen zur Kardinalität; Kardinalitäten, Must-Support-Kennzeichen und Bindings sind unverändert ([#79](https://github.com/medizininformatik-initiative/kerndatensatz-dokument/pull/79))
+* **NLP-Beispiel** — die vier Dokumente sind als KDL AD010116 „Verlegungsbericht“ (Version 2026.0.0) codiert statt als AD010110 mit dem Text „Durchgangsarztbericht“; `context.event` ist E250 „stationäre Verlegung“ statt E234; Vor- und Nachname der Patientin sind nicht mehr vertauscht; der Abteilungskontakt hat `serviceType` 3600 „Intensivmedizin“ statt 0900 „Rheumatologie“. Das Originaldokument trägt die Überschrift „Verlegungsbericht“ ([#101](https://github.com/medizininformatik-initiative/kerndatensatz-dokument/pull/101), [#102](https://github.com/medizininformatik-initiative/kerndatensatz-dokument/pull/102))
+* **Abweichungen vom Informationsmodell** — die Tabelle auf der Seite [Logische Modelle](logical-models.md) nennt zu jeder Abweichung die Entscheidung; die Startseite beschreibt das Herkunftsprojekt ([#112](https://github.com/medizininformatik-initiative/kerndatensatz-dokument/pull/112))
+* **Deutsch ist Standardsprache** — der Leitfaden ist deutschsprachig, Englisch ist die Übersetzung, wie es die KDS-Governance (Version 4.0, Abschnitt 4.4) vorsieht. Von `2027.0.0-ballot.rc2` bis `2027.0.0-ballot.2` war Englisch Standardsprache; bis `2027.0.0-ballot.rc1` war der Leitfaden nur deutsch ([#52](https://github.com/medizininformatik-initiative/kerndatensatz-dokument/pull/52), [#119](https://github.com/medizininformatik-initiative/kerndatensatz-dokument/pull/119)). Die Seitenadressen bleiben gleich; Browser, deren Sprache weder Deutsch noch Englisch ist, landen auf der deutschen Fassung; `ImplementationGuide.language` ist `de`
+* **Veröffentlichung** — gebaut mit IG Publisher 3.0.11 und dem IG-Template `ig-template-mii-kds` 1.4.2 ([#100](https://github.com/medizininformatik-initiative/kerndatensatz-dokument/pull/100), [#104](https://github.com/medizininformatik-initiative/kerndatensatz-dokument/pull/104), [#105](https://github.com/medizininformatik-initiative/kerndatensatz-dokument/pull/105), [#109](https://github.com/medizininformatik-initiative/kerndatensatz-dokument/pull/109))
+
+#### Entfernt
+
+* **ISO-3166-1-Fragment** — das CodeSystem `iso3166-1-fragment`, eine Teilkopie von ISO 3166-1 unter der fremden Canonical `urn:iso:std:iso:3166`, ist nicht mehr im Paket. Auf SU-TermServ stand sie neben dem echten ISO 3166 und störte die Prüfung der `jurisdiction` anderer Module. Die Fragmente für ISO 3166-2 und UN M49 bleiben vorerst ([#80](https://github.com/medizininformatik-initiative/kerndatensatz-dokument/pull/80))
+
+#### Behoben
+
+* **Englische Texte der Ressourcen** — die englischen Seiten von logischem Modell, CodeSystem und Extension zeigen englische Definitionen, das ExampleScenario der NLP-Pipeline trägt englische Texte im Paket. Seit `2027.0.0-ballot.rc2`, der ersten Fassung mit englischen Seiten, standen dort die deutschen Texte
+* **Sprachangabe der deutschen Seiten** — die deutschen Fassungen von `2027.0.0-ballot.rc2` bis `2027.0.0-ballot.2` nannten auf der Seite Übersetzungsinformationen und im Abschnitt zu rc2 Deutsch als Standardsprache; Standardsprache war in diesen Versionen Englisch
+
+#### Bekannte Probleme
+
+* **Herkunftsprojekt** — das Attribut ist beim NSG eingereicht, der Beschluss steht aus. Entscheidet das NSG anders, ändert ein Folgerelease den Slice `meta.tag:herkunftsprojekt` oder nimmt ihn zurück; das wäre ein Breaking Change ([#75](https://github.com/medizininformatik-initiative/kerndatensatz-dokument/issues/75))
+* **eventCodeList** — wo die DICOM-ValueSets CID 29 und CID 4 nicht auflösbar sind (etwa auf tx.fhir.de), melden die beiden NLP-Beispiele mit `context.event` je einen Fehler, E250 liege nicht in der IHE XDS eventCodeList; SU-TermServ und tx.fhir.org lösen beide ValueSets auf. Die Ablösung von `de.ihe-d.terminology` durch das Paket `ihe-de.iti.xds-vs` steht aus ([#33](https://github.com/medizininformatik-initiative/kerndatensatz-dokument/issues/33))
+* **Annotationen im NLP-Beispiel** — das Archiv `Annotat.zip` des annotierten Dokuments annotiert den Klartext vor der Deidentifizierung, nicht `De-ID.txt`, auf das Metadaten und Beispielszenario verweisen. Das betrifft auch `2027.0.0-ballot.2` ([#103](https://github.com/medizininformatik-initiative/kerndatensatz-dokument/issues/103))
 
 ### Version 2027.0.0-ballot.2
 

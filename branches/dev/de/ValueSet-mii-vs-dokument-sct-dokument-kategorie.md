@@ -1,4 +1,4 @@
-# MII VS Dokument SCT Dokument Kategorie - MII IG Dokument v2027.0.0-ballot.2
+# MII VS Dokument SCT Dokument Kategorie - MII IG Dokument v2027.0.0-rc.1
 
 ## ValueSet: MII VS Dokument SCT Dokument Kategorie 
 
@@ -29,12 +29,12 @@
   },
   "language" : "de",
   "url" : "https://www.medizininformatik-initiative.de/fhir/ext/modul-dokument/ValueSet/mii-vs-dokument-sct-dokument-kategorie",
-  "version" : "2027.0.0-ballot.2",
+  "version" : "2027.0.0-rc.1",
   "name" : "MII_VS_Dokument_SCT_Dokument_Kategorie",
   "title" : "MII VS Dokument SCT Dokument Kategorie",
   "status" : "active",
   "experimental" : false,
-  "date" : "2026-12-16T19:01:55+00:00",
+  "date" : "2026-12-16T21:47:00+00:00",
   "publisher" : "NUM-DIZ",
   "contact" : [{
     "name" : "NUM-DIZ",

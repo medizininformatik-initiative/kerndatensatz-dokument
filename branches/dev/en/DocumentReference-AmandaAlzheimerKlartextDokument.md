@@ -1,4 +1,4 @@
-# Klartext-Dokument - MII IG Dokument v2027.0.0-ballot.2
+# Klartext-Dokument - MII IG Dokument v2027.0.0-rc.1
 
 ## Example DocumentReference: Klartext-Dokument
 

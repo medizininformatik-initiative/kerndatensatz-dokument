@@ -1,4 +1,4 @@
-# Home - MII IG Dokument v2027.0.0-ballot.2
+# Home - MII IG Dokument v2027.0.0-rc.1
 
 ## Home
 
@@ -15,7 +15,7 @@ The Core Dataset of the Medical Informatics Initiative (MII) enables the standar
 | | | |
 | :--- | :--- | :--- |
 | Version | Date | Status |
-| 2027.0.0-ballot.2 | 2026-09-14 | draft |
+| 2027.0.0-rc.1 | 2026-12-17 | draft |
 
 Realm: DE (jurisdiction Germany). Versioning follows CalVer `YYYY.n.n`.
 

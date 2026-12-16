@@ -7,7 +7,7 @@
 <html xml:lang="en" xmlns="http://www.w3.org/1999/xhtml" lang="en" dir="ltr">
   <head>
     <meta content="text/html;charset=utf-8" http-equiv="Content-Type"/>
-    <title>Changelog - MII IG Dokument v2027.0.0-ballot.2</title>
+    <title>Changelog - MII IG Dokument v2027.0.0-rc.1</title>
 
     <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
     <meta name="author" content="http://hl7.org/fhir"/>
@@ -167,7 +167,7 @@
         <div id="ig-status" data-fhir="generated">
           <p><span style="font-size:12pt;font-weight:bold">MII IG Dokument</span>
             <br/>
-            <span style="display:inline-block;">2027.0.0-ballot.2 - ballot
+            <span style="display:inline-block;">2027.0.0-rc.1 - Release
 
 
 
@@ -305,7 +305,7 @@ h5:before{color:silver;counter-increment:detail;content:var(--heading-prefix) ".
 h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefix) "." counter(sub-section) "." counter(composite) "." counter(detail) "." counter(more-detail)" ";}
 </style>
 <div class="col-12">
-  <!--ReleaseHeader--><p id="publish-box">MII IG Dokument - Local Development build (v2027.0.0-ballot.2) built by the FHIR (HL7® FHIR® Standard) Build Tools. See the <a href='https://www.medizininformatik-initiative.de/fhir/ext/modul-dokument/history.html'>Directory of published versions</a></p><!--EndReleaseHeader-->
+  <!--ReleaseHeader--><p id="publish-box">MII IG Dokument - Local Development build (v2027.0.0-rc.1) built by the FHIR (HL7® FHIR® Standard) Build Tools. See the <a href='https://www.medizininformatik-initiative.de/fhir/ext/modul-dokument/history.html'>Directory of published versions</a></p><!--EndReleaseHeader-->
   <h2>Changelog</h2>
   
 
@@ -331,6 +331,7 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
     <p><!-- white space is critical inside of capture --></p>
 <div class="markdown-toc">
 <ul id="markdown-toc">
+  <li><a href="#version-202700-rc1" id="markdown-toc-version-202700-rc1">Version 2027.0.0-rc.1</a></li>
   <li><a href="#version-202700-ballot2" id="markdown-toc-version-202700-ballot2">Version 2027.0.0-ballot.2</a></li>
   <li><a href="#version-202700-ballot" id="markdown-toc-version-202700-ballot">Version 2027.0.0-ballot</a></li>
   <li><a href="#version-202700-ballotrc2" id="markdown-toc-version-202700-ballotrc2">Version 2027.0.0-ballot.rc2</a></li>
@@ -417,6 +418,211 @@ section, so the prose explanation and the technical diff sit side by side.</p>
 </div>
 
 <hr />
+
+<h3 id="version-202700-rc1">Version 2027.0.0-rc.1</h3>
+
+<p><strong>Date</strong> 2026-12-17 · <strong>Status</strong> release candidate 1 (release 2027)</p>
+
+<p>First release candidate of release 2027, built against the released Meta
+2027.0.0 and Base 2027.0.0 modules. It supersedes <code class="language-plaintext highlighter-rouge">2027.0.0-ballot.2</code>; the
+final version <code class="language-plaintext highlighter-rouge">2027.0.0</code> follows on the date the TF KDS sets. There is no
+machine-generated version comparison for this version (see
+<a href="version-history.html">Versioning</a>).</p>
+
+<h4 id="added">Added</h4>
+
+<ul>
+  <li><strong>Origin project (Herkunftsprojekt)</strong> — new code system
+<code class="language-plaintext highlighter-rouge">MII_CS_Meta_Herkunftsprojekt</code>
+(<code class="language-plaintext highlighter-rouge">https://www.medizininformatik-initiative.de/fhir/modul-meta/CodeSystem/mii-cs-meta-herkunftsprojekt</code>,
+30 projects) and value set <code class="language-plaintext highlighter-rouge">MII_VS_Dokument_Herkunftsprojekt</code>. The profile
+<code class="language-plaintext highlighter-rouge">MII_PR_Dokument_Dokument</code> gets the optional slice
+<code class="language-plaintext highlighter-rouge">meta.tag:herkunftsprojekt</code> (0..*, not must support, binding required; the
+the slicing is open), the logical model and the information model get the
+attribute Herkunftsprojekt (0..*). The three derived documents of the NLP
+example carry the tag <code class="language-plaintext highlighter-rouge">GEMTEX</code>. The code system already carries its URL in
+the Meta module, which it moves to after release 2027. Existing resources
+stay valid. The attribute is submitted to the NSG, the decision is pending
+(see Known issues)
+(<a href="https://github.com/medizininformatik-initiative/kerndatensatz-dokument/pull/98">#98</a>,
+<a href="https://github.com/medizininformatik-initiative/kerndatensatz-dokument/pull/92">#92</a>)</li>
+  <li><strong>BREAKING: combination rules for the NLP processing status</strong> — five new
+invariants on the root of <code class="language-plaintext highlighter-rouge">MII_PR_Dokument_Dokument</code>, all with severity
+warning (best practice), check the statuses across all codings and
+repetitions: <code class="language-plaintext highlighter-rouge">mii-iv-dokument-nlp-1</code> (<code class="language-plaintext highlighter-rouge">unprocessed</code> not with any other
+status), <code class="language-plaintext highlighter-rouge">-nlp-2</code> (each status only once), <code class="language-plaintext highlighter-rouge">-nlp-3</code> (<code class="language-plaintext highlighter-rouge">format-change</code> and
+<code class="language-plaintext highlighter-rouge">content-change</code> only with <code class="language-plaintext highlighter-rouge">preprocessed</code>), <code class="language-plaintext highlighter-rouge">-nlp-4</code> (<code class="language-plaintext highlighter-rouge">preanno</code>, <code class="language-plaintext highlighter-rouge">deid</code> and
+<code class="language-plaintext highlighter-rouge">semantic</code> only with <code class="language-plaintext highlighter-rouge">annotated</code>), <code class="language-plaintext highlighter-rouge">-nlp-5</code> (<code class="language-plaintext highlighter-rouge">preanno</code> with <code class="language-plaintext highlighter-rouge">deid</code> or
+<code class="language-plaintext highlighter-rouge">semantic</code>). Stored data stays valid; data following the 2026.0.x examples
+gets warnings from nlp-3 or nlp-4. Recommendation: add the broader status
+(<code class="language-plaintext highlighter-rouge">preprocessed</code> or <code class="language-plaintext highlighter-rouge">annotated</code>)
+(<a href="https://github.com/medizininformatik-initiative/kerndatensatz-dokument/pull/90">#90</a>)</li>
+</ul>
+
+<h4 id="changed">Changed</h4>
+
+<ul>
+  <li><strong>BREAKING: NLP processing status repeatable</strong> — the extension
+<code class="language-plaintext highlighter-rouge">nlp-processing-status</code> in <code class="language-plaintext highlighter-rouge">MII_PR_Dokument_Dokument</code> has cardinality 0..*
+instead of 0..1, as in the NSG information model. All codings of all
+repetitions together describe the state reached; their order carries no
+meaning. Stored data stays valid; implementations that read the extension
+have to evaluate every repetition. In the logical model <code class="language-plaintext highlighter-rouge">MII_LM_Dokument</code>,
+<code class="language-plaintext highlighter-rouge">Dokumentenbeziehung</code> is now <code class="language-plaintext highlighter-rouge">Dokumentenbeziehungen</code> (the element ids below
+it change); new are <code class="language-plaintext highlighter-rouge">Erweiterung</code>, <code class="language-plaintext highlighter-rouge">NlpProcessingStatus.Status</code> and the
+invariant <code class="language-plaintext highlighter-rouge">mii-iv-dokument-anhang</code> (exactly one of Daten and
+DokumentenUrl); the mapping paths point to
+<code class="language-plaintext highlighter-rouge">DocumentReference.content.attachment.*</code>, for Daten and DokumentenUrl
+to the slices <code class="language-plaintext highlighter-rouge">content:Binaerdaten</code> and <code class="language-plaintext highlighter-rouge">content:Verweis</code>
+(<a href="https://github.com/medizininformatik-initiative/kerndatensatz-dokument/pull/87">#87</a>)</li>
+  <li><strong>BREAKING: KDL 2026.0.0</strong> — <code class="language-plaintext highlighter-rouge">dvmd.kdl.r4</code> 2025.0.1 → 2026.0.0. New are
+AM160114, DG020116 and VL010109, no code is removed; AM010103 is now
+"Kostenübernahme" (was "Kostenübernahmeverlängerung"), the display of
+UB140102 is corrected, AM010206 is deprecated. Codings with the KDL 2025
+display of AM010103 or UB140102 no longer pass the display check of the
+required binding; update the display. ISiK 6.0.0 still depends on KDL 2025
+(see <a href="kompatibilitaet.html">Compatibility</a>)
+(<a href="https://github.com/medizininformatik-initiative/kerndatensatz-dokument/pull/77">#77</a>)</li>
+  <li><strong>SNOMED CT German Edition 20261115</strong> — the value sets Typ, Kategorie,
+Einrichtungsart and Fachgebiet and the expansion manifest take SNOMED CT
+from <code class="language-plaintext highlighter-rouge">http://snomed.info/sct/11000274103/version/20261115</code> instead of the
+International Edition 20260701, as the Terminology Version Policy sets for
+    <ol>
+      <li>Typ, Kategorie and Einrichtungsart expand to the same codes,
+Fachgebiet gains 1409616001 and 1409617005
+(<a href="https://github.com/medizininformatik-initiative/kerndatensatz-dokument/pull/94">#94</a>,
+<a href="https://github.com/medizininformatik-initiative/kerndatensatz-dokument/pull/110">#110</a>)</li>
+    </ol>
+  </li>
+  <li><strong>Dependencies</strong> — <code class="language-plaintext highlighter-rouge">kerndatensatz.meta</code> 2027.0.0 and <code class="language-plaintext highlighter-rouge">kerndatensatz.base</code>
+2027.0.0 (both were 2027.0.0-ballot); <code class="language-plaintext highlighter-rouge">hl7.fhir.uv.crmi</code> 3.0.0-ballot (was
+2.0.0), <code class="language-plaintext highlighter-rouge">hl7.terminology.r4</code> 7.5.0 (was 7.1.0) and
+<code class="language-plaintext highlighter-rouge">hl7.fhir.uv.extensions.r4</code> 5.4.1 (was 5.2.0), as in the Meta module. The
+three search parameters used from Meta are unchanged apart from version and
+date
+(<a href="https://github.com/medizininformatik-initiative/kerndatensatz-dokument/pull/99">#99</a>,
+<a href="https://github.com/medizininformatik-initiative/kerndatensatz-dokument/pull/106">#106</a>,
+<a href="https://github.com/medizininformatik-initiative/kerndatensatz-dokument/pull/118">#118</a>).
+The Base profiles this module references change as follows; none of these
+changes affects this module's artifacts or examples:
+    <ul>
+      <li><code class="language-plaintext highlighter-rouge">MII_PR_Person_Patient</code>: new optional must-support extension
+<code class="language-plaintext highlighter-rouge">sexParameterForClinicalUse</code> (0..*); the binding of
+<code class="language-plaintext highlighter-rouge">recordedSexOrGender.extension:value.value[x]</code> changes from preferred to
+extensible; the invariant <code class="language-plaintext highlighter-rouge">pat-cnt-2or3-char</code> on the address slices now
+accepts a country only through the extension <code class="language-plaintext highlighter-rouge">iso21090-codedString</code> with
+an ISO 3166 alpha-2 code — a tightening at warning level (a plain string or
+an alpha-3 code no longer satisfies it).</li>
+      <li><code class="language-plaintext highlighter-rouge">MII_PR_Person_PatientPseudonymisiert</code>: the same change to
+<code class="language-plaintext highlighter-rouge">pat-cnt-2or3-char</code>.</li>
+      <li><code class="language-plaintext highlighter-rouge">MII_PR_Fall_KontaktGesundheitseinrichtung</code>: <code class="language-plaintext highlighter-rouge">hospitalization.admitSource</code>
+1..1 → 0..1; the slice <code class="language-plaintext highlighter-rouge">location:Bett</code> is renamed
+<code class="language-plaintext highlighter-rouge">location:Bettenstellplatz</code>; new invariant <code class="language-plaintext highlighter-rouge">mii-enc-8</code> (warning: a
+finished ambulatory encounter needs <code class="language-plaintext highlighter-rouge">period.start</code>). In the published
+snapshot, the <code class="language-plaintext highlighter-rouge">physicalType</code> binding of the slices <code class="language-plaintext highlighter-rouge">location:Station</code>,
+<code class="language-plaintext highlighter-rouge">location:Zimmer</code> and <code class="language-plaintext highlighter-rouge">location:Bettenstellplatz</code> is now example (core
+value set) instead of extensible (MII value set); the differential is
+unchanged, so this comes from snapshot generation in Base, but validators
+work from the snapshot. <code class="language-plaintext highlighter-rouge">location.physicalType</code> itself stays extensible.</li>
+    </ul>
+
+    <p>Canonicals, names and status of the three profiles are unchanged, and so are
+the references from <code class="language-plaintext highlighter-rouge">MII_PR_Dokument_Dokument</code> (<code class="language-plaintext highlighter-rouge">subject</code>,
+<code class="language-plaintext highlighter-rouge">context.encounter</code>).</p>
+  </li>
+  <li><strong>New transitive dependencies from the BfArM ZTS</strong> — through Base 2027.0.0,
+loading this package with its dependencies now also needs
+<code class="language-plaintext highlighter-rouge">kbv.all.terminology.allergyintolerance</code> 1.0.0 and
+<code class="language-plaintext highlighter-rouge">bfarm.terminologien.icdo3</code> 2019.0.0. Both are available only from the BfArM
+central terminology server (<a href="https://terminologien.bfarm.de">https://terminologien.bfarm.de</a>) after
+accepting its download conditions, not from package registries or
+Simplifier, and must not be redistributed (see <a href="downloads.html">Downloads</a>)</li>
+  <li><strong>Profile under IG Publisher 3</strong> — the differential of
+<code class="language-plaintext highlighter-rouge">MII_PR_Dokument_Dokument</code> now states the constraints of the slices of
+<code class="language-plaintext highlighter-rouge">type.coding</code>, <code class="language-plaintext highlighter-rouge">category.coding</code> and <code class="language-plaintext highlighter-rouge">content</code> (<code class="language-plaintext highlighter-rouge">system</code> and <code class="language-plaintext highlighter-rouge">code</code> 1..1
+must support, the binding of <code class="language-plaintext highlighter-rouge">format</code>, element texts) explicitly, because
+IG Publisher 3 no longer carries them into the slices; the snapshot keeps
+the constraints of the previous version
+(<a href="https://github.com/medizininformatik-initiative/kerndatensatz-dokument/pull/100">#100</a>)</li>
+  <li><strong>Element descriptions</strong> — the conformance verbs in the element
+descriptions of <code class="language-plaintext highlighter-rouge">MII_PR_Dokument_Dokument</code> match the cardinality;
+cardinalities, must-support flags and bindings are unchanged
+(<a href="https://github.com/medizininformatik-initiative/kerndatensatz-dokument/pull/79">#79</a>)</li>
+  <li><strong>NLP example</strong> — the four documents are coded as KDL AD010116
+"Verlegungsbericht" (transfer report, version 2026.0.0) instead of AD010110
+with the text "Durchgangsarztbericht"; <code class="language-plaintext highlighter-rouge">context.event</code> is E250 "stationäre
+Verlegung" instead of E234; the patient's given and family names are no
+longer swapped; the department encounter has <code class="language-plaintext highlighter-rouge">serviceType</code> 3600
+"Intensivmedizin" instead of 0900 "Rheumatologie". The original document
+carries the heading "Verlegungsbericht"
+(<a href="https://github.com/medizininformatik-initiative/kerndatensatz-dokument/pull/101">#101</a>,
+<a href="https://github.com/medizininformatik-initiative/kerndatensatz-dokument/pull/102">#102</a>)</li>
+  <li><strong>Deviations from the information model</strong> — the table on the
+<a href="logical-models.html">Logical Models</a> page gives the decision for each
+deviation; the home page describes the origin project
+(<a href="https://github.com/medizininformatik-initiative/kerndatensatz-dokument/pull/112">#112</a>)</li>
+  <li><strong>German is the default language</strong> — the guide is written in German and
+translated into English, in line with the KDS governance (version 4.0,
+section 4.4). From <code class="language-plaintext highlighter-rouge">2027.0.0-ballot.rc2</code> to <code class="language-plaintext highlighter-rouge">2027.0.0-ballot.2</code> English
+was the default language; up to <code class="language-plaintext highlighter-rouge">2027.0.0-ballot.rc1</code> the guide was German
+only
+(<a href="https://github.com/medizininformatik-initiative/kerndatensatz-dokument/pull/52">#52</a>,
+<a href="https://github.com/medizininformatik-initiative/kerndatensatz-dokument/pull/119">#119</a>).
+Page addresses do not change; browsers in a language other than German or
+English land on the German version; <code class="language-plaintext highlighter-rouge">ImplementationGuide.language</code> is <code class="language-plaintext highlighter-rouge">de</code></li>
+  <li><strong>Publication</strong> — built with IG Publisher 3.0.11 and the IG template
+<code class="language-plaintext highlighter-rouge">ig-template-mii-kds</code> 1.4.2
+(<a href="https://github.com/medizininformatik-initiative/kerndatensatz-dokument/pull/100">#100</a>,
+<a href="https://github.com/medizininformatik-initiative/kerndatensatz-dokument/pull/104">#104</a>,
+<a href="https://github.com/medizininformatik-initiative/kerndatensatz-dokument/pull/105">#105</a>,
+<a href="https://github.com/medizininformatik-initiative/kerndatensatz-dokument/pull/109">#109</a>)</li>
+</ul>
+
+<h4 id="removed">Removed</h4>
+
+<ul>
+  <li><strong>ISO 3166-1 fragment</strong> — the code system <code class="language-plaintext highlighter-rouge">iso3166-1-fragment</code>, a partial
+copy of ISO 3166-1 under the foreign canonical <code class="language-plaintext highlighter-rouge">urn:iso:std:iso:3166</code>, is no
+longer in the package. On SU-TermServ it sat next to the real ISO 3166 and
+broke the <code class="language-plaintext highlighter-rouge">jurisdiction</code> validation of other modules. The ISO 3166-2 and
+UN M49 fragments stay for now
+(<a href="https://github.com/medizininformatik-initiative/kerndatensatz-dokument/pull/80">#80</a>)</li>
+</ul>
+
+<h4 id="fixed">Fixed</h4>
+
+<ul>
+  <li><strong>English texts of the resources</strong> — the English pages of the logical
+model, the code system and the extension show English definitions, and the
+ExampleScenario of the NLP pipeline carries English texts in the package.
+Since <code class="language-plaintext highlighter-rouge">2027.0.0-ballot.rc2</code>, the first version with English pages, these
+places had shown the German texts</li>
+  <li><strong>Language statement of the German pages</strong> — the German pages of
+<code class="language-plaintext highlighter-rouge">2027.0.0-ballot.rc2</code> to <code class="language-plaintext highlighter-rouge">2027.0.0-ballot.2</code> named German as the default
+language on the translation information page and in the rc2 section; the
+default language of these versions was English</li>
+</ul>
+
+<h4 id="known-issues">Known issues</h4>
+
+<ul>
+  <li><strong>Origin project</strong> — the attribute is submitted to the NSG, the decision is
+pending. If the NSG decides otherwise, a later release changes or withdraws
+the slice <code class="language-plaintext highlighter-rouge">meta.tag:herkunftsprojekt</code>; that would be a breaking change
+(<a href="https://github.com/medizininformatik-initiative/kerndatensatz-dokument/issues/75">#75</a>)</li>
+  <li><strong>eventCodeList</strong> — where the DICOM value sets CID 29 and CID 4 cannot be
+resolved (for example on tx.fhir.de), the two NLP examples with
+<code class="language-plaintext highlighter-rouge">context.event</code> each report an error that E250 is not in the IHE XDS
+eventCodeList; SU-TermServ and tx.fhir.org resolve both value sets. The
+replacement of <code class="language-plaintext highlighter-rouge">de.ihe-d.terminology</code> by the package <code class="language-plaintext highlighter-rouge">ihe-de.iti.xds-vs</code> is
+pending
+(<a href="https://github.com/medizininformatik-initiative/kerndatensatz-dokument/issues/33">#33</a>)</li>
+  <li><strong>Annotations in the NLP example</strong> — the archive <code class="language-plaintext highlighter-rouge">Annotat.zip</code> of the
+annotated document annotates the plain text before de-identification, not
+<code class="language-plaintext highlighter-rouge">De-ID.txt</code>, which the metadata and the example scenario refer to. This
+also affects <code class="language-plaintext highlighter-rouge">2027.0.0-ballot.2</code>
+(<a href="https://github.com/medizininformatik-initiative/kerndatensatz-dokument/issues/103">#103</a>)</li>
+</ul>
 
 <h3 id="version-202700-ballot2">Version 2027.0.0-ballot.2</h3>
 
@@ -508,7 +714,7 @@ errors: see the known issue below.</li>
 <p><strong>Date</strong> 2026-09-01 (publication date of the guide; the RC package was released
 in the package registry on 2026-08-28)</p>
 
-<h4 id="added">Added</h4>
+<h4 id="added-1">Added</h4>
 
 <ul>
   <li><strong>New dependency ISiK Level 6</strong> (<code class="language-plaintext highlighter-rouge">de.gematik.isik 6.0.0</code>); updated
@@ -518,7 +724,7 @@ dependencies <code class="language-plaintext highlighter-rouge">de.basisprofil.r
 quality-control rules updated</li>
 </ul>
 
-<h4 id="changed">Changed</h4>
+<h4 id="changed-1">Changed</h4>
 
 <ul>
   <li><strong>NLP pipeline examples revised</strong> (the extension
@@ -536,7 +742,7 @@ reference the International Edition
 <code class="language-plaintext highlighter-rouge">http://snomed.info/sct/900000000000207008/version/20260701</code></li>
 </ul>
 
-<h4 id="fixed">Fixed</h4>
+<h4 id="fixed-1">Fixed</h4>
 
 <ul>
   <li><strong>CodeSystem NLP Processing Status</strong>: definition of the <code class="language-plaintext highlighter-rouge">surrogated</code> concept
@@ -563,14 +769,14 @@ see
 
 <p><strong>Date</strong> 2026-03-11</p>
 
-<h4 id="changed-1">Changed</h4>
+<h4 id="changed-2">Changed</h4>
 
 <ul>
   <li>Changes dependencies from MII KDS Fall/Person to MII KDS Basis</li>
   <li>Updates dependencies and descriptions to MII KDS module version 2026</li>
 </ul>
 
-<h4 id="fixed-1">Fixed</h4>
+<h4 id="fixed-2">Fixed</h4>
 
 <ul>
   <li>Corrects incorrect display name on examples for Einrichtungskontakt
@@ -583,7 +789,7 @@ see
 
 <p><strong>Date</strong> 2025-12-10</p>
 
-<h4 id="added-1">Added</h4>
+<h4 id="added-2">Added</h4>
 
 <ul>
   <li>Initial release of the MII KDS module Dokument</li>
@@ -615,9 +821,9 @@ see
 
 
           IG © 2026+ <a style="color:var(--footer-hyperlink-text-color)" href="https://www.netzwerk-universitaetsmedizin.de">NUM-DIZ</a>.  
-          Package de.medizininformatikinitiative.kerndatensatz.dokument#2027.0.0-ballot.2 based on <a style="color: var(--footer-hyperlink-text-color)" href="http://hl7.org/fhir/R4/">FHIR 4.0.1</a>.
+          Package de.medizininformatikinitiative.kerndatensatz.dokument#2027.0.0-rc.1 based on <a style="color: var(--footer-hyperlink-text-color)" href="http://hl7.org/fhir/R4/">FHIR 4.0.1</a>.
           Generated 
-  <span title="2026-12-16 19:01:00 +0000">
+  <span title="2026-12-16 21:47:00 +0000">
     2026-12-16
   </span>
 

@@ -1,4 +1,4 @@
-# Logische Modelle - MII IG Dokument v2027.0.0-ballot.2
+# Logische Modelle - MII IG Dokument v2027.0.0-rc.1
 
 ## Logische Modelle
 

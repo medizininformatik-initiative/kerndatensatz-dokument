@@ -7,7 +7,7 @@
 <html xml:lang="de" xmlns="http://www.w3.org/1999/xhtml" lang="de" dir="ltr">
   <head>
     <meta content="text/html;charset=utf-8" http-equiv="Content-Type"/>
-    <title>Änderungshistorie - MII IG Dokument v2027.0.0-ballot.2</title>
+    <title>Änderungshistorie - MII IG Dokument v2027.0.0-rc.1</title>
 
     <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
     <meta name="author" content="http://hl7.org/fhir"/>
@@ -167,7 +167,7 @@
         <div id="ig-status" data-fhir="generated">
           <p><span style="font-size:12pt;font-weight:bold">MII IG Dokument</span>
             <br/>
-            <span style="display:inline-block;">2027.0.0-ballot.2 - ballot
+            <span style="display:inline-block;">2027.0.0-rc.1 - Release
 
 
 
@@ -309,7 +309,7 @@ h5:before{color:silver;counter-increment:detail;content:var(--heading-prefix) ".
 h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefix) "." counter(sub-section) "." counter(composite) "." counter(detail) "." counter(more-detail)" ";}
 </style>
 <div class="col-12">
-  <!--ReleaseHeader--><p id="publish-box">MII IG Dokument - Local Development build (v2027.0.0-ballot.2) built by the FHIR (HL7® FHIR® Standard) Build Tools. See the <a href='https://www.medizininformatik-initiative.de/fhir/ext/modul-dokument/history.html'>Directory of published versions</a></p><!--EndReleaseHeader-->
+  <!--ReleaseHeader--><p id="publish-box">MII IG Dokument - Local Development build (v2027.0.0-rc.1) built by the FHIR (HL7® FHIR® Standard) Build Tools. See the <a href='https://www.medizininformatik-initiative.de/fhir/ext/modul-dokument/history.html'>Directory of published versions</a></p><!--EndReleaseHeader-->
   <h2>Änderungshistorie</h2>
   
 
@@ -328,6 +328,7 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
     <p><!-- white space is critical inside of capture --></p>
 <div class="markdown-toc">
 <ul id="markdown-toc">
+  <li><a href="#version-202700-rc1" id="markdown-toc-version-202700-rc1">Version 2027.0.0-rc.1</a></li>
   <li><a href="#version-202700-ballot2" id="markdown-toc-version-202700-ballot2">Version 2027.0.0-ballot.2</a></li>
   <li><a href="#version-202700-ballot" id="markdown-toc-version-202700-ballot">Version 2027.0.0-ballot</a></li>
   <li><a href="#version-202700-ballotrc2" id="markdown-toc-version-202700-ballotrc2">Version 2027.0.0-ballot.rc2</a></li>
@@ -422,6 +423,211 @@ werden können.</p>
 </div>
 
 <hr />
+
+<h3 id="version-202700-rc1">Version 2027.0.0-rc.1</h3>
+
+<p><strong>Datum</strong> 2026-12-17 · <strong>Status</strong> Release-Kandidat 1 (Release 2027)</p>
+
+<p>Erster Release-Kandidat des Release 2027, gebaut gegen die veröffentlichten
+Module Meta 2027.0.0 und Basis 2027.0.0. Er löst <code class="language-plaintext highlighter-rouge">2027.0.0-ballot.2</code> ab; die
+finale Version <code class="language-plaintext highlighter-rouge">2027.0.0</code> folgt zu dem Termin, den die TF KDS festlegt. Einen
+maschinell erzeugten Versionsvergleich gibt es für diese Version nicht (siehe
+<a href="version-history.html">Versionierung</a>).</p>
+
+<h4 id="hinzugefügt">Hinzugefügt</h4>
+
+<ul>
+  <li><strong>Herkunftsprojekt</strong> — neues CodeSystem <code class="language-plaintext highlighter-rouge">MII_CS_Meta_Herkunftsprojekt</code>
+(<code class="language-plaintext highlighter-rouge">https://www.medizininformatik-initiative.de/fhir/modul-meta/CodeSystem/mii-cs-meta-herkunftsprojekt</code>,
+30 Projekte) und ValueSet <code class="language-plaintext highlighter-rouge">MII_VS_Dokument_Herkunftsprojekt</code>. Das Profil
+<code class="language-plaintext highlighter-rouge">MII_PR_Dokument_Dokument</code> erhält den optionalen Slice
+<code class="language-plaintext highlighter-rouge">meta.tag:herkunftsprojekt</code> (0..*, nicht Must Support, Binding required;
+das Slicing ist offen), das logische Modell und das Informationsmodell
+das Attribut Herkunftsprojekt (0..*). Die drei abgeleiteten Dokumente des
+NLP-Beispiels tragen den Tag <code class="language-plaintext highlighter-rouge">GEMTEX</code>. Das CodeSystem trägt schon die
+URL im Modul Meta, in das es nach dem Release 2027 umzieht. Bestehende
+Ressourcen bleiben gültig. Das Attribut ist beim NSG eingereicht, der
+Beschluss steht aus (siehe Bekannte Probleme)
+(<a href="https://github.com/medizininformatik-initiative/kerndatensatz-dokument/pull/98">#98</a>,
+<a href="https://github.com/medizininformatik-initiative/kerndatensatz-dokument/pull/92">#92</a>)</li>
+  <li><strong>BREAKING: Kombinationsregeln für den NLP-Verarbeitungsstatus</strong> — fünf
+neue Invarianten an der Wurzel von <code class="language-plaintext highlighter-rouge">MII_PR_Dokument_Dokument</code>, alle mit
+Schweregrad Warnung (Best Practice), prüfen die Status über alle Codings und
+Wiederholungen: <code class="language-plaintext highlighter-rouge">mii-iv-dokument-nlp-1</code> (<code class="language-plaintext highlighter-rouge">unprocessed</code> nicht mit einem
+anderen Status), <code class="language-plaintext highlighter-rouge">-nlp-2</code> (jeder Status nur einmal), <code class="language-plaintext highlighter-rouge">-nlp-3</code>
+(<code class="language-plaintext highlighter-rouge">format-change</code> und <code class="language-plaintext highlighter-rouge">content-change</code> nur mit <code class="language-plaintext highlighter-rouge">preprocessed</code>), <code class="language-plaintext highlighter-rouge">-nlp-4</code>
+(<code class="language-plaintext highlighter-rouge">preanno</code>, <code class="language-plaintext highlighter-rouge">deid</code> und <code class="language-plaintext highlighter-rouge">semantic</code> nur mit <code class="language-plaintext highlighter-rouge">annotated</code>), <code class="language-plaintext highlighter-rouge">-nlp-5</code>
+(<code class="language-plaintext highlighter-rouge">preanno</code> mit <code class="language-plaintext highlighter-rouge">deid</code> oder <code class="language-plaintext highlighter-rouge">semantic</code>). Gespeicherte Daten bleiben gültig;
+Daten nach den Beispielen aus 2026.0.x erhalten Warnungen aus nlp-3 oder
+nlp-4. Empfehlung: den Oberbegriff (<code class="language-plaintext highlighter-rouge">preprocessed</code> bzw. <code class="language-plaintext highlighter-rouge">annotated</code>)
+zusätzlich angeben
+(<a href="https://github.com/medizininformatik-initiative/kerndatensatz-dokument/pull/90">#90</a>)</li>
+</ul>
+
+<h4 id="geändert">Geändert</h4>
+
+<ul>
+  <li><strong>BREAKING: NLP-Verarbeitungsstatus wiederholbar</strong> — die Extension
+<code class="language-plaintext highlighter-rouge">nlp-processing-status</code> in <code class="language-plaintext highlighter-rouge">MII_PR_Dokument_Dokument</code> hat die Kardinalität
+0..* statt 0..1, wie im Informationsmodell des NSG. Alle Codings aller
+Wiederholungen beschreiben zusammen den erreichten Stand, ihre Reihenfolge
+trägt keine Bedeutung. Gespeicherte Daten bleiben gültig; Implementierungen,
+die die Extension lesen, müssen alle Wiederholungen auswerten. Im logischen
+Modell <code class="language-plaintext highlighter-rouge">MII_LM_Dokument</code> heißt <code class="language-plaintext highlighter-rouge">Dokumentenbeziehung</code> jetzt
+<code class="language-plaintext highlighter-rouge">Dokumentenbeziehungen</code> (die Element-IDs darunter ändern sich); neu sind
+<code class="language-plaintext highlighter-rouge">Erweiterung</code>, <code class="language-plaintext highlighter-rouge">NlpProcessingStatus.Status</code> und die Invariante
+<code class="language-plaintext highlighter-rouge">mii-iv-dokument-anhang</code> (genau eines von Daten und DokumentenUrl); die
+Mapping-Pfade zeigen auf <code class="language-plaintext highlighter-rouge">DocumentReference.content.attachment.*</code>, für Daten
+und DokumentenUrl auf die Slices <code class="language-plaintext highlighter-rouge">content:Binaerdaten</code> und <code class="language-plaintext highlighter-rouge">content:Verweis</code>
+(<a href="https://github.com/medizininformatik-initiative/kerndatensatz-dokument/pull/87">#87</a>)</li>
+  <li><strong>BREAKING: KDL 2026.0.0</strong> — <code class="language-plaintext highlighter-rouge">dvmd.kdl.r4</code> 2025.0.1 → 2026.0.0. Neu sind
+AM160114, DG020116 und VL010109, entfernt wird kein Code; AM010103 heißt
+„Kostenübernahme“ (statt „Kostenübernahmeverlängerung“), das Display von
+UB140102 ist korrigiert, AM010206 ist abgekündigt. Codings mit dem
+KDL-2025-Display von AM010103 oder UB140102 bestehen die Display-Prüfung
+des required-Bindings nicht mehr; das Display ist zu aktualisieren. ISiK
+6.0.0 hängt weiter von KDL 2025 ab (siehe <a href="kompatibilitaet.html">Kompatibilität</a>)
+(<a href="https://github.com/medizininformatik-initiative/kerndatensatz-dokument/pull/77">#77</a>)</li>
+  <li><strong>SNOMED CT German Edition 20261115</strong> — die ValueSets Typ, Kategorie,
+Einrichtungsart und Fachgebiet und das Expansions-Manifest beziehen SNOMED CT
+aus <code class="language-plaintext highlighter-rouge">http://snomed.info/sct/11000274103/version/20261115</code> statt aus der
+International Edition 20260701, wie es die Terminology Version Policy für
+2027 vorsieht. Typ, Kategorie und Einrichtungsart expandieren zu denselben
+Codes, Fachgebiet erhält 1409616001 und 1409617005
+(<a href="https://github.com/medizininformatik-initiative/kerndatensatz-dokument/pull/94">#94</a>,
+<a href="https://github.com/medizininformatik-initiative/kerndatensatz-dokument/pull/110">#110</a>)</li>
+  <li><strong>Abhängigkeiten</strong> — <code class="language-plaintext highlighter-rouge">kerndatensatz.meta</code> 2027.0.0 und <code class="language-plaintext highlighter-rouge">kerndatensatz.base</code>
+2027.0.0 (statt jeweils 2027.0.0-ballot); <code class="language-plaintext highlighter-rouge">hl7.fhir.uv.crmi</code> 3.0.0-ballot
+(statt 2.0.0), <code class="language-plaintext highlighter-rouge">hl7.terminology.r4</code> 7.5.0 (statt 7.1.0) und
+<code class="language-plaintext highlighter-rouge">hl7.fhir.uv.extensions.r4</code> 5.4.1 (statt 5.2.0), wie im Modul Meta. Die drei
+genutzten Suchparameter aus Meta sind bis auf Versions- und Datumsangaben
+unverändert
+(<a href="https://github.com/medizininformatik-initiative/kerndatensatz-dokument/pull/99">#99</a>,
+<a href="https://github.com/medizininformatik-initiative/kerndatensatz-dokument/pull/106">#106</a>,
+<a href="https://github.com/medizininformatik-initiative/kerndatensatz-dokument/pull/118">#118</a>).
+Die Profile aus Basis, auf die dieses Modul verweist, ändern sich wie folgt;
+keine dieser Änderungen betrifft die Artefakte oder Beispiele dieses Moduls:
+    <ul>
+      <li><code class="language-plaintext highlighter-rouge">MII_PR_Person_Patient</code>: neue optionale Must-Support-Extension
+<code class="language-plaintext highlighter-rouge">sexParameterForClinicalUse</code> (0..*); das Binding von
+<code class="language-plaintext highlighter-rouge">recordedSexOrGender.extension:value.value[x]</code> wechselt von preferred zu
+extensible; die Invariante <code class="language-plaintext highlighter-rouge">pat-cnt-2or3-char</code> an den Adress-Slices
+akzeptiert ein Land nur noch über die Extension <code class="language-plaintext highlighter-rouge">iso21090-codedString</code> mit
+einem Alpha-2-Code nach ISO 3166 — eine Verschärfung auf Warnungsebene
+(eine reine Zeichenkette oder ein Alpha-3-Code erfüllt sie nicht mehr).</li>
+      <li><code class="language-plaintext highlighter-rouge">MII_PR_Person_PatientPseudonymisiert</code>: dieselbe Änderung an
+<code class="language-plaintext highlighter-rouge">pat-cnt-2or3-char</code>.</li>
+      <li><code class="language-plaintext highlighter-rouge">MII_PR_Fall_KontaktGesundheitseinrichtung</code>: <code class="language-plaintext highlighter-rouge">hospitalization.admitSource</code>
+1..1 → 0..1; der Slice <code class="language-plaintext highlighter-rouge">location:Bett</code> heißt jetzt
+<code class="language-plaintext highlighter-rouge">location:Bettenstellplatz</code>; neue Invariante <code class="language-plaintext highlighter-rouge">mii-enc-8</code> (Warnung: ein
+abgeschlossener ambulanter Kontakt braucht <code class="language-plaintext highlighter-rouge">period.start</code>). Im
+veröffentlichten Snapshot ist das Binding von <code class="language-plaintext highlighter-rouge">physicalType</code> an den Slices
+<code class="language-plaintext highlighter-rouge">location:Station</code>, <code class="language-plaintext highlighter-rouge">location:Zimmer</code> und <code class="language-plaintext highlighter-rouge">location:Bettenstellplatz</code> jetzt
+example (Core-ValueSet) statt extensible (MII-ValueSet); das Differential
+ist unverändert, die Änderung stammt also aus der Snapshot-Erzeugung in
+Basis, Validatoren arbeiten aber mit dem Snapshot.
+<code class="language-plaintext highlighter-rouge">location.physicalType</code> selbst bleibt extensible.</li>
+    </ul>
+
+    <p>Canonicals, Namen und Status der drei Profile bleiben gleich, ebenso die
+Verweise aus <code class="language-plaintext highlighter-rouge">MII_PR_Dokument_Dokument</code> (<code class="language-plaintext highlighter-rouge">subject</code>, <code class="language-plaintext highlighter-rouge">context.encounter</code>).</p>
+  </li>
+  <li><strong>Neue transitive Abhängigkeiten vom BfArM-ZTS</strong> — über Basis 2027.0.0
+braucht das Laden dieses Pakets mit seinen Abhängigkeiten zusätzlich
+<code class="language-plaintext highlighter-rouge">kbv.all.terminology.allergyintolerance</code> 1.0.0 und
+<code class="language-plaintext highlighter-rouge">bfarm.terminologien.icdo3</code> 2019.0.0. Beide gibt es nur über den Zentralen
+Terminologieserver des BfArM (<a href="https://terminologien.bfarm.de">https://terminologien.bfarm.de</a>) nach Annahme
+seiner Downloadbedingungen, nicht über Paket-Registries oder Simplifier, und
+sie dürfen nicht weitergegeben werden (siehe <a href="downloads.html">Downloads</a>)</li>
+  <li><strong>Profil unter IG Publisher 3</strong> — das Differential von
+<code class="language-plaintext highlighter-rouge">MII_PR_Dokument_Dokument</code> nennt die Einschränkungen der Slices von
+<code class="language-plaintext highlighter-rouge">type.coding</code>, <code class="language-plaintext highlighter-rouge">category.coding</code> und <code class="language-plaintext highlighter-rouge">content</code> (<code class="language-plaintext highlighter-rouge">system</code> und <code class="language-plaintext highlighter-rouge">code</code> 1..1
+Must Support, Binding von <code class="language-plaintext highlighter-rouge">format</code>, Elementtexte) jetzt ausdrücklich, weil
+IG Publisher 3 sie nicht mehr in die Slices überträgt; der Snapshot behält
+die Einschränkungen der Vorversion
+(<a href="https://github.com/medizininformatik-initiative/kerndatensatz-dokument/pull/100">#100</a>)</li>
+  <li><strong>Elementbeschreibungen</strong> — die Verpflichtungsgrade in den
+Elementbeschreibungen von <code class="language-plaintext highlighter-rouge">MII_PR_Dokument_Dokument</code> passen zur
+Kardinalität; Kardinalitäten, Must-Support-Kennzeichen und Bindings sind
+unverändert
+(<a href="https://github.com/medizininformatik-initiative/kerndatensatz-dokument/pull/79">#79</a>)</li>
+  <li><strong>NLP-Beispiel</strong> — die vier Dokumente sind als KDL AD010116
+„Verlegungsbericht“ (Version 2026.0.0) codiert statt als AD010110 mit dem
+Text „Durchgangsarztbericht“; <code class="language-plaintext highlighter-rouge">context.event</code> ist E250 „stationäre
+Verlegung“ statt E234; Vor- und Nachname der Patientin sind nicht mehr
+vertauscht; der Abteilungskontakt hat <code class="language-plaintext highlighter-rouge">serviceType</code> 3600
+„Intensivmedizin“ statt 0900 „Rheumatologie“. Das Originaldokument trägt
+die Überschrift „Verlegungsbericht“
+(<a href="https://github.com/medizininformatik-initiative/kerndatensatz-dokument/pull/101">#101</a>,
+<a href="https://github.com/medizininformatik-initiative/kerndatensatz-dokument/pull/102">#102</a>)</li>
+  <li><strong>Abweichungen vom Informationsmodell</strong> — die Tabelle auf der Seite
+<a href="logical-models.html">Logische Modelle</a> nennt zu jeder Abweichung die
+Entscheidung; die Startseite beschreibt das Herkunftsprojekt
+(<a href="https://github.com/medizininformatik-initiative/kerndatensatz-dokument/pull/112">#112</a>)</li>
+  <li><strong>Deutsch ist Standardsprache</strong> — der Leitfaden ist deutschsprachig,
+Englisch ist die Übersetzung, wie es die KDS-Governance (Version 4.0,
+Abschnitt 4.4) vorsieht. Von <code class="language-plaintext highlighter-rouge">2027.0.0-ballot.rc2</code> bis <code class="language-plaintext highlighter-rouge">2027.0.0-ballot.2</code>
+war Englisch Standardsprache; bis <code class="language-plaintext highlighter-rouge">2027.0.0-ballot.rc1</code> war der Leitfaden
+nur deutsch
+(<a href="https://github.com/medizininformatik-initiative/kerndatensatz-dokument/pull/52">#52</a>,
+<a href="https://github.com/medizininformatik-initiative/kerndatensatz-dokument/pull/119">#119</a>).
+Die Seitenadressen bleiben gleich; Browser, deren Sprache weder Deutsch
+noch Englisch ist, landen auf der deutschen Fassung;
+<code class="language-plaintext highlighter-rouge">ImplementationGuide.language</code> ist <code class="language-plaintext highlighter-rouge">de</code></li>
+  <li><strong>Veröffentlichung</strong> — gebaut mit IG Publisher 3.0.11 und dem IG-Template
+<code class="language-plaintext highlighter-rouge">ig-template-mii-kds</code> 1.4.2
+(<a href="https://github.com/medizininformatik-initiative/kerndatensatz-dokument/pull/100">#100</a>,
+<a href="https://github.com/medizininformatik-initiative/kerndatensatz-dokument/pull/104">#104</a>,
+<a href="https://github.com/medizininformatik-initiative/kerndatensatz-dokument/pull/105">#105</a>,
+<a href="https://github.com/medizininformatik-initiative/kerndatensatz-dokument/pull/109">#109</a>)</li>
+</ul>
+
+<h4 id="entfernt">Entfernt</h4>
+
+<ul>
+  <li><strong>ISO-3166-1-Fragment</strong> — das CodeSystem <code class="language-plaintext highlighter-rouge">iso3166-1-fragment</code>, eine
+Teilkopie von ISO 3166-1 unter der fremden Canonical <code class="language-plaintext highlighter-rouge">urn:iso:std:iso:3166</code>,
+ist nicht mehr im Paket. Auf SU-TermServ stand sie neben dem echten
+ISO 3166 und störte die Prüfung der <code class="language-plaintext highlighter-rouge">jurisdiction</code> anderer Module. Die
+Fragmente für ISO 3166-2 und UN M49 bleiben vorerst
+(<a href="https://github.com/medizininformatik-initiative/kerndatensatz-dokument/pull/80">#80</a>)</li>
+</ul>
+
+<h4 id="behoben">Behoben</h4>
+
+<ul>
+  <li><strong>Englische Texte der Ressourcen</strong> — die englischen Seiten von logischem
+Modell, CodeSystem und Extension zeigen englische Definitionen, das
+ExampleScenario der NLP-Pipeline trägt englische Texte im Paket. Seit
+<code class="language-plaintext highlighter-rouge">2027.0.0-ballot.rc2</code>, der ersten Fassung mit englischen Seiten, standen
+dort die deutschen Texte</li>
+  <li><strong>Sprachangabe der deutschen Seiten</strong> — die deutschen Fassungen von
+<code class="language-plaintext highlighter-rouge">2027.0.0-ballot.rc2</code> bis <code class="language-plaintext highlighter-rouge">2027.0.0-ballot.2</code> nannten auf der Seite
+Übersetzungsinformationen und im Abschnitt zu rc2 Deutsch als
+Standardsprache; Standardsprache war in diesen Versionen Englisch</li>
+</ul>
+
+<h4 id="bekannte-probleme">Bekannte Probleme</h4>
+
+<ul>
+  <li><strong>Herkunftsprojekt</strong> — das Attribut ist beim NSG eingereicht, der
+Beschluss steht aus. Entscheidet das NSG anders, ändert ein Folgerelease den
+Slice <code class="language-plaintext highlighter-rouge">meta.tag:herkunftsprojekt</code> oder nimmt ihn zurück; das wäre ein
+Breaking Change
+(<a href="https://github.com/medizininformatik-initiative/kerndatensatz-dokument/issues/75">#75</a>)</li>
+  <li><strong>eventCodeList</strong> — wo die DICOM-ValueSets CID 29 und CID 4 nicht
+auflösbar sind (etwa auf tx.fhir.de), melden die beiden NLP-Beispiele mit
+<code class="language-plaintext highlighter-rouge">context.event</code> je einen Fehler, E250 liege nicht in der IHE XDS
+eventCodeList; SU-TermServ und tx.fhir.org lösen beide ValueSets auf. Die
+Ablösung von <code class="language-plaintext highlighter-rouge">de.ihe-d.terminology</code> durch das Paket <code class="language-plaintext highlighter-rouge">ihe-de.iti.xds-vs</code>
+steht aus
+(<a href="https://github.com/medizininformatik-initiative/kerndatensatz-dokument/issues/33">#33</a>)</li>
+  <li><strong>Annotationen im NLP-Beispiel</strong> — das Archiv <code class="language-plaintext highlighter-rouge">Annotat.zip</code> des annotierten
+Dokuments annotiert den Klartext vor der Deidentifizierung, nicht
+<code class="language-plaintext highlighter-rouge">De-ID.txt</code>, auf das Metadaten und Beispielszenario verweisen. Das betrifft
+auch <code class="language-plaintext highlighter-rouge">2027.0.0-ballot.2</code>
+(<a href="https://github.com/medizininformatik-initiative/kerndatensatz-dokument/issues/103">#103</a>)</li>
+</ul>
 
 <h3 id="version-202700-ballot2">Version 2027.0.0-ballot.2</h3>
 
@@ -518,7 +724,7 @@ extern verursachte Fehler: siehe Known Issue unten.</li>
 <p><strong>Datum</strong> 01.09.2026 (Veröffentlichungsdatum des Leitfadens; das RC-Paket
 wurde am 28.08.2026 in der Paket-Registry veröffentlicht)</p>
 
-<h4 id="hinzugefügt">Hinzugefügt</h4>
+<h4 id="hinzugefügt-1">Hinzugefügt</h4>
 
 <ul>
   <li><strong>Neue Abhängigkeit ISiK Stufe 6</strong> (<code class="language-plaintext highlighter-rouge">de.gematik.isik 6.0.0</code>); aktualisierte
@@ -528,7 +734,7 @@ Abhängigkeiten <code class="language-plaintext highlighter-rouge">de.basisprofi
 ergänzt, Quality-Control-Regeln aktualisiert</li>
 </ul>
 
-<h4 id="geändert">Geändert</h4>
+<h4 id="geändert-1">Geändert</h4>
 
 <ul>
   <li><strong>NLP-Pipeline-Beispiele überarbeitet</strong> (die Extension
@@ -546,7 +752,7 @@ referenzieren die International Edition
 <code class="language-plaintext highlighter-rouge">http://snomed.info/sct/900000000000207008/version/20260701</code></li>
 </ul>
 
-<h4 id="behoben">Behoben</h4>
+<h4 id="behoben-1">Behoben</h4>
 
 <ul>
   <li><strong>CodeSystem NLP Processing Status</strong>: Definition des Konzepts <code class="language-plaintext highlighter-rouge">surrogated</code>
@@ -573,14 +779,14 @@ siehe
 
 <p><strong>Datum</strong> 11.03.2026</p>
 
-<h4 id="geändert-1">Geändert</h4>
+<h4 id="geändert-2">Geändert</h4>
 
 <ul>
   <li>Ändert Abhängigkeiten von MII KDS Fall/Person zu MII KDS Basis</li>
   <li>Update Abhängigkeiten und Beschreibungen auf MII KDS Modulversion 2026</li>
 </ul>
 
-<h4 id="behoben-1">Behoben</h4>
+<h4 id="behoben-2">Behoben</h4>
 
 <ul>
   <li>Korrigiert falschen Display-Name bei Beispielen für Einrichtungskontakt</li>
@@ -592,7 +798,7 @@ siehe
 
 <p><strong>Datum</strong> 10.12.2025</p>
 
-<h4 id="hinzugefügt-1">Hinzugefügt</h4>
+<h4 id="hinzugefügt-2">Hinzugefügt</h4>
 
 <ul>
   <li>Initiales Release des MII KDS-Moduls Dokument</li>
@@ -624,9 +830,9 @@ siehe
 
 
           IG © 2026+ <a style="color:var(--footer-hyperlink-text-color)" href="https://www.netzwerk-universitaetsmedizin.de">NUM-DIZ</a>.  
-          Package de.medizininformatikinitiative.kerndatensatz.dokument#2027.0.0-ballot.2 basiert auf <a style="color: var(--footer-hyperlink-text-color)" href="http://hl7.org/fhir/R4/">FHIR 4.0.1</a>.
+          Package de.medizininformatikinitiative.kerndatensatz.dokument#2027.0.0-rc.1 basiert auf <a style="color: var(--footer-hyperlink-text-color)" href="http://hl7.org/fhir/R4/">FHIR 4.0.1</a>.
           Erstellt 
-  <span title="2026-12-16 19:01:00 +0000">
+  <span title="2026-12-16 21:47:00 +0000">
     2026-12-16
   </span>
 

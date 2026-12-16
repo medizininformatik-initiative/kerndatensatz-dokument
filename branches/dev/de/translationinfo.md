@@ -1,4 +1,4 @@
-# Übersetzungsinformationen - MII IG Dokument v2027.0.0-ballot.2
+# Übersetzungsinformationen - MII IG Dokument v2027.0.0-rc.1
 
 ## Übersetzungsinformationen
 

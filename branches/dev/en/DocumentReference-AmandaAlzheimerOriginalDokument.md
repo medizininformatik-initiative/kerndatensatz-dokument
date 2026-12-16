@@ -1,4 +1,4 @@
-# Original-Dokument (DOCX) - MII IG Dokument v2027.0.0-ballot.2
+# Original-Dokument (DOCX) - MII IG Dokument v2027.0.0-rc.1
 
 ## Example DocumentReference: Original-Dokument (DOCX)
 

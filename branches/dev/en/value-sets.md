@@ -1,4 +1,4 @@
-# Value Sets - MII IG Dokument v2027.0.0-ballot.2
+# Value Sets - MII IG Dokument v2027.0.0-rc.1
 
 ## Value Sets
 

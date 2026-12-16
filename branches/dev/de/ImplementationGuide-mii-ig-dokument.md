@@ -1,4 +1,4 @@
-# MII-ImplementationGuide-Ressource - MII IG Dokument v2027.0.0-ballot.2
+# MII-ImplementationGuide-Ressource - MII IG Dokument v2027.0.0-rc.1
 
 ## MII-ImplementationGuide-Ressource
 
@@ -117,7 +117,7 @@ Expansionsparameter sind Query-Parameter, die an eine `ValueSet`- `$expand`-Oper
   "language" : "de",
   "extension" : [{
     "url" : "http://hl7.org/fhir/StructureDefinition/resource-approvalDate",
-    "valueDate" : "2026-09-01"
+    "valueDate" : "2026-12-17"
   },
   {
     "url" : "http://hl7.org/fhir/StructureDefinition/cqf-knowledgeCapability",
@@ -145,7 +145,7 @@ Expansionsparameter sind Query-Parameter, die an eine `ValueSet`- `$expand`-Oper
     },
     {
       "url" : "version",
-      "valueString" : "2027.0.0-ballot.2"
+      "valueString" : "2027.0.0-rc.1"
     },
     {
       "url" : "uri",
@@ -245,12 +245,12 @@ Expansionsparameter sind Query-Parameter, die an eine `ValueSet`- `$expand`-Oper
     }
   }],
   "url" : "https://www.medizininformatik-initiative.de/fhir/ext/modul-dokument/ImplementationGuide/mii-ig-dokument",
-  "version" : "2027.0.0-ballot.2",
+  "version" : "2027.0.0-rc.1",
   "name" : "MII_IG_Dokument",
   "title" : "MII IG Dokument",
   "status" : "draft",
   "experimental" : false,
-  "date" : "2026-09-14",
+  "date" : "2026-12-17",
   "publisher" : "NUM-DIZ",
   "contact" : [{
     "name" : "NUM-DIZ",
@@ -365,7 +365,7 @@ Expansionsparameter sind Query-Parameter, die an eine `ValueSet`- `$expand`-Oper
       },
       {
         "url" : "value",
-        "valueString" : "ballot"
+        "valueString" : "Release"
       }],
       "url" : "http://hl7.org/fhir/tools/StructureDefinition/ig-parameter"
     },

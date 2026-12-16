@@ -1,4 +1,4 @@
-# UN M49 (Build-Fragment) - MII IG Dokument v2027.0.0-ballot.2
+# UN M49 (Build-Fragment) - MII IG Dokument v2027.0.0-rc.1
 
 ## CodeSystem: UN M49 (Build-Fragment) (Experimentell) 
 
@@ -19,7 +19,7 @@ Dieses CodeSystem wird in der Definition der folgenden ValueSets referenziert:
   "resourceType" : "CodeSystem",
   "id" : "unsd-m49-fragment",
   "url" : "http://unstats.un.org/unsd/methods/m49/m49.htm",
-  "version" : "2027.0.0-ballot.2",
+  "version" : "2027.0.0-rc.1",
   "name" : "UNSDM49Fragment",
   "title" : "UN M49 Regionen (Fragment: Welt, Europa)",
   "status" : "active",
