@@ -1,10 +1,10 @@
 MII_IG_Dokument : Validation Results
 =========================================
 
-err = 2, warn = 51, info = 480, broken links = 1
-IG Publisher Version: 3.0.11
-Generated Wed Dec 16 14:21:59 UTC 2026. FHIR version 4.0.1 for de.medizininformatikinitiative.kerndatensatz.dokument#2027.0.0-ballot.2 (canonical = https://www.medizininformatik-initiative.de/fhir/ext/modul-dokument)
- Build Errors : 2 / 13 / 0
+err = 2, warn = 42, info = 480, broken links = 1
+IG Publisher Version: 3.0.11 Out of date - current version is null
+Generated Wed Dec 16 16:17:11 UTC 2026. FHIR version 4.0.1 for de.medizininformatikinitiative.kerndatensatz.dokument#2027.0.0-ballot.2 (canonical = https://www.medizininformatik-initiative.de/fhir/ext/modul-dokument)
+ Build Errors : 2 / 4 / 0
  /home/runner/work/kerndatensatz-dokument/kerndatensatz-dokument/fsh-generated/resources/CapabilityStatement-mii-cps-dokument-capabilitystatement : 0 / 0 / 27
  /home/runner/work/kerndatensatz-dokument/kerndatensatz-dokument/fsh-generated/resources/CodeSystem-mii-cs-dokument-nlp-processing-status : 0 / 2 / 22
  /home/runner/work/kerndatensatz-dokument/kerndatensatz-dokument/fsh-generated/resources/CodeSystem-mii-cs-meta-herkunftsprojekt : 0 / 2 / 4
@@ -38,15 +38,6 @@ WARNING: ImplementationGuide: The IG's repository has 16 scripts or programs in 
 ERROR: ImplementationGuide/mii-ig-dokument: This IG is for FHIR version 4.0.1, while the package 'hl7.fhir.uv.subscriptions-backport.r4#1.1.0' is for FHIR version 4.0.0
 WARNING: ImplementationGuide.dependency[2].url: The canonical URL for an Implementation Guide must point directly to the implementation guide resource, not to the Implementation Guide as a whole
 WARNING: ImplementationGuide.id: The Implementation Guide Resource id should be de.medizininformatikinitiative.kerndatensatz.dokument
-WARNING: /home/runner/work/kerndatensatz-dokument/kerndatensatz-dokument/output/StructureDefinition-mii-ex-dokument-nlp-processing-status-intro.md: This file starts with '<', and its extension doesn't give it a type, so a browser may read it as html (and run any script in it). Give it an .html extension (so it's checked as a page), or a .txt one (this is not allowed on the ci-build)
-WARNING: /home/runner/work/kerndatensatz-dokument/kerndatensatz-dokument/output/ExampleScenario-NlpPipelineAmandaAlzheimer-intro.md: This file starts with '<', and its extension doesn't give it a type, so a browser may read it as html (and run any script in it). Give it an .html extension (so it's checked as a page), or a .txt one (this is not allowed on the ci-build)
-WARNING: /home/runner/work/kerndatensatz-dokument/kerndatensatz-dokument/output/de/StructureDefinition-mii-ex-dokument-nlp-processing-status-intro.md: This file starts with '<', and its extension doesn't give it a type, so a browser may read it as html (and run any script in it). Give it an .html extension (so it's checked as a page), or a .txt one (this is not allowed on the ci-build)
-WARNING: /home/runner/work/kerndatensatz-dokument/kerndatensatz-dokument/output/de/ExampleScenario-NlpPipelineAmandaAlzheimer-intro.md: This file starts with '<', and its extension doesn't give it a type, so a browser may read it as html (and run any script in it). Give it an .html extension (so it's checked as a page), or a .txt one (this is not allowed on the ci-build)
-WARNING: /home/runner/work/kerndatensatz-dokument/kerndatensatz-dokument/output/de/StructureDefinition-mii-pr-dokument-dokument-intro.md: This file starts with '<', and its extension doesn't give it a type, so a browser may read it as html (and run any script in it). Give it an .html extension (so it's checked as a page), or a .txt one (this is not allowed on the ci-build)
-WARNING: /home/runner/work/kerndatensatz-dokument/kerndatensatz-dokument/output/en/StructureDefinition-mii-ex-dokument-nlp-processing-status-intro.md: This file starts with '<', and its extension doesn't give it a type, so a browser may read it as html (and run any script in it). Give it an .html extension (so it's checked as a page), or a .txt one (this is not allowed on the ci-build)
-WARNING: /home/runner/work/kerndatensatz-dokument/kerndatensatz-dokument/output/en/ExampleScenario-NlpPipelineAmandaAlzheimer-intro.md: This file starts with '<', and its extension doesn't give it a type, so a browser may read it as html (and run any script in it). Give it an .html extension (so it's checked as a page), or a .txt one (this is not allowed on the ci-build)
-WARNING: /home/runner/work/kerndatensatz-dokument/kerndatensatz-dokument/output/en/StructureDefinition-mii-pr-dokument-dokument-intro.md: This file starts with '<', and its extension doesn't give it a type, so a browser may read it as html (and run any script in it). Give it an .html extension (so it's checked as a page), or a .txt one (this is not allowed on the ci-build)
-WARNING: /home/runner/work/kerndatensatz-dokument/kerndatensatz-dokument/output/StructureDefinition-mii-pr-dokument-dokument-intro.md: This file starts with '<', and its extension doesn't give it a type, so a browser may read it as html (and run any script in it). Give it an .html extension (so it's checked as a page), or a .txt one (this is not allowed on the ci-build)
 ERROR: validate.html#/html/body/div/div/div/p/span/img at Line 184, column 4: The image source '../assets/images/deu.svg' cannot be resolved
 WARNING: 5: An HTML fragment from the set [expansion-params.xhtml, expansion-params.xhtml] is not included anywhere in the produced implementation guide
 
@@ -605,11 +596,11 @@ INFORMATION: ValueSet/mii-vs-dokument-format-code: ValueSet.language: Reference 
 INFORMATION: ValueSet/mii-vs-dokument-format-code: ValueSet.language: Reference to trial-use ValueSet http://hl7.org/fhir/ValueSet/languages|4.0.1
 WARNING: ValueSet/mii-vs-dokument-format-code: ValueSet: Resource has a language (de), and the XHTML has a lang (en), but they differ
 WARNING: ValueSet.where(id = 'mii-vs-dokument-format-code'): Unable to expand included value set 'http://ihe-d.de/ValueSets/IHEXDSformatCodeDE': Unable to expand included value set 'http://ihe-d.de/ValueSets/IHEXDSformatCodeINTL': Error from http://127.0.0.1:8090/fhir: Error: [f8e5fac1-5042-4148-8c95-46c2826d510c]: A usable code system with URL urn:dicom:uid could not be resolved.
-Information: X-Request-Id: 5c0488a9-6ec8-4595-954a-8ec5848d7f6c (and Error from http://127.0.0.1:8090/fhir: Error: [b4391301-6046-4408-bc00-bd90896e320e]: A usable code system with URL urn:dicom:uid could not be resolved.
-Information: X-Request-Id: b8757b6e-50fd-4f5d-9f48-56680fb0aee5)
+Information: X-Request-Id: 3507e99d-d8bc-4562-9ae1-4344fc6d2e9f (and Error from http://127.0.0.1:8090/fhir: Error: [1abb3475-0f73-46ed-b3b4-28ac3306e866]: A usable code system with URL urn:dicom:uid could not be resolved.
+Information: X-Request-Id: 5e623225-124c-4246-b8d6-26bf4ccb1f55)
 WARNING: ValueSet.where(id = 'mii-vs-dokument-format-code'): Unable to expand included value set 'http://ihe-d.de/ValueSets/IHEXDSformatCodeDE': Unable to expand included value set 'http://ihe-d.de/ValueSets/IHEXDSformatCodeINTL': Error from http://127.0.0.1:8090/fhir: Error: [f8e5fac1-5042-4148-8c95-46c2826d510c]: A usable code system with URL urn:dicom:uid could not be resolved.
-Information: X-Request-Id: 5c0488a9-6ec8-4595-954a-8ec5848d7f6c (and Error from http://127.0.0.1:8090/fhir: Error: [a25a7a60-a47b-49e3-a357-29fed5a5cc85]: A usable code system with URL urn:dicom:uid could not be resolved.
-Information: X-Request-Id: 731e173d-2864-489b-a7a4-fcaf2d42b3f3)
+Information: X-Request-Id: 3507e99d-d8bc-4562-9ae1-4344fc6d2e9f (and Error from http://127.0.0.1:8090/fhir: Error: [bb2b76dc-df85-4ecc-ad77-79521285338c]: A usable code system with URL urn:dicom:uid could not be resolved.
+Information: X-Request-Id: 158a7228-4545-4350-93ed-a2abe5fd6d7b)
 
 
 == fsh-generated/resources/ValueSet-mii-vs-dokument-herkunftsprojekt.json ==
