@@ -72,7 +72,7 @@ Other representations of profile: [CSV](../StructureDefinition-mii-pr-dokument-d
     }]
   },
   "status" : "active",
-  "date" : "2026-12-16T19:08:35+00:00",
+  "date" : "2026-12-16T19:57:16+00:00",
   "publisher" : "NUM-DIZ",
   "contact" : [{
     "name" : "NUM-DIZ",
