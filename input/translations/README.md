@@ -92,7 +92,35 @@ package, and two shapes break it:
   RuleSet (`input/fsh/common/rulesets.fsh`); a `.po` entry for the same string
   is merged into that extension as an undefined `value` sub-extension. The
   profile `.po` therefore only carries strings the FSH leaves untranslated
-  (name, title, mapping names, the extension slice, the constraints).
+  and the publisher reads from a `.po` (name, title, publisher).
+
+## What a resource `.po` does not translate
+
+Checked with IG Publisher 2.3.2 on a German-first preview build from the
+migration of this guide (branch `fix/examplescenario-instances`, 2026-09-11,
+gh-pages commit `2e645955f`) and in the publisher's import code. The workflows
+build with IG Publisher 3.0.11 since PR #104, and this list is not re-checked
+against it yet: build once with the dropped units restored and read the
+"Unused 'en' translation" lines of the QA report. The fields below need another
+route: a `.po` entry for them has no effect, or not the wanted one (a concept
+display), and most such entries show up as "Unused 'en' translation" in the QA
+report.
+
+- A StructureDefinition's resource-level `description`, its invariant texts
+  (`constraint.human`) and its slicing descriptions — the publisher's
+  StructureDefinition import does not read them. Use a translation extension in
+  the FSH instead (the `Translation` RuleSet in `input/fsh/common/rulesets.fsh`).
+- `ExampleScenario.process.step.operation.type` — not applied.
+- `CodeSystem.concept.display` — the English display is the `en` designation in
+  the FSH; the publisher writes a `.po` unit for the display into that
+  designation and so overwrites it, yet still lists the unit as unused.
+  `designation.value` is never read.
+- Mapping names of the base resource and the jurisdiction display — identity
+  texts the publisher adds itself.
+
+The location (`#:`) has to be the one the publisher looks for: for a code-system
+concept one level down it is `CodeSystem.concept.concept.<field>`, not
+`CodeSystem.concept.<field>`.
 
 ## Translations in generated tables
 
