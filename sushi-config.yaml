@@ -8,8 +8,8 @@
 # │ owner-decided change is license: CC0-1.0 → CC-BY-4.0 (Gate-A decision              │
 # │ 2026-08-30, resolving the config-vs-guide licence contradiction).                  │
 # │                                                                                    │
-# │ DE-FIRST (meta-wiki Release-2027 "IG Umbau – DE First"): German is the             │
-# │ default language, English the translation under input/translations/de/.           │
+# │ DE-FIRST (KDS-Governance v4.0 §4.4, maintainer decision 2026-12-15): German is     │
+# │ the default language, English the translation under input/translations/en/.        │
 # ╰────────────────────────────────────────────────────────────────────────────────────╯
 id: mii-ig-dokument
 # Source canonical carried unchanged (never rename a published canonical); the
@@ -165,8 +165,6 @@ dependencies:
   #  id: ihe-de.iti.xds-vs
   #  uri: https://build.fhir.org/ig/IHE-Germany/ITI.XDS.VS/package.r4.tgz
   #  version: 0.3.30
-# Page titles are GERMAN (EN-first); the English titles live in the IG-level
-# catalogue input/translations/de/ImplementationGuide-mii-ig-dokument.po.
 # Metadata for resources that are not authored in FSH (input/resources/*.json).
 resources:
   CodeSystem/iso3166-2-fragment:
@@ -179,47 +177,49 @@ resources:
     name: Expansion-Manifest
     description: Expansions-Parameter des Moduls — pinnt die Editionen der verwendeten Codesysteme (SNOMED CT German Edition 20261115) für die ValueSet-Expansionen dieses Leitfadens.
 
+# Page titles are GERMAN (DE-first); the English titles live in the IG-level
+# catalogue input/translations/en/ImplementationGuide-mii-ig-dokument.po.
 pages:
   index.md:
-    title: Home
+    title: Startseite
   guidance.md:
-    title: Guidance
+    title: Anleitung
     implementer-guidance.md:
-      title: Guidance for Implementers
+      title: Anleitung für Implementierende
       kompatibilitaet.md:
-        title: Compatibility with Other Specifications
+        title: Kompatibilität zu anderen Spezifikationen
     uml-diagrams.md:
-      title: UML Diagrams
+      title: UML-Diagramme
   security-and-privacy.md:
-    title: Security and Privacy
+    title: Sicherheit und Datenschutz
   profiles.md:
-    title: Profiles
+    title: Profile
   extensions.md: # OPTIONAL (0..1) — see docs/optional-pages.md
     title: Extensions
   capability-statements.md:
-    title: Capability Statements
+    title: CapabilityStatements
   search-parameters.md:
-    title: Search Parameters
+    title: Suchparameter
   logical-models.md:
-    title: Logical Models
+    title: Logische Modelle
   value-sets.md: # OPTIONAL (0..1) — see docs/optional-pages.md
-    title: Value Sets
+    title: ValueSets
   code-systems.md: # OPTIONAL (0..1) — see docs/optional-pages.md
-    title: Code Systems
+    title: CodeSystems
   examples.md:
-    title: Examples
+    title: Beispiele
   downloads.md:
     title: Downloads
   changes.md:
-    title: Changelog
+    title: Änderungshistorie
   metadata.md: # OPTIONAL (0..1) — see docs/optional-pages.md
-    title: Metadata Overview
+    title: Metadaten-Übersicht
   version-history.md:
-    title: Versioning
+    title: Versionierung
   ImplementationGuide-mii-ig-dokument.md:
-    title: MII ImplementationGuide Resource
+    title: MII-ImplementationGuide-Ressource
   translationinfo.md:
-    title: Translation Information
+    title: Übersetzungsinformationen
 parameters:
   # Canonical URLs defined by this IG that do not start with its canonical: the two
   # remaining build-terminology fragments (see input/resources/README.md) and the
@@ -235,13 +235,15 @@ parameters:
     - input/predefined-resources
   path-pages:
     - input/intro-notes # Custom introductory notes
-  # EN-FIRST: English is the default language, German the translation
-  # (meta-wiki Release-2027; inverted from the template default).
-  i18n-default-lang: en
+  # DE-FIRST: German is the default language, English the translation
+  # (KDS-Governance v4.0 §4.4, maintainer decision 2026-12-15; the module
+  # template defaults to English). Change it only together with
+  # scripts/language-model-check.sh.
+  i18n-default-lang: de
   i18n-lang:
-    - de
+    - en
   translation-sources:
-    - input/translations/de
+    - input/translations/en
   excludexml: false
   excludejson: false
   excludettl: true

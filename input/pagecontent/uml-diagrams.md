@@ -1,21 +1,20 @@
 <!-- markdownlint-disable MD041 -->
-<!-- English default page: input/pagecontent/uml-diagrams.md. -->
 
-The information model of the module is specified in the following diagram in the Unified Modeling Language (UML). It shows the domain concepts, their relationships and the connection to other MII KDS modules. The information model was decided by the MII National Steering Committee (NSG); the [logical model](logical-models.html) and the FHIR profiles implement it.
+Das Informationsmodell des Moduls ist im nachfolgenden Diagramm in der Unified Modeling Language (UML) festgelegt. Es zeigt die Fachkonzepte, deren Zusammenhänge sowie den Bezug zu weiteren MII KDS-Modulen. Das Informationsmodell ist vom Nationalen Steuerungsgremium (NSG) der MII beschlossen; das [Logical Model](logical-models.html) und die FHIR-Profile setzen es um.
 
-A *Dokument* (document) is used to describe the metadata of a clinical document, or an image, audio, or video file. A *Dokument* is typically created in a clinical *Kontext* (context) (`context`). In addition, depending on the scenario, a *Dokument* can be related (`relatesTo`) in a specific way to one or more other *Dokumente*. One or more *Anhänge* (attachments) (`attachment`) are used to specify details about the storage location and format of the clinical document, or the image, audio, or video file; each *Anhang* is either *Binärdaten* (binary data) or a *Verweis* (reference). In an NLP pipeline, one or more *NLP Processing Status* entries (`nlp-processing-status`) describe the processing state a *Dokument* has reached.
+Mit einem *Dokument* lassen sich die Metadaten zu einem klinischen Dokument, einer Bild-, Audio- oder Videodatei beschreiben. Ein *Dokument* wird in der Regel in einem klinischen *Kontext* (`context`) erzeugt. Darüber hinaus kann ein *Dokument* auf eine bestimmte Art und Weise in Beziehung (`relatesTo`) zu einem oder mehreren anderen *Dokumenten* stehen, abhängig vom jeweiligen Szenario. Über einen oder mehrere *Anhänge* (`attachment`) lassen sich Details zum Speicherort und -format des klinischen Dokuments, der Bild-, Audio- oder Videodatei festlegen; jeder *Anhang* ist entweder *Binärdaten* oder ein *Verweis*. In einer NLP-Pipeline beschreiben ein oder mehrere *NLP Processing Status* (`nlp-processing-status`) den erreichten Verarbeitungsstand eines *Dokuments*.
 
-Depending on the scenario, a *Dokument* can have a reference to a patient (`subject`) ([MII KDS module Person]). The patient reference can be established using identifying attributes, or on a pseudonymous or anonymous basis. Similarly, a clinical *Kontext* (context) can be used to establish the reference to the specific case/encounter (`encounter`) ([MII KDS module Fall]).
+Ein *Dokument* kann in Abhängigkeit vom Szenario einen Patientenbezug (`subject`) ([MII KDS-Modul Person]) aufweisen. Der Patientenbezug kann anhand identifizierender Eigenschaften, pseudonym oder anonym erfolgen. Analog lässt sich über einen klinischen *Kontext* der Bezug zum konkreten Fall (`encounter`) ([MII KDS-Modul Fall]) herstellen.
 
-Since the KDS release 2026, the modules Person and Fall have been folded into
-the base module (package `de.medizininformatikinitiative.kerndatensatz.base`);
-the canonical URLs of the referenced profiles are unchanged. The diagram shows
-the state decided by the NSG, with one exception: the attribute
-*Herkunftsprojekt* of *Dokument* is a proposed addition that has been submitted
-to the NSG but not yet decided (see
-[Origin project](implementer-guidance.html#origin-project)).
+Die Module Person und Fall sind seit dem KDS-Release 2026 im Basismodul
+(Package `de.medizininformatikinitiative.kerndatensatz.base`) aufgegangen; die
+Canonical-URLs der referenzierten Profile sind unverändert. Das Diagramm zeigt
+den vom NSG beschlossenen Stand, mit einer Ausnahme: Das Attribut
+*Herkunftsprojekt* von *Dokument* ist eine vorgeschlagene Ergänzung, die beim
+NSG eingereicht, aber noch nicht beschlossen ist (siehe
+[Herkunftsprojekt](implementer-guidance.html#herkunftsprojekt)).
 
-[![UML diagram of the information model for the Dokument module](Informationsmodell.svg)](Informationsmodell.svg)
+[![UML-Diagramm des Informationsmodells zum Modul Dokument](Informationsmodell.svg)](Informationsmodell.svg)
 
-[MII KDS module Person]: https://simplifier.net/packages/de.medizininformatikinitiative.kerndatensatz.base
-[MII KDS module Fall]: https://simplifier.net/packages/de.medizininformatikinitiative.kerndatensatz.base
+[MII KDS-Modul Person]: https://simplifier.net/packages/de.medizininformatikinitiative.kerndatensatz.base
+[MII KDS-Modul Fall]: https://simplifier.net/packages/de.medizininformatikinitiative.kerndatensatz.base

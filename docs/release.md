@@ -181,7 +181,7 @@ repository is:
     release was approved by whoever governs your module (for a KDS module, its
     responsible MII body). If no formal approval step applies, use the date you
     decided to release and say so in `input/pagecontent/metadata.md` (and its
-    German mirror): the extension records an approval date, it does not create
+    English mirror): the extension records an approval date, it does not create
     an approval process.
 - **`publication-request.json`**
   - `version` — the CalVer version.
@@ -221,7 +221,7 @@ repository is:
   set is not enough.
 - **The narrative pages** — `index.md`, `changes.md`, `metadata.md` and
   `version-history.md`, and their English mirrors under
-  `input/translations/de/pagecontent/`, print the version in prose.
+  `input/translations/en/pagecontent/`, print the version in prose.
 
 > **Why keep the three `sushi-config.yaml` spots in sync:** the metadata
 > contract asserts only that `version:` itself is CalVer (M6 in

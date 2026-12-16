@@ -115,6 +115,11 @@ the commit body.
   back into `dev`. Skipping the back-merge is what makes the two branches
   diverge.
 - CI must be green before merge.
+- **Both languages in the same commit.** German is the guide's default language: a
+  change to a page under `input/pagecontent/` or `input/intro-notes/`, or to
+  `input/includes/menu.xml`, is carried into its English twin under
+  `input/translations/en/` in the same commit
+  ([`docs/recipes/add-translation.md`](docs/recipes/add-translation.md)).
 - Please follow the [Code of Conduct](CODE_OF_CONDUCT.md).
 
 ## How this relates to the MII process
@@ -147,6 +152,11 @@ adopted by the National Steering Committee and linked from the
   rejected, with a reason (§3.5.4).
 - **Comments are public by default.** A commenter may ask for their identity to
   be pseudonymised.
+
+The same governance sets the language of a guide: implementation guides are
+written primarily in German, and always in German in their first version; an
+English translation is aimed for once a module is published (§4.4). This module
+therefore renders in German by default, with English as the translation.
 
 Two things the MII does **not** publish, which are worth knowing so you do not
 go looking:
