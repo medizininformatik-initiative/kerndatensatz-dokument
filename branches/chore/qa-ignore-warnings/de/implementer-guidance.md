@@ -71,7 +71,7 @@ Projekte wie die Methodenplattform GeMTeX bauen aus Texten der Patientenversorgu
   `GET [base]/DocumentReference?_tag=https://www.medizininformatik-initiative.de/fhir/modul-meta/CodeSystem/mii-cs-meta-herkunftsprojekt|GEMTEX`
 * **Grenzen.** Tags sind Metadaten: Sie lassen sich ohne neue Ressourcenversion ändern, und Server oder Übertragungsschritte können sie ändern oder entfernen. Wo die Herkunft nachvollziehbar belegt sein muss, ist eine `Provenance`-Ressource der bessere Ort.
 * **Provenance-Konzept.** Der Tag ist das erste Referenzbeispiel für das Provenance-Konzept der Taskforce Metadaten, das Aussagen über eine Ressource als Tags aus zentral gepflegten Vokabularen festhält.
-* **Beispiel.** Das Klartext-Dokument der NLP-Pipeline trägt den Tag: [DocumentReference AmandaAlzheimerKlartextDokument](DocumentReference-AmandaAlzheimerKlartextDokument.md).
+* **Beispiele.** Die drei Dokumente, die die NLP-Pipeline aus dem Original ableitet, tragen den Tag: [Klartext-Dokument](DocumentReference-AmandaAlzheimerKlartextDokument.md), [deidentifiziertes Dokument](DocumentReference-AmandaAlzheimerDeIdentifiziertesDokument.md) und [annotiertes Dokument](DocumentReference-AmandaAlzheimerAnnotiertesDokument.md).
 
 Das Attribut **Herkunftsprojekt** ist eine vorgeschlagene Ergänzung des Informationsmodells. Es ist beim NSG eingereicht; der Beschluss steht aus ([Issue 75](https://github.com/medizininformatik-initiative/kerndatensatz-dokument/issues/75)).
 

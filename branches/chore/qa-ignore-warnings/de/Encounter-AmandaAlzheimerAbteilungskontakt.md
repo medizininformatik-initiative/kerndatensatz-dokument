@@ -8,7 +8,7 @@
 
 -------
 
-Profil: [MII PR Fall Kontakt mit einer Gesundheitseinrichtung](https://medizininformatik-initiative.github.io/kerndatensatz-basis/2027.0.0-ballot/StructureDefinition-mii-pr-fall-kontakt-gesundheitseinrichtung.html)
+Profil: [MII PR Fall Kontakt mit einer Gesundheitseinrichtung](https://medizininformatik-initiative.github.io/kerndatensatz-basis/2027.0.0/StructureDefinition-mii-pr-fall-kontakt-gesundheitseinrichtung.html)
 
 **identifier**: Fallnummer/123456
 

@@ -347,7 +347,7 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
 
 <p><a href="StructureDefinition-mii-lm-dokument.html">MII LM Dokument</a></p>
 
-<p>Das Element <em>Herkunftsprojekt</em> ist die Ausnahme: Es ist eine vorgeschlagene Ergänzung, die beim NSG eingereicht, aber noch nicht beschlossen ist; das Diagramm zeigt es bereits als Vorschlag (siehe <a href="implementer-guidance.html#herkunftsprojekt">Herkunftsprojekt</a>).</p>
+<p>Das Element <em>Herkunftsprojekt</em> ist die Ausnahme: Es ist eine vorgeschlagene Ergänzung, die beim NSG eingereicht, aber noch nicht beschlossen ist; das Diagramm enthält es bereits (siehe <a href="implementer-guidance.html#herkunftsprojekt">Herkunftsprojekt</a>).</p>
 
 <h3 id="elementverzeichnis">Elementverzeichnis</h3>
 
@@ -566,43 +566,51 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
 
 <h3 id="abweichungen-des-fhir-profils-vom-informationsmodell">Abweichungen des FHIR-Profils vom Informationsmodell</h3>
 
-<p>Das FHIR-Profil ist derzeit an folgenden Elementen offener als das Informationsmodell (siehe auch die Seite <a href="kompatibilitaet.html">Kompatibilität</a>):</p>
+<p>Das FHIR-Profil weicht an folgenden Elementen vom Informationsmodell ab (siehe auch die Seite <a href="kompatibilitaet.html">Kompatibilität</a>). Die letzte Spalte nennt die Entscheidung zu jeder Abweichung:</p>
 
 <table class="grid">
   <thead>
     <tr>
       <th>Informationsmodell</th>
       <th>FHIR-Profil</th>
+      <th>Entscheidung</th>
     </tr>
   </thead>
   <tbody>
     <tr>
       <td><em>Businessidentifikator</em> 0..1</td>
       <td><code class="language-plaintext highlighter-rouge">identifier</code> 0..*</td>
+      <td>Das Profil bleibt bei 0..*: Eine Einschränkung auf 0..1 würde Daten mit mehreren Identifikatoren ungültig machen. Dem NSG soll vorgeschlagen werden, das Informationsmodell auf 0..* zu ändern.</td>
     </tr>
     <tr>
       <td><em>Patient</em> verweist auf Patient oder PatientPseudonymisiert des Moduls Person (Basismodul)</td>
       <td><code class="language-plaintext highlighter-rouge">subject</code> erlaubt auch jeden <code class="language-plaintext highlighter-rouge">Patient</code></td>
+      <td>Beabsichtigt: Bestandsdaten, die auf andere <code class="language-plaintext highlighter-rouge">Patient</code>-Ressourcen verweisen, bleiben gültig.</td>
     </tr>
     <tr>
       <td><em>Gesundheitseinrichtungskontakt</em> verweist auf einen Kontakt des Moduls Fall (Basismodul)</td>
       <td><code class="language-plaintext highlighter-rouge">context.encounter</code> erlaubt auch jeden <code class="language-plaintext highlighter-rouge">Encounter</code></td>
+      <td>Beabsichtigt: Bestandsdaten, die auf andere <code class="language-plaintext highlighter-rouge">Encounter</code>-Ressourcen verweisen, bleiben gültig.</td>
     </tr>
     <tr>
       <td><em>Beziehungsreferenz</em> verweist auf ein <em>Dokument</em></td>
       <td><code class="language-plaintext highlighter-rouge">relatesTo.target</code> erlaubt jede <code class="language-plaintext highlighter-rouge">DocumentReference</code></td>
+      <td>Beabsichtigt: Bestandsdaten, die auf andere <code class="language-plaintext highlighter-rouge">DocumentReference</code>-Ressourcen verweisen, bleiben gültig.</td>
     </tr>
     <tr>
       <td>keine Entsprechung; <em>Dokumentenformat</em> ist der MIME-Typ</td>
       <td><code class="language-plaintext highlighter-rouge">content.format</code> ist ein zusätzliches Must-Support-Element</td>
+      <td>Das Profil behält das Element. Dem NSG soll ein Modellelement für den Formatcode vorgeschlagen werden.</td>
     </tr>
     <tr>
-      <td><em>Herkunftsprojekt</em> 0..*, eine beim NSG eingereichte Ergänzung</td>
+      <td><em>Herkunftsprojekt</em> 0..*, eine vorgeschlagene Ergänzung</td>
       <td>optionaler Slice <code class="language-plaintext highlighter-rouge">meta.tag:herkunftsprojekt</code> (siehe <a href="implementer-guidance.html#herkunftsprojekt">Herkunftsprojekt</a>)</td>
+      <td>Beim NSG eingereicht; der Beschluss steht aus.</td>
     </tr>
     <tr>
-      <td><em>NLP Processing Status</em> 0..<em>, je ein *Status</em></td>
+      <td><em>NLP Processing Status</em> 0..*, je ein <em>Status</em></td>
       <td>mehrere Status dürfen auch als mehrere Codings einer <code class="language-plaintext highlighter-rouge">nlp-processing-status</code>-Extension angegeben werden (siehe <a href="StructureDefinition-mii-ex-dokument-nlp-processing-status.html#mehrere-status">Mehrere Status</a>)</td>
+      <td>Beide Formen bleiben gültig.</td>
     </tr>
   </tbody>
 </table>
@@ -635,8 +643,8 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
           IG © 2026+ <a style="color:var(--footer-hyperlink-text-color)" href="https://www.netzwerk-universitaetsmedizin.de">NUM-DIZ</a>.  
           Package de.medizininformatikinitiative.kerndatensatz.dokument#2027.0.0-ballot.2 basiert auf <a style="color: var(--footer-hyperlink-text-color)" href="http://hl7.org/fhir/R4/">FHIR 4.0.1</a>.
           Erstellt 
-  <span title="2026-12-15 12:55:00 +0000">
-    2026-12-15
+  <span title="2026-12-16 17:16:00 +0000">
+    2026-12-16
   </span>
 
           <br/>

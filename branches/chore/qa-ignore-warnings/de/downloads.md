@@ -12,6 +12,8 @@ Die Paketdatei ist ein FHIR-Paket im NPM-Format, wie es die meisten FHIR-Werkzeu
 
 * [Paket (komprimierter Ordner)](../package.tgz)
 
+Wer dieses Paket mit seinen Abhängigkeiten lädt (etwa in einem Validator), braucht zusätzlich `kbv.all.terminology.allergyintolerance` 1.0.0 und `bfarm.terminologien.icdo3` 2019.0.0. Sie kommen über das Basismodul (`de.medizininformatikinitiative.kerndatensatz.base` 2027.0.0) hinzu und sind nur über den Zentralen Terminologieserver des BfArM ([terminologien.bfarm.de](https://terminologien.bfarm.de)) erhältlich, nach Annahme seiner Downloadbedingungen; Paket-Registries und Simplifier führen sie nicht. Die Downloadbedingungen erlauben keine Weitergabe der Pakete.
+
 ### Herunterladbare Kopie dieses Leitfadens
 
 Eine herunterladbare Fassung des gerenderten Leitfadens für den lokalen Betrieb:

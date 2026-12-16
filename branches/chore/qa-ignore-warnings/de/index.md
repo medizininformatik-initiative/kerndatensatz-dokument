@@ -33,6 +33,8 @@ Das Informationsmodell trennt Angaben zur Referenz selbst und den Metadaten der 
 
 Der Textkörper kann vielfältige identifizierende Daten und/oder Metadaten (z.B. Namen, Patienten-ID) enthalten. Der Datenhalter kann eine erfolgte De-Identifizierung dieser Daten durch geeignete `securityLabel` und/oder Codes der Erweiterung NLP-Processing Status ([MII EX Dokument NLP Processing Status](StructureDefinition-mii-ex-dokument-nlp-processing-status.md)) ausdrücken.
 
+Außerdem lässt sich das Herkunftsprojekt einer Dokumentenressource angeben: das Projekt, in dessen Rahmen die Ressource erzeugt oder aufbereitet wurde (zum Beispiel die Methodenplattform GeMTeX), unabhängig von der Initiative, die das Projekt fördert. Es wird als Tag (`meta.tag`) mit einem Code aus dem CodeSystem [MII CS Meta Herkunftsprojekt](CodeSystem-mii-cs-meta-herkunftsprojekt.md) angegeben (siehe [Herkunftsprojekt](implementer-guidance.md#herkunftsprojekt)). Das Attribut **Herkunftsprojekt** ist eine vorgeschlagene Ergänzung des Informationsmodells. Es ist beim Nationalen Steuerungsgremium (NSG) der MII eingereicht; der Beschluss steht aus.
+
 ### Zielgruppe
 
 Dieser Implementierungsleitfaden richtet sich an:
@@ -67,7 +69,7 @@ Formale Abhängigkeiten dieses Moduls (siehe `dependencies` in `sushi-config.yam
 | de.basisprofil.r4 | 1.6.0 |
 | de.gematik.isik | 6.0.0 |
 | de.ihe-d.terminology | 3.0.1 |
-| de.medizininformatikinitiative.kerndatensatz.base | 2027.0.0-ballot |
+| de.medizininformatikinitiative.kerndatensatz.base | 2027.0.0 |
 | de.medizininformatikinitiative.kerndatensatz.meta | 2027.0.0 |
 | dvmd.kdl.r4 | 2026.0.0 |
 | hl7.fhir.uv.extensions.r4 | 5.4.1 |

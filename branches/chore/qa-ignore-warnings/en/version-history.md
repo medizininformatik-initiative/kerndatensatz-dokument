@@ -26,7 +26,7 @@ Releases follow the [Module Release Workflow](https://github.com/medizininformat
 
 ### Version comparison
 
-From the second **formal publication** on, this guide also publishes a **machine-generated version comparison**. It complements the changelog: the changelog explains **why** and **what to do**, the comparison shows **exactly what changed**.
+The IG Publisher can add a **machine-generated version comparison** to the published guide. It complements the changelog: the changelog explains **why** and **what to do**, the comparison shows **exactly what changed**. This guide does not include one so far: the comparison requires the guide's publication history (`package-list.json`) at its canonical URL, and the MII website does not serve that file there; only the guide's publication site on GitHub Pages does.
 
 **Where it lives.** The report is part of the published site itself: `comparison-v<previous>/index.html` next to the guide's pages, linked from the QA report. The index lists the compared artifact pairs; each pair links a detail page with three views — the **difference** analysis (what changed element by element), the **union** (everything either version allows) and the **intersection** (only what both versions allow).
 

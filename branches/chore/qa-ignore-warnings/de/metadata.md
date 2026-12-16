@@ -34,7 +34,7 @@ Dieser Leitfaden definiert keine `CRMIManifestLibrary`, keine CRMI-Repository-Op
 
 ### Von diesem Leitfaden deklarierte CRMI-Metadaten
 
-Die folgenden CRMI-Metadaten werden in [`sushi-config.yaml`](https://github.com/medizininformatik-initiative/kerndatensatz-dokument/blob/master/sushi-config.yaml) gesetzt und landen in der erzeugten `ImplementationGuide`-Ressource.
+Die folgenden CRMI-Metadaten werden in [`sushi-config.yaml`](https://github.com/medizininformatik-initiative/kerndatensatz-dokument/blob/main/sushi-config.yaml) gesetzt und landen in der erzeugten `ImplementationGuide`-Ressource.
 
 | | | | |
 | :--- | :--- | :--- | :--- |
@@ -55,7 +55,7 @@ Von diesem Leitfaden nicht genutzt:
 
 * [Artifact Related Artifact](http://hl7.org/fhir/extensions/5.4.1/StructureDefinition-artifact-relatedArtifact.html) — eine Literaturangabe zum Modul; dieses Modul führt keine.
 
-> **CRMI-Profile auf Artefakt-Ebene.** Die CRMI-Shareable-/Publishable-Profile beansprucht dieses Modul auf der `ImplementationGuide`-Ressource. Seine StructureDefinitions, CapabilityStatements, CodeSysteme und ValueSets tragen sie nicht; CodeSysteme und ValueSets beanspruchen die HL7-Basisprofile **ShareableCodeSystem** bzw. **ShareableValueSet**. Für die artefaktweise Anwendung liegt das Idiom aus `kerndatensatz-basis` als gemeinsames `RuleSet` in [`input/fsh/rulesets/crmi.fsh`](https://github.com/medizininformatik-initiative/kerndatensatz-dokument/blob/master/input/fsh/rulesets/crmi.fsh) bereit.
+> **CRMI-Profile auf Artefakt-Ebene.** Die CRMI-Shareable-/Publishable-Profile beansprucht dieses Modul auf der `ImplementationGuide`-Ressource. Seine StructureDefinitions, CapabilityStatements, CodeSysteme und ValueSets tragen sie nicht; CodeSysteme und ValueSets beanspruchen die HL7-Basisprofile **ShareableCodeSystem** bzw. **ShareableValueSet**. Für die artefaktweise Anwendung liegt das Idiom aus `kerndatensatz-basis` als gemeinsames `RuleSet` in [`input/fsh/rulesets/crmi.fsh`](https://github.com/medizininformatik-initiative/kerndatensatz-dokument/blob/main/input/fsh/rulesets/crmi.fsh) bereit.
 
 #### CodeSystem-Supplements
 
