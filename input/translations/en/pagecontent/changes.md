@@ -216,6 +216,11 @@ machine-generated version comparison for this version (see
   [#119](https://github.com/medizininformatik-initiative/kerndatensatz-dokument/pull/119)).
   Page addresses do not change; browsers in a language other than German or
   English land on the German version; `ImplementationGuide.language` is `de`
+* **Own constraints as a list** — the pages of `MII_PR_Dokument_Dokument`
+  and `MII_LM_Dokument` list the constraints the artifact defines itself in a
+  separate "Constraints" section below the structure tabs (anchor `#invs`),
+  like the resource pages of the FHIR specification. The constraints
+  themselves are unchanged
 * **Publication** — built with IG Publisher 3.0.11 and the IG template
   `ig-template-mii-kds` 1.4.2
   ([#100](https://github.com/medizininformatik-initiative/kerndatensatz-dokument/pull/100),

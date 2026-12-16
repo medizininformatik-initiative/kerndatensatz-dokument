@@ -226,6 +226,11 @@ maschinell erzeugten Versionsvergleich gibt es für diese Version nicht (siehe
   Die Seitenadressen bleiben gleich; Browser, deren Sprache weder Deutsch
   noch Englisch ist, landen auf der deutschen Fassung;
   `ImplementationGuide.language` ist `de`
+* **Eigene Constraints als Liste** — die Seiten von `MII_PR_Dokument_Dokument`
+  und `MII_LM_Dokument` führen unter den Strukturreitern die Invarianten, die
+  das Artefakt selbst festlegt, in einem eigenen Abschnitt „Constraints
+  (Invarianten)“ (Anker `#invs`), wie die Ressourcenseiten der
+  FHIR-Spezifikation. Die Invarianten selbst sind unverändert
 * **Veröffentlichung** — gebaut mit IG Publisher 3.0.11 und dem IG-Template
   `ig-template-mii-kds` 1.4.2
   ([#100](https://github.com/medizininformatik-initiative/kerndatensatz-dokument/pull/100),
