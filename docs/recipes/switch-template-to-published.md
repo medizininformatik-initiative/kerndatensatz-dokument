@@ -69,7 +69,7 @@ The template repo releases with **SemVer** (`vMAJOR.MINOR.PATCH`) — *not* CalV
   not run this check, so an older pin fails only at publication.
 - The module already builds green today against the current template reference (so you
   have a clean baseline to compare against).
-- `sushi` (`3.21.0`), the IG Publisher jar, and `jq` are available —
+- `sushi` (`3.21.1`), the IG Publisher jar, and `jq` are available —
   the dev container has all three. Or push the branch and let the
   `IG build and preview` workflow build it for you.
 

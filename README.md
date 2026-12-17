@@ -31,7 +31,7 @@ Guides (KDS-Governance v4.0, Abschnitt 4.4), Englisch die Übersetzung unter
 ## Build
 
 ```bash
-npx --yes fsh-sushi@3.21.0 .          # FSH → FHIR-Ressourcen (Pin wie in der CI)
+npx --yes fsh-sushi@3.21.1 .          # FSH → FHIR-Ressourcen (Pin wie in der CI)
 # vollständiger Guide-Build: siehe .github/workflows/ig-publisher.yml
 # bzw. docs/recipes/first-build-in-devcontainer.md
 ```
