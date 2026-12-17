@@ -60,9 +60,9 @@ implementations while every stored instance stays valid).</p>
 <p><b>The version number will not warn anyone.</b> The KDS calendar versioning
 scheme (<code>YYYY.n.n</code>) carries no major-version signal the way SemVer
 does — this changelog section is the <i>only</i> warning a reader gets.</p>
-<p><b>Link the technical delta.</b> From the second formal publication on,
-enable the IG Publisher's version comparison (<code>version-comparison</code>,
-to be added to <code>sushi-config.yaml</code> — see the
+<p><b>Link the technical delta.</b> The IG Publisher's version comparison
+(<code>version-comparison</code> in <code>sushi-config.yaml</code>, currently
+set to 2026.0.1 — see the
 <a href="version-history.html">Versioning</a> page for the setup and its
 prerequisites); it publishes a
 machine-generated comparison at

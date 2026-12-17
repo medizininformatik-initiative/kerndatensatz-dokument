@@ -68,8 +68,9 @@ through the release workflow again. For this module it means:
   (tag `v2027.0.0-rc.1`; `module-release.yml` marks it as a prerelease because
   the version contains `-`). The final `2027.0.0` follows on the date the TF
   KDS sets.
-- **No version comparison** for `2027.0.0-rc.1` and `2027.0.0`: its
-  prerequisite is missing (see the note in step 2).
+- **Version comparison against `2026.0.1` is configured** but takes effect
+  only once the canonical serves `package-list.json` at build time (see the
+  note in step 2); `2027.0.0-rc.1` was built without it.
 - **Nothing is built or published from `main` before the release merge.**
   Until the `dev` → `main` merge of this release, `main` still carries the old
   toolchain pins (IG Publisher 2.3.2), and `go-publish.yml` takes its pins
@@ -134,17 +135,18 @@ git checkout -b release/v2026.0.1   # release/** arms the strict convention chec
 > previous version only through `<canonical>/package-list.json`, here
 > `https://www.medizininformatik-initiative.de/fhir/ext/modul-dokument/package-list.json`.
 > The MII website answers 404 there, as it does for the other MII modules
-> (Meta 2027.0.0 included; checked 2026-12-15); only the publication site on
-> `github.io` serves the file. So `2027.0.0-rc.1` and `2027.0.0` get no
-> comparison. Once the canonical serves the file, set
-> `version-comparison: "<previous released version>"` under `parameters:` in
-> `sushi-config.yaml` (the file has no prepared block for it). The previous
-> package must load as well: `scripts/seed-comparison-cache.sh` fetches it
-> from the GitHub Release asset named exactly `package.tgz`, which
-> `module-release.yml` attaches to every release it drafts. Release
-> `v2026.0.1` ships `de.medizininformatikinitiative.kerndatensatz.dokument-2026.0.1.tgz`
-> instead, so a comparison against 2026.0.1 needs that package attached as
-> `package.tgz` first. The build then publishes a machine-generated delta at
+> (Meta 2027.0.0 included; checked 2026-12-17); only the publication site on
+> `github.io` serves the file. `sushi-config.yaml` already sets
+> `version-comparison: "2026.0.1"` (one scalar value: the toggle and the seed
+> script handle only that form), so the comparison appears in the first build
+> after the canonical serves the file — for example through a redirect to the
+> `github.io` copy, which only the operator of the MII website can set up.
+> 2026.0.1 and the ballot packages load from the FHIR package registry. Only a
+> version that is on no registry needs `scripts/seed-comparison-cache.sh`,
+> which fetches the asset named exactly `package.tgz` of a *published* GitHub
+> Release (draft releases are not visible to it). Link the report from the
+> changelog only after checking that the build output contains
+> `comparison-v2026.0.1/`. The build then publishes a machine-generated delta at
 > `comparison-v<previous>/index.html` and annotates changed elements on the
 > artifact pages — link that report from the version's changelog section,
 > next to the prose explanation of any breaking change.
@@ -335,7 +337,8 @@ Only once the dry run (step 5a) has passed:
 1. Open the **draft** release the automation created.
 2. Edit the notes; remove the `<!-- DELETE START/END -->` blocks.
 3. Check that `package.tgz` is attached — the `release` job attaches it. Leave
-   it in place: the version comparison of later releases fetches it from there.
+   it in place: the version comparison of later releases fetches it from there
+   if the version is on no package registry.
 4. Change the release from **draft** to **published**.
 
 Publishing fires the **`notify_zulip`** job (automated): it posts to the MII

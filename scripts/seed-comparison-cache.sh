@@ -5,15 +5,17 @@
 #
 # NOTE: this covers ONE of the two prerequisites — the package cache. The
 # comparator ALSO requires <canonical>/package-list.json to be fetchable
-# (it takes the package id from it, even for explicit versions); MII modules
-# get that with their first formal publication. See sushi-config.yaml.
+# (it takes the package id from it, even for explicit versions); the MII
+# website does not serve it yet (docs/release.md § 2). See sushi-config.yaml.
 #
 # WHY THIS EXISTS: the publisher resolves an explicit comparison version via
-# the local package cache (~/.fhir/packages/<packageId>#<version>). This
-# module's packages are not on packages.fhir.org, so the cache must be seeded
-# from somewhere this repository controls: the GitHub Release assets —
-# module-release.yml attaches package.tgz to every release for exactly this
-# purpose.
+# the local package cache (~/.fhir/packages/<packageId>#<version>) and loads
+# it from the FHIR package registry when it is not cached. This module's
+# formal releases (2026.0.0, 2026.0.1, the 2027 ballots) are on
+# packages.fhir.org; the script is needed only for a version that is on no
+# registry. It seeds the cache from the GitHub Release assets —
+# module-release.yml attaches package.tgz to every release for this purpose;
+# only published releases are visible, not drafts.
 #
 # Behaviour:
 #   - No active `version-comparison:` parameter  -> exit 0 silently (the
@@ -49,7 +51,7 @@ for raw in open(sys.argv[1], encoding="utf-8"):
         in_params = False
     if in_params:
         m = re.match(r"^\s+version-comparison:\s*[\"']?([^\"'#\s]+)[\"']?\s*$", line)
-        if m and not line.lstrip().startswith("#"):
+        if m and not line.lstrip().startswith("#") and m.group(1) not in ("n/a", "{last}", "{current}"):
             vers.append(m.group(1))
 print(pkg, " ".join(vers))
 PY
@@ -78,6 +80,10 @@ for v in ${versions}; do
   dest="${cache}/${pkg_id}#${v}"
   if [ -d "${dest}" ]; then
     echo "seed-comparison-cache: ${pkg_id}#${v} already cached."
+    continue
+  fi
+  if curl -fsS -o /dev/null "https://packages.fhir.org/${pkg_id}/${v}" 2>/dev/null; then
+    echo "seed-comparison-cache: ${pkg_id}#${v} is on packages.fhir.org — the publisher loads it from the registry."
     continue
   fi
   echo "seed-comparison-cache: fetching package.tgz of release v${v} from ${repo} ..."
