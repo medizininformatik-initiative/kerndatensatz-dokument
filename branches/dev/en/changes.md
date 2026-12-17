@@ -45,7 +45,7 @@ Final version of release 2027, built against the released Meta 2027.0.0 and Base
 
 #### Changed
 
-* **Status** — the guide has the status `active` instead of `draft`
+* **Status** — the guide has the status `active` instead of `draft`; so has the example scenario of the NLP pipeline
 * **Contacts** — Marcel Susky (MIRACUM/DigiHub MiHUB) replaces Jakob Faller as domain contact on the [home page](index.md); Jakob Faller no longer leads the module
 * **Language** — the guide renders in English by default again, with German as the translation on `/de/`, as up to `2027.0.0-ballot.2`; only `2027.0.0-rc.1` rendered in German by default. Browsers in a language other than German or English land on the English version; `ImplementationGuide.language` is `en`, and the page titles in the ImplementationGuide resource are English ([#131](https://github.com/medizininformatik-initiative/kerndatensatz-dokument/pull/131))
 * **English texts of the artifacts** — the English texts of the logical model, the ExampleScenario, the CodeSystem and the extension for the NLP processing status are translation extensions in the FSH instead of translation catalogues; the texts are unchanged. The mapping table on the [Logical Models](logical-models.md) page still shows the English definitions, now read from the translation extensions ([#131](https://github.com/medizininformatik-initiative/kerndatensatz-dokument/pull/131))

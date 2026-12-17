@@ -47,7 +47,7 @@ Finale Version des Release 2027, gebaut gegen die veröffentlichten Module Meta 
 
 #### Geändert
 
-* **Status** — der Leitfaden hat den Status `active` statt `draft`
+* **Status** — der Leitfaden hat den Status `active` statt `draft`, ebenso das Beispielszenario der NLP-Pipeline
 * **Ansprechpartner** — Marcel Susky (MIRACUM/DigiHub MiHUB) ersetzt Jakob Faller als fachlichen Ansprechpartner auf der [Startseite](index.md); Jakob Faller leitet das Modul nicht mehr
 * **Sprache** — der Leitfaden erscheint wieder standardmäßig auf Englisch, Deutsch ist die Übersetzung unter `/de/`, wie bis `2027.0.0-ballot.2`; nur `2027.0.0-rc.1` erschien standardmäßig auf Deutsch. Browser in einer anderen Sprache als Deutsch oder Englisch landen auf der englischen Fassung; `ImplementationGuide.language` ist `en`, die Seitentitel in der ImplementationGuide-Ressource sind englisch ([#131](https://github.com/medizininformatik-initiative/kerndatensatz-dokument/pull/131))
 * **Englische Texte der Artefakte** — die englischen Texte des Logischen Modells, des ExampleScenario sowie von CodeSystem und Extension zum NLP-Verarbeitungsstatus stehen als Übersetzungs-Extensions im FSH statt in Übersetzungskatalogen; die Texte sind unverändert. Die Mapping-Tabelle der englischen Seite Logical Models zeigt die englischen Definitionen weiterhin, jetzt aus den Übersetzungs-Extensions ([#131](https://github.com/medizininformatik-initiative/kerndatensatz-dokument/pull/131))

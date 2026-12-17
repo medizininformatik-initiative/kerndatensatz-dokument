@@ -23,8 +23,8 @@ The scenario describes the NLP processing chain of the "Amanda Alzheimer" exampl
   "url" : "https://www.medizininformatik-initiative.de/fhir/ext/modul-dokument/ExampleScenario/NlpPipelineAmandaAlzheimer",
   "version" : "2027.0.0",
   "name" : "NlpPipelineAmandaAlzheimer",
-  "status" : "draft",
-  "date" : "2026-12-17T21:34:23+00:00",
+  "status" : "active",
+  "date" : "2026-12-17T21:54:54+00:00",
   "publisher" : "NUM-DIZ",
   "contact" : [{
     "name" : "NUM-DIZ",
