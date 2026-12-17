@@ -104,10 +104,6 @@ not a funding reference number (Förderkennzeichen).
   [de-identified document](DocumentReference-AmandaAlzheimerDeIdentifiziertesDokument.html)
   and [annotated document](DocumentReference-AmandaAlzheimerAnnotiertesDokument.html).
 
-The attribute *Herkunftsprojekt* is a proposed addition to the information
-model. It has been submitted to the NSG; the decision is pending
-([issue 75](https://github.com/medizininformatik-initiative/kerndatensatz-dokument/issues/75)).
-
 ---
 
 The field-by-field comparison with ISiK document exchange, KBV MIO Basis and

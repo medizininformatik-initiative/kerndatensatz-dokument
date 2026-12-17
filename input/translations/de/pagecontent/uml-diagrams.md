@@ -10,11 +10,9 @@ Ein *Dokument* kann in Abhängigkeit vom Szenario einen Patientenbezug (`subject
 
 Die Module Person und Fall sind seit dem KDS-Release 2026 im Basismodul
 (Package `de.medizininformatikinitiative.kerndatensatz.base`) aufgegangen; die
-Canonical-URLs der referenzierten Profile sind unverändert. Das Diagramm zeigt
-den vom NSG beschlossenen Stand, mit einer Ausnahme: Das Attribut
-*Herkunftsprojekt* von *Dokument* ist eine vorgeschlagene Ergänzung, die beim
-NSG eingereicht, aber noch nicht beschlossen ist (siehe
-[Herkunftsprojekt](implementer-guidance.html#herkunftsprojekt)).
+Canonical-URLs der referenzierten Profile sind unverändert. Das Attribut
+*Herkunftsprojekt* von *Dokument* ist unter
+[Herkunftsprojekt](implementer-guidance.html#herkunftsprojekt) beschrieben.
 
 [![UML-Diagramm des Informationsmodells zum Modul Dokument](Informationsmodell.svg)](Informationsmodell.svg)
 

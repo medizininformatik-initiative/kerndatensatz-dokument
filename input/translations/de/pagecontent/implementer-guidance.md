@@ -112,10 +112,6 @@ noch ein Förderkennzeichen.
   [deidentifiziertes Dokument](DocumentReference-AmandaAlzheimerDeIdentifiziertesDokument.html)
   und [annotiertes Dokument](DocumentReference-AmandaAlzheimerAnnotiertesDokument.html).
 
-Das Attribut *Herkunftsprojekt* ist eine vorgeschlagene Ergänzung des
-Informationsmodells. Es ist beim NSG eingereicht; der Beschluss steht aus
-([Issue 75](https://github.com/medizininformatik-initiative/kerndatensatz-dokument/issues/75)).
-
 ---
 
 Die feldweise Gegenüberstellung zu ISiK Dokumentenaustausch, KBV MIO Basis und

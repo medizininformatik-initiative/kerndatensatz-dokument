@@ -8,8 +8,6 @@ Das vom Nationalen Steuerungsgremium (NSG) der MII beschlossene Informationsmode
 
 [MII LM Dokument](StructureDefinition-mii-lm-dokument.html)
 
-Das Element *Herkunftsprojekt* ist die Ausnahme: Es ist eine vorgeschlagene Ergänzung, die beim NSG eingereicht, aber noch nicht beschlossen ist; das Diagramm enthält es bereits (siehe [Herkunftsprojekt](implementer-guidance.html#herkunftsprojekt)).
-
 ### Elementverzeichnis
 
 Das folgende Verzeichnis listet jedes Element des logischen Modells mit Pfad und Beschreibung.
@@ -46,6 +44,5 @@ Das FHIR-Profil weicht an folgenden Elementen vom Informationsmodell ab (siehe a
 | *Gesundheitseinrichtungskontakt* verweist auf einen Kontakt des Moduls Fall (Basismodul) | `context.encounter` erlaubt auch jeden `Encounter` | Beabsichtigt: Bestandsdaten, die auf andere `Encounter`-Ressourcen verweisen, bleiben gültig. |
 | *Beziehungsreferenz* verweist auf ein *Dokument* | `relatesTo.target` erlaubt jede `DocumentReference` | Beabsichtigt: Bestandsdaten, die auf andere `DocumentReference`-Ressourcen verweisen, bleiben gültig. |
 | keine Entsprechung; *Dokumentenformat* ist der MIME-Typ | `content.format` ist ein zusätzliches Must-Support-Element | Das Profil behält das Element. Dem NSG soll ein Modellelement für den Formatcode vorgeschlagen werden. |
-| *Herkunftsprojekt* 0..*, eine vorgeschlagene Ergänzung | optionaler Slice `meta.tag:herkunftsprojekt` (siehe [Herkunftsprojekt](implementer-guidance.html#herkunftsprojekt)) | Beim NSG eingereicht; der Beschluss steht aus. |
 | *NLP Processing Status* 0..\*, je ein *Status* | mehrere Status dürfen auch als mehrere Codings einer `nlp-processing-status`-Extension angegeben werden (siehe [Mehrere Status](StructureDefinition-mii-ex-dokument-nlp-processing-status.html#mehrere-status)) | Beide Formen bleiben gültig. |
 {: .grid}
