@@ -93,7 +93,7 @@ Anmerkungen und Kritik wird in Form von 'Issues' im [GitHub Projekt](https://git
 Fachliche Ansprechpartner:innen dieses Moduls:
 
 * Frank Meineke, SMITH
-* Jakob Faller, MIRACUM
+* Marcel Susky, MIRACUM/DigiHub
 
 ### Autor:innen (in alphabetischer Reihenfolge)
 

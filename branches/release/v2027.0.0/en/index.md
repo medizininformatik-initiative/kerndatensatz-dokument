@@ -91,7 +91,7 @@ Comments and criticism are always gladly received in the form of 'Issues' in the
 Domain contacts for this module:
 
 * Frank Meineke, SMITH
-* Jakob Faller, MIRACUM
+* Marcel Susky, MIRACUM/DigiHub
 
 ### Authors (in alphabetical order)
 
