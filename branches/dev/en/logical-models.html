@@ -196,8 +196,12 @@
             </button>
             <a class="navbar-brand hidden" href="http://hl7.org/fhir/R4/index.html">FHIR</a>
             <div class="nav-collapse collapse navbar-inverse-collapse">
-              <!-- English translation of the German default page input/includes/menu.xml.
-     Keep the href targets IDENTICAL to the source menu; translate only labels. -->
+              <!-- Menu in the IG's DEFAULT language (English); the German translation is
+     input/translations/de/includes/menu.xml.
+     The IG Publisher renders the navigation from this file. To translate it,
+     ship a per-language copy at input/translations/<lang>/includes/menu.xml —
+     the `menu:` property in sushi-config.yaml generates a single menu.xml and
+     cannot be translated. -->
 <ul xmlns="http://www.w3.org/1999/xhtml" class="nav navbar-nav">
   <li><a href="index.html">Home</a></li>
   <li class="dropdown">
@@ -312,13 +316,6 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
 
 
 
-<div class="ig-highlight ig-highlight-grey">
-
-<p>This page includes translations from the original source language in which the guide was authored.  Information on these translations and instructions on how to provide feedback on the translations can be found <a href="translationinfo.html">here</a>.</p>
-
-
-</div>
-
 
 
 
@@ -338,8 +335,6 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
 
 </div>
 <!-- markdownlint-disable MD041 -->
-<!-- English translation of the German default page input/pagecontent/logical-models.md.
-     Keep structure, headings and links 1:1 with the source; translate only the text. -->
 
 <p>The logical data models of the <strong>Dokument</strong> module describe the domain dataset independently of its concrete FHIR representation.</p>
 
@@ -530,168 +525,41 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
 
 <p>The IG Publisher does not render this element-to-resource mapping on the Logical Model's artifact page (the "Mappings" tab stays empty there). The following table therefore lists it here.</p>
 
-<!-- Generated at build time: the rows come from the logical model in package.db
-     (publisher sqlToData directive); the English definitions are looked up in
-     input/data/translations_en.json, which scripts/po-to-data.mjs derives from
-     input/translations/en/StructureDefinition-mii-lm-dokument.po (convention-check M14
-     keeps both in step). Source of truth: input/fsh/logical-model/*.fsh + the .po. -->
-
-<table class="grid sql-table">
-  <thead>
-    <tr>
-      <th>Logical dataset element</th>
-      <th>FHIR mapping</th>
-      <th>Description</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td>Dokument</td>
-      <td>DocumentReference</td>
-      <td>Clinical document including metadata, content, creation context and relationships</td>
-    </tr>
-    <tr>
-      <td>Dokument.Herkunftsprojekt</td>
-      <td>DocumentReference.meta.tag:herkunftsprojekt</td>
-      <td>Project in which the document resource was created or prepared, regardless of the funding initiative</td>
-    </tr>
-    <tr>
-      <td>Dokument.Erweiterung</td>
-      <td>DocumentReference.extension</td>
-      <td>Additional information on the document beyond the base resource, e.g. the NLP processing status</td>
-    </tr>
-    <tr>
-      <td>Dokument.Masteridentifikator</td>
-      <td>DocumentReference.masterIdentifier</td>
-      <td>Version-specific unique identifier assigned to the document by the document source</td>
-    </tr>
-    <tr>
-      <td>Dokument.Businessidentifikator</td>
-      <td>DocumentReference.identifier</td>
-      <td>Other version-independent identifier assigned to the document (e.g. by further document-processing systems)</td>
-    </tr>
-    <tr>
-      <td>Dokument.Dokumentenreferenzstatus</td>
-      <td>DocumentReference.status</td>
-      <td>Status of this document reference (current, superseded, or entered in error)</td>
-    </tr>
-    <tr>
-      <td>Dokument.Dokumentenstatus</td>
-      <td>DocumentReference.docStatus</td>
-      <td>Status of the underlying document (preliminary, final, amended, or entered in error)</td>
-    </tr>
-    <tr>
-      <td>Dokument.Dokumententyp</td>
-      <td>DocumentReference.type</td>
-      <td>Type of the referenced document (e.g. history and examination, discharge summary, progress report)</td>
-    </tr>
-    <tr>
-      <td>Dokument.Dokumentenkategorie</td>
-      <td>DocumentReference.category</td>
-      <td>Higher-level category of the referenced document (e.g. physician reports or physician documentation)</td>
-    </tr>
-    <tr>
-      <td>Dokument.Patient</td>
-      <td>DocumentReference.subject</td>
-      <td>Patient to whom the referenced document relates</td>
-    </tr>
-    <tr>
-      <td>Dokument.Beschreibung</td>
-      <td>DocumentReference.description</td>
-      <td>Human-readable description of the referenced document</td>
-    </tr>
-    <tr>
-      <td>Dokument.Sicherheitsstufe</td>
-      <td>DocumentReference.securityLabel</td>
-      <td>Degree of confidentiality/security of the referenced document (e.g. unrestricted, low, moderate, normal, or restricted)</td>
-    </tr>
-    <tr>
-      <td>Dokument.Dokumentenbeziehungen</td>
-      <td>DocumentReference.relatesTo</td>
-      <td>Relationships of the referenced document to other documents</td>
-    </tr>
-    <tr>
-      <td>Dokument.Dokumentenbeziehungen.Beziehungstyp</td>
-      <td>DocumentReference.relatesTo.code</td>
-      <td>Relationship to other documents</td>
-    </tr>
-    <tr>
-      <td>Dokument.Dokumentenbeziehungen.Beziehungsreferenz</td>
-      <td>DocumentReference.relatesTo.target</td>
-      <td>Target of the document relationship</td>
-    </tr>
-    <tr>
-      <td>Dokument.Anhang</td>
-      <td>DocumentReference.content</td>
-      <td>Content of the document with relevant metadata for the attachment: either binary data (base64-encoded data) or a reference (URL); exactly one of Daten and DokumentenUrl must be given</td>
-    </tr>
-    <tr>
-      <td>Dokument.Anhang.Sprache</td>
-      <td>DocumentReference.content.attachment.language</td>
-      <td>Language used in the document</td>
-    </tr>
-    <tr>
-      <td>Dokument.Anhang.Erstellungsdatum</td>
-      <td>DocumentReference.content.attachment.creation</td>
-      <td>Date the document was created</td>
-    </tr>
-    <tr>
-      <td>Dokument.Anhang.Daten</td>
-      <td>DocumentReference.content:Binaerdaten.attachment.data</td>
-      <td>Document as binary data (attachment of type binary data)</td>
-    </tr>
-    <tr>
-      <td>Dokument.Anhang.DokumentenUrl</td>
-      <td>DocumentReference.content:Verweis.attachment.url</td>
-      <td>Reference to the (local) storage location of the document (attachment of type reference)</td>
-    </tr>
-    <tr>
-      <td>Dokument.Anhang.Dokumentenformat</td>
-      <td>DocumentReference.content.attachment.contentType</td>
-      <td>MIME type of the document content</td>
-    </tr>
-    <tr>
-      <td>Dokument.Kontext</td>
-      <td>DocumentReference.context</td>
-      <td>Clinical context in which the document was created</td>
-    </tr>
-    <tr>
-      <td>Dokument.Kontext.Gesundheitseinrichtungskontakt</td>
-      <td>DocumentReference.context.encounter</td>
-      <td>Encounter with the healthcare facility (facility, department or care-unit encounter of the Fall module) associated with the document content</td>
-    </tr>
-    <tr>
-      <td>Dokument.Kontext.Vorgang</td>
-      <td>DocumentReference.context.event</td>
-      <td>Acts or procedures documented in the context</td>
-    </tr>
-    <tr>
-      <td>Dokument.Kontext.Fachgebiet</td>
-      <td>DocumentReference.context.practiceSetting</td>
-      <td>Clinical specialty in which the document content was created</td>
-    </tr>
-    <tr>
-      <td>Dokument.Kontext.Dokumentationszeitraum</td>
-      <td>DocumentReference.context.period</td>
-      <td>Period during which the act or procedure described in the document was performed</td>
-    </tr>
-    <tr>
-      <td>Dokument.Kontext.Einrichtungsart</td>
-      <td>DocumentReference.context.facilityType</td>
-      <td>Type of facility in which the act or procedure was performed on the patient</td>
-    </tr>
-    <tr>
-      <td>Dokument.NlpProcessingStatus</td>
-      <td>DocumentReference.extension:nlp-processing-status</td>
-      <td>Processing status the document has reached in an NLP pipeline; several entries together describe the processing state reached</td>
-    </tr>
-    <tr>
-      <td>Dokument.NlpProcessingStatus.Status</td>
-      <td>DocumentReference.extension:nlp-processing-status.value[x]</td>
-      <td>Reached processing status from the CodeSystem MII CS Dokument NLP Processing Status</td>
-    </tr>
-  </tbody>
-</table>
+<!-- Generated at build time from the logical model in package.db (publisher sql
+     directive over the differential and its mii-map-dokument mapping). The
+     description is the English translation extension on each element's
+     definition, falling back to the German definition. Source of truth:
+     input/fsh/logical-model/mii-lm-dokument.fsh + mii-map-dokument.fsh. -->
+<table class="grid sql-table"><tr><td style="background-color: #eeeeee">Logical dataset element</td><td style="background-color: #eeeeee">FHIR mapping</td><td style="background-color: #eeeeee">Description</td></tr><tr><td>Dokument</td><td>DocumentReference</td><td><div><p>Clinical document including metadata, content, creation context and relationships</p>
+</div></td></tr><tr><td>Dokument.Herkunftsprojekt</td><td>DocumentReference.meta.tag:herkunftsprojekt</td><td><div><p>Project in which the document resource was created or prepared, regardless of the funding initiative</p>
+</div></td></tr><tr><td>Dokument.Erweiterung</td><td>DocumentReference.extension</td><td><div><p>Additional information on the document beyond the base resource, e.g. the NLP processing status</p>
+</div></td></tr><tr><td>Dokument.Masteridentifikator</td><td>DocumentReference.masterIdentifier</td><td><div><p>Version-specific unique identifier assigned to the document by the document source</p>
+</div></td></tr><tr><td>Dokument.Businessidentifikator</td><td>DocumentReference.identifier</td><td><div><p>Other version-independent identifier assigned to the document (e.g. by further document-processing systems)</p>
+</div></td></tr><tr><td>Dokument.Dokumentenreferenzstatus</td><td>DocumentReference.status</td><td><div><p>Status of this document reference (current, superseded, or entered in error)</p>
+</div></td></tr><tr><td>Dokument.Dokumentenstatus</td><td>DocumentReference.docStatus</td><td><div><p>Status of the underlying document (preliminary, final, amended, or entered in error)</p>
+</div></td></tr><tr><td>Dokument.Dokumententyp</td><td>DocumentReference.type</td><td><div><p>Type of the referenced document (e.g. history and examination, discharge summary, progress report)</p>
+</div></td></tr><tr><td>Dokument.Dokumentenkategorie</td><td>DocumentReference.category</td><td><div><p>Higher-level category of the referenced document (e.g. physician reports or physician documentation)</p>
+</div></td></tr><tr><td>Dokument.Patient</td><td>DocumentReference.subject</td><td><div><p>Patient to whom the referenced document relates</p>
+</div></td></tr><tr><td>Dokument.Beschreibung</td><td>DocumentReference.description</td><td><div><p>Human-readable description of the referenced document</p>
+</div></td></tr><tr><td>Dokument.Sicherheitsstufe</td><td>DocumentReference.securityLabel</td><td><div><p>Degree of confidentiality/security of the referenced document (e.g. unrestricted, low, moderate, normal, or restricted)</p>
+</div></td></tr><tr><td>Dokument.Dokumentenbeziehungen</td><td>DocumentReference.relatesTo</td><td><div><p>Relationships of the referenced document to other documents</p>
+</div></td></tr><tr><td>Dokument.Dokumentenbeziehungen.Beziehungstyp</td><td>DocumentReference.relatesTo.code</td><td><div><p>Relationship to other documents</p>
+</div></td></tr><tr><td>Dokument.Dokumentenbeziehungen.Beziehungsreferenz</td><td>DocumentReference.relatesTo.target</td><td><div><p>Target of the document relationship</p>
+</div></td></tr><tr><td>Dokument.Anhang</td><td>DocumentReference.content</td><td><div><p>Content of the document with relevant metadata for the attachment: either binary data (base64-encoded data) or a reference (URL); exactly one of Daten and DokumentenUrl must be given</p>
+</div></td></tr><tr><td>Dokument.Anhang.Sprache</td><td>DocumentReference.content.attachment.language</td><td><div><p>Language used in the document</p>
+</div></td></tr><tr><td>Dokument.Anhang.Erstellungsdatum</td><td>DocumentReference.content.attachment.creation</td><td><div><p>Date the document was created</p>
+</div></td></tr><tr><td>Dokument.Anhang.Daten</td><td>DocumentReference.content:Binaerdaten.attachment.data</td><td><div><p>Document as binary data (attachment of type binary data)</p>
+</div></td></tr><tr><td>Dokument.Anhang.DokumentenUrl</td><td>DocumentReference.content:Verweis.attachment.url</td><td><div><p>Reference to the (local) storage location of the document (attachment of type reference)</p>
+</div></td></tr><tr><td>Dokument.Anhang.Dokumentenformat</td><td>DocumentReference.content.attachment.contentType</td><td><div><p>MIME type of the document content</p>
+</div></td></tr><tr><td>Dokument.Kontext</td><td>DocumentReference.context</td><td><div><p>Clinical context in which the document was created</p>
+</div></td></tr><tr><td>Dokument.Kontext.Gesundheitseinrichtungskontakt</td><td>DocumentReference.context.encounter</td><td><div><p>Encounter with the healthcare facility (facility, department or care-unit encounter of the Fall module) associated with the document content</p>
+</div></td></tr><tr><td>Dokument.Kontext.Vorgang</td><td>DocumentReference.context.event</td><td><div><p>Acts or procedures documented in the context</p>
+</div></td></tr><tr><td>Dokument.Kontext.Fachgebiet</td><td>DocumentReference.context.practiceSetting</td><td><div><p>Clinical specialty in which the document content was created</p>
+</div></td></tr><tr><td>Dokument.Kontext.Dokumentationszeitraum</td><td>DocumentReference.context.period</td><td><div><p>Period during which the act or procedure described in the document was performed</p>
+</div></td></tr><tr><td>Dokument.Kontext.Einrichtungsart</td><td>DocumentReference.context.facilityType</td><td><div><p>Type of facility in which the act or procedure was performed on the patient</p>
+</div></td></tr><tr><td>Dokument.NlpProcessingStatus</td><td>DocumentReference.extension:nlp-processing-status</td><td><div><p>Processing status the document has reached in an NLP pipeline; several entries together describe the processing state reached</p>
+</div></td></tr><tr><td>Dokument.NlpProcessingStatus.Status</td><td>DocumentReference.extension:nlp-processing-status.value[x]</td><td><div><p>Reached processing status from the CodeSystem MII CS Dokument NLP Processing Status</p>
+</div></td></tr></table>
 
 <h3 id="where-the-fhir-profile-differs-from-the-information-model">Where the FHIR profile differs from the information model</h3>
 
@@ -772,7 +640,7 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
           IG © 2026+ <a style="color:var(--footer-hyperlink-text-color)" href="https://www.netzwerk-universitaetsmedizin.de">NUM-DIZ</a>.  
           Package de.medizininformatikinitiative.kerndatensatz.dokument#2027.0.0-rc.1 based on <a style="color: var(--footer-hyperlink-text-color)" href="http://hl7.org/fhir/R4/">FHIR 4.0.1</a>.
           Generated 
-  <span title="2026-12-17 17:59:00 +0000">
+  <span title="2026-12-17 18:57:00 +0000">
     2026-12-17
   </span>
 

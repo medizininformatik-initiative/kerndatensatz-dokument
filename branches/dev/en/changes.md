@@ -2,8 +2,6 @@
 
 ## Changelog
 
-This page includes translations from the original source language in which the guide was authored. Information on these translations and instructions on how to provide feedback on the translations can be found [here](translationinfo.md).
-
 This page contains a changelog describing the changes between versions.
 
 It records the changes between the released versions of the **Dokument** module, newest version first, and follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the KDS calendar versioning scheme described on the [Versioning](version-history.md) page.

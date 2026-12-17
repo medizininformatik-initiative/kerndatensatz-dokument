@@ -2,8 +2,6 @@
 
 ## Metadata Overview
 
-This page includes translations from the original source language in which the guide was authored. Information on these translations and instructions on how to provide feedback on the translations can be found [here](translationinfo.md).
-
 This page documents the computable metadata of the **Dokument** module. The metadata exists so that the artifacts of this guide can be discovered, evaluated, validated, cited, governed and reused — by people and by software alike.
 
 The metadata model follows the [Canonical Resource Management Infrastructure Implementation Guide](https://hl7.org/fhir/uv/crmi/3.0.0-202701-ballot/en/index.html) (CRMI). CRMI describes how knowledge artifacts are exchanged consistently across their whole management lifecycle, from authoring through publication and distribution to implementation. This guide applies the CRMI profiles, extensions and manifest mechanisms that are useful for publishing an MII core dataset module as a versioned FHIR implementation guide.

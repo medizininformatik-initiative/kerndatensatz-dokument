@@ -1,6 +1,6 @@
 ﻿<?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE HTML>
-<html xml:lang="de" xmlns="http://www.w3.org/1999/xhtml" lang="de" dir="ltr">
+<html xml:lang="en" xmlns="http://www.w3.org/1999/xhtml" lang="en" dir="ltr">
   <head>
     <meta http-equiv="Content-Type" content="text/html;charset=utf-8"/>
     <title> - MII IG Dokument v2027.0.0-rc.1</title>
@@ -119,7 +119,7 @@
 
   <a no-external="true" id="project-logo" href="https://www.netzwerk-universitaetsmedizin.de/forschung/num-diz">
 
-    <img src="assets/images/logo-num-diz-de.svg" alt="NUM-DIZ (Netzwerk Universitätsmedizin — Datenintegrationszentrum)" height="50"/>
+    <img src="assets/images/logo-num-diz-en.svg" alt="NUM-DIZ (Network of University Medicine — Data Integration Center)" height="50"/>
 
   </a>
 
@@ -131,10 +131,10 @@
      on include.lang. REMOVAL: delete this block, the js file and the CSS
      block - one commit, styleguide §5a. -->
 
-<div role="group" class="ig-fontsize" aria-label="Schriftgröße">
-  <button type="button" aria-label="Schriftgröße: Standard" data-level="0" aria-pressed="true">A</button>
-  <button type="button" aria-label="Schriftgröße: größer" data-level="1" aria-pressed="false">A</button>
-  <button type="button" aria-label="Schriftgröße: am größten" data-level="2" aria-pressed="false">A</button>
+<div role="group" class="ig-fontsize" aria-label="Font size">
+  <button type="button" aria-label="Font size: default" data-level="0" aria-pressed="true">A</button>
+  <button type="button" aria-label="Font size: larger" data-level="1" aria-pressed="false">A</button>
+  <button type="button" aria-label="Font size: largest" data-level="2" aria-pressed="false">A</button>
 </div>
 
 <script src="assets/js/font-size-control.js"></script>
@@ -155,7 +155,7 @@
      data-fontsize zoom regions, so the fixed button never scales. REMOVAL:
      this block, the js file and the CSS block - one commit, styleguide §8. -->
 
-<button type="button" class="ig-back-to-top" aria-label="Zurück zum Seitenanfang">↑</button>
+<button type="button" class="ig-back-to-top" aria-label="Back to top">↑</button>
 
 <script src="assets/js/back-to-top.js"></script>
 
@@ -167,7 +167,7 @@
 
 
 
-  <img src="../assets/images/deu.svg" alt="Germany Flagge" title="Germany" height="16"/>
+  <img src="../assets/images/deu.svg" alt="Germany flag" title="Germany" height="16"/>
 
 
             </span>
@@ -192,61 +192,61 @@
             </button>
             <a href="http://hl7.org/fhir/R4/index.html" class="navbar-brand hidden">FHIR</a>
             <div class="nav-collapse collapse navbar-inverse-collapse">
-              <!-- Menu in the IG's DEFAULT language (German); the English translation is
-     input/translations/en/includes/menu.xml.
+              <!-- Menu in the IG's DEFAULT language (English); the German translation is
+     input/translations/de/includes/menu.xml.
      The IG Publisher renders the navigation from this file. To translate it,
      ship a per-language copy at input/translations/<lang>/includes/menu.xml —
      the `menu:` property in sushi-config.yaml generates a single menu.xml and
      cannot be translated. -->
 <ul class="nav navbar-nav">
-  <li><a href="index.html">Startseite</a></li>
+  <li><a href="index.html">Home</a></li>
   <li class="dropdown">
-    <a data-toggle="dropdown" href="guidance.html" class="dropdown-toggle">Anleitung<b class="caret"> </b></a>
+    <a data-toggle="dropdown" href="guidance.html" class="dropdown-toggle">Guidance<b class="caret"> </b></a>
     <ul class="dropdown-menu">
-      <li><a href="guidance.html">Anleitung</a></li>
-      <li><a href="implementer-guidance.html">Anleitung für Implementierende</a></li>
-      <li><a href="kompatibilitaet.html">Kompatibilität zu anderen Spezifikationen</a></li>
-      <!-- Nur-Link-Eintrag: die Seite "Logische Modelle" (Begründung in docs/page-structure.md) -->
-      <li><a href="logical-models.html">Datensätze und Beschreibungen</a></li>
-      <li><a href="uml-diagrams.html">UML-Diagramme</a></li>
+      <li><a href="guidance.html">Guidance</a></li>
+      <li><a href="implementer-guidance.html">Guidance for Implementers</a></li>
+      <li><a href="kompatibilitaet.html">Compatibility with Other Specifications</a></li>
+      <!-- link-only entry: Logical-Models section of the Artifacts Summary (see docs/page-structure.md) -->
+      <li><a href="logical-models.html">Datasets and Descriptions</a></li>
+      <li><a href="uml-diagrams.html">UML Diagrams</a></li>
     </ul>
   </li>
   <li class="dropdown">
-    <!-- Eltern-Eintrag und die ersten vier Einträge verlinken die KDS-weiten
-         Konformitätsregeln des Meta-Moduls (INTERIM: Meta-Wiki; siehe
-         docs/page-structure.md). -->
-    <a data-toggle="dropdown" href="https://github.com/medizininformatik-initiative/kerndatensatz-meta/wiki/Conformance" class="dropdown-toggle">Konformität<b class="caret"> </b></a>
+    <!-- The parent and the first four entries link to the KDS-wide conformance
+         rules of the Meta module (INTERIM: meta-wiki; see docs/page-structure.md). -->
+    <a data-toggle="dropdown" href="https://github.com/medizininformatik-initiative/kerndatensatz-meta/wiki/Conformance" class="dropdown-toggle">Conformance<b class="caret"> </b></a>
     <ul class="dropdown-menu">
-      <li><a href="https://github.com/medizininformatik-initiative/kerndatensatz-meta/wiki/Conformance">Konformität</a></li>
-      <li><a href="https://github.com/medizininformatik-initiative/kerndatensatz-meta/wiki/Conformance#anforderungsdokumentation">Allgemeine Anforderungen</a></li>
-      <li><a href="https://github.com/medizininformatik-initiative/kerndatensatz-meta/wiki/Conformance#must-support-ms">Must-Support</a></li>
-      <li><a href="https://github.com/medizininformatik-initiative/kerndatensatz-meta/wiki/Conformance#fehlende-daten">Umgang mit fehlenden Daten</a></li>
-      <li><a href="security-and-privacy.html">Sicherheit und Datenschutz</a></li>
+      <li><a href="https://github.com/medizininformatik-initiative/kerndatensatz-meta/wiki/Conformance">Conformance</a></li>
+      <li><a href="https://github.com/medizininformatik-initiative/kerndatensatz-meta/wiki/Conformance#anforderungsdokumentation">General Requirements</a></li>
+      <li><a href="https://github.com/medizininformatik-initiative/kerndatensatz-meta/wiki/Conformance#must-support-ms">Must Support</a></li>
+      <li><a href="https://github.com/medizininformatik-initiative/kerndatensatz-meta/wiki/Conformance#fehlende-daten">Handling Missing Data</a></li>
+      <li><a href="security-and-privacy.html">Security and Privacy</a></li>
     </ul>
   </li>
   <li class="dropdown">
-    <a data-toggle="dropdown" href="artifacts.html" class="dropdown-toggle">Artefakte<b class="caret"> </b></a>
+    <a data-toggle="dropdown" href="artifacts.html" class="dropdown-toggle">Artifacts<b class="caret"> </b></a>
     <ul class="dropdown-menu">
-      <li><a href="artifacts.html">Artefakt-Übersicht</a></li>
-      <li><a href="profiles.html">Profile</a></li>
+      <li><a href="artifacts.html">Artifacts Summary</a></li>
+      <li><a href="profiles.html">Profiles</a></li>
       <li><a href="extensions.html">Extensions</a></li>
-      <li><a href="capability-statements.html">CapabilityStatements</a></li>
-      <li><a href="search-parameters.html">Suchparameter</a></li>
-      <li><a href="logical-models.html">Logische Modelle</a></li>
-      <li><a href="value-sets.html">ValueSets</a></li>
-      <li><a href="code-systems.html">CodeSystems</a></li>
-      <li><a href="examples.html">Beispiele</a></li>
+      <li><a href="capability-statements.html">Capability Statements</a></li>
+      <li><a href="search-parameters.html">Search Parameters</a></li>
+      <li><a href="logical-models.html">Logical Models</a></li>
+      <li><a href="value-sets.html">Value Sets</a></li>
+      <li><a href="code-systems.html">Code Systems</a></li>
+      <li><a href="examples.html">Examples</a></li>
     </ul>
   </li>
   <li><a href="downloads.html">Downloads</a></li>
-  <li><a href="changes.html">Änderungshistorie</a></li>
+  <li><a href="changes.html">Changelog</a></li>
   <li class="dropdown">
-    <!-- Der Eltern-Eintrag verlinkt bewusst das PFLICHT-Kind (Versionierung):
-         die Metadaten-Übersicht ist optional. -->
-    <a data-toggle="dropdown" href="version-history.html" class="dropdown-toggle">Metadaten<b class="caret"> </b></a>
+    <!-- The parent deliberately links the MANDATORY child (Versioning): the
+         Metadata Overview page is optional, and a parent pointing at it would
+         have to be re-targeted when that page is removed. -->
+    <a data-toggle="dropdown" href="version-history.html" class="dropdown-toggle">Metadata<b class="caret"> </b></a>
     <ul class="dropdown-menu">
-      <li><a href="metadata.html">Metadaten-Übersicht</a></li>
-      <li><a href="version-history.html">Versionierung</a></li>
+      <li><a href="metadata.html">Metadata Overview</a></li>
+      <li><a href="version-history.html">Versioning</a></li>
     </ul>
   </li>
 </ul>
@@ -282,143 +282,138 @@
 <div class="col-12">
   <!-- ReleaseHeader --><p id="publish-box">MII IG Dokument - Local Development build (v2027.0.0-rc.1) built by the FHIR (HL7&reg; FHIR&reg; Standard) Build Tools. See the <a href="https://www.medizininformatik-initiative.de/fhir/ext/modul-dokument/history.html">Directory of published versions</a></p><!-- EndReleaseHeader -->
 
+<h2 data-page-title="Validate an instance">Validate an instance</h2>
 
-<h2 data-page-title="Instanz validieren">Instanz validieren</h2>
-
-<p>Diese Seite ersetzt die Ad-hoc-Validierung, die Simplifier angeboten hat:
-Fügen Sie Ihre <strong>eigene</strong> FHIR-Instanz ein und prüfen Sie sie
-gegen die Profile <strong>dieses</strong> Leitfadens. Die Werte unten stammen
-aus diesem Build - nichts muss nachgeschlagen werden:</p>
+<p>This page replaces the ad-hoc validation that Simplifier offered: paste or
+upload your <strong>own</strong> FHIR instance and check it against the
+profiles of <strong>this</strong> guide. The values below are filled in from
+this build - nothing to look up:</p>
 
 <table style="width:auto" class="table table-condensed">
   <tbody>
-    <tr><th scope="row">Paket</th><td><code>de.medizininformatikinitiative.kerndatensatz.dokument#2027.0.0-rc.1</code></td></tr>
+    <tr><th scope="row">Package</th><td><code>de.medizininformatikinitiative.kerndatensatz.dokument#2027.0.0-rc.1</code></td></tr>
     <tr><th scope="row">Canonical</th><td><code>https://www.medizininformatik-initiative.de/fhir/ext/modul-dokument</code></td></tr>
-    <tr><th scope="row">FHIR-Version</th><td><code>4.0.1</code></td></tr>
-    <tr><th scope="row">Terminologieserver</th><td><code>https://tx.fhir.org</code></td></tr>
+    <tr><th scope="row">FHIR version</th><td><code>4.0.1</code></td></tr>
+    <tr><th scope="row">Terminology server</th><td><code>https://tx.fhir.org</code></td></tr>
   </tbody>
 </table>
 
 <div class="ig-highlight ig-highlight-red">
-<h3>Datenschutz - bitte vor dem Einfügen lesen</h3>
-<p>Der öffentliche Validator unter <code>validator.fhir.org</code> ist ein
-<strong>Best-Effort-Dienst, den HL7 International außerhalb der EU
-betreibt</strong>. Senden Sie ihm <strong>ausschließlich synthetische
-Instanzen</strong>. Echte oder realistische Patientendaten - auch
-pseudonymisierte Datensätze und aus echten Fällen abgeleitete Testdaten -
-dürfen <strong>nur</strong> gegen einen <strong>selbst betriebenen</strong>
-Validator innerhalb der eigenen Einrichtung geprüft werden (Weg D oder E
-unten). Die Wege A, B (mit öffentlichem Terminologieserver) und C sowie die Live-Box auf
-dieser Seite, solange sie auf den öffentlichen Dienst zeigt, übertragen die
-Instanz an diesen externen Dienst.</p>
+<h3>Data protection - read before pasting anything</h3>
+<p>The public validator at <code>validator.fhir.org</code> is a
+<strong>best-effort service hosted by HL7 International outside the
+EU</strong>. Send it <strong>synthetic instances only</strong>. Real or
+realistic patient data - including pseudonymised records and test data derived
+from real cases - may <strong>only</strong> be validated against a
+<strong>self-hosted</strong> validator inside your own institution (route D or
+E below). Routes A, B (with a public terminology server) and C, and the live
+box on this page when it points at the public service, all transmit the
+instance to that external service.</p>
 </div>
 
 <h3>A. Online - validator.fhir.org</h3>
 <ol>
-  <li><a rel="noopener" href="https://validator.fhir.org/" target="_blank">https://validator.fhir.org/</a> öffnen.</li>
-  <li>Unter <em>FHIR Version</em> <code>4.0.1</code> belassen.</li>
-  <li>Unter <em>Implementation Guides</em> <code>de.medizininformatikinitiative.kerndatensatz.dokument</code>
-      eingeben und die Version <code>2027.0.0-rc.1</code> wählen -
-      also den Eintrag <code>de.medizininformatikinitiative.kerndatensatz.dokument#2027.0.0-rc.1</code>. Fehlt die Version, liegt das
-      Paket nicht in der Registry, die der Validator liest (etwa ein CI-Build):
-      dann Weg B mit der Paketdatei nutzen.</li>
-  <li>Unter <em>Profiles</em> die kanonische URL des zu prüfenden Profils
-      einfügen (auf der Profilseite dieses Leitfadens die <em>Defining
-      URL</em>). Ohne Angabe nutzt der Validator die Profile, die die Instanz
-      in <code>meta.profile</code> deklariert.</li>
-  <li>Instanz einfügen oder hochladen und <em>Validate</em> drücken.</li>
+  <li>Open <a rel="noopener" href="https://validator.fhir.org/" target="_blank">https://validator.fhir.org/</a>.</li>
+  <li>Under <em>FHIR Version</em> keep <code>4.0.1</code>.</li>
+  <li>Under <em>Implementation Guides</em> type <code>de.medizininformatikinitiative.kerndatensatz.dokument</code>
+      and pick version <code>2027.0.0-rc.1</code> - i.e. the entry
+      <code>de.medizininformatikinitiative.kerndatensatz.dokument#2027.0.0-rc.1</code>. If the version is not listed, the package is not
+      on the registry the validator reads (a CI build, for example): use route
+      B with the package file instead.</li>
+  <li>Under <em>Profiles</em> paste the canonical URL of the profile to check
+      against (from the profile's page in this guide, the <em>Defining
+      URL</em>). Without one, the validator uses the profiles the instance
+      declares in <code>meta.profile</code>.</li>
+  <li>Paste or upload the instance and press <em>Validate</em>.</li>
 </ol>
 
-<h3>B. Kommandozeile - validator_cli.jar</h3>
-<p><code>validator_cli.jar</code> aus den
-<a rel="noopener" href="https://github.com/hapifhir/org.hl7.fhir.core/releases/latest" target="_blank">HL7-FHIR-Core-Releases</a>
-herunterladen (Java 11 oder neuer), dann:</p>
+<h3>B. Command line - validator_cli.jar</h3>
+<p>Download <code>validator_cli.jar</code> from the
+<a rel="noopener" href="https://github.com/hapifhir/org.hl7.fhir.core/releases/latest" target="_blank">HL7 FHIR core releases</a>
+(Java 11 or newer), then:</p>
 <pre><code>java -jar validator_cli.jar -version 4.0.1 -ig de.medizininformatikinitiative.kerndatensatz.dokument#2027.0.0-rc.1 -tx https://tx.fhir.org instance.json</code></pre>
-<p><code>-profile &lt;canonical&gt;</code> erzwingt ein Profil,
-<code>-ig pfad/zu/package.tgz</code> ersetzt die Registry, wenn die Version
-dort nicht liegt. <code>-tx n/a</code> schaltet Terminologieprüfungen ganz ab.</p>
+<p>Add <code>-profile &lt;canonical&gt;</code> to force a profile, or
+<code>-ig path/to/package.tgz</code> when the version is not on the registry.
+<code>-tx n/a</code> switches terminology checks off entirely.</p>
 
-<h3>C. API - die REST-Schnittstelle des Validators</h3>
-<p>Derselbe Dienst nimmt eine JSON-Anfrage entgegen (<code>POST /validate</code>)
-- geeignet für CI-Pipelines und Testsuiten. Die Schnittstelle ist unter
-<a rel="noopener" href="https://validator.fhir.org/swagger-ui/index.html" target="_blank">https://validator.fhir.org/swagger-ui/index.html</a>
-dokumentiert; die Live-Box unten nutzt genau diesen Aufruf mit dem
-voreingestellten Paket dieses Leitfadens.</p>
+<h3>C. API - the validator's REST interface</h3>
+<p>The same service takes a JSON request (<code>POST /validate</code>) - useful
+for CI pipelines and test suites. The interface is documented at
+<a rel="noopener" href="https://validator.fhir.org/swagger-ui/index.html" target="_blank">https://validator.fhir.org/swagger-ui/index.html</a>;
+the live box below uses exactly that call, with this guide's package preset.</p>
 
-<h3>D. Selbst betrieben - für ein Datenintegrationszentrum (DIZ)</h3>
-<p>Der öffentliche Dienst steht als Container-Image zum Selbstbetrieb bereit -
-das <strong>einzige</strong> zulässige Ziel für echte oder realistische Daten:</p>
+<h3>D. Self-hosted - for a data integration centre (DIZ)</h3>
+<p>The public service runs as a container image you can host yourself, which
+is the <strong>only</strong> acceptable target for real or realistic data:</p>
 <pre><code>docker run -d --name fhir-validator -p 3500:3500 markiantorno/validator-wrapper</code></pre>
-<p>Danach <code>http://&lt;host&gt;:3500</code> als Basis-URL verwenden (Weg
-C; ein Modul kann die Live-Box dieser Seite über
-<code>input/data/features.json</code> dorthin zeigen lassen). Weg B bleibt mit
-<code>-ig pfad/zu/package.tgz</code> und einem lokalen Terminologieserver
-vollständig offline. In beiden Fällen <code>-tx</code> (bzw.
-<code>txServer</code> in der API-Anfrage) auf einen Terminologieserver
-richten, der die deutschen Value Sets kennt - siehe den Hinweis unten.</p>
+<p>Then use <code>http://&lt;host&gt;:3500</code> as the base URL (route C; a
+module can point this page's live box at it via
+<code>input/data/features.json</code>). Route B stays fully offline with
+<code>-ig path/to/package.tgz</code> and a local terminology server. In both
+cases point <code>-tx</code> (or <code>txServer</code> in the API request) at
+a terminology server that carries the German value sets - see the note below.</p>
 
-<h3>E. MII FHIR Validator - der Container der MII</h3>
-<p>Die MII veröffentlicht einen eigenen Validator-Container für ein
-Datenintegrationszentrum: Er nutzt denselben HL7-Validator, bringt die
-KDS-Pakete aber bereits im Cache mit und validiert daher <strong>offline</strong>,
-sobald ein Terminologieserver bereitsteht. Er gehört zum FDPG-Data-Node-Stack:</p>
+<h3>E. MII FHIR Validator - the MII-curated container</h3>
+<p>The MII publishes its own validator container for a data integration
+centre: it wraps the same HL7 validator, but ships with the KDS packages in
+its cache, so it validates <strong>offline</strong> once its terminology
+server is in place. It is part of the FDPG data-node stack:</p>
 <pre><code>docker run -d -p 8080:8080 ghcr.io/medizininformatik-initiative/mii-fhir-validator</code></pre>
-<p>Dokumentation:
-<a rel="noopener" href="https://medizininformatik-initiative.github.io/mii-fhir-validator/" target="_blank">der Leitfaden des Validators</a>
-sowie seine
-<a rel="noopener" href="https://medizininformatik-initiative.github.io/dataportal/data-node/mii-fhir-validator.html" target="_blank">Seite in der Data-Node-Dokumentation</a>.
-Welche Leitfäden er lädt, steht beim Start des Containers fest und wird über
-<code>IG_PARAMS</code> gesetzt - dort <code>-ig de.medizininformatikinitiative.kerndatensatz.dokument#2027.0.0-rc.1</code> ergänzen oder
-auf eine Paketdatei zeigen, wenn die Version nicht in der Registry liegt.</p>
-<p><strong>Seine Schnittstelle ist nicht die aus Weg C.</strong> Er beantwortet
-<code>POST /validateResource</code> mit der Ressource als Rumpf, den Optionen
-als Query-Parametern und einem <code>OperationOutcome</code> als Ergebnis. Er
-passt damit in eine Pipeline oder ein Skript, kann die Live-Box unten aber
-nicht bedienen - eine Browser-Seite benötigt <code>POST /validate</code> des
-Wrappers. Er erscheint zudem bislang als Vorabversion
-<a rel="noopener" href="https://github.com/medizininformatik-initiative/mii-fhir-validator/releases" target="_blank">(derzeit <code>0.0.1-alpha</code>)</a>.</p>
+<p>Documentation:
+<a rel="noopener" href="https://medizininformatik-initiative.github.io/mii-fhir-validator/" target="_blank">the validator's own guide</a>
+and its
+<a rel="noopener" href="https://medizininformatik-initiative.github.io/dataportal/data-node/mii-fhir-validator.html" target="_blank">page in the data-node documentation</a>.
+Which guides it loads is fixed when the container starts, through
+<code>IG_PARAMS</code> - add <code>-ig de.medizininformatikinitiative.kerndatensatz.dokument#2027.0.0-rc.1</code>, or point it at a
+package file for a version that is not on the registry.</p>
+<p><strong>Its interface is not the one route C describes.</strong> It answers
+<code>POST /validateResource</code> with the bare resource as the body, the
+options as query parameters, and an <code>OperationOutcome</code> as the
+result. So it fits a pipeline or a script, and it cannot serve the live box
+below - a browser page needs the wrapper's <code>POST /validate</code>. Note
+also that it is published as a pre-release
+<a rel="noopener" href="https://github.com/medizininformatik-initiative/mii-fhir-validator/releases" target="_blank">(<code>0.0.1-alpha</code> at the time of writing)</a>.</p>
 
 <div class="ig-highlight ig-highlight-orange">
-<h3>Terminologie - der öffentliche Server kennt deutsche Codes nicht vollständig</h3>
-<p>Der öffentliche <code>tx.fhir.org</code> führt die deutsche SNOMED-CT-Extension
-und andere deutsche Codesysteme nicht vollständig; Codes aus den Value Sets
-dieses Leitfadens können daher als unbekannt gemeldet werden, obwohl sie
-korrekt sind. Für die Value Sets dieses Leitfadens <code>-tx</code> auf den
-SU-TermServ-Ontoserver richten
-(<code>https://ontoserver.mii-termserv.de/fhir</code>, Client-Zertifikat
-erforderlich) oder auf einen eigenen Ontoserver; andernfalls
-Terminologiemeldungen mit dieser Einschränkung lesen.</p>
+<h3>Terminology - the public server may not know German codes</h3>
+<p>The public <code>tx.fhir.org</code> does not carry the complete German SNOMED
+CT extension and other German code systems, so codes bound in this guide's
+value sets can be reported as unknown even when they are correct. For the
+value sets of this guide point <code>-tx</code> at the SU-TermServ Ontoserver
+(<code>https://ontoserver.mii-termserv.de/fhir</code>, client certificate
+required) or at your own Ontoserver; otherwise read terminology messages with
+that limitation in mind.</p>
 </div>
 
-<h3>F. Live-Box - direkt hier validieren</h3>
+<h3>F. Live box - validate right here</h3>
 <div class="ig-highlight ig-highlight-grey">
-<p><strong>Diese Box sendet den eingefügten Text an <code>https://validator.fhir.org</code></strong>
-(Voreinstellung: der öffentliche HL7-Validator - siehe den Datenschutzhinweis
-oben). Auf dieser Website wird nichts gespeichert. Der erste Lauf lädt das
-Paket auf dem Validator und kann eine Minute dauern; weitere Läufe nutzen diese
-Sitzung.</p>
+<p><strong>This box sends the pasted text to <code>https://validator.fhir.org</code></strong>
+(the default is the public HL7 validator - see the data-protection note above).
+Nothing is stored on this site. The first run loads the package on the
+validator and can take a minute; later runs reuse that session.</p>
 </div>
-<form data-msg-failed="Validierung fehlgeschlagen:" data-msg-done="Ergebnis:" data-label-message="Meldung" data-label-errors="Fehler" data-fhir-version="4.0.1" data-msg-empty="Bitte zuerst eine Instanz einfügen." data-label-severity="Schweregrad" data-label-information="Hinweise" data-locale="de" data-msg-nopackage="Der Validator konnte das Paket dieses Leitfadens nicht laden. Ein Paket ist erst auflösbar, wenn es in einer FHIR-Paket-Registry veröffentlicht ist - ein Vorschau-Build ist das nicht." data-msg-timeout="Der Validator hat nicht innerhalb von drei Minuten geantwortet." data-validator-url="https://validator.fhir.org" data-msg-noprofile="Der Validator konnte diese kanonische Profil-URL nicht auflösen - er hat mit einem leeren Fehler geantwortet. Auflösbar ist ein Profil nur aus einem Paket, das der Validator geladen hat. Prüfen Sie die URL, oder validieren Sie ohne Profil." data-label-location="Ort" data-label-none="Keine Meldungen - die Instanz ist gegen die geprüften Profile gültig." data-label-warnings="Warnungen" data-package-id="de.medizininformatikinitiative.kerndatensatz.dokument" data-msg-busy="Validierung läuft - der erste Lauf lädt das Paket und kann eine Minute dauern." data-label-line="Zeile:Spalte" class="ig-validate" data-package-version="2027.0.0-rc.1">
+<form data-msg-failed="Validation failed:" data-msg-done="Result:" data-label-message="Message" data-label-errors="errors" data-fhir-version="4.0.1" data-msg-empty="Paste an instance first." data-label-severity="Severity" data-label-information="information" data-locale="en" data-msg-nopackage="The validator could not load this guide's package. A package is resolvable only once it is published to a FHIR package registry; a preview build is not." data-msg-timeout="The validator did not answer within three minutes." data-validator-url="https://validator.fhir.org" data-msg-noprofile="The validator could not resolve that profile canonical - it answered with an empty error. A profile is only resolvable when it is part of a package the validator has loaded. Check the canonical, or validate without a profile." data-label-location="Location" data-label-none="No issues reported - the instance is valid against the checked profiles." data-label-warnings="warnings" data-package-id="de.medizininformatikinitiative.kerndatensatz.dokument" data-msg-busy="Validating - the first run loads the package and can take a minute." data-label-line="Line:Col" class="ig-validate" data-package-version="2027.0.0-rc.1">
   <div class="form-group">
-    <label for="ig-validate-instance-de">FHIR-Instanz (JSON oder XML)</label>
-    <textarea spellcheck="false" style="font-family:monospace" id="ig-validate-instance-de" rows="12" class="form-control"></textarea>
+    <label for="ig-validate-instance-en">FHIR instance (JSON or XML)</label>
+    <textarea spellcheck="false" style="font-family:monospace" id="ig-validate-instance-en" rows="12" class="form-control"></textarea>
   </div>
   <div class="form-group">
-    <label for="ig-validate-profile-pick-de">Profil dieses Leitfadens (optional)</label>
-    <select name="profile-pick" id="ig-validate-profile-pick-de" class="form-control">
-      <option value="">- keines: der Validator nutzt meta.profile der Instanz -</option>
+    <label for="ig-validate-profile-pick-en">Profile of this guide (optional)</label>
+    <select name="profile-pick" id="ig-validate-profile-pick-en" class="form-control">
+      <option value="">- none: the validator uses the instance's meta.profile -</option>
       <option value="https://www.medizininformatik-initiative.de/fhir/ext/modul-dokument/StructureDefinition/mii-pr-dokument-dokument">MII PR Dokument Dokument (DocumentReference)</option>
     </select>
   </div>
   <div class="form-group">
-    <label for="ig-validate-profile-de">Kanonische Profil-URL (optional - wird aus der Auswahl übernommen; eine andere kanonische URL, etwa aus einem abhängigen Paket, einfach einfügen)</label>
-    <input name="profile" id="ig-validate-profile-de" placeholder="https://www.medizininformatik-initiative.de/fhir/ext/modul-dokument/StructureDefinition/..." type="url" class="form-control"/>
+    <label for="ig-validate-profile-en">Profile canonical (optional - filled in by the picker; paste any other canonical, for example one from a dependency package, to override it)</label>
+    <input name="profile" id="ig-validate-profile-en" placeholder="https://www.medizininformatik-initiative.de/fhir/ext/modul-dokument/StructureDefinition/..." type="url" class="form-control"/>
   </div>
   <p role="status" aria-live="polite" style="margin-top:10px" class="ig-validate-status"></p>
   <div class="ig-validate-result"></div>
-  <button type="submit" class="btn btn-primary">Validieren</button>
-<p class="ig-validate-status ig-validate-nojs">Dieses Live-Feld braucht JavaScript; ohne JavaScript nutzen Sie die Wege A bis E oben.</p>
+  <button type="submit" class="btn btn-primary">Validate</button>
+<p class="ig-validate-status ig-validate-nojs">This live box needs JavaScript; without it use routes A to E above.</p>
 </form>
+
 
 </div>
 <script src="assets/js/validate.js"></script>
@@ -444,9 +439,9 @@ Sitzung.</p>
 
 
           IG &copy; 2026+ <a style="color:var(--footer-hyperlink-text-color)" href="https://www.netzwerk-universitaetsmedizin.de">NUM-DIZ</a>.  
-          Package de.medizininformatikinitiative.kerndatensatz.dokument#2027.0.0-rc.1 basiert auf <a style="color: var(--footer-hyperlink-text-color)" href="http://hl7.org/fhir/R4/">FHIR 4.0.1</a>.
-          Erstellt 
-  <span title="2026-12-17 17:59:00 +0000">
+          Package de.medizininformatikinitiative.kerndatensatz.dokument#2027.0.0-rc.1 based on <a style="color: var(--footer-hyperlink-text-color)" href="http://hl7.org/fhir/R4/">FHIR 4.0.1</a>.
+          Generated 
+  <span title="2026-12-17 18:57:00 +0000">
     2026-12-17
   </span>
 
@@ -487,13 +482,13 @@ Sitzung.</p>
      limited to http, https, mailto or relative, as in the base fragment. -->
 
 
-          Links: <a style="color: var(--footer-hyperlink-text-color)" href="toc.html">Inhaltsverzeichnis</a> |
-                 <a style="color: var(--footer-hyperlink-text-color)" href="qa.html">QA-Bericht</a> |
-                 <a style="color: var(--footer-hyperlink-text-color)" href="validate.html">Instanz validieren</a>
+          Links: <a style="color: var(--footer-hyperlink-text-color)" href="toc.html">Table of Contents</a> |
+                 <a style="color: var(--footer-hyperlink-text-color)" href="qa.html">QA Report</a> |
+                 <a style="color: var(--footer-hyperlink-text-color)" href="validate.html">Validate an instance</a>
                  
                  | <a style="color: var(--footer-hyperlink-text-color)" href="https://www.netzwerk-universitaetsmedizin.de/" target="_blank">netzwerk-universitaetsmedizin.de</a>
                  | <a style="color: var(--footer-hyperlink-text-color)" href="https://www.medizininformatik-initiative.de/" target="_blank">medizininformatik-initiative.de</a>
-                 | <a style="color: var(--footer-hyperlink-text-color)" href="https://www.netzwerk-universitaetsmedizin.de/impressum" target="_blank">Impressum</a>
+                 | <a style="color: var(--footer-hyperlink-text-color)" href="https://www.netzwerk-universitaetsmedizin.de/en/legal-notice" target="_blank">Legal notice</a>
                  <br/>
                  <!-- HL7 trademark attribution (required wherever the FHIR flame
                       renders - the header shows it on every page; see HL7's

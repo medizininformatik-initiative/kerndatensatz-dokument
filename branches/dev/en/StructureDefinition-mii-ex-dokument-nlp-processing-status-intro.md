@@ -3,9 +3,8 @@
 <!-- Intro note for the extension MII_EX_Dokument_NLP_Processing_Status. Migrated from
      MIIIGModulDokument/TechnischeImplementierung/FHIRProfile/NLP-Processing-Status-Extension.page.md
      of the Simplifier guide mii-ig-dokument-de. The IG Publisher renders this text
-     above the generated tables of the artifact page. English translation of the
-     German default page
-     input/intro-notes/StructureDefinition-mii-ex-dokument-nlp-processing-status-intro.md. -->
+     above the generated tables of the artifact page; German translation:
+     input/translations/de/intro-notes/ (same file name). -->
 
 This extension is used for the structured description of the processing status of a document within an NLP project. Processing documents that carry unstructured information typically happens in a series of consecutive processing steps. In the course of these process chains, different transformations of the original document arise, as well as relations between the source document and the intermediate products derived from it.
 

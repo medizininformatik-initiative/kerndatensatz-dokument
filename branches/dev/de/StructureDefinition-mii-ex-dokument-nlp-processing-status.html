@@ -196,12 +196,8 @@
             </button>
             <a class="navbar-brand hidden" href="http://hl7.org/fhir/R4/index.html">FHIR</a>
             <div class="nav-collapse collapse navbar-inverse-collapse">
-              <!-- Menu in the IG's DEFAULT language (German); the English translation is
-     input/translations/en/includes/menu.xml.
-     The IG Publisher renders the navigation from this file. To translate it,
-     ship a per-language copy at input/translations/<lang>/includes/menu.xml —
-     the `menu:` property in sushi-config.yaml generates a single menu.xml and
-     cannot be translated. -->
+              <!-- German translation of input/includes/menu.xml (the English default menu).
+     Keep the href targets IDENTICAL to the source menu; translate only labels. -->
 <ul xmlns="http://www.w3.org/1999/xhtml" class="nav navbar-nav">
   <li><a href="index.html">Startseite</a></li>
   <li class="dropdown">
@@ -438,11 +434,13 @@
 
 <h3 id="beschreibung">Beschreibung</h3>
 
+<!-- German translation of the English default page input/intro-notes/StructureDefinition-mii-ex-dokument-nlp-processing-status-intro.md.
+     Keep structure, headings and links 1:1 with the source; translate only the text. -->
 <!-- Intro-Note zur Extension MII_EX_Dokument_NLP_Processing_Status. Migriert aus
      MIIIGModulDokument/TechnischeImplementierung/FHIRProfile/NLP-Processing-Status-Extension.page.md
      des Simplifier-Leitfadens mii-ig-dokument-de. Der IG-Publisher rendert diesen
      Text oberhalb der generierten Tabellen der Artefakt-Seite; englische
-     Übersetzung: input/translations/en/intro-notes/ (gleicher Dateiname). -->
+     Ausgangsseite: input/intro-notes/ (gleicher Dateiname). -->
 
 <p>Diese Erweiterung dient der strukturierten Beschreibung des Bearbeitungsstatus eines Dokuments innerhalb eines NLP-Projekts. Die Verarbeitung von Dokumenten mit unstrukturierter Information erfolgt typischerweise in einer Vielzahl aufeinanderfolgender Verarbeitungsschritte. Im Verlauf dieser Prozessketten entstehen unterschiedliche Transformationen des Originaldokuments sowie Relationen zwischen dem Ursprungsdokument und daraus abgeleiteten Zwischenprodukten.</p>
 
@@ -1287,7 +1285,7 @@ Summary
           IG © 2026+ <a style="color:var(--footer-hyperlink-text-color)" href="https://www.netzwerk-universitaetsmedizin.de">NUM-DIZ</a>.  
           Package de.medizininformatikinitiative.kerndatensatz.dokument#2027.0.0-rc.1 basiert auf <a style="color: var(--footer-hyperlink-text-color)" href="http://hl7.org/fhir/R4/">FHIR 4.0.1</a>.
           Erstellt 
-  <span title="2026-12-17 17:59:00 +0000">
+  <span title="2026-12-17 18:57:00 +0000">
     2026-12-17
   </span>
 

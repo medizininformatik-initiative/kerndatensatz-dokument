@@ -25,36 +25,10 @@ This Code system is referenced in the definition of the following value sets:
   "url" : "https://www.medizininformatik-initiative.de/fhir/ext/modul-dokument/CodeSystem/mii-cs-dokument-nlp-processing-status",
   "version" : "2027.0.0-rc.1",
   "name" : "MII_CS_Dokument_NLP_Processing_Status",
-  "_name" : {
-    "extension" : [{
-      "extension" : [{
-        "url" : "lang",
-        "valueCode" : "en"
-      },
-      {
-        "url" : "content",
-        "valueString" : "MII_CS_Dokument_NLP_Processing_Status"
-      }],
-      "url" : "http://hl7.org/fhir/StructureDefinition/translation"
-    }]
-  },
   "title" : "MII CS Dokument NLP Processing Status",
-  "_title" : {
-    "extension" : [{
-      "extension" : [{
-        "url" : "lang",
-        "valueCode" : "en"
-      },
-      {
-        "url" : "content",
-        "valueString" : "MII CS Dokument NLP Processing Status"
-      }],
-      "url" : "http://hl7.org/fhir/StructureDefinition/translation"
-    }]
-  },
   "status" : "active",
   "experimental" : false,
-  "date" : "2026-12-17T17:59:03+00:00",
+  "date" : "2026-12-17T18:57:04+00:00",
   "publisher" : "NUM-DIZ",
   "contact" : [{
     "name" : "NUM-DIZ",
