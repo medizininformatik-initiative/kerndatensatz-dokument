@@ -82,25 +82,18 @@ Author identity is the configured human committer.
   `scripts/convention-check.mjs` (placeholder-aware). Do not add a second
   metadata linter. `convention-check.yml` also runs `scripts/language-model-check.sh`
   — a separate concern (see below), not a second metadata linter.
-- **This module is DE-first** (`sushi-config.yaml`: `i18n-default-lang: de`;
-  KDS-Governance v4.0 §4.4, decided 2026-12-15): the source pages are
-  `input/pagecontent/**`, `input/intro-notes/**` and `input/includes/menu.xml`
-  (German), the translation lives under `input/translations/en/**`. Every
-  change to a source page has to be carried into its English twin in the same
-  commit. `scripts/language-model-check.sh` (run by `convention-check.yml`) is a
-  safety net for this model, not proof of it. It fails when `sushi-config.yaml`
-  does not set `i18n-default-lang: de`, `i18n-lang: [en]` and the translation
-  source `input/translations/en`, when git tracks a file in a German translation
-  folder, and on a curated list of phrases that declare the default language to
-  be English, present a German page as the translation of an English one, or
-  point to a German translation folder under `input/translations/`. It checks
-  single lines and adjacent-line pairs, checks `input/translations/en/**` with
-  its own list and requires a fixed header that names the German default page
-  in every English page and intro note and in the English menu; it skips
-  `migration-log/**`. Its header lists the patterns and the `ALLOW` rule for
-  reviewed exceptions. The module template ships the inverted model, and this
-  module published 2027.0.0-ballot.rc2 to 2027.0.0-ballot.2 in it, so inherited
-  prose is the usual source of a hit.
+- **This module is EN-first** (`sushi-config.yaml`: `i18n-default-lang: en`):
+  the source pages are `input/pagecontent/**`, `input/intro-notes/**` and
+  `input/includes/menu.xml`, the translation lives under `input/translations/de/**`. Every change to a source
+  page has to be carried into its German twin in the same commit.
+  `scripts/language-model-check.sh` guards this model: it checks the three
+  language settings in `sushi-config.yaml`, that git tracks no English
+  translation folder and that every German twin has an English source and the
+  header naming it, and it fails on prose that calls German the default
+  language or points to an English translation folder.
+  The module was DE-first for `2027.0.0-rc.1` only (KDS-Governance v4.0 §4.4,
+  decided 2026-12-15); the maintainer switched it back to EN-first on
+  2026-12-17 for the next release.
 - Do not change canonical URLs of published artifacts.
 - Checker/analysis skills are report-only: they propose, humans decide; no
   auto-merge; any change is a PR targeting `dev`.

@@ -8,8 +8,8 @@
 # │ owner-decided change is license: CC0-1.0 → CC-BY-4.0 (Gate-A decision              │
 # │ 2026-08-30, resolving the config-vs-guide licence contradiction).                  │
 # │                                                                                    │
-# │ DE-FIRST (KDS-Governance v4.0 §4.4, maintainer decision 2026-12-15): German is     │
-# │ the default language, English the translation under input/translations/en/.        │
+# │ EN-FIRST: English is the default language (input/pagecontent), German the          │
+# │ translation under input/translations/de/ (maintainer decision 2026-12-17).         │
 # ╰────────────────────────────────────────────────────────────────────────────────────╯
 id: mii-ig-dokument
 # Source canonical carried unchanged (never rename a published canonical); the
@@ -48,7 +48,7 @@ extension:
   # approvalDate of 2027.0.0-rc.1: the date the release was decided
   # (= the publication date), as docs/release.md allows when no formal approval
   # date applies; replace with a minuted TF-KDS/NSG approval date if one exists.
-  # input/pagecontent/metadata.md and its English twin print the same date.
+  # input/pagecontent/metadata.md and its German twin print the same date.
   - url: http://hl7.org/fhir/StructureDefinition/resource-approvalDate
     valueDate: "2026-12-17"
   - url: http://hl7.org/fhir/StructureDefinition/cqf-knowledgeCapability
@@ -177,49 +177,49 @@ resources:
     name: Expansion-Manifest
     description: Expansions-Parameter des Moduls — pinnt die Editionen der verwendeten Codesysteme (SNOMED CT German Edition 20261115) für die ValueSet-Expansionen dieses Leitfadens.
 
-# Page titles are GERMAN (DE-first); the English titles live in the IG-level
-# catalogue input/translations/en/ImplementationGuide-mii-ig-dokument.po.
+# Page titles are ENGLISH (EN-first); the German titles live in the IG-level
+# catalogue input/translations/de/ImplementationGuide-mii-ig-dokument.po.
 pages:
   index.md:
-    title: Startseite
+    title: Home
   guidance.md:
-    title: Anleitung
+    title: Guidance
     implementer-guidance.md:
-      title: Anleitung für Implementierende
+      title: Guidance for Implementers
       kompatibilitaet.md:
-        title: Kompatibilität zu anderen Spezifikationen
+        title: Compatibility with Other Specifications
     uml-diagrams.md:
-      title: UML-Diagramme
+      title: UML Diagrams
   security-and-privacy.md:
-    title: Sicherheit und Datenschutz
+    title: Security and Privacy
   profiles.md:
-    title: Profile
+    title: Profiles
   extensions.md: # OPTIONAL (0..1) — see docs/optional-pages.md
     title: Extensions
   capability-statements.md:
-    title: CapabilityStatements
+    title: Capability Statements
   search-parameters.md:
-    title: Suchparameter
+    title: Search Parameters
   logical-models.md:
-    title: Logische Modelle
+    title: Logical Models
   value-sets.md: # OPTIONAL (0..1) — see docs/optional-pages.md
-    title: ValueSets
+    title: Value Sets
   code-systems.md: # OPTIONAL (0..1) — see docs/optional-pages.md
-    title: CodeSystems
+    title: Code Systems
   examples.md:
-    title: Beispiele
+    title: Examples
   downloads.md:
     title: Downloads
   changes.md:
-    title: Änderungshistorie
+    title: Changelog
   metadata.md: # OPTIONAL (0..1) — see docs/optional-pages.md
-    title: Metadaten-Übersicht
+    title: Metadata Overview
   version-history.md:
-    title: Versionierung
+    title: Versioning
   ImplementationGuide-mii-ig-dokument.md:
-    title: MII-ImplementationGuide-Ressource
+    title: MII ImplementationGuide Resource
   translationinfo.md:
-    title: Übersetzungsinformationen
+    title: Translation Information
 parameters:
   # Canonical URLs defined by this IG that do not start with its canonical: the two
   # remaining build-terminology fragments (see input/resources/README.md) and the
@@ -235,15 +235,14 @@ parameters:
     - input/predefined-resources
   path-pages:
     - input/intro-notes # Custom introductory notes
-  # DE-FIRST: German is the default language, English the translation
-  # (KDS-Governance v4.0 §4.4, maintainer decision 2026-12-15; the module
-  # template defaults to English). Change it only together with
-  # scripts/language-model-check.sh.
-  i18n-default-lang: de
+  # EN-FIRST: English is the default language, German the translation
+  # (maintainer decision 2026-12-17; the module template default). Change it
+  # only together with scripts/language-model-check.sh.
+  i18n-default-lang: en
   i18n-lang:
-    - en
+    - de
   translation-sources:
-    - input/translations/en
+    - input/translations/de
   excludexml: false
   excludejson: false
   excludettl: true

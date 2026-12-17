@@ -16,15 +16,14 @@ NLP-Verarbeitungsstatus, Terminologien und Beispielen.
 Dieses Repository ist auf das
 [mii-kds-module-template](https://github.com/medizininformatik-initiative/mii-kds-module-template)
 migriert (IG Publisher statt Simplifier-Rendering; Migration:
-`migration-log/migration-report.md`). Deutsch ist die Standardsprache des
-Guides (KDS-Governance v4.0, Abschnitt 4.4), Englisch die Übersetzung unter
-`input/translations/en/`.
+`migration-log/migration-report.md`). Englisch ist die Standardsprache des
+Guides, Deutsch die Übersetzung unter `input/translations/de/`.
 
 | Pfad | Inhalt |
 | --- | --- |
 | `input/fsh/` | FSH-Quellen (Profile, Extensions, Terminologien, Beispiele) |
-| `input/pagecontent/` | Guide-Seiten (deutsch, Standardsprache) |
-| `input/translations/en/` | Englische Übersetzungen |
+| `input/pagecontent/` | Guide-Seiten (englisch, Standardsprache) |
+| `input/translations/de/` | Deutsche Übersetzungen (das Englische ist die Standardsprache) |
 | `fsh-generated/` | Von SUSHI generierte FHIR-Ressourcen |
 | `docs/` | Arbeitsdokumentation des Moduls (Konzepte, Rezepte, CI, Release) — aus dem Modul-Template übernommen |
 

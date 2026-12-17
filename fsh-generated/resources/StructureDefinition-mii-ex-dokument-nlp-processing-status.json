@@ -36,7 +36,24 @@
         "id": "Extension",
         "path": "Extension",
         "short": "MII EX Dokument NLP Processing Status",
-        "definition": "Status der NLP-Verarbeitung des referenzierten Dokuments"
+        "definition": "Status der NLP-Verarbeitung des referenzierten Dokuments",
+        "_definition": {
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/translation",
+              "extension": [
+                {
+                  "url": "lang",
+                  "valueCode": "en"
+                },
+                {
+                  "url": "content",
+                  "valueString": "Status of the NLP processing of the referenced document"
+                }
+              ]
+            }
+          ]
+        }
       },
       {
         "id": "Extension.extension",

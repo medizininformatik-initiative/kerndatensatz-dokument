@@ -30,12 +30,15 @@
    * name 1..* MS
    * birthDate 1..1 MS
    ```
-   `Title` and `Description` are authored in **German**, the IG's default
-   language. English element texts go in additively with the `DescriptionIntl`
-   and `CommentedDescriptionIntl` RuleSets, as in the module's profile. A `.po`
-   catalogue under `input/translations/en/` cannot translate the profile's
-   `Description` ([add-translation.md](add-translation.md) §4); that takes a
-   translation extension on `^description` in the FSH.
+   `Title` and `Description` are authored in **German**, following the MII
+   naming conventions for conformance resources, although the narrative guide
+   renders in English by default. English element texts go in additively with
+   the `DescriptionIntl` and `CommentedDescriptionIntl` RuleSets, as in the
+   module's profile. A `.po` catalogue cannot supply English text: English is
+   the default language, and `input/translations/de/` only translates into
+   German ([add-translation.md](add-translation.md) §4). English for the
+   profile's `Description` takes a translation extension on `^description` in
+   the FSH.
    > **Why start terminology-light:** a profile that binds to external code systems
    > needs a terminology server to validate. Cardinality + Must-Support constraints
    > build cleanly on the `tx.fhir.de` fallback — add coded bindings once your

@@ -4,10 +4,11 @@
 // build tables with the publisher's sql / sqlToData directives can look up the
 // translated text of a resource string via Liquid:
 //
-//   {{ site.data.translations_en['StructureDefinition-mii-lm-dokument'][row.Definition] | default: row.Definition }}
+//   {{ site.data.translations_de['StructureDefinition-<id>'][row.Definition] | default: row.Definition }}
 //
-// Why: package.db, which the sql directives query, holds every resource in its
-// source language; the publisher applies the .po files only when it renders the
+// Why: package.db, which the sql directives query, holds every resource as
+// authored (its own text plus FSH translation extensions); the publisher applies
+// the .po files only when it renders the
 // artifact pages and fragments. This file closes that gap without a second
 // translation source — the .po stays the single source, the JSON is derived.
 //
