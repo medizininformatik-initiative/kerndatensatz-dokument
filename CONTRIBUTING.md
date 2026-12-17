@@ -145,9 +145,9 @@ adopted by the National Steering Committee and linked from the
   coordinator (§2.1). The team decides with the TF KDS which changes go into
   the next version; larger changes are coordinated in the TF KDS and approved
   by the NSG, small releases and bug fixes can go in directly (§3.5.6). In
-  this repository the code owners in [`.github/CODEOWNERS`](.github/CODEOWNERS),
-  the maintainer and the TF KDS team (`taskforce-kerndatensatz`), are asked to
-  review every pull request.
+  this repository only the maintainer, the code owner in
+  [`.github/CODEOWNERS`](.github/CODEOWNERS), is asked to review a pull
+  request; no one else is requested or assigned.
 - **The module team must answer.** Every comment is answered — accepted or
   rejected, with a reason (§3.5.4).
 - **Comments are public by default.** A commenter may ask for their identity to
