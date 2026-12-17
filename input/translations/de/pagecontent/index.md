@@ -164,7 +164,7 @@ stets gern entgegengenommen.
 Fachliche Ansprechpartner:innen dieses Moduls:
 
 * Frank Meineke, SMITH
-* Jakob Faller, MIRACUM
+* Marcel Susky, MIRACUM/DigiHub
 
 ### Autor:innen (in alphabetischer Reihenfolge)
 

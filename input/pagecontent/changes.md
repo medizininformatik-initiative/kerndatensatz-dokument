@@ -89,6 +89,9 @@ only once the MII website serves the publication history at the canonical URL
 #### Changed
 
 * **Status** — the guide has the status `active` instead of `draft`
+* **Contacts** — Marcel Susky (MIRACUM/DigiHub) replaces Jakob Faller as
+  domain contact on the [home page](index.html); Jakob Faller no longer leads
+  the module
 * **Language** — the guide renders in English by default again, with German
   as the translation on `/de/`, as up to `2027.0.0-ballot.2`; only
   `2027.0.0-rc.1` rendered in German by default. Browsers in a language
