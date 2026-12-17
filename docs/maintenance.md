@@ -19,7 +19,7 @@ own files, so it reports this module's drift without any adaptation.
 
 | Layer | What it watches | When | Where results land | Switch |
 |---|---|---|---|---|
-| **A — Dependabot** (`.github/dependabot.yml`) | GitHub Actions pins; a root npm manifest (when present); dev container **feature** versions (`devcontainers` ecosystem — the dev container is image-only, so there is no Dockerfile for the `docker` ecosystem to read) | weekly, Monday | update PRs targeting `dev`; Dependabot alerts under **Security → Dependabot** | config-file presence + repo Dependabot settings (no `vars.*` toggle — Dependabot is not a gated job) |
+| **A — Dependabot** (`.github/dependabot.yml`) | GitHub Actions pins (the `mii-kds-module-template` group bumps `ci_build` and both reusable validation workflows together); dev container **feature** versions (`devcontainers` ecosystem — the dev container is image-only, so there is no Dockerfile for the `docker` ecosystem to read) | weekly, Monday | update PRs targeting `dev`; Dependabot alerts under **Security → Dependabot** | config-file presence + repo Dependabot settings (no `vars.*` toggle — Dependabot is not a gated job) |
 | **B — Version checker** (`.github/workflows/dependency-check.yml` + `scripts/check-updates.mjs`) | `de.medizininformatikinitiative.template` (from `ig.ini`), `fhir2.base.template` (transitive; local only when vendored), IG Publisher, SUSHI, Jekyll (from the build workflow env), the FHIR package dependencies (from `sushi-config.yaml`) | Monday 06:00 UTC + manual dispatch | one continuously-updated tracking issue **"Dependency status \<YYYYWww\>"** (label `dependencies`) + a `drift-report` workflow artifact | `vars.ENABLE_DEPENDENCY_CHECK` (ON by default) |
 | **C — Security scan** (`.github/workflows/security-scan.yml`) | known vulnerabilities (OSV database), misconfigurations, committed secrets — via OSV-Scanner + Trivy `fs`; plus Trivy `image` over the dev container's digest-pinned base image (OS/base-image vulnerabilities the other scans miss) | Monday 07:00 UTC + every PR to `dev` + manual dispatch | **Security → Code scanning** (SARIF categories `osv-scanner`, `trivy-fs`, `trivy-image`) | `vars.ENABLE_SECURITY_SCAN` (ON by default) |
 
@@ -45,7 +45,7 @@ in sync:
 | ZTS-only packages needed transitively (`kbv.all.terminology.allergyintolerance`, `bfarm.terminologien.icdo3`, through Base) | the repository variable `ZTS_PACKAGES` (`name#version`, comma-separated) — **outside the repository and not watched by the checker**. On a Base bump, compare Base's ZTS-only dependencies with the variable and update it together with the pin ([workflows.md](workflows.md#fhir-packages-from-the-bfarm-zts)) |
 | Publication support repos (`HL7/fhir-ig-history-template`, `HL7/fhir-web-templates`) | commit-SHA `ref:` pins in `go-publish.yml` **only** (the two checkout steps). **Not watched by the checker** — re-resolve by hand when preparing a release; the comment at each pin records the last resolution date |
 | SU-TermServ proxy: the `medizininformatik-initiative/kerndatensatz-meta` `nginx.conf` ref **and** the nginx proxy image digest | commit-SHA / digest pins in all three build workflows — `ig-publisher.yml`, `module-release.yml`, `go-publish.yml`. Keep the three identical, for the same reason as the toolchain pins above; nothing cross-checks these. **Not watched by the checker** — re-resolve all three by hand when preparing a release |
-| MII reusable validation workflows (`kerndatensatz-meta/.github/workflows/ci_dotnet_validation.yml`, `ci_java_validation.yml`) | `uses: …@<commit-SHA>` in `validation.yml`. **Not watched by the checker** — re-resolve by hand; the trailing comment records the last resolution date. **Dependabot ignores these two refs** (`.github/dependabot.yml`): on newer `kerndatensatz-meta` commits the files sit under `.github/disabled-workflows/`, so a bump to such a commit makes `uses:` resolve to nothing and validation silently stops running (PR #69). Before re-resolving, check that the path still exists at the new commit |
+| Template reusable validation workflows (`mii-kds-module-template/.github/workflows/ci_dotnet_validation.yml`, `ci_java_validation.yml`) | `uses: …@<commit-SHA> # vX.Y.Z` in `validation.yml`. Bumped by the Dependabot group `mii-kds-module-template`, together with `ci_build` and the `zts-packages` action; keep all five pins on the same template release |
 | Dev container (base-image digest, feature versions, SUSHI/Jekyll installs) | `.devcontainer/devcontainer.json` — features come as Dependabot PRs; the image digest and the `postCreateCommand` tool pins are bumped manually. **Kept pin-for-pin identical (same image digest and tool pins; the `name` field and comments differ) to the dev container in [`ig-template-mii-kds`](https://github.com/medizininformatik-initiative/ig-template-mii-kds)** — the template package and the modules built from it must agree on the toolchain, so bump both repos in the same sweep; drifted pins mean a module builds in one environment and fails in the other |
 
 Until a pin's file lands, the tracking issue shows a `pin not found` row — a
@@ -137,10 +137,9 @@ should re-check them.
   documents the `§…§` marker and the `§§§` table but names no Expectation
   column. To settle it, run one build with a German-marked statement and record
   what the table shows in this file.
-- **A Translation extension on `^title` (here `en`) does not reach the
-  artifacts index.** A translated `^description` renders on the artifact's own
+- **A Translation extension on `^title` does not reach the artifacts index.** A translated `^description` renders on the artifact's own
   page; a translated `^title` renders nowhere, and `artifacts.html` keeps the
-  default-language (German) text. Recorded where the mechanism is documented.
+  artifact's own (German) text. Recorded where the mechanism is documented.
 
 ### Known limits of the guards
 
@@ -155,14 +154,12 @@ rather than assumed.
 - **`qc/custom.rules.yaml` is only as good as its `parse` glob.** The .NET job
   that reads it is configured upstream to pass regardless of findings, so a
   mis-scoped glob costs coverage silently, not a red check — read its log.
-- **`scripts/language-model-check.sh` is curated, not exhaustive.** It matches
-  the phrases in its lists on single lines and on adjacent-line pairs, scans
-  `input/translations/en/**` with a list of its own, and checks the language
-  settings in `sushi-config.yaml`, that git tracks no file in a German
-  translation folder, and the header of every English page and intro note and
-  of the English menu. A wording outside the lists passes, and so does a
-  claim spread over more than two lines. When a new wording occurs, add a
-  pattern; do not weaken the existing ones.
+- **`scripts/language-model-check.sh` is curated, not exhaustive.** It checks
+  the language settings in `sushi-config.yaml`, that git tracks no English
+  translation folder, and that every German twin (pages, intro notes,
+  menu) has an English source and the header naming it. Its prose patterns
+  match line by line, so a claim split across a line break passes. If you add a
+  phrasing, add the pattern; do not weaken the existing ones.
 - **Three SHA-pinned support repositories are not watched by the dependency
   checker** (`HL7/fhir-ig-history-template`, `HL7/fhir-web-templates`,
   `medizininformatik-initiative/kerndatensatz-meta`). They are re-resolved by

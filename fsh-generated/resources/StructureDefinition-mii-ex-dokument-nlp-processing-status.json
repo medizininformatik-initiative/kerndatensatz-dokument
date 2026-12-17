@@ -2,7 +2,7 @@
   "resourceType": "StructureDefinition",
   "id": "mii-ex-dokument-nlp-processing-status",
   "url": "https://www.medizininformatik-initiative.de/fhir/ext/modul-dokument/StructureDefinition/mii-ex-dokument-nlp-processing-status",
-  "version": "2027.0.0-rc.1",
+  "version": "2027.0.0",
   "name": "MII_EX_Dokument_NLP_Processing_Status",
   "title": "MII EX Dokument NLP Processing Status",
   "status": "active",
@@ -36,7 +36,24 @@
         "id": "Extension",
         "path": "Extension",
         "short": "MII EX Dokument NLP Processing Status",
-        "definition": "Status der NLP-Verarbeitung des referenzierten Dokuments"
+        "definition": "Status der NLP-Verarbeitung des referenzierten Dokuments",
+        "_definition": {
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/translation",
+              "extension": [
+                {
+                  "url": "lang",
+                  "valueCode": "en"
+                },
+                {
+                  "url": "content",
+                  "valueString": "Status of the NLP processing of the referenced document"
+                }
+              ]
+            }
+          ]
+        }
       },
       {
         "id": "Extension.extension",

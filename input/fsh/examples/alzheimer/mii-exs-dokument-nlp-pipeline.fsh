@@ -10,7 +10,7 @@ Description: "Beispielszenario: Verarbeitung eines synthetischen ärztlichen Ver
 Usage: #definition
 * insert Version
 * insert SP_Publisher
-* status = #draft
+* status = #active
 * name = "NlpPipelineAmandaAlzheimer"
 * purpose = "Zeigt, wie das Dokument-Profil und die Extension MII_EX_Dokument_NLP_Processing_Status die Ergebnisdokumente einer NLP-Verarbeitungskette und ihre Beziehungen (relatesTo: transforms, appends) abbilden."
 // actors — the repository stores results only; the pipeline and the human reviewers do the work
@@ -161,3 +161,54 @@ Usage: #definition
     * receiver = "repo"
     * description = "Dokumentreferenz mit Status `annotated, semantic, surrogated, preprocessed, format-change`, `relatesTo.appends` → de-identifiziertes Dokument."
     * request.resourceId = "AmandaAlzheimerAnnotiertesDokument"
+
+// English translations: names, descriptions and process texts.
+// In 2027.0.0-rc.1 they came from the English .po catalogue
+// ExampleScenario-NlpPipelineAmandaAlzheimer.po; with English as the default
+// language they have to be translation extensions in the FSH.
+// Keep them in step with the German texts above.
+* insert Translation(purpose, en, Shows how the Dokument profile and the MII_EX_Dokument_NLP_Processing_Status extension represent the result documents of an NLP processing chain and their relationships (relatesTo: transforms\, appends\).)
+* insert Translation(actor[0].name, en, Document source)
+* insert Translation(actor[0].description, en, System or collection from which the documents to be processed originate — in this example the synthetic corpus GraSCCo (Graz Synthetic Clinical text Corpus\, DOI 10.5281/zenodo.6539130\)\, the source of the transfer report `Amanda_Alzheimer.docx`; in practice a document archive or document management system\, a hospital information system\, a research database or a file store.)
+* insert Translation(actor[1].name, en, NLP pipeline / annotation framework)
+* insert Translation(actor[1].description, en, Tool chain that carries out the processing steps semi- or fully automatically — plain-text extraction\, automatic pre-annotation of identifying items\, replacement by type-conformant surrogates\, semantic annotation (for example the INCEpTION annotation platform with an upstream NLP component\, compare the de-identification pipeline of the GeMTeX project\) — and creates a document reference for every result document.)
+* insert Translation(actor[2].name, en, Annotators)
+* insert Translation(actor[2].description, en, Specialists who review and correct the automatic pre-annotation (curation of the de-identification\) and carry out the semantic annotation in the annotation framework.)
+* insert Translation(actor[3].name, en, Document repository (FHIR\))
+* insert Translation(actor[3].description, en, FHIR server that stores the document references of every processing stage with their NLP processing status and `relatesTo` links. The repository performs no transformation; it documents the results of the pipeline.)
+* insert Translation(instance[0].name, en, Original document (Amanda_Alzheimer.docx\))
+* insert Translation(instance[0].description, en, Starting point of the chain: `Amanda_Alzheimer.docx` (`application/vnd.openxmlformats-officedocument.wordprocessingml.document`\, `attachment.creation` 2028-02-06\). NLP processing status `unprocessed`; no `relatesTo`. References the patient (`subject`\) and the facility encounter (`context.encounter`\).)
+* insert Translation(instance[1].name, en, Plain-text document (Amanda_Alzheimer.txt\))
+* insert Translation(instance[1].description, en, Result of the plain-text extraction: `Amanda_Alzheimer.txt` (`text/plain`\, `attachment.creation` 2028-02-06\). Status `preprocessed`\, `format-change`; `relatesTo.transforms` → original document. Still references the patient and the facility encounter.)
+* insert Translation(instance[2].name, en, De-identified document (De-ID.txt\))
+* insert Translation(instance[2].description, en, Result of the de-identification: `De-ID.txt` (`text/plain`\). Status `preprocessed`\, `format-change`\, `surrogated`; `relatesTo.transforms` → plain-text document. Without `subject` and without `context.encounter` — the identifying items have been replaced by surrogates\, so the result document is no longer tied to a patient context.)
+* insert Translation(instance[3].name, en, Annotated document (Annotat.zip\))
+* insert Translation(instance[3].description, en, Result of the semantic annotation: `Annotat.zip` (`application/zip`\). Status `annotated`\, `semantic`\, `surrogated`\, `preprocessed`\, `format-change`; `relatesTo.appends` → de-identified document\, because the annotations supplement the document rather than replace it. Likewise without `subject` and `context.encounter`.)
+* insert Translation(instance[4].name, en, Patient Amanda Alzheimer)
+* insert Translation(instance[4].description, en, Synthetic patient; `subject` of the original and the plain-text document and of the three encounters. From the de-identification onwards no document reference refers to her.)
+* insert Translation(instance[5].name, en, Facility encounter)
+* insert Translation(instance[5].description, en, `context.encounter` of the original and the plain-text document\, and the topmost encounter of the encounter hierarchy (no `partOf`\).)
+* insert Translation(instance[6].name, en, Department encounter)
+* insert Translation(instance[6].description, en, Middle level of the encounter hierarchy (`partOf` → facility encounter\); not referenced directly by any document reference.)
+* insert Translation(instance[7].name, en, Care-unit encounter)
+* insert Translation(instance[7].description, en, Lowest level of the encounter hierarchy (`partOf` → department encounter\); not referenced directly by any document reference.)
+* insert Translation(process[0].title, en, NLP processing of a transfer report)
+* insert Translation(process[0].description, en, Four processing steps of the NLP pipeline (semi- or fully automatic\, reviewed by annotators\); the FHIR DocumentReference resources only document the results of these steps\, accumulate the NLP processing status and link the result documents through `relatesTo`. The document repository transforms nothing — it stores the document references.)
+* insert Translation(process[0].preConditions, en, The transfer report `Amanda_Alzheimer.docx` is present in the document source; the patient and the facility encounter exist as FHIR resources.)
+* insert Translation(process[0].postConditions, en, Four document references (original\, plain text\, de-identified\, annotated\) with their `relatesTo` chain and NLP processing status are held in the repository; the result documents themselves are carried as an attachment or a reference in the respective document reference.)
+* insert Translation(process[0].step[0].operation.name, en, Take in the original document)
+* insert Translation(process[0].step[0].operation.description, en, The pipeline takes the original document `Amanda_Alzheimer.docx` from the document source.)
+* insert Translation(process[0].step[1].operation.name, en, Document the original)
+* insert Translation(process[0].step[1].operation.description, en, Document reference to the original with NLP processing status `unprocessed`.)
+* insert Translation(process[0].step[2].operation.name, en, Plain-text extraction)
+* insert Translation(process[0].step[2].operation.description, en, Automatic conversion to plain text (`Amanda_Alzheimer.txt`\).)
+* insert Translation(process[0].step[3].operation.name, en, Document the plain text)
+* insert Translation(process[0].step[3].operation.description, en, Document reference with status `preprocessed\, format-change`\, `relatesTo.transforms` → original.)
+* insert Translation(process[0].step[4].operation.name, en, De-identification with review)
+* insert Translation(process[0].step[4].operation.description, en, Automatic pre-annotation of identifying items\, manual curation by the annotators\, then automatic replacement by type-conformant surrogates (`De-ID.txt`\).)
+* insert Translation(process[0].step[5].operation.name, en, Document the de-identified document)
+* insert Translation(process[0].step[5].operation.description, en, Document reference with status `preprocessed\, format-change\, surrogated`\, `relatesTo.transforms` → plain-text document.)
+* insert Translation(process[0].step[6].operation.name, en, Semantic annotation)
+* insert Translation(process[0].step[6].operation.description, en, Semantic annotation of the clinical content in the annotation framework by the annotators; the result files are bundled as `Annotat.zip`.)
+* insert Translation(process[0].step[7].operation.name, en, Document the annotated document)
+* insert Translation(process[0].step[7].operation.description, en, Document reference with status `annotated\, semantic\, surrogated\, preprocessed\, format-change`\, `relatesTo.appends` → de-identified document.)

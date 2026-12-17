@@ -8,7 +8,7 @@ NLP-Verarbeitungsstatus, Terminologien und Beispielen.
 
 - **Package:** `de.medizininformatikinitiative.kerndatensatz.dokument`
 - **Canonical:** `https://www.medizininformatik-initiative.de/fhir/ext/modul-dokument`
-- **Aktuelle Version:** 2027.0.0-rc.1 (Release-Kandidat 1 des Release 2027)
+- **Aktuelle Version:** 2027.0.0 (Release 2027)
 - **Lizenz:** CC BY 4.0 (siehe [LICENSE](LICENSE))
 
 ## Aufbau (seit Migration auf das MII-KDS-Modul-Template)
@@ -16,22 +16,21 @@ NLP-Verarbeitungsstatus, Terminologien und Beispielen.
 Dieses Repository ist auf das
 [mii-kds-module-template](https://github.com/medizininformatik-initiative/mii-kds-module-template)
 migriert (IG Publisher statt Simplifier-Rendering; Migration:
-`migration-log/migration-report.md`). Deutsch ist die Standardsprache des
-Guides (KDS-Governance v4.0, Abschnitt 4.4), Englisch die Übersetzung unter
-`input/translations/en/`.
+`migration-log/migration-report.md`). Englisch ist die Standardsprache des
+Guides, Deutsch die Übersetzung unter `input/translations/de/`.
 
 | Pfad | Inhalt |
 | --- | --- |
 | `input/fsh/` | FSH-Quellen (Profile, Extensions, Terminologien, Beispiele) |
-| `input/pagecontent/` | Guide-Seiten (deutsch, Standardsprache) |
-| `input/translations/en/` | Englische Übersetzungen |
+| `input/pagecontent/` | Guide-Seiten (englisch, Standardsprache) |
+| `input/translations/de/` | Deutsche Übersetzungen (das Englische ist die Standardsprache) |
 | `fsh-generated/` | Von SUSHI generierte FHIR-Ressourcen |
 | `docs/` | Arbeitsdokumentation des Moduls (Konzepte, Rezepte, CI, Release) — aus dem Modul-Template übernommen |
 
 ## Build
 
 ```bash
-npx --yes fsh-sushi@3.21.0 .          # FSH → FHIR-Ressourcen (Pin wie in der CI)
+npx --yes fsh-sushi@3.21.1 .          # FSH → FHIR-Ressourcen (Pin wie in der CI)
 # vollständiger Guide-Build: siehe .github/workflows/ig-publisher.yml
 # bzw. docs/recipes/first-build-in-devcontainer.md
 ```

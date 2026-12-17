@@ -18,7 +18,7 @@ without going through `dev` has to be back-merged into `dev` before the next
 
 | Workflow | Trigger | What it does | Output | Toggle (default) | Human-gated? |
 | --- | --- | --- | --- | --- | --- |
-| `ig-publisher.yml` | push to any branch except `main`/`gh-pages`/`fsh-generated`; `workflow_dispatch` | Builds the IG (SUSHI + IG Publisher) and deploys a branch preview. The publisher's own `version-comparison` needs a formal publication history at the canonical; this module enables it from its second formal publication | `gh-pages/branches/<branch>/` + PR comment | `ENABLE_PREVIEW` (ON) · `ENABLE_VERSION_COMPARISON` (ON) | no |
+| `ig-publisher.yml` | push to any branch except `main`/`gh-pages`/`fsh-generated`; `workflow_dispatch` | Builds the IG (SUSHI + IG Publisher) and deploys a branch preview. The publisher's own `version-comparison` (set to `2026.0.1`) needs a formal publication history at the canonical, which the MII website does not serve yet (see [release.md § 2](release.md#2-update-the-version--human)) | `gh-pages/branches/<branch>/` + PR comment | `ENABLE_PREVIEW` (ON) · `ENABLE_VERSION_COMPARISON` (ON) | no |
 | `cleanup-gh-pages.yml` | schedule (Sun 00:00 UTC); `workflow_dispatch` (input `dry_run`: list stale previews without deleting) | Prunes previews of deleted branches; keeps root + version paths | pruned `gh-pages` | `ENABLE_PREVIEW` (ON) | no |
 | `validation.yml` | push to `dev`/`main`; any pull request; `workflow_dispatch` | Runs the **MII reusable validation** workflows (`ci_dotnet_validation.yml`, `ci_java_validation.yml`) over `fsh-generated/resources` | validation report | `ENABLE_VALIDATION` (ON) | no |
 | `convention-check.yml` | push/PR to `dev`/`main`/`release/**`; `workflow_dispatch` (input `strict`: force release mode) | The **single** convention checker: metadata-contract patterns (hard on release branches) + the optional-page decision gate (M9, `docs/optional-pages.md`) + the language-model guard (`scripts/language-model-check.sh`) + the offline test suites (`scripts/*.test.mjs`); the advisory repo ↔ MII-wiki drift review is a manual review, not part of this workflow | check result | `ENABLE_CONVENTION_CHECK` (ON) | no |
@@ -73,7 +73,7 @@ features.
 | Convention check | `ENABLE_CONVENTION_CHECK` | ON |
 | Dependency check | `ENABLE_DEPENDENCY_CHECK` | ON |
 | Security scan | `ENABLE_SECURITY_SCAN` | ON |
-| Publisher version comparison | `ENABLE_VERSION_COMPARISON` | ON (no-op while the `version-comparison` parameter is not set in `sushi-config.yaml` (it is currently absent, so the publisher default `{last}` applies)
+| Publisher version comparison | `ENABLE_VERSION_COMPARISON` | ON (when set to `false`, the build comments out `version-comparison` in `sushi-config.yaml` and sets the publisher's `n/a`; this module sets `version-comparison: "2026.0.1"`) |
 | Module release (CalVer) | `ENABLE_MODULE_RELEASE` | ON |
 | MII Zulip announcement | `ENABLE_ZULIP_ANNOUNCE` | ON |
 | Production `-go-publish` | manual `workflow_dispatch` + `publish:false` | OFF (gated) |
@@ -118,9 +118,9 @@ validation and the release build. For a local build, see
 [recipes/first-build-in-devcontainer.md](recipes/first-build-in-devcontainer.md#common-errors--fixes).
 
 **Accepted exception in the validation path:** the template's reusable
-validation workflows at v1.0.0 (pinned in `validation.yml`) run
-`Gefyra/fhir-pkg-tool` after the ZTS step with its Actions cache on (its
-default), so they save `~/.fhir/packages` — the ZTS packages included — to this
+validation workflows at v1.0.2 (pinned in `validation.yml`; unchanged since
+v1.0.0) run `Gefyra/fhir-pkg-tool` after the ZTS step with its Actions cache
+on (its default), so they save `~/.fhir/packages` — the ZTS packages included — to this
 repository's Actions cache. By maintainer decision (2026-12-16) this module
 accepts that, as Base and Meta do. When a template release changes the
 behaviour, re-pin `validation.yml` to it and drop this paragraph.

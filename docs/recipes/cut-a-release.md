@@ -10,14 +10,13 @@ for the step-by-step mapping to the MII wiki's Module Release Workflow.
 
 ## Steps
 
-0. **Version comparison: only once the canonical serves `package-list.json`.**
+0. **Version comparison: effective only once the canonical serves `package-list.json`.**
    The IG Publisher reads the version history from there, and the MII website
-   answers 404 for it (only the `github.io` publication site serves it), so
-   leave `version-comparison` unset for now. Once the canonical serves it, add
-   `version-comparison: "<previous version>"` under `parameters:` in
-   `sushi-config.yaml` and link the delta at
+   answers 404 for it (only the `github.io` publication site serves it).
+   `sushi-config.yaml` sets `version-comparison: "2026.0.1"`; move it to the
+   previous final release when one is published. Link the delta at
    `comparison-v<previous>/index.html` from the new version's changelog
-   section; both prerequisites are in
+   section only if the build output contains it; both prerequisites are in
    [release.md § 2](../release.md#2-update-the-version--human).
 1. **Pick the CalVer version** `YYYY.n.n` per the MII scheme (e.g. `2027.0.0`; the
    first number is the release-sequence year). Confirm against the

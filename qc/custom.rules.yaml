@@ -15,8 +15,9 @@
 # MII" — prefixes PR, EX, LM, VS, CS, CM, SM, NS, SP, CPS, OD, IG, QST, OBSDEF,
 # MSR, EXA, PARAM.
 #
-# PLACEHOLDERS: dokument, Dokument and 2027.0.0-ballot.rc1 are
-# replaced when you create your module — see the header of sushi-config.yaml.
+# MODULE LITERALS: dokument, Dokument and the version 2027.0.0 (rule
+# version-filled) were template placeholders; bump the version with every
+# release, together with sushi-config.yaml.
 #
 # STARTER: the shipped example profile and its example instance deliberately
 # cannot satisfy the naming rules below. Every rule that checks a name
@@ -72,7 +73,7 @@
 - name: version-filled
   status: "Checking that every conformance resource carries the release version"
   filter: (StructureDefinition or ValueSet or CodeSystem or ConceptMap or StructureMap or SearchParameter or CapabilityStatement or OperationDefinition or ImplementationGuide).exists()
-  predicate: version.exists() and (version in ('2027.0.0-rc.1'))
+  predicate: version.exists() and (version in ('2027.0.0'))
   error-message: "version missing, or not equal to the module's CalVer version"
   files:
     - /**/*.xml

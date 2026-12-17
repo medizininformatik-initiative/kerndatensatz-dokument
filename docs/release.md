@@ -36,7 +36,7 @@ which are **human-gated**.
 ### CalVer format
 
 `YYYY.n.n` — for example `2027.0.0`, then `2027.0.1` for a patch in the same
-sequence, then `2027.0.0` for the next annual sequence. A pre-release adds a
+sequence, then `2028.0.0` for the next annual sequence. A pre-release adds a
 suffix: `2027.0.0-rc.1`, `2027.0.0-draft.1` (valid SemVer prerelease
 identifiers; the module-release workflow marks any tag containing `-` as a
 prerelease, and the preview build labels itself `2027.0.0-draft.1` this way).
@@ -57,23 +57,24 @@ through the release workflow again. For this module it means:
 
 - **The TF KDS (MII Taskforce Kerndatensatz) publishes the package.** It
   uploads the module packages to Simplifier centrally with the Simplifier CLI;
-  the Simplifier package release page (wiki step 6) is not used.
+  the Simplifier package release page (wiki step 6) is not used. The maintainer
+  uploaded `2027.0.0-rc.1` as a test with Firely Terminal (see step 6).
   `module-release.yml` attaches the `package.tgz` the IG Publisher built from
   the tag to the GitHub Release.
 - **The IG website is still published here**, with the gated `go-publish.yml`
   (steps 5a and 8). Its exported `ig-registry.patch` is not submitted for this
   release: only the Base and Soziodemographische Daten modules release
   directly into the FHIR IG registry.
-- **A release candidate comes first.** The next release is `2027.0.0-rc.1`
-  (tag `v2027.0.0-rc.1`; `module-release.yml` marks it as a prerelease because
-  the version contains `-`). The final `2027.0.0` follows on the date the TF
-  KDS sets.
-- **No version comparison** for `2027.0.0-rc.1` and `2027.0.0`: its
-  prerequisite is missing (see the note in step 2).
-- **Nothing is built or published from `main` before the release merge.**
-  Until the `dev` → `main` merge of this release, `main` still carries the old
-  toolchain pins (IG Publisher 2.3.2), and `go-publish.yml` takes its pins
-  from the branch it is started from.
+- **A release candidate came first.** `2027.0.0-rc.1` was tagged on
+  2026-12-17 (tag `v2027.0.0-rc.1`; `module-release.yml` drafted it as a
+  prerelease because the version contains `-`). The final `2027.0.0` follows
+  on the date the TF KDS sets.
+- **Version comparison against `2026.0.1` is configured** but takes effect
+  only once the canonical serves `package-list.json` at build time (see the
+  note in step 2); `2027.0.0-rc.1` was built without it.
+- **`go-publish.yml` takes its pins from the branch it is started from.**
+  Start it from `main` after the release merge, so the publication uses the
+  same toolchain as the release build.
 
 ---
 
@@ -134,17 +135,18 @@ git checkout -b release/v2026.0.1   # release/** arms the strict convention chec
 > previous version only through `<canonical>/package-list.json`, here
 > `https://www.medizininformatik-initiative.de/fhir/ext/modul-dokument/package-list.json`.
 > The MII website answers 404 there, as it does for the other MII modules
-> (Meta 2027.0.0 included; checked 2026-12-15); only the publication site on
-> `github.io` serves the file. So `2027.0.0-rc.1` and `2027.0.0` get no
-> comparison. Once the canonical serves the file, set
-> `version-comparison: "<previous released version>"` under `parameters:` in
-> `sushi-config.yaml` (the file has no prepared block for it). The previous
-> package must load as well: `scripts/seed-comparison-cache.sh` fetches it
-> from the GitHub Release asset named exactly `package.tgz`, which
-> `module-release.yml` attaches to every release it drafts. Release
-> `v2026.0.1` ships `de.medizininformatikinitiative.kerndatensatz.dokument-2026.0.1.tgz`
-> instead, so a comparison against 2026.0.1 needs that package attached as
-> `package.tgz` first. The build then publishes a machine-generated delta at
+> (Meta 2027.0.0 included; checked 2026-12-17); only the publication site on
+> `github.io` serves the file. `sushi-config.yaml` already sets
+> `version-comparison: "2026.0.1"` (one scalar value: the toggle and the seed
+> script handle only that form), so the comparison appears in the first build
+> after the canonical serves the file — for example through a redirect to the
+> `github.io` copy, which only the operator of the MII website can set up.
+> 2026.0.1 and the ballot packages load from the FHIR package registry. Only a
+> version that is on no registry needs `scripts/seed-comparison-cache.sh`,
+> which fetches the asset named exactly `package.tgz` of a *published* GitHub
+> Release (draft releases are not visible to it). Link the report from the
+> changelog only after checking that the build output contains
+> `comparison-v2026.0.1/`. The build then publishes a machine-generated delta at
 > `comparison-v<previous>/index.html` and annotates changed elements on the
 > artifact pages — link that report from the version's changelog section,
 > next to the prose explanation of any breaking change.
@@ -165,8 +167,14 @@ repository is:
 
 - **`sushi-config.yaml`**
   - `version:` — the module version (e.g. `version: "2026.0.1"`).
-  - `status:` and `releaseLabel:` — the guide's status and release label
-    (today `draft` and `ballot`); decide both for each release.
+  - `status:` and `releaseLabel:` — the guide's status and release label.
+    `2027.0.0-rc.1` shipped `draft` and `Release`; the final `2027.0.0` takes
+    `active` (as Base and Meta 2027.0.0) and keeps `Release` (as Base
+    2027.0.0).
+    Decide both for each release. The artifacts take the status from
+    `input/fsh/common/Status.fsh`; the example scenario
+    `input/fsh/examples/alzheimer/mii-exs-dokument-nlp-pipeline.fsh` sets its
+    own `status` literal.
   - the `package-source` extension's `version` sub-extension (`valueString`) —
     keep it equal to `version`.
   - the sequence `start:` year — the `YYYY` part (e.g. `2026`).
@@ -181,12 +189,14 @@ repository is:
     release was approved by whoever governs your module (for a KDS module, its
     responsible MII body). If no formal approval step applies, use the date you
     decided to release and say so in `input/pagecontent/metadata.md` (and its
-    English mirror): the extension records an approval date, it does not create
+    German mirror): the extension records an approval date, it does not create
     an approval process.
 - **`publication-request.json`**
   - `version` — the CalVer version.
   - `path` — ends in the version (`.../<version>`); update it too.
-  - `status` — the publication status of this release (today `ballot`).
+  - `status` — the publication status of this release: `ballot` for
+    `2027.0.0-rc.1`, `release` for the final `2027.0.0` (as Base and Meta
+    2027.0.0).
   - `mode` — keep `milestone` (as today): the staged-publication check in
     `go-publish.yml` expects the new version to become the current one
     (`current` in `package-list.json`, `milestone` in `package-registry.json`),
@@ -202,7 +212,8 @@ repository is:
   artifacts pointing at the previous release:
   - `input/fsh/common/Version.fsh` — the `Version` / `PR_CS_VS_Version`
     rule sets (`version` / `^version`).
-  - `input/fsh/rulesets/meta-profile.fsh` — `meta.profile[+] = "{canonical}|<version>"`.
+  - `input/fsh/rulesets/meta-profile.fsh` — `meta.profile[+] = "{canonical}|<version>"`
+    (not inserted in this module yet; keep it in step).
   See [`input/fsh/rulesets/README.md`](../input/fsh/rulesets/README.md) for the
   rule-set overview.
 - **`qc/custom.rules.yaml`** — the `version-filled` rule accepts exactly one
@@ -211,17 +222,18 @@ repository is:
   version, the *Resource Approval Date* row prints the approval date; keep it
   equal to the `resource-approvalDate` extension.
 - **Repository texts** — the current version in `README.md`, in `AGENTS.md`
-  (*What this repository is*) and in the placeholder table of
+  (*What this repository is*) and in the *Module literals* table of
   `input/fsh/rulesets/README.md`, and the `release_ref` default of
   `.github/workflows/go-publish.yml` (the tag its run form proposes).
 - **`fsh-generated/`** — committed on purpose (see `.gitignore`): run
   `sushi .` after the bump and commit the result.
 - **Approval-date call sites** — every `insert CRMIApprovalDate(<date>)` in
-  `input/fsh/`. `crmi.fsh` takes the date at the call site, so bumping the rule
-  set is not enough.
+  `input/fsh/` (none in this module yet: the approval date comes from the
+  `resource-approvalDate` extension in `sushi-config.yaml`). `crmi.fsh` takes
+  the date at the call site, so bumping the rule set is not enough.
 - **The narrative pages** — `index.md`, `changes.md`, `metadata.md` and
   `version-history.md`, and their English mirrors under
-  `input/translations/en/pagecontent/`, print the version in prose.
+  `input/translations/de/pagecontent/`, print the version in prose.
 
 > **Why keep the three `sushi-config.yaml` spots in sync:** the metadata
 > contract asserts only that `version:` itself is CalVer (M6 in
@@ -323,10 +335,21 @@ git tag v2026.0.1 && git push origin v2026.0.1
 The wiki's Simplifier "bake pipeline" step has no counterpart here: the IG
 Publisher builds the package. For Release 2027 the TF KDS uploads it to
 Simplifier centrally with the Simplifier CLI
-([the transition rule](#release-2027-the-transition-rule)); the maintainer does
-not upload it, and the Simplifier package release page is not used.
-`go-publish.yml` (step 8) publishes the IG website, not the package on
-Simplifier.
+([the transition rule](#release-2027-the-transition-rule)), and the Simplifier
+package release page is not used. `go-publish.yml` (step 8) publishes the IG
+website, not the package on Simplifier.
+
+`2027.0.0-rc.1` is the exception: the maintainer uploaded the `package.tgz` of
+its GitHub Release as a test. Agree with the TF KDS who uploads a version
+before anyone does, because a package version on Simplifier cannot be removed
+afterwards, only unlisted. The upload with
+[Firely Terminal](https://docs.fire.ly/projects/Firely-Terminal/) (needs a
+Simplifier account with a licence and rights on the package):
+
+```bash
+fhir login                         # asks for the Simplifier e-mail and password
+fhir publish-package package.tgz   # no --team: the package id already exists
+```
 
 ### 7. Finalize and publish the GitHub Release — *human*
 
@@ -335,7 +358,8 @@ Only once the dry run (step 5a) has passed:
 1. Open the **draft** release the automation created.
 2. Edit the notes; remove the `<!-- DELETE START/END -->` blocks.
 3. Check that `package.tgz` is attached — the `release` job attaches it. Leave
-   it in place: the version comparison of later releases fetches it from there.
+   it in place: the version comparison of later releases fetches it from there
+   if the version is on no package registry.
 4. Change the release from **draft** to **published**.
 
 Publishing fires the **`notify_zulip`** job (automated): it posts to the MII

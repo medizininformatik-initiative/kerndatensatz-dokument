@@ -50,10 +50,13 @@ survived the probe build:
   `{% sql select … %}` form auto-types columns and turns package ids and type
   codes into links that the link checker then reports as broken. Column
   headers come from `"title"`; `"name"` is ignored.
-- **Translations:** `package.db` holds the source language. For a translated
-  column use `{% sqlToData %}` plus a Liquid lookup into
-  `site.data.translations_<lang>` — see `input/translations/README.md` and
-  `scripts/po-to-data.mjs`.
+- **Translations:** `package.db` holds each resource as authored: its own text
+  plus the translation extensions written in the FSH; `.po` supplements are not
+  applied to it. Select an FSH translation directly in SQL (as
+  `input/pagecontent/logical-models.md` does for the English definitions of the
+  logical model); for a `.po` translation use `{% sqlToData %}` plus a Liquid
+  lookup into `site.data.translations_<lang>` — see
+  `input/translations/README.md` and `scripts/po-to-data.mjs`.
 - **Duplicates:** the module's own ValueSets appear twice in `ValueSetList`
   (`ViewType = 1`); use `select distinct`.
 - Generated tables carry `class="grid"` (publisher style); Liquid-built tables
@@ -66,7 +69,7 @@ survived the probe build:
    - Part of one example instance → `{% fragment %}`.
    - Something across several artifacts → `{% sql %}`.
 2. **Write the directive** into any page under `input/pagecontent/`, and mirror
-   it into the English twin under `input/translations/en/pagecontent/`.
+   it into the German twin under `input/translations/de/pagecontent/`.
 
    To *show* a directive rather than run it, see
    [Escaping a directive](#escaping-a-directive) below — which escape is correct
@@ -136,7 +139,7 @@ artifact name, is handled separately a few lines below, at
 [line 6145](https://github.com/HL7/fhir-ig-publisher/blob/1521577ee46cd28950e6416987f9a2b2eaa55fc3/org.hl7.fhir.publisher.core/src/main/java/org/hl7/fhir/igtools/publisher/PublisherGenerator.java#L6145).
 Four of the eight have a guidance page: `sql`, `fragment`, `json` and
 `multi-map`. Three appear in no guidance page at all — `class-diagram`,
-`lang-fragment` and `dataset` are implemented but undocumented. Measured with publisher 2.3.2 on this module (2026-09-04): `{% lang-fragment X.xhtml %}` is rewritten to `{% include X-en.xhtml %}` on **every** page, German ones included — so this module includes generated fragments with an explicit language suffix instead (`X-de.xhtml` on the German page, `X-en.xhtml` on its English twin; the publisher writes both plus a suffix-less third variant). Note also that the publisher's `-de` fragments carry English rendering phrases ("Search Parameters", "Supported") — the `-de`/`-en` variants differ only in their `Language:` line; that localization gap is the publisher's, not the guide's. The eighth is
+`lang-fragment` and `dataset` are implemented but undocumented. Measured with publisher 2.3.2 on this module (2026-09-04): `{% lang-fragment X.xhtml %}` is rewritten to `{% include X-en.xhtml %}` on **every** page, German ones included — so this module includes generated fragments with an explicit language suffix instead (`X-en.xhtml` on the English page, `X-de.xhtml` on its German twin; the publisher writes both plus a suffix-less third variant). Note also that the publisher's `-de` fragments carry English rendering phrases ("Search Parameters", "Supported") — the `-de`/`-en` variants differ only in their `Language:` line; that localization gap is the publisher's, not the guide's. The eighth is
 the odd one out, below.
 
 **A second silent gap, inside a keyword that does work.** `{% fragment %}`
