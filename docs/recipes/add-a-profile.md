@@ -23,28 +23,29 @@
    Id: mii-pr-person-patient
    Title: "MII PR Person Patient"
    Description: "…"
-   // Copy the shared MII metadata block (insert Translation, PR_CS_VS_Version,
-   // Publisher, the licence and the CRMI rules) verbatim from
+   // Copy the shared MII metadata block (* insert PR_Header, defined in
+   // input/fsh/common/Header.fsh) verbatim from
    // input/fsh/profiles/mii-pr-dokument-dokument.fsh — every MII conformance resource
-   // carries it. See input/fsh/rulesets/README.md.
+   // carries it.
    * name 1..* MS
    * birthDate 1..1 MS
    ```
-   `Title` and `Description` follow the MII naming conventions, which prefer
-   German wording for a conformance resource, independently of which language
-   the narrative guide renders in.
-   language; English goes in additively via the `Translation` RuleSet, as the
-   starter shows.
+   `Title` and `Description` are authored in **German**, the IG's default
+   language. English element texts go in additively with the `DescriptionIntl`
+   and `CommentedDescriptionIntl` RuleSets, as in the module's profile. A `.po`
+   catalogue under `input/translations/en/` cannot translate the profile's
+   `Description` ([add-translation.md](add-translation.md) §4); that takes a
+   translation extension on `^description` in the FSH.
    > **Why start terminology-light:** a profile that binds to external code systems
    > needs a terminology server to validate. Cardinality + Must-Support constraints
-   > build cleanly on the `tx.ontoserver.csiro.au` fallback — add coded bindings once your
+   > build cleanly on the `tx.fhir.de` fallback — add coded bindings once your
    > terminology is set up.
 3. Add at least one example `Instance:` (use an obviously **synthetic** name, e.g.
    `Max Mustermann-Testpatient` — never real or realistic patient data).
 4. Add the profile's page to the nav if you want it prominent (the `Profiles and
    Extensions` page auto-lists artifacts).
 5. Build: `sushi .` (fast — catches FSH errors), then the IG Publisher for the full
-   QA. Or push a `feature/*` branch for the CI preview.
+   QA. Or push a `feat/*` branch for the CI preview.
 6. **Read the QA report:** open `output/qa.html`. It lists errors (must fix),
    warnings (review), and information. Aim for **0 errors**.
 

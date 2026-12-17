@@ -33,7 +33,7 @@ list — not a glob, because this directory now holds unrelated helpers too.
 | --- | --- | --- |
 | `convention-check.mjs` | Asserts the MII metadata contract (id/canonical/name/packageId, pinned versions) and that OPTIONAL (0..1) menu pages are decided before a release (M9, `docs/optional-pages.md`) | `convention-check.yml` |
 | `po-to-data.mjs` | Derives `input/data/translations_<lang>.json` from `input/translations/<lang>/*.po` so pages that generate tables with the publisher's `sql`/`sqlToData` directives can look up translated resource text in Liquid (`--check` = parity only; convention-check M14) | local, before committing translation changes |
-| `language-model-check.sh` | Fails the build when prose contradicts the English-default / German-translation language model | `convention-check.yml` |
+| `language-model-check.sh` | Fails the build when something contradicts the German-default / English-translation language model: the language settings in `sushi-config.yaml`, a tracked file in a German translation folder, prose (both trees, single lines and adjacent pairs), or an English page, intro note or the English menu without its header | `convention-check.yml` |
 | `check-updates.mjs` | Reports drift between the pinned toolchain and what upstream released | `dependency-check.yml` |
 | `gen-rendering-demo.py` | Regenerates the demonstration page in both languages from `demo-en.md` / `demo-de.md` + `rendering-demo-codes.json` — run `python3 scripts/gen-rendering-demo.py .` after editing either source; never hand-edit the generated pages | a maintainer, after editing the demo sources |
 | `set-su-termserv-secrets.sh` | Validates an SU-TermServ client certificate and uploads it as repository secrets | a maintainer, once |
@@ -59,10 +59,16 @@ node --test scripts/*.test.mjs            # every unit test (what CI runs on a P
 node --test scripts/*.template-test.mjs   # scaffold contract — template repo only
 ```
 
-Two of these test the repository rather than a script:
-`toolchain-pins.test.mjs` fails when the `env:` pin blocks of the four build
-workflows stop agreeing (they must be copies — a workflow cannot read another
-workflow's `env:`; `release-demo.yml` is tolerated as absent because the
-bootstrap removes it from a module), and
-`publication-url-consistency.template-test.mjs` asserts the placeholder metadata
-contract.
+Three of these test the repository rather than a script:
+`toolchain-pins.test.mjs` fails when the `env:` pin blocks of `go-publish.yml`
+and `module-release.yml` stop agreeing (they must be copies — a workflow
+cannot read another workflow's `env:`) or when `validation.yml`'s SUSHI
+fallback differs from their `SUSHI_VERSION`. It skips `ig-publisher.yml`,
+which calls the template's reusable `ci_build.yml`, so the preview pins are
+not compared; `release-demo.yml` is tolerated as absent because the bootstrap
+removes it from a module.
+`publication-url-consistency.template-test.mjs` asserts the placeholder
+metadata contract, and `intro-notes.test.mjs` fails when a file in
+`input/intro-notes/` or `input/translations/<lang>/intro-notes/` starts with
+`<`, such as a leading HTML comment: IG Publisher 3.x copies these files into
+the output and stops the `-go-publish` run on them (`FILE_MAY_BE_HTML`).

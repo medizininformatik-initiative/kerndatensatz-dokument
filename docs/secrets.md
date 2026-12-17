@@ -1,10 +1,13 @@
 # Secrets & variables — enabling the gated features
 
 This module builds and previews **without any secrets** (it falls back to the
-public HL7 terminology server; announcements skip cleanly). This page lists the
+public terminology server of HL7 Deutschland, `tx.fhir.de`; announcements skip
+cleanly). This page lists the
 optional secrets that turn on the human-gated features, with the exact commands.
 The workflows are already wired — adding the secret is the only step. Replace
-`<owner>/<module-repo>` with this repository.
+`<owner>/<module-repo>` with this repository. One section is not optional:
+since Base 2027.0.0 the build needs two variables for packages from the BfArM
+ZTS ([BfArM ZTS packages](#bfarm-zts-packages-required-since-base-202700)).
 
 ```sh
 gh secret set NAME --repo <owner>/<module-repo> < value.txt
@@ -13,19 +16,19 @@ gh variable set NAME --repo <owner>/<module-repo> --body "value"
 
 ## SU-TermServ terminology server (optional)
 
-The IG build/preview and `go-publish` resolve terminology against the public HL7
-server `tx.ontoserver.csiro.au` by default. To use the **MII SU-TermServ**
+The IG build/preview and `go-publish` resolve terminology against the public
+server of HL7 Deutschland, `tx.fhir.de`, by default. To use the **MII SU-TermServ**
 (`ontoserver.mii-termserv.de`), which fully expands MII value sets (SNOMED CT,
 ICD-10-GM, OPS, …), supply the client certificate. It is client-certificate-gated
 and granted only to entities in Germany.
 
-> **Why Ontoserver and not the HL7 server:** this module pins the SNOMED CT
-> International Edition `20260701` per the MII Terminology Version Policy.
-> `tx.fhir.org` does not carry that edition, so the four SNOMED value sets
-> cannot expand there and the rendered guide loses their code tables.
-> Ontoserver carries it. SU-TermServ stays the first choice — it is the only
-> server with the MII-specific value sets — and Ontoserver is the fallback
-> that keeps the rendering useful when the certificate is absent.
+> **Why `tx.fhir.de`:** this module pins the SNOMED CT German Edition
+> `20261115`. `tx.fhir.de` is the server registered for the German Edition and
+> carries that version; `tx.ontoserver.csiro.au`, the former fallback, does
+> not. On a server without it the four SNOMED value sets cannot expand and the
+> rendered guide loses their code tables. SU-TermServ stays the first choice —
+> it is the only server with the MII-specific value sets — and `tx.fhir.de` is
+> the fallback that keeps the rendering useful when the certificate is absent.
 
 Store the certificate **once**, under `SU_TERMSERV_CLIENT_CERT`,
 `SU_TERMSERV_CLIENT_KEY` and `SU_TERMSERV_CLIENT_PASSWORD`. The two files are
@@ -44,7 +47,14 @@ all four — you never store the certificate twice.
 The build workflows pass `-fhir-settings .github/fhir-settings.json` to the
 IG Publisher: it allowlists the proxy's plain-HTTP private-network address
 (`http://127.0.0.1:8090/fhir`), which the publisher's SSRF hardening (2.3.1+)
-would otherwise refuse. The file has no effect on the Ontoserver fallback.
+would otherwise refuse. The allowlist has no effect on the `tx.fhir.de` fallback.
+The same file lists the MII IG template under `trustedTemplates`; IG Publisher
+3.0.5 and later stop on a template with scripts that is not listed there. The
+second entry, `#ig-template`, would trust a local template folder, which this
+repository does not have; it only mirrors the settings of the module template.
+`go-publish.yml` builds a tag whose settings file can be older than the
+publisher it runs, so it adds the proxy and the template trust when the tag's
+file lacks them and passes the result to both publisher runs.
 
 SU-TermServ authenticates clients with **mutual TLS**. Verified against the live
 server (`openssl s_client` to `ontoserver.mii-termserv.de:443`):
@@ -133,7 +143,7 @@ Three traps that each cost a failed CI run — all handled by the helper script:
 
 Re-run the helper with the new certificate — `gh secret set` overwrites. To turn
 the integration off again, delete the three secrets; the preview and publish
-builds fall back to `tx.ontoserver.csiro.au` on the next run with a `::notice`, and the
+builds fall back to `tx.fhir.de` on the next run with a `::notice`, and the
 HL7 Java validator job **skips** (its upstream workflow has no fallback —
 without the certificate it would fail, not fall back). Note the expiry date: an expired
 certificate fails the handshake, so rotate before `notAfter`.
@@ -174,6 +184,37 @@ the job **skips with a `::notice`; it never fails the release**. Setting the
 `ENABLE_ZULIP_ANNOUNCE` variable to `false` turns the job off entirely. See
 [release.md § 7](release.md#7-finalize-and-publish-the-github-release--human).
 
+## BfArM ZTS packages (required since Base 2027.0.0)
+
+Not a secret, but two variables without which the build, the validation and
+the release stop: Base 2027.0.0 depends on `kbv.all.terminology.allergyintolerance`
+1.0.0 and `bfarm.terminologien.icdo3` 2019.0.0, which exist only on the BfArM
+ZTS. What the variables do and why both are needed is in
+[workflows.md](workflows.md#fhir-packages-from-the-bfarm-zts).
+
+Setting the first variable accepts the BfArM download conditions on behalf of
+the organisation. Do it only after the TF KDS decision for both packages is
+recorded (template ADR 0013). The validation workflows keep the packages in
+the Actions cache, an exception this module accepts
+([workflows.md](workflows.md#fhir-packages-from-the-bfarm-zts)). Then, in this
+order:
+
+```sh
+# 1. Accepted download conditions — a repository value replaces the
+#    organisation value, so it lists both names (skip it if the organisation
+#    variable already lists both).
+gh variable set ZTS_ACCEPTED_DOWNLOAD_CONDITIONS --repo <owner>/<module-repo> \
+  --body "kbv.all.terminology.allergyintolerance,bfarm.terminologien.icdo3"
+# 2. The transitive packages to install.
+gh variable set ZTS_PACKAGES --repo <owner>/<module-repo> \
+  --body "kbv.all.terminology.allergyintolerance#1.0.0,bfarm.terminologien.icdo3#2019.0.0"
+```
+
+**Verify:** the log of the step *Install ZTS-only FHIR packages* (preview
+build, both validation jobs, release build) shows both packages as installed
+from the BfArM ZTS. Without `ZTS_PACKAGES` it reports that no dependency needs
+the ZTS, and the IG Publisher then stops with `Unable to resolve package id`.
+
 ## Verifying a gate after you enable it
 
 Both gates are *wired and fall back safely*, but until the credential exists the
@@ -183,9 +224,9 @@ Both gates are *wired and fall back safely*, but until the credential exists the
 summary of the terminology step. Enabled and working writes
 `Terminology: SU-TermServ via client-certificate proxy`
 to the step summary, followed by a green build; not configured writes
-`Terminology: Ontoserver fallback (https://tx.ontoserver.csiro.au/fhir)` there, plus a `::notice`
+`Terminology: tx.fhir.de fallback (https://tx.fhir.de/fhir)` there, plus a `::notice`
 in the log — `ig-publisher.yml` words it
-`No SU-TermServ client certificate configured — falling back to https://tx.ontoserver.csiro.au/fhir`,
+`No SU-TermServ client certificate configured — falling back to https://tx.fhir.de/fhir`,
 while `module-release.yml` and `go-publish.yml` word the same notice
 `SU-TermServ client-certificate secrets are not configured; falling back to …`.
 If the proxy fails to start, the step fails loudly rather than silently

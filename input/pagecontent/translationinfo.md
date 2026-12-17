@@ -1,20 +1,27 @@
 <!-- markdownlint-disable MD041 -->
-<!-- English translation of input/pagecontent/translationinfo.md (German is
-     the default language of this IG — EN-first per the MII meta wiki,
-     release 2027). Mechanics: docs/recipes/add-translation.md. -->
-This guide is **English-language** (default language); **German** is the
-translation. German is therefore both the base rendering of the guide and the
-`/de/` rendering; use the language switcher at the top right to change between
-`/de/` and `/en/`.
+<!-- Standardsprachliche Seite (Deutsch ist die Standardsprache dieser IG —
+     DE-First gemäß KDS-Governance v4.0, Abschnitt 4.4). Englische Übersetzung:
+     input/translations/en/pagecontent/translationinfo.md.
+     Mechanik: siehe docs/recipes/add-translation.md. -->
+Dieser Leitfaden ist **deutschsprachig** (Standardsprache); **Englisch** ist die
+Übersetzung. Das folgt der
+[KDS-Governance](https://www.medizininformatik-initiative.de/sites/default/files/2026-07/KDS-Governance-v4.pdf)
+(Version 4.0, Abschnitt 4.4), nach der Implementierungsleitfäden primär in
+deutscher Sprache ausgeführt werden. Adressen ohne Sprachordner leiten nach der
+Browsersprache auf `/de/` oder `/en/` weiter; Browser in anderen Sprachen landen
+auf `/de/`. Über den Sprachumschalter oben rechts wechseln Sie zwischen `/de/`
+und `/en/`.
 
-Translated pages live under `input/translations/de/pagecontent/` (same file
-name as the German page); resource translations are `.po` files under
-`input/translations/de/`. Details:
-[`docs/recipes/add-translation.md`](https://github.com/medizininformatik-initiative/kerndatensatz-dokument/blob/master/docs/recipes/add-translation.md) in this repository.
+Übersetzte Seiten liegen unter `input/translations/en/pagecontent/` (gleicher
+Dateiname wie die deutsche Seite); Ressourcen-Übersetzungen als `.po`-Dateien
+unter `input/translations/en/`. Details:
+[`docs/recipes/add-translation.md`](https://github.com/medizininformatik-initiative/kerndatensatz-dokument/blob/main/docs/recipes/add-translation.md) in diesem Repository.
 
-The German pages carry over the text of the previous Simplifier guide verbatim
-wherever the source had a corresponding page; the remaining pages (Downloads,
-Metadata, Versioning, Changelog, Examples) come from the KDS module
-template. The English pages are machine translations of the German version and
-are reviewed bilingually before publication. The FHIR artifacts themselves carry
-German designations with translation extensions for the English rendering.
+Die deutschen Seiten übernehmen den Text des bisherigen Simplifier-Leitfadens
+wortgetreu, soweit die Quelle eine entsprechende Seite hatte; die übrigen Seiten
+(Downloads, Metadaten, Versionierung, Änderungshistorie, Beispiele) stammen aus
+dem KDS-Modul-Template. Die englischen Seiten sind maschinelle Übersetzungen der
+deutschen Fassung und werden vor der Veröffentlichung zweisprachig
+gegengelesen. Die FHIR-Artefakte tragen deutsche Texte; englische Texte kommen
+aus Translation-Extensions im FSH und aus den `.po`-Katalogen unter
+`input/translations/en/`. Noch nicht jedes Artefakt und jeder Text ist übersetzt.

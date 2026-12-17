@@ -1,200 +1,405 @@
 <!-- markdownlint-disable MD041 -->
-<!-- English translation of the English default page
-     input/pagecontent/changes.md (EN-first) — keep both files in step.
-     Structure ported from kerndatensatz-basis input/pagecontent/changes.md
-     (branch main) — one section per version, newest first — and from the MII IG
-     release-notes template
+<!-- Standardsprachseite (Deutsch). Die englische Übersetzung liegt unter
+     input/translations/en/pagecontent/changes.md — beide Dateien müssen dasselbe aussagen. Struktur aus kerndatensatz-basis
+     input/pagecontent/changes.md (Branch main) — ein Abschnitt je Version,
+     neueste zuerst — und aus der MII-Release-Notes-Vorlage
      (kerndatensatz-meta/implementation-guides/MedizininformatikInitiative-ImplementationGuide-Template/
-     MII-IG-Modul--Modul/Release-notes.page.md), which prescribes Keep a Changelog.
+     MII-IG-Modul--Modul/Release-notes.page.md), die "Keep a Changelog" vorgibt.
 
-     Maintenance rule: add a new `### Version <x>` section on top for every
-     release, in BOTH languages, as part of the release pull request. Never edit
-     a released section afterwards. -->
+     Pflegeregel: Für jedes Release oben einen neuen Abschnitt
+     `### Version <x>` ergänzen, in BEIDEN Sprachen, als Teil des
+     Release-Pull-Requests. Einen veröffentlichten Abschnitt danach nicht mehr
+     ändern. -->
 
-This page contains a changelog describing the changes between versions.
+Diese Seite enthält einen Changelog mit Beschreibung der Änderungen zwischen
+Versionen.
 
-It records the changes between the released versions of the
-**Dokument** module, newest version first, and follows
-[Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the KDS calendar
-versioning scheme described on the [Versioning](version-history.html) page.
+Sie hält die Änderungen zwischen den veröffentlichten Versionen des
+Moduls **Dokument** fest, die neueste Version zuerst, und folgt
+[Keep a Changelog](https://keepachangelog.com/de/1.1.0/) und dem
+KDS-CalVer-Schema, das die Seite [Versionierung](version-history.html)
+beschreibt.
 
-Each version gets its own section with the release date and the changes grouped
-by category:
+Jede Version erhält einen eigenen Abschnitt mit dem Release-Datum und den nach
+Kategorien gruppierten Änderungen:
 
-* **Added** — new profiles, extensions, value sets, search parameters, pages.
-* **Changed** — modified constraints, bindings, guidance or documentation.
-* **Deprecated** — artifacts that still exist but should no longer be used.
-* **Removed** — artifacts that were withdrawn.
-* **Fixed** — corrections of defects.
-* **Security** — changes with a security or data-protection impact.
+* **Hinzugefügt** — neue Profile, Extensions, ValueSets, Suchparameter, Seiten.
+* **Geändert** — geänderte Einschränkungen, Bindings, Hinweise oder
+  Dokumentation.
+* **Abgekündigt** — Artefakte, die noch existieren, aber nicht mehr genutzt
+  werden sollen.
+* **Entfernt** — zurückgezogene Artefakte.
+* **Behoben** — Korrekturen von Fehlern.
+* **Sicherheit** — Änderungen mit Auswirkung auf Sicherheit oder Datenschutz.
 
-Leave out the categories with nothing to report. Where a change is driven by an
-issue or a pull request, link it.
+Kategorien ohne Inhalt werden weggelassen. Geht eine Änderung auf ein Issue oder
+einen Pull-Request zurück, wird darauf verlinkt.
 
 <div class="ig-highlight ig-highlight-red">
-<p><b>Breaking changes MUST be reported and explained</b></p>
-<p>A version section that contains a breaking change is not complete until it
-answers, explicitly and in this changelog:</p>
+<p><b>Breaking Changes MÜSSEN berichtet und erläutert werden</b></p>
+<p>Ein Versionsabschnitt mit einer Breaking Change ist erst vollständig, wenn
+er ausdrücklich und in diesem Changelog beantwortet:</p>
 <ul>
-<li><b>What exactly changed</b> between the two versions — the artifact, the
-element, the old and the new constraint (not just "profile X was revised").</li>
-<li><b>What it means for existing data:</b> does data that conformed to the
-previous version still validate against the new one? If not, which resources
-and elements are affected, and how does the failure show up?</li>
-<li><b>What implementers should do:</b> the authors' recommendation for
-migrating existing data to the new version — transformation steps, default
-values, re-coding guidance — or an explicit statement that no migration path
-is provided and why.</li>
+<li><b>Was genau sich geändert hat</b> zwischen den beiden Versionen — das
+Artefakt, das Element, die alte und die neue Einschränkung (nicht nur
+„Profil X wurde überarbeitet“).</li>
+<li><b>Was das für bestehende Daten bedeutet:</b> Validieren Daten, die der
+Vorversion entsprachen, weiterhin gegen die neue Version? Falls nein: welche
+Ressourcen und Elemente sind betroffen, und wie zeigt sich der Fehler?</li>
+<li><b>Was Implementierende tun sollten:</b> die Empfehlung der Autorinnen
+und Autoren zur Migration bestehender Daten auf die neue Version —
+Transformationsschritte, Standardwerte, Umkodierungs-Hinweise — oder die
+ausdrückliche Aussage, dass kein Migrationspfad bereitgestellt wird, und
+warum.</li>
 </ul>
-<p><b>What counts as breaking</b> — treat a change as breaking if it does any
-of the following, even when it looks small: tightens a cardinality
-(<code>0..*</code> → <code>1..1</code>), raises a binding strength (example →
-required), removes codes from a required value set, removes or renames an
-element or a slice, narrows a type, adds an invariant or a must-support
-obligation, or changes a canonical URL. When in doubt, report it as
-breaking.</p>
-<p><b>Breaking for whom:</b> state both perspectives — <i>stored data</i>
-(instances valid against the old version) and <i>implementations</i> (clients
-and servers built against it; a removed search parameter breaks
-implementations while every stored instance stays valid).</p>
-<p><b>The version number will not warn anyone.</b> The KDS calendar versioning
-scheme (<code>YYYY.n.n</code>) carries no major-version signal the way SemVer
-does — this changelog section is the <i>only</i> warning a reader gets.</p>
-<p><b>Link the technical delta.</b> From the second formal publication on,
-enable the IG Publisher's version comparison (<code>version-comparison</code>,
-to be added to <code>sushi-config.yaml</code> — see the
-<a href="version-history.html">Versioning</a> page for the setup and its
-prerequisites); it publishes a
-machine-generated comparison at
-<code>comparison-v&lt;previous&gt;/index.html</code>. Link it from the version
-section, so the prose explanation and the technical diff sit side by side.</p>
-<p>Mark such entries clearly (for example, prefix them with
-<b>BREAKING:</b>) so a reader scanning the section cannot miss them.</p>
+<p><b>Was als Breaking Change zählt</b> — behandeln Sie eine Änderung als
+Breaking Change, wenn sie eines der Folgenden tut, auch wenn sie klein wirkt:
+eine Kardinalität verschärft (<code>0..*</code> → <code>1..1</code>), eine
+Binding-Stärke erhöht (example → required), Codes aus einem required-ValueSet
+entfernt, ein Element oder einen Slice entfernt oder umbenennt, einen Typ
+einengt, eine Invariante oder eine Must-Support-Pflicht hinzufügt oder eine
+kanonische URL ändert. Im Zweifel: als Breaking Change berichten.</p>
+<p><b>Breaking für wen:</b> benennen Sie beide Perspektiven — <i>gespeicherte
+Daten</i> (Instanzen, die gegen die alte Version valide sind) und
+<i>Implementierungen</i> (Clients und Server, die dagegen gebaut wurden; ein
+entfernter Suchparameter bricht Implementierungen, während jede gespeicherte
+Instanz valide bleibt).</p>
+<p><b>Die Versionsnummer warnt niemanden.</b> Das KDS-Kalender-Versionsschema
+(<code>JJJJ.n.n</code>) trägt kein Major-Signal wie SemVer — dieser
+Changelog-Abschnitt ist die <i>einzige</i> Warnung, die Lesende bekommen.</p>
+<p><b>Verlinken Sie das technische Delta.</b> Ab der zweiten formalen
+Publikation aktivieren Sie den Versionsvergleich des IG Publishers
+(<code>version-comparison</code>, in <code>sushi-config.yaml</code> zu
+ergänzen — siehe die Seite <a href="version-history.html">Versionierung</a>
+zur Einrichtung und ihren Voraussetzungen); er veröffentlicht einen maschinell erzeugten
+Vergleich unter <code>comparison-v&lt;Vorversion&gt;/index.html</code>.
+Verlinken Sie ihn aus dem Versionsabschnitt, damit die Erläuterung und der
+technische Diff nebeneinanderstehen.</p>
+<p>Kennzeichnen Sie solche Einträge deutlich (zum Beispiel mit dem Präfix
+<b>BREAKING:</b>), damit sie beim Überfliegen des Abschnitts nicht übersehen
+werden können.</p>
 </div>
 
 ---
 
+### Version 2027.0.0-rc.1
+
+**Datum** 2026-12-17 · **Status** Release-Kandidat 1 (Release 2027)
+
+Erster Release-Kandidat des Release 2027, gebaut gegen die veröffentlichten
+Module Meta 2027.0.0 und Basis 2027.0.0. Er löst `2027.0.0-ballot.2` ab; die
+finale Version `2027.0.0` folgt zu dem Termin, den die TF KDS festlegt. Einen
+maschinell erzeugten Versionsvergleich gibt es für diese Version nicht (siehe
+[Versionierung](version-history.html)).
+
+#### Hinzugefügt
+
+* **Herkunftsprojekt** — neues CodeSystem `MII_CS_Meta_Herkunftsprojekt`
+  (`https://www.medizininformatik-initiative.de/fhir/modul-meta/CodeSystem/mii-cs-meta-herkunftsprojekt`,
+  30 Projekte) und ValueSet `MII_VS_Dokument_Herkunftsprojekt`. Das Profil
+  `MII_PR_Dokument_Dokument` erhält den optionalen Slice
+  `meta.tag:herkunftsprojekt` (0..\*, nicht Must Support, Binding required;
+  das Slicing ist offen), das logische Modell und das Informationsmodell
+  das Attribut Herkunftsprojekt (0..\*). Die drei abgeleiteten Dokumente des
+  NLP-Beispiels tragen den Tag `GEMTEX`. Das CodeSystem trägt schon die
+  URL im Modul Meta, in das es nach dem Release 2027 umzieht. Bestehende
+  Ressourcen bleiben gültig. Das Attribut ist beim NSG eingereicht, der
+  Beschluss steht aus (siehe Bekannte Probleme)
+  ([#98](https://github.com/medizininformatik-initiative/kerndatensatz-dokument/pull/98),
+  [#92](https://github.com/medizininformatik-initiative/kerndatensatz-dokument/pull/92))
+* **BREAKING: Kombinationsregeln für den NLP-Verarbeitungsstatus** — fünf
+  neue Invarianten an der Wurzel von `MII_PR_Dokument_Dokument`, alle mit
+  Schweregrad Warnung (Best Practice), prüfen die Status über alle Codings und
+  Wiederholungen: `mii-iv-dokument-nlp-1` (`unprocessed` nicht mit einem
+  anderen Status), `-nlp-2` (jeder Status nur einmal), `-nlp-3`
+  (`format-change` und `content-change` nur mit `preprocessed`), `-nlp-4`
+  (`preanno`, `deid` und `semantic` nur mit `annotated`), `-nlp-5`
+  (`preanno` mit `deid` oder `semantic`). Gespeicherte Daten bleiben gültig;
+  Daten nach den Beispielen aus 2026.0.x erhalten Warnungen aus nlp-3 oder
+  nlp-4. Empfehlung: den Oberbegriff (`preprocessed` bzw. `annotated`)
+  zusätzlich angeben
+  ([#90](https://github.com/medizininformatik-initiative/kerndatensatz-dokument/pull/90))
+
+#### Geändert
+
+* **BREAKING: NLP-Verarbeitungsstatus wiederholbar** — die Extension
+  `nlp-processing-status` in `MII_PR_Dokument_Dokument` hat die Kardinalität
+  0..\* statt 0..1, wie im Informationsmodell des NSG. Alle Codings aller
+  Wiederholungen beschreiben zusammen den erreichten Stand, ihre Reihenfolge
+  trägt keine Bedeutung. Gespeicherte Daten bleiben gültig; Implementierungen,
+  die die Extension lesen, müssen alle Wiederholungen auswerten. Im logischen
+  Modell `MII_LM_Dokument` heißt `Dokumentenbeziehung` jetzt
+  `Dokumentenbeziehungen` (die Element-IDs darunter ändern sich); neu sind
+  `Erweiterung`, `NlpProcessingStatus.Status` und die Invariante
+  `mii-iv-dokument-anhang` (genau eines von Daten und DokumentenUrl); die
+  Mapping-Pfade zeigen auf `DocumentReference.content.attachment.*`, für Daten
+  und DokumentenUrl auf die Slices `content:Binaerdaten` und `content:Verweis`
+  ([#87](https://github.com/medizininformatik-initiative/kerndatensatz-dokument/pull/87))
+* **BREAKING: KDL 2026.0.0** — `dvmd.kdl.r4` 2025.0.1 → 2026.0.0. Neu sind
+  AM160114, DG020116 und VL010109, entfernt wird kein Code; AM010103 heißt
+  „Kostenübernahme“ (statt „Kostenübernahmeverlängerung“), das Display von
+  UB140102 ist korrigiert, AM010206 ist abgekündigt. Codings mit dem
+  KDL-2025-Display von AM010103 oder UB140102 bestehen die Display-Prüfung
+  des required-Bindings nicht mehr; das Display ist zu aktualisieren. ISiK
+  6.0.0 hängt weiter von KDL 2025 ab (siehe [Kompatibilität](kompatibilitaet.html))
+  ([#77](https://github.com/medizininformatik-initiative/kerndatensatz-dokument/pull/77))
+* **SNOMED CT German Edition 20261115** — die ValueSets Typ, Kategorie,
+  Einrichtungsart und Fachgebiet und das Expansions-Manifest beziehen SNOMED CT
+  aus `http://snomed.info/sct/11000274103/version/20261115` statt aus der
+  International Edition 20260701, wie es die Terminology Version Policy für
+  2027 vorsieht. Typ, Kategorie und Einrichtungsart expandieren zu denselben
+  Codes, Fachgebiet erhält 1409616001 und 1409617005
+  ([#94](https://github.com/medizininformatik-initiative/kerndatensatz-dokument/pull/94),
+  [#110](https://github.com/medizininformatik-initiative/kerndatensatz-dokument/pull/110))
+* **Abhängigkeiten** — `kerndatensatz.meta` 2027.0.0 und `kerndatensatz.base`
+  2027.0.0 (statt jeweils 2027.0.0-ballot); `hl7.fhir.uv.crmi` 3.0.0-ballot
+  (statt 2.0.0), `hl7.terminology.r4` 7.5.0 (statt 7.1.0) und
+  `hl7.fhir.uv.extensions.r4` 5.4.1 (statt 5.2.0), wie im Modul Meta. Die drei
+  genutzten Suchparameter aus Meta sind bis auf Versions- und Datumsangaben
+  unverändert
+  ([#99](https://github.com/medizininformatik-initiative/kerndatensatz-dokument/pull/99),
+  [#106](https://github.com/medizininformatik-initiative/kerndatensatz-dokument/pull/106),
+  [#118](https://github.com/medizininformatik-initiative/kerndatensatz-dokument/pull/118)).
+  Die Profile aus Basis, auf die dieses Modul verweist, ändern sich wie folgt;
+  keine dieser Änderungen betrifft die Artefakte oder Beispiele dieses Moduls:
+  * `MII_PR_Person_Patient`: neue optionale Must-Support-Extension
+    `sexParameterForClinicalUse` (0..\*); das Binding von
+    `recordedSexOrGender.extension:value.value[x]` wechselt von preferred zu
+    extensible; die Invariante `pat-cnt-2or3-char` an den Adress-Slices
+    akzeptiert ein Land nur noch über die Extension `iso21090-codedString` mit
+    einem Alpha-2-Code nach ISO 3166 — eine Verschärfung auf Warnungsebene
+    (eine reine Zeichenkette oder ein Alpha-3-Code erfüllt sie nicht mehr).
+  * `MII_PR_Person_PatientPseudonymisiert`: dieselbe Änderung an
+    `pat-cnt-2or3-char`.
+  * `MII_PR_Fall_KontaktGesundheitseinrichtung`: `hospitalization.admitSource`
+    1..1 → 0..1; der Slice `location:Bett` heißt jetzt
+    `location:Bettenstellplatz`; neue Invariante `mii-enc-8` (Warnung: ein
+    abgeschlossener ambulanter Kontakt braucht `period.start`). Im
+    veröffentlichten Snapshot ist das Binding von `physicalType` an den Slices
+    `location:Station`, `location:Zimmer` und `location:Bettenstellplatz` jetzt
+    example (Core-ValueSet) statt extensible (MII-ValueSet); das Differential
+    ist unverändert, die Änderung stammt also aus der Snapshot-Erzeugung in
+    Basis, Validatoren arbeiten aber mit dem Snapshot.
+    `location.physicalType` selbst bleibt extensible.
+
+  Canonicals, Namen und Status der drei Profile bleiben gleich, ebenso die
+  Verweise aus `MII_PR_Dokument_Dokument` (`subject`, `context.encounter`).
+* **Neue transitive Abhängigkeiten vom BfArM-ZTS** — über Basis 2027.0.0
+  braucht das Laden dieses Pakets mit seinen Abhängigkeiten zusätzlich
+  `kbv.all.terminology.allergyintolerance` 1.0.0 und
+  `bfarm.terminologien.icdo3` 2019.0.0. Beide gibt es nur über den Zentralen
+  Terminologieserver des BfArM (<https://terminologien.bfarm.de>) nach Annahme
+  seiner Downloadbedingungen, nicht über Paket-Registries oder Simplifier, und
+  sie dürfen nicht weitergegeben werden (siehe [Downloads](downloads.html))
+* **Profil unter IG Publisher 3** — das Differential von
+  `MII_PR_Dokument_Dokument` nennt die Einschränkungen der Slices von
+  `type.coding`, `category.coding` und `content` (`system` und `code` 1..1
+  Must Support, Binding von `format`, Elementtexte) jetzt ausdrücklich, weil
+  IG Publisher 3 sie nicht mehr in die Slices überträgt; der Snapshot behält
+  die Einschränkungen der Vorversion
+  ([#100](https://github.com/medizininformatik-initiative/kerndatensatz-dokument/pull/100))
+* **Elementbeschreibungen** — die Verpflichtungsgrade in den
+  Elementbeschreibungen von `MII_PR_Dokument_Dokument` passen zur
+  Kardinalität; Kardinalitäten, Must-Support-Kennzeichen und Bindings sind
+  unverändert
+  ([#79](https://github.com/medizininformatik-initiative/kerndatensatz-dokument/pull/79))
+* **NLP-Beispiel** — die vier Dokumente sind als KDL AD010116
+  „Verlegungsbericht“ (Version 2026.0.0) codiert statt als AD010110 mit dem
+  Text „Durchgangsarztbericht“; `context.event` ist E250 „stationäre
+  Verlegung“ statt E234; Vor- und Nachname der Patientin sind nicht mehr
+  vertauscht; der Abteilungskontakt hat `serviceType` 3600
+  „Intensivmedizin“ statt 0900 „Rheumatologie“. Das Originaldokument trägt
+  die Überschrift „Verlegungsbericht“
+  ([#101](https://github.com/medizininformatik-initiative/kerndatensatz-dokument/pull/101),
+  [#102](https://github.com/medizininformatik-initiative/kerndatensatz-dokument/pull/102))
+* **Abweichungen vom Informationsmodell** — die Tabelle auf der Seite
+  [Logische Modelle](logical-models.html) nennt zu jeder Abweichung die
+  Entscheidung; die Startseite beschreibt das Herkunftsprojekt
+  ([#112](https://github.com/medizininformatik-initiative/kerndatensatz-dokument/pull/112))
+* **Deutsch ist Standardsprache** — der Leitfaden ist deutschsprachig,
+  Englisch ist die Übersetzung, wie es die KDS-Governance (Version 4.0,
+  Abschnitt 4.4) vorsieht. Von `2027.0.0-ballot.rc2` bis `2027.0.0-ballot.2`
+  war Englisch Standardsprache; bis `2027.0.0-ballot.rc1` war der Leitfaden
+  nur deutsch
+  ([#52](https://github.com/medizininformatik-initiative/kerndatensatz-dokument/pull/52),
+  [#119](https://github.com/medizininformatik-initiative/kerndatensatz-dokument/pull/119)).
+  Die Seitenadressen bleiben gleich; Browser, deren Sprache weder Deutsch
+  noch Englisch ist, landen auf der deutschen Fassung;
+  `ImplementationGuide.language` ist `de`
+* **Veröffentlichung** — gebaut mit IG Publisher 3.0.11 und dem IG-Template
+  `ig-template-mii-kds` 1.4.2
+  ([#100](https://github.com/medizininformatik-initiative/kerndatensatz-dokument/pull/100),
+  [#104](https://github.com/medizininformatik-initiative/kerndatensatz-dokument/pull/104),
+  [#105](https://github.com/medizininformatik-initiative/kerndatensatz-dokument/pull/105),
+  [#109](https://github.com/medizininformatik-initiative/kerndatensatz-dokument/pull/109))
+
+#### Entfernt
+
+* **ISO-3166-1-Fragment** — das CodeSystem `iso3166-1-fragment`, eine
+  Teilkopie von ISO 3166-1 unter der fremden Canonical `urn:iso:std:iso:3166`,
+  ist nicht mehr im Paket. Auf SU-TermServ stand sie neben dem echten
+  ISO 3166 und störte die Prüfung der `jurisdiction` anderer Module. Die
+  Fragmente für ISO 3166-2 und UN M49 bleiben vorerst
+  ([#80](https://github.com/medizininformatik-initiative/kerndatensatz-dokument/pull/80))
+
+#### Behoben
+
+* **Englische Texte der Ressourcen** — die englischen Seiten von logischem
+  Modell, CodeSystem und Extension zeigen englische Definitionen, das
+  ExampleScenario der NLP-Pipeline trägt englische Texte im Paket. Seit
+  `2027.0.0-ballot.rc2`, der ersten Fassung mit englischen Seiten, standen
+  dort die deutschen Texte
+* **Sprachangabe der deutschen Seiten** — die deutschen Fassungen von
+  `2027.0.0-ballot.rc2` bis `2027.0.0-ballot.2` nannten auf der Seite
+  Übersetzungsinformationen und im Abschnitt zu rc2 Deutsch als
+  Standardsprache; Standardsprache war in diesen Versionen Englisch
+
+#### Bekannte Probleme
+
+* **Herkunftsprojekt** — das Attribut ist beim NSG eingereicht, der
+  Beschluss steht aus. Entscheidet das NSG anders, ändert ein Folgerelease den
+  Slice `meta.tag:herkunftsprojekt` oder nimmt ihn zurück; das wäre ein
+  Breaking Change
+  ([#75](https://github.com/medizininformatik-initiative/kerndatensatz-dokument/issues/75))
+* **eventCodeList** — wo die DICOM-ValueSets CID 29 und CID 4 nicht
+  auflösbar sind (etwa auf tx.fhir.de), melden die beiden NLP-Beispiele mit
+  `context.event` je einen Fehler, E250 liege nicht in der IHE XDS
+  eventCodeList; SU-TermServ und tx.fhir.org lösen beide ValueSets auf. Die
+  Ablösung von `de.ihe-d.terminology` durch das Paket `ihe-de.iti.xds-vs`
+  steht aus
+  ([#33](https://github.com/medizininformatik-initiative/kerndatensatz-dokument/issues/33))
+* **Annotationen im NLP-Beispiel** — das Archiv `Annotat.zip` des annotierten
+  Dokuments annotiert den Klartext vor der Deidentifizierung, nicht
+  `De-ID.txt`, auf das Metadaten und Beispielszenario verweisen. Das betrifft
+  auch `2027.0.0-ballot.2`
+  ([#103](https://github.com/medizininformatik-initiative/kerndatensatz-dokument/issues/103))
+
 ### Version 2027.0.0-ballot.2
 
-**Date** 2026-09-14 · **Status** ballot release (2027 cycle)
+**Datum** 2026-09-14 · **Status** Ballot-Release (Zyklus 2027)
 
-Rebuilds `2027.0.0-ballot` against the **released** Meta and Base ballot
-packages. The previous release pinned their release candidates, which were the
-newest versions at the time it was prepared; both modules published their final
-ballot on 2026-09-10.
+Neubau von `2027.0.0-ballot` gegen die **veröffentlichten** Ballot-Pakete der
+Module Meta und Basis. Das vorherige Release war auf deren
+Release-Kandidaten gepinnt — zum Zeitpunkt seiner Vorbereitung die jeweils
+neuesten Versionen; beide Module haben ihr finales Ballot am 10.09.2026
+veröffentlicht.
 
-* **Dependencies** — `kerndatensatz.meta` and `kerndatensatz.base` both move
-  from their release candidates (`2027.0.0-ballot.rc3` and
-  `2027.0.0-ballot.rc1`) to `2027.0.0-ballot`.
-* **No change to this module's artifacts.** Every resource this module
-  references is identical in the released packages apart from its own version
-  string: the three `SearchParameter` definitions the CapabilityStatement
-  points at, and the `Patient`, `PatientPseudonymisiert` and
-  `KontaktGesundheitseinrichtung` profiles the examples use. Nothing was
-  removed from either dependency.
-* **Supersedes** `2027.0.0-ballot`, which remains resolvable. Ballot against
-  this version.
+* **Abhängigkeiten** — `kerndatensatz.meta` und `kerndatensatz.base` wechseln
+  von ihren Release-Kandidaten (`2027.0.0-ballot.rc3` bzw.
+  `2027.0.0-ballot.rc1`) auf `2027.0.0-ballot`.
+* **Keine Änderung an den Artefakten dieses Moduls.** Jede von diesem Modul
+  referenzierte Ressource ist in den veröffentlichten Paketen bis auf ihre
+  eigene Versionsangabe identisch: die drei `SearchParameter`-Definitionen, auf
+  die das CapabilityStatement verweist, sowie die Profile `Patient`,
+  `PatientPseudonymisiert` und `KontaktGesundheitseinrichtung`, die die
+  Beispiele verwenden. Aus keiner der beiden Abhängigkeiten wurde etwas
+  entfernt.
+* **Löst ab**: `2027.0.0-ballot`, das auflösbar bleibt. Für das Ballot ist
+  diese Version zu verwenden.
 
-> **Known Issue**: 2 validation errors on examples with `context.event`
-> (eventCodeList expansion, upstream defect in `de.ihe-d.terminology 3.0.1`) —
-> see
+> **Known Issue**: 2 Validierungsfehler bei Beispielen mit `context.event`
+> (eventCodeList-Expansion, Upstream-Bug in `de.ihe-d.terminology 3.0.1`) —
+> siehe
 > [Issue #33](https://github.com/medizininformatik-initiative/kerndatensatz-dokument/issues/33)
 {: .ig-highlight .ig-highlight-grey}
 
 ### Version 2027.0.0-ballot
 
-**Date** 2026-09-13 · **Status** ballot release (2027 cycle)
+**Datum** 2026-09-13 · **Status** Ballot-Release (Zyklus 2027)
 
-The ballot release of the 2027 cycle. Content is that of release candidate 2,
-which was published to the package registry and reviewed without change
-requests; this version supersedes both candidates and is the one to ballot
-against.
+Das Ballot-Release des Zyklus 2027. Inhaltlich der Stand des
+Release-Kandidaten 2, der in der Paket-Registry veröffentlicht und ohne
+Änderungswünsche geprüft wurde; diese Version löst beide Kandidaten ab und ist
+die für das Ballot maßgebliche.
 
-* **No changes to the artifacts** relative to `2027.0.0-ballot.rc2` — the
-  profile, the extension, the terminologies, the logical model, the
-  CapabilityStatement and the examples are identical. Only the version
-  identifiers, the publication descriptor and this changelog differ.
-* **Supersedes** `2027.0.0-ballot.rc1` and `2027.0.0-ballot.rc2`. Both remain
-  resolvable in the package registry; neither should be used for the ballot.
+* **Keine Änderungen an den Artefakten** gegenüber `2027.0.0-ballot.rc2` —
+  Profil, Extension, Terminologien, logisches Modell, CapabilityStatement und
+  Beispiele sind identisch. Es unterscheiden sich nur die
+  Versionsbezeichnungen, der Publikationsdeskriptor und diese
+  Änderungshistorie.
+* **Löst ab**: `2027.0.0-ballot.rc1` und `2027.0.0-ballot.rc2`. Beide bleiben in
+  der Paket-Registry auflösbar; für das Ballot ist keiner von beiden zu
+  verwenden.
 
-> **Known Issue**: 2 validation errors on examples with `context.event`
-> (eventCodeList expansion, upstream defect in `de.ihe-d.terminology 3.0.1`) —
-> see
+> **Known Issue**: 2 Validierungsfehler bei Beispielen mit `context.event`
+> (eventCodeList-Expansion, Upstream-Bug in `de.ihe-d.terminology 3.0.1`) —
+> siehe
 > [Issue #33](https://github.com/medizininformatik-initiative/kerndatensatz-dokument/issues/33)
 {: .ig-highlight .ig-highlight-grey}
 
 ### Version 2027.0.0-ballot.rc2
 
-**Date** 2026-09-08 · **Status** ballot release candidate 2 (2027 cycle)
+**Datum** 2026-09-08 · **Status** Ballot-Release-Kandidat 2 (Zyklus 2027)
 
-Second candidate of the 2027 ballot version — the rc1 content after the guide's
-migration from Simplifier to the HL7 IG Publisher (MII KDS module template
-v0.13.1, English as the default language, German translation). No changes to
-the profile, the extension, the terminologies or the logical model; the package
-content changes through translation extensions (`.po`), the SNOMED CT licence
-notice on the four SNOMED value sets, the corrected `supportedProfile` and the
-CapabilityStatement's search-parameter references to the Meta module.
+Zweiter Kandidat der Ballot-Version 2027 — inhaltlich der Stand von rc1 nach der
+Migration des Leitfadens von Simplifier auf den HL7 IG Publisher (MII-KDS-Modul-
+Template v0.13.1, deutsch als Standardsprache, englische Übersetzung). Keine
+Änderungen an Profil, Extension, Terminologien oder logischem Modell; die
+Paketinhalte ändern sich durch Übersetzungs-Extensions (`.po`), die
+SNOMED-CT-Lizenzhinweise auf den vier SNOMED-ValueSets, das korrigierte
+`supportedProfile` und die Suchparameter-Verweise des CapabilityStatements auf
+das Meta-Modul.
 
-* **Guide rebuilt with the IG Publisher** — the template's page structure,
-  artifacts rendered inline (profile, extension, value sets, code system,
-  mapping), tables generated from the package, the NLP pipeline example
-  scenario on the examples page, search parameters with example calls.
-* **Dependencies** — `kerndatensatz.base` 2027.0.0-ballot.rc1,
+* **Leitfaden neu gebaut mit dem IG Publisher** — Seitenstruktur des Templates,
+  Artefakte inline gerendert (Profil, Extension, ValueSets, CodeSystem,
+  Mapping), Tabellen aus dem Paket generiert, Beispielszenario der NLP-Pipeline
+  auf der Beispielseite, Suchparameter mit Beispielaufrufen.
+* **Abhängigkeiten** — `kerndatensatz.base` 2027.0.0-ballot.rc1,
   `kerndatensatz.meta` 2027.0.0-ballot.rc3.
-* **CapabilityStatement** — `supportedProfile` points at the Dokument profile
-  (rc1: at its own metadata URL); the three module-specific search parameters
-  reference the Meta module's SearchParameter definitions.
-* **Examples** — level of contact of the Encounter examples with system
-  `http://fhir.de/CodeSystem/Kontaktebene`; titles and descriptions for all
-  example instances; ExampleScenario of the NLP pipeline.
-* **Quality assurance** — publisher errors and warnings resolved or suppressed
-  with justification (see `input/ignoreWarnings.txt`); known externally caused
-  errors: see the known issue below.
+* **CapabilityStatement** — `supportedProfile` verweist auf das Dokument-Profil
+  (rc1: auf die eigene Metadaten-URL); die drei modulspezifischen Suchparameter
+  verweisen auf die SearchParameter-Definitionen des Meta-Moduls.
+* **Beispiele** — Kontaktebene der Encounter-Beispiele mit System
+  `http://fhir.de/CodeSystem/Kontaktebene`; Titel und Beschreibungen für alle
+  Beispielinstanzen; ExampleScenario der NLP-Pipeline.
+* **Qualitätssicherung** — Fehler und Warnungen des Publishers bereinigt bzw.
+  begründet unterdrückt (siehe `input/ignoreWarnings.txt`); bekannte,
+  extern verursachte Fehler: siehe Known Issue unten.
 
 ### Version 2027.0.0-ballot.rc1
 
-**Date** 2026-09-01 (publication date of the guide; the RC package was released
-in the package registry on 2026-08-28)
+**Datum** 01.09.2026 (Veröffentlichungsdatum des Leitfadens; das RC-Paket
+wurde am 28.08.2026 in der Paket-Registry veröffentlicht)
 
-#### Added
+#### Hinzugefügt
 
-* **New dependency ISiK Level 6** (`de.gematik.isik 6.0.0`); updated
-  dependencies `de.basisprofil.r4 1.6.0`, `hl7.terminology.r4 7.1.0`;
-  `hl7.fhir.uv.extensions.r4 5.2.0` now declared explicitly
-* Tooling/quality assurance: `advisor.json` added for the validator pipeline,
-  quality-control rules updated
+* **Neue Abhängigkeit ISiK Stufe 6** (`de.gematik.isik 6.0.0`); aktualisierte
+  Abhängigkeiten `de.basisprofil.r4 1.6.0`, `hl7.terminology.r4 7.1.0`;
+  `hl7.fhir.uv.extensions.r4 5.2.0` jetzt explizit deklariert
+* Werkzeug-/Qualitätssicherung: `advisor.json` für die Validator-Pipeline
+  ergänzt, Quality-Control-Regeln aktualisiert
 
-#### Changed
+#### Geändert
 
-* **NLP pipeline examples revised** (the extension
-  `MII_EX_Dokument_NLP_Processing_Status` itself has already been included,
-  unchanged in content, since 2026.0.1): new example
-  `AmandaAlzheimerKlartextDokument` as a plain-text extraction step; the
-  original document now provided as DOCX
-  (`application/vnd.…wordprocessingml.document`) instead of `text/plain`;
-  processing-status codes along the pipeline corrected
-  (`annotated`/`preprocessed`/`surrogated` per the illustration, instead of
-  uniformly `deid`); the `transforms` chaining of the pipeline steps updated
-* **SNOMED CT version pinning** per the MII Terminology Version Policy: all
-  SNOMED CT includes (value sets Type, Category, Facility Type, Discipline)
-  reference the International Edition
+* **NLP-Pipeline-Beispiele überarbeitet** (die Extension
+  `MII_EX_Dokument_NLP_Processing_Status` selbst ist bereits seit 2026.0.1
+  enthalten und inhaltlich unverändert): neues Beispiel
+  `AmandaAlzheimerKlartextDokument` als Klartext-Extraktionsschritt;
+  Original-Dokument nun als DOCX
+  (`application/vnd.…wordprocessingml.document`) statt `text/plain`;
+  Verarbeitungsstatus-Codes entlang der Pipeline korrigiert
+  (`annotated`/`preprocessed`/`surrogated` gemäß Illustration statt pauschal
+  `deid`); `transforms`-Verkettung der Pipeline-Schritte aktualisiert
+* **SNOMED-CT-Versions-Pinning** gemäß MII Terminology Version Policy: alle
+  SNOMED-CT-Includes (ValueSets Typ, Kategorie, Einrichtungsart, Fachgebiet)
+  referenzieren die International Edition
   `http://snomed.info/sct/900000000000207008/version/20260701`
 
-#### Fixed
+#### Behoben
 
-* **CodeSystem NLP Processing Status**: definition of the `surrogated` concept
-  clarified; the CodeSystem's title corrected ("MII CS Dokument …" instead of
-  the erroneous "MII VS Dokument …")
-* **Logical model `MII_LM_Dokument`** is now shipped with the package (status
-  `draft` → `active`; it had previously been excluded by the package build
-  filter)
+* **CodeSystem NLP Processing Status**: Definition des Konzepts `surrogated`
+  präzisiert; Titel des CodeSystems korrigiert („MII CS Dokument …" statt
+  fälschlich „MII VS Dokument …")
+* **Logisches Modell `MII_LM_Dokument`** wird nun mit dem Package ausgeliefert
+  (Status `draft` → `active`; war bislang durch den Package-Build-Filter
+  ausgeschlossen)
 
-The `MII_PR_Dokument_Dokument` profile, the extension and the
-CapabilityStatement are unchanged in content compared to 2026.0.1.
+Profil `MII_PR_Dokument_Dokument`, Extension und CapabilityStatement sind
+gegenüber 2026.0.1 inhaltlich unverändert.
 
-> **Known Issue**: 2 validation errors on examples with `context.event`
-> (eventCodeList expansion, an upstream bug in `de.ihe-d.terminology 3.0.1`) —
-> see
+> **Known Issue**: 2 Validierungsfehler bei Beispielen mit `context.event`
+> (eventCodeList-Expansion, Upstream-Bug in `de.ihe-d.terminology 3.0.1`) —
+> siehe
 > [Issue #33](https://github.com/medizininformatik-initiative/kerndatensatz-dokument/issues/33)
 {: .ig-highlight .ig-highlight-grey}
 
@@ -202,24 +407,23 @@ CapabilityStatement are unchanged in content compared to 2026.0.1.
 
 ### Version 2026.0.1
 
-**Date** 2026-03-11
+**Datum** 11.03.2026
 
-#### Changed
+#### Geändert
 
-* Changes dependencies from MII KDS Fall/Person to MII KDS Basis
-* Updates dependencies and descriptions to MII KDS module version 2026
+* Ändert Abhängigkeiten von MII KDS Fall/Person zu MII KDS Basis
+* Update Abhängigkeiten und Beschreibungen auf MII KDS Modulversion 2026
 
-#### Fixed
+#### Behoben
 
-* Corrects incorrect display name on examples for Einrichtungskontakt
-  (facility contact)
+* Korrigiert falschen Display-Name bei Beispielen für Einrichtungskontakt
 
 ---
 
 ### Version 2026.0.0
 
-**Date** 2025-12-10
+**Datum** 10.12.2025
 
-#### Added
+#### Hinzugefügt
 
-* Initial release of the MII KDS module Dokument
+* Initiales Release des MII KDS-Moduls Dokument

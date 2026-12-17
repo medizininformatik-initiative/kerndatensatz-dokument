@@ -20,10 +20,12 @@
 > repos exist today.
 
 **Ownership (Option A).** The KDS module IG **page structure** — which pages
-exist and the navigation menu — lives **here, in the module template**,
-alongside the page content. The IG template (`ig-template-mii-kds`) is
-**presentation-only** (header, footer, CSS, logo); it does not define or own
-the page set.
+exist and the navigation menu — lives **in the module** (here; it came with
+the module template), alongside the page content. The IG template
+(`ig-template-mii-kds`) supplies the **presentation** (header, footer, CSS,
+logo, page layouts) and, since its release 1.4.0, one page of its own,
+`validate.html` (*Validate an instance*), linked in its page footer; it does
+not define or own the module's page set or menu.
 
 > **Why:** this is standard FHIR practice — a template provides *presentation*,
 > an IG provides *content and structure*. It is also the simplest: everything a
@@ -176,9 +178,9 @@ observation").
   edited by the module — but the **mandatory (1..1) entries are the agreed
   MII structure**: keep them; decide the (0..1) entries per
   [optional-pages.md](optional-pages.md).
-- The **menu** is maintained as `input/includes/menu.xml` (English, the default
+- The **menu** is maintained as `input/includes/menu.xml` (German, the default
   language) plus an English translation at
-  `input/translations/de/includes/menu.xml` — not via the `menu:` property,
+  `input/translations/en/includes/menu.xml` — not via the `menu:` property,
   which cannot be translated. Update both files, the `pages:` tree and the
   IG-level `.po` catalogue together (same commit).
 - The IG template carries no `structure/` folder and no page set; there is no

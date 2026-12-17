@@ -18,12 +18,10 @@ publisher.jar
 # The IG Publisher's translation working directory at the repo ROOT (not
 # input/translations!) — build scratch, never committed.
 /translations/
-# Everything under input-cache is transient EXCEPT the terminology cache:
-# the committed txcache makes CI render the same ValueSet expansions the
-# local build produced (the publisher consults the cache BEFORE the server),
-# while the PACKAGE stays intensional (expansions never enter fsh-generated).
-/input-cache/*
-!/input-cache/txcache/
+# input-cache/ holds local caches of the IG Publisher (publisher.jar, the
+# terminology cache txcache): transient, never committed. CI builds start
+# without them and get ValueSet expansions from the terminology server.
+/input-cache/
 # NOTE: fsh-generated/ is deliberately COMMITTED (org CI convention; the MII
 # reusable validation reads it), unlike the template default.
 

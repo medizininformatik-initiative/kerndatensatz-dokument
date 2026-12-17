@@ -11,7 +11,7 @@
   "extension": [
     {
       "url": "http://hl7.org/fhir/StructureDefinition/resource-approvalDate",
-      "valueDate": "2026-09-01"
+      "valueDate": "2026-12-17"
     },
     {
       "url": "http://hl7.org/fhir/StructureDefinition/cqf-knowledgeCapability",
@@ -43,7 +43,7 @@
         },
         {
           "url": "version",
-          "valueString": "2027.0.0-ballot.2"
+          "valueString": "2027.0.0-rc.1"
         },
         {
           "url": "uri",
@@ -156,12 +156,12 @@
     }
   ],
   "url": "https://www.medizininformatik-initiative.de/fhir/ext/modul-dokument/ImplementationGuide/mii-ig-dokument",
-  "version": "2027.0.0-ballot.2",
+  "version": "2027.0.0-rc.1",
   "name": "MII_IG_Dokument",
   "title": "MII IG Dokument",
   "status": "draft",
   "experimental": false,
-  "date": "2026-09-14",
+  "date": "2026-12-17",
   "publisher": "NUM-DIZ",
   "contact": [
     {
@@ -212,31 +212,31 @@
     },
     {
       "packageId": "de.medizininformatikinitiative.kerndatensatz.base",
-      "version": "2027.0.0-ballot",
+      "version": "2027.0.0",
       "uri": "https://www.medizininformatik-initiative.de/fhir/modul-base/ImplementationGuide/mii-ig-base",
       "id": "de_medizininformatikinitiative_kerndatensatz_base"
     },
     {
       "packageId": "de.medizininformatikinitiative.kerndatensatz.meta",
-      "version": "2027.0.0-ballot",
+      "version": "2027.0.0",
       "uri": "https://www.medizininformatik-initiative.de/fhir/modul-meta/ImplementationGuide/mii-ig-meta",
       "id": "de_medizininformatikinitiative_kerndatensatz_meta"
     },
     {
       "packageId": "dvmd.kdl.r4",
-      "version": "2025.0.1",
+      "version": "2026.0.0",
       "uri": "http://fhir.org/packages/dvmd.kdl.r4/ImplementationGuide/dvmd.kdl.r4",
       "id": "dvmd_kdl_r4"
     },
     {
       "packageId": "hl7.fhir.uv.extensions.r4",
-      "version": "5.2.0",
+      "version": "5.4.1",
       "uri": "http://hl7.org/fhir/extensions/ImplementationGuide/hl7.fhir.uv.extensions",
       "id": "hl7_fhir_uv_extensions_r4"
     },
     {
       "packageId": "hl7.terminology.r4",
-      "version": "7.1.0",
+      "version": "7.5.0",
       "uri": "http://terminology.hl7.org/ImplementationGuide/hl7.terminology",
       "id": "hl7_terminology_r4"
     },
@@ -248,7 +248,7 @@
     },
     {
       "packageId": "hl7.fhir.uv.crmi",
-      "version": "2.0.0",
+      "version": "3.0.0-ballot",
       "uri": "http://hl7.org/fhir/uv/crmi/ImplementationGuide/hl7.fhir.uv.crmi",
       "id": "hl7_fhir_uv_crmi"
     },
@@ -297,17 +297,9 @@
         "reference": {
           "reference": "Parameters/mii-param-dokument-manifest"
         },
-        "description": "Expansions-Parameter des Moduls — pinnt die Editionen der verwendeten Codesysteme (SNOMED CT 20260701) für die ValueSet-Expansionen dieses Leitfadens.",
+        "description": "Expansions-Parameter des Moduls — pinnt die Editionen der verwendeten Codesysteme (SNOMED CT German Edition 20261115) für die ValueSet-Expansionen dieses Leitfadens.",
         "exampleBoolean": false,
         "name": "Expansion-Manifest"
-      },
-      {
-        "reference": {
-          "reference": "CodeSystem/iso3166-1-fragment"
-        },
-        "description": "Build-Terminologie — ISO-3166-1-Fragment (Deutschland), damit der Publisher die Jurisdiktion auf jedem Terminologieserver auflösen kann.",
-        "exampleBoolean": false,
-        "name": "ISO 3166-1 (Build-Fragment)"
       },
       {
         "reference": {
@@ -339,6 +331,14 @@
         },
         "name": "MII CS Dokument NLP Processing Status",
         "description": "Status der NLP-Verarbeitung des referenzierten Dokuments",
+        "exampleBoolean": false
+      },
+      {
+        "reference": {
+          "reference": "CodeSystem/mii-cs-meta-herkunftsprojekt"
+        },
+        "name": "MII CS Meta Herkunftsprojekt",
+        "description": "Herkunftsprojekte: Projekte, in deren Rahmen Ressourcen erzeugt oder aufbereitet werden, unabhängig von der fördernden Initiative. Den Erstbestand bilden die konsortienübergreifenden Projekte, wie sie die Website der Medizininformatik-Initiative unter „Use Cases und Projekte“ führte (Stand 09.12.2026); Konsortien, konsortienspezifische Use Cases und Nachwuchsgruppen sind nicht enthalten. Weitere Projekte, auch anderer Initiativen, werden bei Bedarf mit einer neuen Version ergänzt. Der Code ist das Akronym in Großbuchstaben (A-Z, 0-9, Bindestrich), die Definition der offizielle Projekttitel. Ein Code bleibt bestehen, wenn sein Projekt umbenannt wird, in eine neue Förderphase geht oder die Initiative wechselt; frühere und abweichende Kurznamen stehen als Designation. Ein Folgeprojekt, das als eigenes Projekt neben seinem Vorgänger geführt wird, erhält einen eigenen Code. Codes bleiben nach dem Ende eines Projekts gültig.",
         "exampleBoolean": false
       },
       {
@@ -391,6 +391,14 @@
       },
       {
         "reference": {
+          "reference": "ValueSet/mii-vs-dokument-herkunftsprojekt"
+        },
+        "name": "MII VS Dokument Herkunftsprojekt",
+        "description": "Projekte, die als Herkunftsprojekt einer Dokumentenressource angegeben werden können",
+        "exampleBoolean": false
+      },
+      {
+        "reference": {
           "reference": "ValueSet/mii-vs-dokument-nlp-processing-status"
         },
         "name": "MII VS Dokument NLP Processing Status",
@@ -418,7 +426,7 @@
           "reference": "ExampleScenario/NlpPipelineAmandaAlzheimer"
         },
         "name": "NLP-Pipeline „Amanda Alzheimer“",
-        "description": "Beispielszenario: Verarbeitung eines synthetischen ärztlichen Entlassbriefs durch eine NLP-Pipeline — Ingestion, Preprocessing, De-Identification und Annotation — mit den Dokumentreferenzen jedes Verarbeitungsschritts und ihren NLP-Verarbeitungsstatus.",
+        "description": "Beispielszenario: Verarbeitung eines synthetischen ärztlichen Verlegungsberichts durch eine NLP-Pipeline — Ingestion, Preprocessing, De-Identification und Annotation — mit den Dokumentreferenzen jedes Verarbeitungsschritts und ihren NLP-Verarbeitungsstatus.",
         "exampleBoolean": false
       },
       {
@@ -426,7 +434,7 @@
           "reference": "DocumentReference/AmandaAlzheimerOriginalDokument"
         },
         "name": "Original-Dokument (DOCX)",
-        "description": "Beispiel der NLP-Pipeline „Amanda Alzheimer“, Schritt Ingestion: Dokumentreferenz auf den synthetischen Entlassbrief `Amanda_Alzheimer.docx`, NLP-Verarbeitungsstatus `unprocessed`.",
+        "description": "Beispiel der NLP-Pipeline „Amanda Alzheimer“, Schritt Ingestion: Dokumentreferenz auf den synthetischen Verlegungsbericht `Amanda_Alzheimer.docx`, NLP-Verarbeitungsstatus `unprocessed`.",
         "exampleCanonical": "https://www.medizininformatik-initiative.de/fhir/ext/modul-dokument/StructureDefinition/mii-pr-dokument-dokument"
       },
       {
@@ -434,7 +442,7 @@
           "reference": "Patient/AmandaAlzheimer"
         },
         "name": "Patientin Amanda Alzheimer",
-        "description": "Synthetische Patientin des NLP-Pipeline-Beispiels; wird nur vom Original-Dokument und dessen Dokumentreferenz verwendet.",
+        "description": "Synthetische Patientin des NLP-Pipeline-Beispiels; `subject` des Original- und des Klartext-Dokuments sowie der drei Kontakte.",
         "exampleBoolean": true
       },
       {
@@ -461,41 +469,41 @@
       "page": [
         {
           "nameUrl": "index.html",
-          "title": "Home",
+          "title": "Startseite",
           "generation": "markdown"
         },
         {
           "nameUrl": "guidance.html",
-          "title": "Guidance",
+          "title": "Anleitung",
           "generation": "markdown",
           "page": [
             {
               "nameUrl": "implementer-guidance.html",
-              "title": "Guidance for Implementers",
+              "title": "Anleitung für Implementierende",
               "generation": "markdown",
               "page": [
                 {
                   "nameUrl": "kompatibilitaet.html",
-                  "title": "Compatibility with Other Specifications",
+                  "title": "Kompatibilität zu anderen Spezifikationen",
                   "generation": "markdown"
                 }
               ]
             },
             {
               "nameUrl": "uml-diagrams.html",
-              "title": "UML Diagrams",
+              "title": "UML-Diagramme",
               "generation": "markdown"
             }
           ]
         },
         {
           "nameUrl": "security-and-privacy.html",
-          "title": "Security and Privacy",
+          "title": "Sicherheit und Datenschutz",
           "generation": "markdown"
         },
         {
           "nameUrl": "profiles.html",
-          "title": "Profiles",
+          "title": "Profile",
           "generation": "markdown"
         },
         {
@@ -505,32 +513,32 @@
         },
         {
           "nameUrl": "capability-statements.html",
-          "title": "Capability Statements",
+          "title": "CapabilityStatements",
           "generation": "markdown"
         },
         {
           "nameUrl": "search-parameters.html",
-          "title": "Search Parameters",
+          "title": "Suchparameter",
           "generation": "markdown"
         },
         {
           "nameUrl": "logical-models.html",
-          "title": "Logical Models",
+          "title": "Logische Modelle",
           "generation": "markdown"
         },
         {
           "nameUrl": "value-sets.html",
-          "title": "Value Sets",
+          "title": "ValueSets",
           "generation": "markdown"
         },
         {
           "nameUrl": "code-systems.html",
-          "title": "Code Systems",
+          "title": "CodeSystems",
           "generation": "markdown"
         },
         {
           "nameUrl": "examples.html",
-          "title": "Examples",
+          "title": "Beispiele",
           "generation": "markdown"
         },
         {
@@ -540,27 +548,27 @@
         },
         {
           "nameUrl": "changes.html",
-          "title": "Changelog",
+          "title": "Änderungshistorie",
           "generation": "markdown"
         },
         {
           "nameUrl": "metadata.html",
-          "title": "Metadata Overview",
+          "title": "Metadaten-Übersicht",
           "generation": "markdown"
         },
         {
           "nameUrl": "version-history.html",
-          "title": "Versioning",
+          "title": "Versionierung",
           "generation": "markdown"
         },
         {
           "nameUrl": "ImplementationGuide-mii-ig-dokument.html",
-          "title": "MII ImplementationGuide Resource",
+          "title": "MII-ImplementationGuide-Ressource",
           "generation": "markdown"
         },
         {
           "nameUrl": "translationinfo.html",
-          "title": "Translation Information",
+          "title": "Übersetzungsinformationen",
           "generation": "markdown"
         }
       ]
@@ -572,11 +580,7 @@
       },
       {
         "code": "releaselabel",
-        "value": "ballot"
-      },
-      {
-        "code": "special-url",
-        "value": "urn:iso:std:iso:3166"
+        "value": "Release"
       },
       {
         "code": "special-url",
@@ -585,6 +589,10 @@
       {
         "code": "special-url",
         "value": "http://unstats.un.org/unsd/methods/m49/m49.htm"
+      },
+      {
+        "code": "special-url",
+        "value": "https://www.medizininformatik-initiative.de/fhir/modul-meta/CodeSystem/mii-cs-meta-herkunftsprojekt"
       },
       {
         "code": "path-resource",
@@ -596,15 +604,15 @@
       },
       {
         "code": "i18n-default-lang",
-        "value": "en"
-      },
-      {
-        "code": "i18n-lang",
         "value": "de"
       },
       {
+        "code": "i18n-lang",
+        "value": "en"
+      },
+      {
         "code": "translation-sources",
-        "value": "input/translations/de"
+        "value": "input/translations/en"
       },
       {
         "code": "excludexml",

@@ -14,12 +14,12 @@ migrated from Simplifier onto the
 scaffold (v0.13.1) and is built with the HL7 IG Publisher; the migration record
 is [`migration-log/migration-report.md`](migration-log/migration-report.md).
 
-It releases with **CalVer `YYYY.n.n`** (currently `2027.0.0-ballot.2`) via
+It releases with **CalVer `YYYY.n.n`** (currently `2027.0.0-rc.1`) via
 `.github/workflows/module-release.yml` — **never SemVer, never Release Please**.
 
 The **look** of the IG comes from the MII IG template
 [`ig-template-mii-kds`](https://github.com/medizininformatik-initiative/ig-template-mii-kds)
-(`de.medizininformatikinitiative.template`, release v1.3.4), referenced in
+(`de.medizininformatikinitiative.template`, release v1.4.2), referenced in
 `ig.ini` **by repository URL** — the IG Publisher fetches the released `main` at
 build time, because the package has no registry release yet. There is **no
 vendored copy of the template in this repository**; when the package is
@@ -33,7 +33,12 @@ Full walkthrough in [`CONTRIBUTING.md`](CONTRIBUTING.md). The short form the
 agent must follow:
 
 - **Never commit to `main` or `dev` directly.** All work happens on a
-  short-lived branch (`feature/*`, `change/*`, `fix/*`) **off `dev`**.
+  short-lived branch **off `dev`**, named `<prefix>/<topic>` with a prefix
+  that matches the commit type and that the `github-pages` environment lets
+  deploy a preview: `feat/`, `fix/`, `docs/`, `chore/`, `refactor/` (`ci` and
+  `test` changes use `chore/`; `release/` for release preparation). A branch
+  that matches none of the environment's allowed patterns builds, but its
+  preview deploy is rejected.
 - Every change arrives as a **pull request targeting `dev`** — one focused
   change per PR. PRs into `dev` are squash-merged after green CI and human
   review; the working branch is then deleted.
@@ -54,7 +59,10 @@ Author identity is the configured human committer.
 ## Guardrails
 
 - **One release mechanism: CalVer.** This module releases only with CalVer
-  `YYYY.n.n` via `module-release.yml` and the gated `go-publish.yml`. Never wire
+  `YYYY.n.n` via `module-release.yml` (the GitHub release, with `package.tgz`
+  attached) and the gated `go-publish.yml` (the IG website). For Release 2027
+  the TF KDS uploads the package to Simplifier centrally (the Meta wiki's
+  transition rule, see [`docs/release.md`](docs/release.md)). Never wire
   SemVer tooling (Release Please or similar) into this repository — two release
   systems on one repo corrupt the version history.
 - **Fixed versions only.** Never use `current`/`latest`/`dev`/`cibuild` as a
@@ -74,12 +82,25 @@ Author identity is the configured human committer.
   `scripts/convention-check.mjs` (placeholder-aware). Do not add a second
   metadata linter. `convention-check.yml` also runs `scripts/language-model-check.sh`
   — a separate concern (see below), not a second metadata linter.
-- **This module is EN-first** (`sushi-config.yaml`: `i18n-default-lang: en`):
-  the source pages are `input/pagecontent/**` and `input/includes/menu.xml`, the
-  translation lives under `input/translations/de/**`. Every change to a source
-  page has to be carried into its German twin in the same commit.
-  `scripts/language-model-check.sh` guards exactly this model: it fails on
-  residue of the template's inverted model (for example its `translations/de/` folder path).
+- **This module is DE-first** (`sushi-config.yaml`: `i18n-default-lang: de`;
+  KDS-Governance v4.0 §4.4, decided 2026-12-15): the source pages are
+  `input/pagecontent/**`, `input/intro-notes/**` and `input/includes/menu.xml`
+  (German), the translation lives under `input/translations/en/**`. Every
+  change to a source page has to be carried into its English twin in the same
+  commit. `scripts/language-model-check.sh` (run by `convention-check.yml`) is a
+  safety net for this model, not proof of it. It fails when `sushi-config.yaml`
+  does not set `i18n-default-lang: de`, `i18n-lang: [en]` and the translation
+  source `input/translations/en`, when git tracks a file in a German translation
+  folder, and on a curated list of phrases that declare the default language to
+  be English, present a German page as the translation of an English one, or
+  point to a German translation folder under `input/translations/`. It checks
+  single lines and adjacent-line pairs, checks `input/translations/en/**` with
+  its own list and requires a fixed header that names the German default page
+  in every English page and intro note and in the English menu; it skips
+  `migration-log/**`. Its header lists the patterns and the `ALLOW` rule for
+  reviewed exceptions. The module template ships the inverted model, and this
+  module published 2027.0.0-ballot.rc2 to 2027.0.0-ballot.2 in it, so inherited
+  prose is the usual source of a hit.
 - Do not change canonical URLs of published artifacts.
 - Checker/analysis skills are report-only: they propose, humans decide; no
   auto-merge; any change is a PR targeting `dev`.

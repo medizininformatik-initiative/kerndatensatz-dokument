@@ -251,6 +251,9 @@ test("M9 — a half-applied decision (marker asymmetry) fails on every branch", 
     const f = findings.find((x) => x.id === "M9 optional pages");
     assert.equal(f.status, "fail");
     assert.ok(f.message.includes("BOTH languages"));
+    // Language-neutral wording: the default language may be German or English.
+    assert.ok(f.message.includes("default-language page and its translation"));
+    assert.equal(f.observed, "value-sets.md: default=unmarked, translation=marked");
   }
   // A page removed in one language only is asymmetric too.
   const half = evaluate({
@@ -301,6 +304,7 @@ test("M11 — a half-removed example (marker asymmetry) fails on every branch", 
     const f = findings.find((x) => x.id === "M11 illustrative examples");
     assert.equal(f.status, "fail");
     assert.ok(f.message.includes("BOTH languages"));
+    assert.ok(f.message.includes("default-language page and its translation"));
   }
 });
 
@@ -365,9 +369,9 @@ test("M12: a root package.json in parity passes", () => {
   assert.ok(!ids(findings, "fail").includes("M12 package.json parity"));
 });
 
-test("readTranslationLangs reads i18n-lang (an EN-first module translates into de)", () => {
-  const enFirst = "parameters:\n  i18n-default-lang: en\n  i18n-lang:\n    - de\n  translation-sources:\n    - input/translations/de\n";
-  assert.deepEqual(readTranslationLangs(enFirst), ["de"]);
+test("readTranslationLangs reads i18n-lang (DE-first modules translate into en)", () => {
+  const de = "parameters:\n  i18n-default-lang: de\n  i18n-lang:\n    - en\n  translation-sources:\n    - input/translations/en\n";
+  assert.deepEqual(readTranslationLangs(de), ["en"]);
   assert.deepEqual(readTranslationLangs("parameters:\n  excludexml: false\n"), []);
 });
 

@@ -8,8 +8,8 @@
 # │ owner-decided change is license: CC0-1.0 → CC-BY-4.0 (Gate-A decision              │
 # │ 2026-08-30, resolving the config-vs-guide licence contradiction).                  │
 # │                                                                                    │
-# │ DE-FIRST (meta-wiki Release-2027 "IG Umbau – DE First"): German is the             │
-# │ default language, English the translation under input/translations/de/.           │
+# │ DE-FIRST (KDS-Governance v4.0 §4.4, maintainer decision 2026-12-15): German is     │
+# │ the default language, English the translation under input/translations/en/.        │
 # ╰────────────────────────────────────────────────────────────────────────────────────╯
 id: mii-ig-dokument
 # Source canonical carried unchanged (never rename a published canonical); the
@@ -19,19 +19,18 @@ canonical: https://www.medizininformatik-initiative.de/fhir/ext/modul-dokument
 name: MII_IG_Dokument
 title: "MII IG Dokument"
 description: "Medizininformatik Initiative - KDS-Modul Dokument"
-status: draft # ballot release candidate — source value carried
-version: 2027.0.0-ballot.2
+status: draft # release candidate of Release 2027; the final 2027.0.0 decides the status
+version: 2027.0.0-rc.1
 packageId: de.medizininformatikinitiative.kerndatensatz.dokument
 fhirVersion: 4.0.1 # https://www.hl7.org/fhir/valueset-FHIR-version.html
 copyrightYear: 2026+
-releaseLabel: ballot
+releaseLabel: Release # page header label, as kerndatensatz-basis 2027.0.0 (maintainer decision 2026-12-16)
 license: CC-BY-4.0 # owner decision 2026-08-30 (was CC0-1.0; guide already claimed CC BY 4.0)
-# Formal IG publication date — owner decision 2026-08-30: meta wiki researched
-# (Release-2027, Module-Release-Workflow, version overview) — no actual date
-# stated, so the owner's fallback 2026-09-01 applies. go-publish.yml requires
-# this to equal the publication_date at Gate D. (Package registry release of
-# the RC was 2026-08-28.)
-date: "2026-09-14"
+# Formal IG publication date of 2027.0.0-rc.1: the day of the release merge,
+# the tag and the publication. go-publish.yml requires it to equal the
+# publication date (pass publication_date explicitly if those days differ,
+# see docs/release.md step 2).
+date: "2026-12-17"
 jurisdiction: urn:iso:std:iso:3166#DE "Germany" # https://www.hl7.org/fhir/valueset-jurisdiction.html
 # IG-level publisher = NUM-DIZ (owner decision 2026-08-30, template default;
 # resource-level publisher stays "Medizininformatik Initiative" per the
@@ -46,11 +45,12 @@ meta:
     - http://hl7.org/fhir/uv/crmi/StructureDefinition/crmi-implementationguide
 experimental: false
 extension:
-  # approvalDate aligned to the formal publication date 2026-09-01 (owner
-  # fallback, meta wiki states no actual date); replace with the real TF-KDS/NSG
-  # approval date if one is minuted later.
+  # approvalDate of 2027.0.0-rc.1: the date the release was decided
+  # (= the publication date), as docs/release.md allows when no formal approval
+  # date applies; replace with a minuted TF-KDS/NSG approval date if one exists.
+  # input/pagecontent/metadata.md and its English twin print the same date.
   - url: http://hl7.org/fhir/StructureDefinition/resource-approvalDate
-    valueDate: "2026-09-01"
+    valueDate: "2026-12-17"
   - url: http://hl7.org/fhir/StructureDefinition/cqf-knowledgeCapability
     valueCode: shareable
   - url: http://hl7.org/fhir/StructureDefinition/cqf-knowledgeCapability
@@ -59,8 +59,13 @@ extension:
     valueCodeableConcept:
       coding:
         - system: http://terminology.hl7.org/CodeSystem/artifact-version-policy-codes
-          # version pinned: 'package' exists in CS 3.0.0 (the expansion-manifest pin);
-          # the validator otherwise resolves 5.2.0, which lacks it (CI fix 2026-08-30)
+          # version pinned: 'package' exists in the THO copy of this CS (3.0.0, the
+          # expansion-manifest pin), not in the copy of hl7.fhir.uv.extensions.r4
+          # 5.2.0 (version 5.2.0), which the validator resolved before (CI fix
+          # 2026-08-30). Extensions 5.4.1 ships no copy, but de.basisprofil.r4
+          # 1.6.0, ihe.formatcode.fhir 1.4.0, hl7.fhir.uv.xver-r5.r4 0.1.0 and
+          # hl7.fhir.eu.laboratory 2.0.0 (through Base 2027.0.0) still depend
+          # on 5.2.0, so the pin stays.
           version: "3.0.0"
           code: package
           display: Package
@@ -69,7 +74,7 @@ extension:
       - url: packageId
         valueId: de.medizininformatikinitiative.kerndatensatz.dokument
       - url: version
-        valueString: 2027.0.0-ballot.2
+        valueString: 2027.0.0-rc.1
       - url: uri
         valueUri: https://www.medizininformatik-initiative.de/fhir/ext/modul-dokument
   - url: http://hl7.org/fhir/StructureDefinition/resource-effectivePeriod
@@ -125,34 +130,43 @@ extension:
       coding:
         - system: http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl
           code: C19498
-# Source dependency pins carried UNCHANGED (owner decision D6 "transfer");
-# hl7.fhir.uv.crmi + hl7.fhir.uv.xver-r5.r4 added as TEMPLATE MACHINERY
-# (CRMI meta.profile claims + template rulesets require them — Gate-A note).
-# The commented-out ihe-de.iti.xds-vs block is the E234 successor package
-# (0 releases yet — monitored in issue #33); switch when it publishes.
+# Source dependency pins carried UNCHANGED at migration (owner decision D6
+# "transfer"); hl7.fhir.uv.crmi + hl7.fhir.uv.xver-r5.r4 added as TEMPLATE
+# MACHINERY (CRMI meta.profile claims + template rulesets require them — Gate-A note).
+# hl7.fhir.uv.crmi, hl7.terminology.r4 and hl7.fhir.uv.extensions.r4 follow the
+# Meta module's pins (TF KDS circular of 2026-12-10); this supersedes the
+# crmi 2.0.0 of decision D-4 (migration-log/migration-report.md). The crmi
+# version also sits in the meta.profile of
+# input/resources/Parameters-expansion-manifest.json; move both together.
+# The commented-out ihe-de.iti.xds-vs block is the successor of
+# de.ihe-d.terminology (same canonicals; it also repairs the IHE XDS
+# eventCodeList bound to context.event). 0 releases yet — monitored in
+# issue #33; when it publishes, it replaces de.ihe-d.terminology.
 dependencies:
   de.basisprofil.r4: 1.6.0
   de.gematik.isik: 6.0.0
   de.ihe-d.terminology: 3.0.1
-  de.medizininformatikinitiative.kerndatensatz.base: 2027.0.0-ballot
-  de.medizininformatikinitiative.kerndatensatz.meta: 2027.0.0-ballot
-  dvmd.kdl.r4: 2025.0.1
-  hl7.fhir.uv.extensions.r4: 5.2.0
-  hl7.terminology.r4: 7.1.0
+  # Base and Meta: deliberate deviation from the template cycle (template
+  # ADR 0017). The pinned template release v1.0.0 still names the 2026
+  # cycle; by maintainer decision, release 2027 builds on the released Base
+  # 2027.0.0 and Meta 2027.0.0. Base 2027.0.0 depends on two packages that
+  # exist only on the BfArM ZTS (kbv.all.terminology.allergyintolerance
+  # 1.0.0, bfarm.terminologien.icdo3 2019.0.0); CI installs them through the
+  # repository variable ZTS_PACKAGES (docs/workflows.md).
+  de.medizininformatikinitiative.kerndatensatz.base: 2027.0.0
+  de.medizininformatikinitiative.kerndatensatz.meta: 2027.0.0
+  dvmd.kdl.r4: 2026.0.0
+  hl7.fhir.uv.extensions.r4: 5.4.1
+  hl7.terminology.r4: 7.5.0
   ihe.formatcode.fhir: 1.4.0
-  hl7.fhir.uv.crmi: 2.0.0
+  hl7.fhir.uv.crmi: 3.0.0-ballot
   hl7.fhir.uv.xver-r5.r4: 0.1.0
   #ihe-de.iti.xds-vs.r4:
   #  id: ihe-de.iti.xds-vs
   #  uri: https://build.fhir.org/ig/IHE-Germany/ITI.XDS.VS/package.r4.tgz
   #  version: 0.3.30
-# Page titles are GERMAN (EN-first); the English titles live in the IG-level
-# catalogue input/translations/de/ImplementationGuide-mii-ig-dokument.po.
 # Metadata for resources that are not authored in FSH (input/resources/*.json).
 resources:
-  CodeSystem/iso3166-1-fragment:
-    name: ISO 3166-1 (Build-Fragment)
-    description: Build-Terminologie — ISO-3166-1-Fragment (Deutschland), damit der Publisher die Jurisdiktion auf jedem Terminologieserver auflösen kann.
   CodeSystem/iso3166-2-fragment:
     name: ISO 3166-2 (Build-Fragment)
     description: Build-Terminologie — ISO-3166-2-Fragment, Mitglied des Jurisdiktions-ValueSets.
@@ -161,67 +175,75 @@ resources:
     description: Build-Terminologie — UN-M49-Regionen-Fragment, Mitglied des Jurisdiktions-ValueSets.
   Parameters/mii-param-dokument-manifest:
     name: Expansion-Manifest
-    description: Expansions-Parameter des Moduls — pinnt die Editionen der verwendeten Codesysteme (SNOMED CT 20260701) für die ValueSet-Expansionen dieses Leitfadens.
+    description: Expansions-Parameter des Moduls — pinnt die Editionen der verwendeten Codesysteme (SNOMED CT German Edition 20261115) für die ValueSet-Expansionen dieses Leitfadens.
 
+# Page titles are GERMAN (DE-first); the English titles live in the IG-level
+# catalogue input/translations/en/ImplementationGuide-mii-ig-dokument.po.
 pages:
   index.md:
-    title: Home
+    title: Startseite
   guidance.md:
-    title: Guidance
+    title: Anleitung
     implementer-guidance.md:
-      title: Guidance for Implementers
+      title: Anleitung für Implementierende
       kompatibilitaet.md:
-        title: Compatibility with Other Specifications
+        title: Kompatibilität zu anderen Spezifikationen
     uml-diagrams.md:
-      title: UML Diagrams
+      title: UML-Diagramme
   security-and-privacy.md:
-    title: Security and Privacy
+    title: Sicherheit und Datenschutz
   profiles.md:
-    title: Profiles
+    title: Profile
   extensions.md: # OPTIONAL (0..1) — see docs/optional-pages.md
     title: Extensions
   capability-statements.md:
-    title: Capability Statements
+    title: CapabilityStatements
   search-parameters.md:
-    title: Search Parameters
+    title: Suchparameter
   logical-models.md:
-    title: Logical Models
+    title: Logische Modelle
   value-sets.md: # OPTIONAL (0..1) — see docs/optional-pages.md
-    title: Value Sets
+    title: ValueSets
   code-systems.md: # OPTIONAL (0..1) — see docs/optional-pages.md
-    title: Code Systems
+    title: CodeSystems
   examples.md:
-    title: Examples
+    title: Beispiele
   downloads.md:
     title: Downloads
   changes.md:
-    title: Changelog
+    title: Änderungshistorie
   metadata.md: # OPTIONAL (0..1) — see docs/optional-pages.md
-    title: Metadata Overview
+    title: Metadaten-Übersicht
   version-history.md:
-    title: Versioning
+    title: Versionierung
   ImplementationGuide-mii-ig-dokument.md:
-    title: MII ImplementationGuide Resource
+    title: MII-ImplementationGuide-Ressource
   translationinfo.md:
-    title: Translation Information
+    title: Übersetzungsinformationen
 parameters:
-  # Canonical URLs defined by this IG that do not start with its canonical: the three
-  # build-terminology fragments (see input/resources/README.md).
+  # Canonical URLs defined by this IG that do not start with its canonical: the two
+  # remaining build-terminology fragments (see input/resources/README.md) and the
+  # CodeSystem MII CS Meta Herkunftsprojekt. That CodeSystem is defined here for now and is
+  # meant to move to the Meta module; it already carries its future canonical, so
+  # that the system of stored tags does not change. When Meta ships it, remove the
+  # resource and this entry in the same release.
   special-url:
-    - urn:iso:std:iso:3166
     - urn:iso:std:iso:3166:-2
     - http://unstats.un.org/unsd/methods/m49/m49.htm
+    - https://www.medizininformatik-initiative.de/fhir/modul-meta/CodeSystem/mii-cs-meta-herkunftsprojekt
   path-resource:
     - input/predefined-resources
   path-pages:
     - input/intro-notes # Custom introductory notes
-  # EN-FIRST: English is the default language, German the translation
-  # (meta-wiki Release-2027; inverted from the template default).
-  i18n-default-lang: en
+  # DE-FIRST: German is the default language, English the translation
+  # (KDS-Governance v4.0 §4.4, maintainer decision 2026-12-15; the module
+  # template defaults to English). Change it only together with
+  # scripts/language-model-check.sh.
+  i18n-default-lang: de
   i18n-lang:
-    - de
+    - en
   translation-sources:
-    - input/translations/de
+    - input/translations/en
   excludexml: false
   excludejson: false
   excludettl: true

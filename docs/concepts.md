@@ -22,7 +22,7 @@ CI and docs come from
 
 The **look** of the IG comes from a separate template package,
 [`de.medizininformatikinitiative.template`](https://github.com/medizininformatik-initiative/ig-template-mii-kds)
-(release v1.3.4). `ig.ini` references it in one of three forms; this repository
+(release v1.4.2). `ig.ini` references it in one of two forms; this repository
 uses the first:
 
 - **Interim URL (used here):**
@@ -67,13 +67,15 @@ The template supplies **presentation and machinery**: the IG template package
 (layout, branding), the CI workflows, the release automation, the convention
 checks and these docs. The module owns **content**: `input/fsh/**`,
 `input/pagecontent/**` and their English mirrors under
-`input/translations/de/**`, the terminology, the examples and the metadata in
+`input/translations/en/**`, the terminology, the examples and the metadata in
 `sushi-config.yaml`.
 
 The **page set and the menu** came with the template and are the module's to
-edit — the IG template supplies presentation only. The mandatory (1..1) entries
-follow the MII-agreed menu structure; the optional (0..1) entries were decided
-for this module ([optional-pages.md](optional-pages.md)). See
+edit. The IG template supplies the presentation and, since its release 1.4.0,
+one page of its own: `validate.html` (*Validate an instance*), linked in its
+page footer. The mandatory (1..1) entries follow the MII-agreed menu
+structure; the optional (0..1) entries were decided for this module
+([optional-pages.md](optional-pages.md)). See
 [page-structure.md](page-structure.md) for that boundary and why it was drawn
 there.
 

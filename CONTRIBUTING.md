@@ -14,13 +14,15 @@ Two long-lived branches, short-lived working branches:
 
 - **`main` — stable release branch.** Always in a released, buildable state;
   every commit on `main` corresponds to a released (or release-ready) version.
-  Protected: no direct pushes, pull requests require one approval. `main` is
-  the **default branch**, so it is what visitors see first.
+  Protected by a ruleset: changes arrive only via pull request (no approving
+  review required), force pushes and deletion are blocked. `main` is the
+  **default branch**, so it is what visitors see first.
   > **Why main is default:** a visitor should land on, and start from, the
   > released state — not work-in-progress.
 - **`dev` — integration branch, unstable.** Where reviewed changes accumulate
-  between releases; may be temporarily broken. Protected: changes arrive only
-  via pull request. CI preview builds run here.
+  between releases; may be temporarily broken. Protected by a ruleset: force
+  pushes and deletion are blocked. Changes arrive via pull request by
+  convention; the ruleset does not enforce that. CI preview builds run here.
   > **Back-merge rule:** if anything ever lands on `main` without going through
   > `dev` (a hotfix, a release commit), `main` must be merged back into `dev`
   > before the next `dev → main` merge — otherwise the two drift apart.
@@ -28,10 +30,18 @@ Two long-lived branches, short-lived working branches:
   name arms the convention check's strict release mode (an unresolved
   placeholder or an undecided optional page fails there); see
   [docs/release.md](docs/release.md).
-- **`feature/*`, `change/*`, `fix/*` — short-lived working branches.** Branched
-  **off `dev`**, one focused change each, merged back into `dev` via PR, then
-  deleted. Name them descriptively (`feature/add-terminology-page`,
+- **`feat/*`, `fix/*`, `docs/*`, `chore/*`, `refactor/*` — short-lived working
+  branches.** Branched **off `dev`**, one focused change each, merged back into
+  `dev` via PR, then deleted. Pick the prefix that matches the change's
+  Conventional Commit type (cheat-sheet below; `ci` and `test` changes use
+  `chore/`) and name the rest descriptively (`feat/add-terminology-page`,
   `fix/footer-contrast`).
+  > **Why these prefixes:** the repository's `github-pages` environment only
+  > lets branches matching its allowed patterns deploy a preview (Settings →
+  > Environments → `github-pages` → Deployment branches and tags). These five,
+  > and `release/**` above, are among them. A branch that matches none of the
+  > patterns still builds, but its preview deploy is rejected.
+  >
   > **Why short-lived off dev:** long-running branches diverge and become
   > painful to merge; small branches keep review cheap and history legible.
 
@@ -41,22 +51,23 @@ gitGraph
   branch dev
   checkout dev
   commit
-  branch feature/add-page
+  branch feat/add-page
   commit
   checkout dev
-  merge feature/add-page
+  merge feat/add-page
   commit
   checkout main
   merge dev tag: "v0.2.0"
 ```
 
-> Reads as: work happens on short-lived `feature/*` off `dev`; `dev`
+> Reads as: work happens on short-lived `feat/*` off `dev`; `dev`
 > integrates; `dev → main` is the release gate, and a human pushes the CalVer
 > tag `vYYYY.n.n` on `main`.
 
 ### Flow — making one change
 
-1. Branch `feature|change|fix/<topic>` off `dev`.
+1. Branch `<prefix>/<topic>` off `dev`, with `feat`, `fix`, `docs`, `chore` or
+   `refactor` as the prefix.
 2. Commit using Conventional Commits (cheat-sheet below); open a PR
    **targeting `dev`**.
 3. On green CI + review, **squash-merge** into `dev` (one clean Conventional
@@ -104,6 +115,11 @@ the commit body.
   back into `dev`. Skipping the back-merge is what makes the two branches
   diverge.
 - CI must be green before merge.
+- **Both languages in the same commit.** German is the guide's default language: a
+  change to a page under `input/pagecontent/` or `input/intro-notes/`, or to
+  `input/includes/menu.xml`, is carried into its English twin under
+  `input/translations/en/` in the same commit
+  ([`docs/recipes/add-translation.md`](docs/recipes/add-translation.md)).
 - Please follow the [Code of Conduct](CODE_OF_CONDUCT.md).
 
 ## How this relates to the MII process
@@ -124,10 +140,23 @@ adopted by the National Steering Committee and linked from the
 - **Who may comment, and for how long.** Anyone may comment; the round is
   announced in advance and runs for a defined window (§3.5.4). Voting on an HL7
   ballot is a separate matter and is restricted to HL7 Deutschland members.
+- **Who maintains the module.** A module team maintains the module and reports
+  to the Taskforce Kerndatensatz (TF KDS), which appoints the team's
+  coordinator (§2.1). The team decides with the TF KDS which changes go into
+  the next version; larger changes are coordinated in the TF KDS and approved
+  by the NSG, small releases and bug fixes can go in directly (§3.5.6). In
+  this repository the code owners in [`.github/CODEOWNERS`](.github/CODEOWNERS),
+  the maintainer and the TF KDS team (`taskforce-kerndatensatz`), are asked to
+  review every pull request.
 - **The module team must answer.** Every comment is answered — accepted or
   rejected, with a reason (§3.5.4).
 - **Comments are public by default.** A commenter may ask for their identity to
   be pseudonymised.
+
+The same governance sets the language of a guide: implementation guides are
+written primarily in German, and always in German in their first version; an
+English translation is aimed for once a module is published (§4.4). This module
+therefore renders in German by default, with English as the translation.
 
 Two things the MII does **not** publish, which are worth knowing so you do not
 go looking:

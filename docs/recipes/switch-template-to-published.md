@@ -31,8 +31,8 @@ The template repo releases with **SemVer** (`vMAJOR.MINOR.PATCH`) — *not* CalV
 
 1. **The template repo's Releases page** —
    <https://github.com/medizininformatik-initiative/ig-template-mii-kds/releases>.
-   Use the latest non-prerelease tag, e.g. `0.1.0` (drop the leading `v` in
-   `ig.ini`; the reference is `de.medizininformatikinitiative.template#0.1.0`).
+   Use the latest non-prerelease tag, e.g. `1.4.2` (drop the leading `v` in
+   `ig.ini`; the reference is `de.medizininformatikinitiative.template#1.4.2`).
 2. **The template's `package-list.json`** (in that repo) — only once a formal
    publication has added a released entry; today it holds a single `ci-build`
    row, so this source answers nothing until then.
@@ -60,9 +60,16 @@ The template repo releases with **SemVer** (`vMAJOR.MINOR.PATCH`) — *not* CalV
   (HTTP 200, not 404). Until the package is on the package server, the
   supported alternatives are a GitHub URL reference (what this module uses) or a
   local template folder.
+- The version you pin is **1.4.2 or later**, and the build workflows pin IG
+  Publisher **3.0.10 or later** (`PUBLISHER_VERSION`). Publication mode
+  (`-go-publish` in `go-publish.yml`) stops on any page that does not start
+  with the Content-Security-Policy meta tag; that tag comes from the base
+  template `fhir2.base.template` 1.1.x, which the IG template carries from
+  1.4.2 on and which needs IG Publisher 3.0.10 or later. A preview build does
+  not run this check, so an older pin fails only at publication.
 - The module already builds green today against the current template reference (so you
   have a clean baseline to compare against).
-- `sushi` (`3.20.1`), the IG Publisher jar, and `jq` are available —
+- `sushi` (`3.21.0`), the IG Publisher jar, and `jq` are available —
   the dev container has all three. Or push the branch and let the
   `IG build and preview` workflow build it for you.
 
@@ -73,7 +80,7 @@ The template repo releases with **SemVer** (`vMAJOR.MINOR.PATCH`) — *not* CalV
 
    ```bash
    sushi .
-   java -Xmx6g -jar publisher.jar -ig ig.ini
+   java -Xmx6g -jar publisher.jar -ig ig.ini -fhir-settings .github/fhir-settings.json
    cp output/qa.json /tmp/qa-before.json
    jq '{errs, warnings, hints}' output/qa.json   # note these counts
    ```
@@ -88,11 +95,17 @@ The template repo releases with **SemVer** (`vMAJOR.MINOR.PATCH`) — *not* CalV
    to (use the real version from the section above):
 
    ```ini
-   template = de.medizininformatikinitiative.template#0.1.0
+   template = de.medizininformatikinitiative.template#1.4.2
    ```
 
    Remove the now-stale bring-up comment block above the `template =` line while
    you are there.
+
+   Then add the package id without its version
+   (`de.medizininformatikinitiative.template`) to `trustedTemplates` in
+   `.github/fhir-settings.json`. IG Publisher 3.0.5 and later trust a template by
+   the part of the `template =` value before the `#`; with only the repository
+   URL listed, the rebuild stops at the template trust check.
 
    > **On the `#`:** in a package reference `id#version` the `#` separates the
    > version. A *leading* `#` would instead mean "a local template folder" —
@@ -102,10 +115,10 @@ The template repo releases with **SemVer** (`vMAJOR.MINOR.PATCH`) — *not* CalV
 
    ```bash
    sushi .
-   java -Xmx6g -jar publisher.jar -ig ig.ini
+   java -Xmx6g -jar publisher.jar -ig ig.ini -fhir-settings .github/fhir-settings.json
    ```
 
-   The Publisher now downloads `de.medizininformatikinitiative.template#0.1.0`
+   The Publisher now downloads `de.medizininformatikinitiative.template#1.4.2`
    (and its pinned base `fhir2.base.template`) from the registry instead of
    fetching the template repository.
 
@@ -122,14 +135,17 @@ The template repo releases with **SemVer** (`vMAJOR.MINOR.PATCH`) — *not* CalV
    Open `output/index.html` (or the branch preview the CI publishes) and eyeball
    the header/footer against the baseline build.
 
-5. **Open a PR to `dev`** with the `ig.ini` change. The `IG build and preview`
+5. **Open a PR to `dev`** with the `ig.ini` and `.github/fhir-settings.json`
+   changes. The `IG build and preview`
    workflow rebuilds and posts the preview
-   URL; the convention check confirms `template = de.medizininformatikinitiative.template#0.1.0`
+   URL; the convention check confirms `template = de.medizininformatikinitiative.template#1.4.2`
    is a valid pinned reference. Merge once green.
 
 ## Expected result
 
 - `ig.ini` references `de.medizininformatikinitiative.template#x.y.z`.
+- `.github/fhir-settings.json` lists `de.medizininformatikinitiative.template`
+  under `trustedTemplates`.
 - The rebuilt IG looks identical to the baseline build (same branding, same
   pages), and the QA error/warning counts did not increase.
 - The convention check passes (`M7 no floating pins` shows the pinned template
@@ -142,3 +158,4 @@ The template repo releases with **SemVer** (`vMAJOR.MINOR.PATCH`) — *not* CalV
 | Publisher aborts: `Unable to resolve template de.medizininformatikinitiative.template#x.y.z` | The template is not yet published/registered, or the version does not exist | Confirm the registry URL returns that version (prerequisite); if it 404s, the template repo has not published it yet — revert to the repository-URL form and wait |
 | Convention check fails on the template line | You pinned `#current` / `#latest` / left a `TODO` | Pin an exact SemVer `x.y.z` from the template repo's release |
 | QA error count jumped after the switch | The published release differs from the state the URL form fetched (a newer template version) | Expected if you jumped versions — read the template repo's release notes for the delta |
+| `go-publish` stops: *The page doesn't start with the content security policy* | The pinned template is older than 1.4.2, so its base template predates `fhir2.base.template` 1.1.x | Pin 1.4.2 or later, with IG Publisher 3.0.10 or later |

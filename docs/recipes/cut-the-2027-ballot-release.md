@@ -27,9 +27,9 @@ PKG=de.medizininformatikinitiative.kerndatensatz.dokument
 ## 0. Preconditions
 
 ```bash
-gh repo view $REPO --json defaultBranchRef -q .defaultBranchRef.name   # master
+gh repo view $REPO --json defaultBranchRef -q .defaultBranchRef.name   # main
 gh pr list -R $REPO --state open                                       # expect none blocking
-gh run list -R $REPO -b master -L 3                                    # last run green
+gh run list -R $REPO -b main -L 3                                      # last run green
 ```
 
 The version must already be identical in every carrier. Check before anything
@@ -51,7 +51,7 @@ node scripts/convention-check.mjs          # M6 + M12 assert exactly this
 ## 1. Release branch — *human* (wiki step 1)
 
 ```bash
-git checkout master && git pull origin master
+git checkout main && git pull origin main
 git checkout -b release/${TAG}
 ```
 
@@ -75,9 +75,9 @@ node scripts/convention-check.mjs
 
 ## 3. Release notes — *human* (wiki step 3)
 
-Add the version's section to `input/pagecontent/changes.md` (English, the
+Add the version's section to `input/pagecontent/changes.md` (German, the
 default language) **and**
-`input/translations/de/pagecontent/changes.md`, in the Keep-a-Changelog
+`input/translations/en/pagecontent/changes.md`, in the Keep-a-Changelog
 structure the page's own preamble mandates.
 
 ## 4. Pull request — *human* (wiki step 4)
@@ -85,7 +85,7 @@ structure the page's own preamble mandates.
 ```bash
 git add -A && git commit -m "Prepare release ${TAG}"
 git push -u origin release/${TAG}
-gh pr create -R $REPO --base master --head release/${TAG} --title "Release ${TAG}"
+gh pr create -R $REPO --base main --head release/${TAG} --title "Release ${TAG}"
 gh pr checks $(gh pr list -R $REPO --head release/${TAG} --json number -q '.[0].number') -R $REPO --watch
 ```
 
@@ -99,7 +99,7 @@ gh pr merge <number> -R $REPO --merge      # no --delete-branch: it closes stack
 ## 5. Tag — *human* (wiki step 5)
 
 ```bash
-git checkout master && git pull origin master
+git checkout main && git pull origin main
 git tag ${TAG}
 git push origin ${TAG}
 ```

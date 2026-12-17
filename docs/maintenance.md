@@ -35,30 +35,36 @@ in sync:
 |---|---|
 | `de.medizininformatikinitiative.template` | `ig.ini` → the `template =` line. Today it is the interim repository URL (follows the template's released `main` — no version pin; the checker reports it as unpinned); the endgame is `template = de.medizininformatikinitiative.template#<version>` once published — follow [`recipes/switch-template-to-published.md`](recipes/switch-template-to-published.md) |
 | `fhir2.base.template` | inside the template package (transitive) — never pinned here; it arrives with a newer `de.medizininformatikinitiative.template` |
-| FHIR package dependencies (`de.basisprofil.r4`, `de.medizininformatikinitiative.kerndatensatz.meta`, `hl7.fhir.uv.crmi`, `hl7.fhir.uv.xver-r5.r4`, …) | `sushi-config.yaml` → `dependencies:` block |
+| FHIR package dependencies (`de.basisprofil.r4`, `de.medizininformatikinitiative.kerndatensatz.meta`, `hl7.fhir.uv.crmi`, `hl7.fhir.uv.xver-r5.r4`, …) | `sushi-config.yaml` → `dependencies:` block **and** the `dependencies` map of the root `package.json` — the convention check (M12) fails while the two differ, so bump both in the same PR |
 | IG Publisher / SUSHI / Jekyll | `env:` values (`PUBLISHER_VERSION`, `PUBLISHER_SHA256`, `SUSHI_VERSION`, `JEKYLL_VERSION`) in each build workflow — `ig-publisher.yml`, `module-release.yml` and `go-publish.yml`. A workflow cannot read another workflow's `env:`, so the three blocks are copies and must stay identical — `scripts/toolchain-pins.test.mjs` fails the build if they drift. The checker reads `go-publish.yml`. **Also sweep the copy-paste block in `docs/recipes/first-build-in-devcontainer.md`** (publisher URL + jar SHA + expected `sushi --version` output) — it is covered by no test and has gone stale before |
 | Jekyll gem checksum | `go-publish.yml` → `JEKYLL_GEM_SHA256` (**only** there — the release path verifies the gem bytes). **Covered by no test and not watched by the checker**: a Jekyll bump that updates the four `JEKYLL_VERSION` blocks but not this checksum passes every test and then fails `go-publish` at its `gem fetch … sha256sum --check` step. Recompute with `gem fetch jekyll -v <version> && sha256sum jekyll-<version>.gem` |
 | Ruby (for Jekyll) | `ruby-version: "3.3"` in the `ruby/setup-ruby` steps of `ig-publisher.yml` and `module-release.yml`; `go-publish.yml` deliberately uses the runner's system Ruby. CI floats the patch level on purpose; the dev container exact-pins (see the dev-container row) |
 | SUSHI, once more, for the reusable validation | `validation.yml` → the reusable-workflow input `SUSHI_VERSION: ${{ vars.SUSHI_VERSION \|\| '<version>' }}`. A different mechanism, so bump it in the same PR as the three `env:` blocks; the toolchain test asserts the fallback literal matches them |
 | HL7 Java validator | `validation.yml` → `JAVA_VALIDATOR_VERSION: ${{ vars.JAVA_VALIDATOR_VERSION \|\| '<version>' }}`. **Not watched by the checker** — it mirrors the reusable workflow's own default at the pinned `kerndatensatz-meta` SHA, so re-check it whenever that SHA is re-resolved |
 | GitHub Actions | commit-SHA pins in `.github/workflows/*.yml` (with `# vX.Y.Z` comments) |
+| ZTS-only packages needed transitively (`kbv.all.terminology.allergyintolerance`, `bfarm.terminologien.icdo3`, through Base) | the repository variable `ZTS_PACKAGES` (`name#version`, comma-separated) — **outside the repository and not watched by the checker**. On a Base bump, compare Base's ZTS-only dependencies with the variable and update it together with the pin ([workflows.md](workflows.md#fhir-packages-from-the-bfarm-zts)) |
 | Publication support repos (`HL7/fhir-ig-history-template`, `HL7/fhir-web-templates`) | commit-SHA `ref:` pins in `go-publish.yml` **only** (the two checkout steps). **Not watched by the checker** — re-resolve by hand when preparing a release; the comment at each pin records the last resolution date |
 | SU-TermServ proxy: the `medizininformatik-initiative/kerndatensatz-meta` `nginx.conf` ref **and** the nginx proxy image digest | commit-SHA / digest pins in all three build workflows — `ig-publisher.yml`, `module-release.yml`, `go-publish.yml`. Keep the three identical, for the same reason as the toolchain pins above; nothing cross-checks these. **Not watched by the checker** — re-resolve all three by hand when preparing a release |
-| MII reusable validation workflows (`kerndatensatz-meta/.github/workflows/ci_dotnet_validation.yml`, `ci_java_validation.yml`) | `uses: …@<commit-SHA>` in `validation.yml`. **Not watched by the checker** — re-resolve by hand; the trailing comment records the last resolution date |
+| MII reusable validation workflows (`kerndatensatz-meta/.github/workflows/ci_dotnet_validation.yml`, `ci_java_validation.yml`) | `uses: …@<commit-SHA>` in `validation.yml`. **Not watched by the checker** — re-resolve by hand; the trailing comment records the last resolution date. **Dependabot ignores these two refs** (`.github/dependabot.yml`): on newer `kerndatensatz-meta` commits the files sit under `.github/disabled-workflows/`, so a bump to such a commit makes `uses:` resolve to nothing and validation silently stops running (PR #69). Before re-resolving, check that the path still exists at the new commit |
 | Dev container (base-image digest, feature versions, SUSHI/Jekyll installs) | `.devcontainer/devcontainer.json` — features come as Dependabot PRs; the image digest and the `postCreateCommand` tool pins are bumped manually. **Kept pin-for-pin identical (same image digest and tool pins; the `name` field and comments differ) to the dev container in [`ig-template-mii-kds`](https://github.com/medizininformatik-initiative/ig-template-mii-kds)** — the template package and the modules built from it must agree on the toolchain, so bump both repos in the same sweep; drifted pins mean a module builds in one environment and fails in the other |
 
 Until a pin's file lands, the tracking issue shows a `pin not found` row — a
-reminder, not an error. Two more expected row states:
+reminder, not an error. Two more rows do not compare versions for now:
 
-- **`not yet published`** on `de.medizininformatikinitiative.template`: the
-  checker looks on `packages.fhir.org` first and falls back to the template
-  repo's GitHub releases; until the template's first release reaches either, this
-  row cannot compare versions. It resolves itself once the package is
-  published.
+- **`pin not found`** on `de.medizininformatikinitiative.template`: `ig.ini`
+  references the template by repository URL, which is not a version pin, so
+  the row cannot compare versions. Its *Latest* column comes from
+  `packages.fhir.org` once the package is published there and from the
+  template repo's GitHub releases until then; `not yet published` would appear
+  only if neither source had a release. The row compares once `ig.ini` carries
+  the published `id#version` pin.
 - **`transitive — bump via the template pin`** on `fhir2.base.template`: this
-  repo does not pin the base template directly — bumping the
-  `de.medizininformatikinitiative.template` pin in `ig.ini` is how a newer
-  base template arrives. The row exists so base2 releases stay visible.
+  repo does not pin the base template; the IG template does. A newer base
+  template therefore arrives with the template release that bumps it — while
+  `ig.ini` follows the template's `main` by URL, with the first build after
+  that release; once the package is published, by bumping the
+  `de.medizininformatikinitiative.template` pin in `ig.ini`. The row exists so
+  base2 releases stay visible.
 
 ## Honest coverage limits — read this before trusting a green scan
 
@@ -131,10 +137,10 @@ should re-check them.
   documents the `§…§` marker and the `§§§` table but names no Expectation
   column. To settle it, run one build with a German-marked statement and record
   what the table shows in this file.
-- **The `de-DE` Translation extension on `^title` does not reach the artifacts
-  index.** The German `^description` renders on the artifact's own page; the
-  German `^title` renders nowhere, and `artifacts.html` keeps the
-  default-language text. Recorded where the mechanism is documented.
+- **A Translation extension on `^title` (here `en`) does not reach the
+  artifacts index.** A translated `^description` renders on the artifact's own
+  page; a translated `^title` renders nowhere, and `artifacts.html` keeps the
+  default-language (German) text. Recorded where the mechanism is documented.
 
 ### Known limits of the guards
 
@@ -150,9 +156,13 @@ rather than assumed.
   that reads it is configured upstream to pass regardless of findings, so a
   mis-scoped glob costs coverage silently, not a red check — read its log.
 - **`scripts/language-model-check.sh` is curated, not exhaustive.** It matches
-  line by line, so a claim split across a line break passes. It was tested
-  against 20 phrasings and catches every wording that has actually occurred
-  here. If you add a phrasing, add the pattern; do not weaken the existing ones.
+  the phrases in its lists on single lines and on adjacent-line pairs, scans
+  `input/translations/en/**` with a list of its own, and checks the language
+  settings in `sushi-config.yaml`, that git tracks no file in a German
+  translation folder, and the header of every English page and intro note and
+  of the English menu. A wording outside the lists passes, and so does a
+  claim spread over more than two lines. When a new wording occurs, add a
+  pattern; do not weaken the existing ones.
 - **Three SHA-pinned support repositories are not watched by the dependency
   checker** (`HL7/fhir-ig-history-template`, `HL7/fhir-web-templates`,
   `medizininformatik-initiative/kerndatensatz-meta`). They are re-resolved by

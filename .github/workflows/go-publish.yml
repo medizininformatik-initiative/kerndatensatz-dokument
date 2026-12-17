@@ -30,8 +30,16 @@
 #   through a client-certificate nginx proxy when the repository secrets
 #   SU_TERMSERV_CLIENT_CERT / SU_TERMSERV_CLIENT_KEY /
 #   SU_TERMSERV_CLIENT_PASSWORD are configured, and otherwise falls back
-#   to https://tx.ontoserver.csiro.au/fhir with a workflow notice (the
+#   to https://tx.fhir.de/fhir (HL7 Deutschland) with a workflow notice (the
 #   build must not hard-fail without the certificate).
+#
+# ZTS packages: FHIR packages that exist only on the BfArM ZTS (this module
+#   needs kbv.all.terminology.allergyintolerance and
+#   bfarm.terminologien.icdo3 transitively through Base 2027.0.0) are
+#   installed into the package cache by the template's zts-packages action
+#   before SUSHI runs, controlled by vars.ZTS_ACCEPTED_DOWNLOAD_CONDITIONS and
+#   vars.ZTS_PACKAGES. A no-op without ZTS-only dependencies. See
+#   docs/workflows.md § FHIR packages from the BfArM ZTS.
 #
 # Fixed versions: every action, tool, and support repository below is pinned
 #   (commit SHA / exact version + SHA-256). Deliberate deviation from the
@@ -76,7 +84,7 @@ on:
       release_ref:
         description: "Immutable release tag to publish"
         required: true
-        default: "v2027.0.0-ballot.2"
+        default: "v2027.0.0-rc.1"
         type: string
       publication_date:
         description: "Publication date (YYYY-MM-DD, must match sushi-config.yaml); blank uses the tagged commit date"
@@ -105,11 +113,13 @@ env:
   EXPECTED_PUBLICATION_BASE: "https://medizininformatik-initiative.github.io/kerndatensatz-dokument"
   EXPECTED_PACKAGE_ID: "de.medizininformatikinitiative.kerndatensatz.dokument"
   # Pinned toolchain (bumped by the scheduled dependency check, never floating).
-  # Must stay identical to ig-publisher.yml and module-release.yml —
-  # scripts/toolchain-pins.test.mjs fails the build if they drift apart.
-  PUBLISHER_VERSION: "2.3.2"
-  PUBLISHER_SHA256: "07c576024df917cc1f879b6b5a64147cd0222d5b4129688e8f0ad9ccce58b1d5"
-  SUSHI_VERSION: "3.20.1"
+  # Must stay identical to module-release.yml — scripts/toolchain-pins.test.mjs
+  # fails the build if they drift apart. Branch previews build with the pins
+  # in the template's ci_build.yml at the SHA that ig-publisher.yml pins; the
+  # test does not compare those.
+  PUBLISHER_VERSION: "3.0.11"
+  PUBLISHER_SHA256: "7aa946c1f0d8c6fd46d7c3ce6b3fdde467f75030334c9191c11d5c4217b1131b"
+  SUSHI_VERSION: "3.21.1"
   JEKYLL_VERSION: "4.4.1"
   JEKYLL_GEM_SHA256: "4c1144d857a5b2b80d45b8cf5138289579a9f8136aadfa6dd684b31fe2bc18c1"
 
@@ -403,13 +413,13 @@ jobs:
           } >> "${GITHUB_STEP_SUMMARY}"
 
       - name: Set up Java
-        uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961 # v5.7.0
+        uses: actions/setup-java@b843ebf9b913146b38da2eaa7aeddf76074ae1ad # v6.1.0
         with:
           distribution: temurin
           java-version: "17"
 
       - name: Set up Node.js
-        uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version: "22"
 
@@ -490,6 +500,24 @@ jobs:
             printf -- '- Jekyll: `%s`\n' "${jekyll_version}"
           } >> "${GITHUB_STEP_SUMMARY}"
 
+      # FHIR packages that exist only on the BfArM ZTS (this module needs
+      # kbv.all.terminology.allergyintolerance and bfarm.terminologien.icdo3
+      # through Base 2027.0.0) must be in the package cache before SUSHI and
+      # the IG Publisher (incl. -go-publish, same job) need them; the
+      # publisher loads dependencies of dependencies and stops on a package
+      # it cannot resolve. Copied from the template's go-publish.yml at
+      # v1.0.0. The tag's source is checked out under source/, hence the
+      # sushi-config path. No-op without ZTS-only dependencies. The
+      # publication candidate and review artifacts must never contain
+      # ~/.fhir/packages: the BfArM conditions forbid redistribution.
+      # See docs/workflows.md § FHIR packages from the BfArM ZTS.
+      - name: Install ZTS-only FHIR packages
+        uses: medizininformatik-initiative/mii-kds-module-template/.github/actions/zts-packages@0b9d3e449fff140d23f2c1facc2540e799d4f507 # v1.0.0
+        with:
+          accepted-download-conditions: ${{ vars.ZTS_ACCEPTED_DOWNLOAD_CONDITIONS }}
+          packages: ${{ vars.ZTS_PACKAGES }}
+          sushi-config: source/sushi-config.yaml
+
       - name: Select terminology server
         id: terminology
         shell: bash
@@ -501,7 +529,8 @@ jobs:
           set -euo pipefail
           # Prefer the MII terminology server (SU-TermServ) through the
           # client-certificate nginx proxy; otherwise fall back to the public
-          # HL7 server. The build must not hard-fail without the certificate.
+          # server of HL7 Deutschland (tx.fhir.de). The build must not hard-fail
+          # without the certificate.
           if [[ -n "${SU_TERMSERV_CLIENT_CERT}" ]] && [[ -n "${SU_TERMSERV_CLIENT_KEY}" ]] && [[ -n "${SU_TERMSERV_CLIENT_PASSWORD}" ]]; then
             nginx_dir="${RUNNER_TEMP}/nginx"
             mkdir -p "${nginx_dir}/certs"
@@ -537,9 +566,9 @@ jobs:
             echo "tx_url=http://127.0.0.1:8090/fhir" >> "${GITHUB_OUTPUT}"
             echo "Terminology: SU-TermServ via client-certificate proxy" >> "${GITHUB_STEP_SUMMARY}"
           else
-            echo "::notice::SU-TermServ client-certificate secrets are not configured; falling back to https://tx.ontoserver.csiro.au/fhir. Some MII-specific value sets may not fully expand — review the QA report (QA note, not a failure)."
-            echo "tx_url=https://tx.ontoserver.csiro.au/fhir" >> "${GITHUB_OUTPUT}"
-            echo "Terminology: Ontoserver fallback (https://tx.ontoserver.csiro.au/fhir)" >> "${GITHUB_STEP_SUMMARY}"
+            echo "::notice::SU-TermServ client-certificate secrets are not configured; falling back to https://tx.fhir.de/fhir. Some MII-specific value sets may not fully expand — review the QA report (QA note, not a failure)."
+            echo "tx_url=https://tx.fhir.de/fhir" >> "${GITHUB_OUTPUT}"
+            echo "Terminology: tx.fhir.de fallback (https://tx.fhir.de/fhir)" >> "${GITHUB_STEP_SUMMARY}"
           fi
 
       - name: Seed the comparison cache (previous-version packages)
@@ -563,6 +592,37 @@ jobs:
           sed -i '/^parameters:/a\  version-comparison: n/a' source/sushi-config.yaml
           echo "::notice::version comparison disabled via ENABLE_VERSION_COMPARISON (set to the publisher-native n/a)."
 
+      - name: Effective FHIR settings (tag's file + template trust and proxy)
+        # This workflow runs the publisher pinned above against the tagged
+        # source, whose .github/fhir-settings.json can predate the publisher:
+        # tags cut before the move to 3.0.7 lack the trustedTemplates entry.
+        # IG Publisher 3.0.5+ stops on the MII IG template unless it is listed
+        # there, and 2.3.1+ refuses the plain-HTTP local SU-TermServ proxy
+        # unless it is allowed. This step adds both when the tag's file lacks
+        # them, keeps everything else, never adds "all", and hands the result
+        # to both publisher runs below. Same step as in mii-kds-module-template
+        # v0.15.0.
+        shell: bash
+        env:
+          MODULE_SETTINGS: ${{ github.workspace }}/source/.github/fhir-settings.json
+        run: |
+          set -euo pipefail
+          out="${RUNNER_TEMP}/fhir-settings.json"
+          base='{}'
+          if [ -s "${MODULE_SETTINGS}" ]; then base="$(cat "${MODULE_SETTINGS}")"; fi
+          jq -n --argjson base "${base}" '
+            $base
+            | .servers = ((.servers // []) as $s
+                | if any($s[]; .url == "http://127.0.0.1:8090/fhir") then $s
+                  else $s + [{"url": "http://127.0.0.1:8090/fhir", "type": "fhir",
+                              "authenticationType": "none", "allowHttp": true,
+                              "allowPrivateNetwork": true}] end)
+            | .trustedTemplates = ((.trustedTemplates // [])
+                + ["https://github.com/medizininformatik-initiative/ig-template-mii-kds", "#ig-template"]
+                | unique)
+          ' > "${out}"
+          echo "FHIR settings: $(jq -c '{servers: [.servers[].url], trustedTemplates}' "${out}")"
+
       - name: Run clean release build
         shell: bash
         env:
@@ -573,14 +633,14 @@ jobs:
           (
             cd source
             sushi .
-            # -fhir-settings: see .github/fhir-settings.json — allowlists the
-            # local SU-TermServ proxy against publisher 2.3.1+ SSRF hardening
-            # (basis idiom). Path is workspace-absolute because this build runs
-            # inside the source/ checkout.
+            # -fhir-settings: the effective settings from the step above —
+            # the allowlist for the local SU-TermServ proxy (publisher 2.3.1+
+            # SSRF hardening, basis idiom) and the MII IG template under
+            # trustedTemplates, without which publisher 3.0.5+ stops on it.
             java -Xmx6g -jar "${RUNNER_TEMP}/publisher.jar" \
               -ig ig.ini \
               -tx "${TX_URL}" \
-              -fhir-settings "${GITHUB_WORKSPACE}/source/.github/fhir-settings.json"
+              -fhir-settings "${RUNNER_TEMP}/fhir-settings.json"
           )
 
           jq empty source/output/qa.json
@@ -599,7 +659,7 @@ jobs:
             echo
             echo "QA counts are reported for review and are not required to be zero."
             echo "Known expected messages are documented in \`input/ignoreWarnings.txt\`;"
-            echo "IG Publisher \`-go-publish\` performs its own comparison with the previous publication."
+            echo "IG Publisher \`-go-publish\` rebuilds the guide and aborts if errors, warnings or hints rise above these counts."
           } >> "${GITHUB_STEP_SUMMARY}"
 
           if [[ "${errors}" != "0" ]]; then
@@ -733,11 +793,12 @@ jobs:
           fi
 
       # -fhir-settings: -go-publish re-runs the IG build internally and reaches
-      # the same -tx target, so it needs the same allowlist the clean release
-      # build above passes. Without it, publisher 2.3.1+ SSRF hardening refuses
-      # the local SU-TermServ proxy ("Refusing to fetch from non-https URL:
-      # http://127.0.0.1:8090/fhir/metadata") and the internal build dies before
-      # it writes qa.json.
+      # the same -tx target, so it needs the same effective settings the clean
+      # release build above passes. Without the allowlist, publisher 2.3.1+
+      # SSRF hardening refuses the local SU-TermServ proxy ("Refusing to fetch
+      # from non-https URL: http://127.0.0.1:8090/fhir/metadata") and the
+      # internal build dies before it writes qa.json; without the
+      # trustedTemplates entry, publisher 3.0.5+ stops on the MII IG template.
       - name: Run Publisher -go-publish
         shell: bash
         env:
@@ -755,7 +816,7 @@ jobs:
             -zips "${RUNNER_TEMP}/publication-zips" \
             -date "${PUBLICATION_DATE}" \
             -tx "${TX_URL}" \
-            -fhir-settings "${GITHUB_WORKSPACE}/source/.github/fhir-settings.json" \
+            -fhir-settings "${RUNNER_TEMP}/fhir-settings.json" \
             2>&1 | tee "${RUNNER_TEMP}/go-publish.log"
 
       - name: Correct and validate FHIR IG registry entry
@@ -770,8 +831,8 @@ jobs:
           # duplicate root package.json).
           tar -xOzf source/output/package.tgz package/package.json \
             > "${RUNNER_TEMP}/built-package.json"
-          # Registry languages: English first (the IG's default rendering
-          # language, i18n-default-lang: en), English second.
+          # Registry languages: German first (the IG's default rendering
+          # language, i18n-default-lang: de), English second.
           node automation/scripts/fix-ig-registry-entry.mjs \
             publication/ig-registry/fhir-ig-list.json \
             source/publication-request.json \
@@ -1022,7 +1083,7 @@ jobs:
           cp "${RUNNER_TEMP}/go-publish.log" "${RUNNER_TEMP}/publication-process.log"
 
       - name: Upload exact publication candidate
-        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: github-pages
           path: ${{ runner.temp }}/artifact.tar
@@ -1030,7 +1091,7 @@ jobs:
           retention-days: 7
 
       - name: Upload publication review material
-        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: publication-review
           path: |
@@ -1060,7 +1121,7 @@ jobs:
 
     steps:
       - name: Download publication candidate
-        uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           name: github-pages
           path: candidate
@@ -1142,7 +1203,7 @@ jobs:
     steps:
       - name: Deploy exact Pages artifact
         id: deployment
-        uses: actions/deploy-pages@cd2ce8fcbc39b97be8ca5fce6e763baed58fa128 # v5.0.0
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
 
       - name: Verify Pages publication
         shell: bash
