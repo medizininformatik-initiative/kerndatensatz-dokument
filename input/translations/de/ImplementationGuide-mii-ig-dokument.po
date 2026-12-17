@@ -7,14 +7,14 @@
 # every language when no unit exists. (The left-hand navigation menu is NOT known
 # to be driven by them; it has its own per-language file
 # input/translations/<lang>/includes/menu.xml.) An empty msgstr means
-# UNTRANSLATED: that entry falls back to de.
+# UNTRANSLATED: that entry falls back to the English (default-language) title.
 #
 # Regenerating is non-destructive: units this generator does not own (the IG's own
 # title/description/publisher, per-artifact units, a gettext header entry) are kept
 # verbatim, and a non-empty msgstr below survives and wins over the seed. Edit the
 # msgstr here to change a translation. Regenerate after changing the pages: tree.
 #
-# Requires 'en' in BOTH an i18n-lang and a translation-sources parameter of
+# Requires 'de' in BOTH an i18n-lang and a translation-sources parameter of
 # sushi-config.yaml -- a language missing from translation-sources has its .po
 # files silently ignored.
 

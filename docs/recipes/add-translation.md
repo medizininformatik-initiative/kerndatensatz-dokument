@@ -31,8 +31,9 @@ The five layers are independent — translate only the ones you need.
 sources under `input/translations/de`). The module was DE-first for
 `2027.0.0-rc.1` only (KDS-Governance v4.0 §4.4, decided on 2026-12-15) and was
 switched back to EN-first on 2026-12-17. Everything below works the same for a
-further language — replace `de` with that language code and add it to
-`i18n-lang` **and** `translation-sources`.
+further language — replace `de` with that language code, add it to
+`i18n-lang` **and** `translation-sources`, and extend the structural checks in
+`scripts/language-model-check.sh`, which accept only `de`.
 
 > **Why translation is *additive*:** you never edit the English source to
 > translate it. Each language gets its own file beside the source, and a part
@@ -340,7 +341,9 @@ moves between them.
 ## Adding a third language
 
 1. Add the code to `i18n-lang` **and** a matching entry to `translation-sources`
-   in `sushi-config.yaml`.
+   in `sushi-config.yaml`, and extend the structural checks in
+   `scripts/language-model-check.sh` (and its tests) to accept them, in the
+   same commit.
 2. Create `input/translations/<lang>/` with `pagecontent/`, `intro-notes/` and
    `includes/menu.xml`.
 3. Copy the IG-level catalogue to

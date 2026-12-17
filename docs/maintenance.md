@@ -137,8 +137,7 @@ should re-check them.
   documents the `§…§` marker and the `§§§` table but names no Expectation
   column. To settle it, run one build with a German-marked statement and record
   what the table shows in this file.
-- **A Translation extension on `^title` (here `en`) does not reach the
-  artifacts index.** A translated `^description` renders on the artifact's own
+- **A Translation extension on `^title` does not reach the artifacts index.** A translated `^description` renders on the artifact's own
   page; a translated `^title` renders nowhere, and `artifacts.html` keeps the
   artifact's own (German) text. Recorded where the mechanism is documented.
 

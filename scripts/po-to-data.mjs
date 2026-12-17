@@ -4,7 +4,7 @@
 // build tables with the publisher's sql / sqlToData directives can look up the
 // translated text of a resource string via Liquid:
 //
-//   {{ site.data.translations_en['StructureDefinition-mii-lm-dokument'][row.Definition] | default: row.Definition }}
+//   {{ site.data.translations_de['StructureDefinition-<id>'][row.Definition] | default: row.Definition }}
 //
 // Why: package.db, which the sql directives query, holds every resource in its
 // source language; the publisher applies the .po files only when it renders the

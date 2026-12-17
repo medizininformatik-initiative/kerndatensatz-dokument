@@ -77,27 +77,52 @@ AGENTS.md|calls German the default language'
 # of every German twin. A failure here is reported, then the prose scan runs.
 sstatus=0
 cfg=sushi-config.yaml
-if ! grep -q '^  i18n-default-lang: en$' "$cfg"; then
+# yaml_list KEY: the items of the two-space-indented block list KEY in
+# sushi-config.yaml, one per line, quotes stripped; comment and blank lines
+# inside the list are skipped. An inline list ("KEY: [a, b]") prints
+# "INLINE:<value>", which never equals an expected value.
+yaml_list() {
+  awk -v key="$1" '
+    $0 ~ "^  " key ":[[:space:]]*(#.*)?$" { f=1; next }
+    $0 ~ "^  " key ":" { sub("^  " key ":[[:space:]]*", ""); print "INLINE:" $0; next }
+    f && /^[[:space:]]*(#.*)?$/ { next }
+    f && /^    - / { v=$0; sub(/^    - [[:space:]]*/, "", v); sub(/[[:space:]]*#.*$/, "", v); gsub(/["\047]/, "", v); print v; next }
+    { f=0 }' "$cfg"
+}
+if ! grep -q -E "^  i18n-default-lang:[[:space:]]*[\"']?en[\"']?[[:space:]]*(#.*)?\$" "$cfg"; then
   echo "$cfg: i18n-default-lang is not 'en'"; sstatus=1
 fi
-if [ "$(awk '/^  i18n-lang:$/{f=1;next} f&&/^    - /{print $2;next} {f=0}' "$cfg")" != "de" ]; then
+if [ "$(yaml_list i18n-lang)" != "de" ]; then
   echo "$cfg: i18n-lang must list exactly 'de'"; sstatus=1
 fi
-if [ "$(awk '/^  translation-sources:$/{f=1;next} f&&/^    - /{print $2;next} {f=0}' "$cfg")" != "input/translations/de" ]; then
+if [ "$(yaml_list translation-sources)" != "input/translations/de" ]; then
   echo "$cfg: translation-sources must list exactly 'input/translations/de'"; sstatus=1
 fi
-tracked_en="$(git ls-files -- input/translations/en)"
+tracked_en="$(git ls-files -- input/translations/en)" || { echo "ERROR: git ls-files failed." >&2; exit 2; }
 if [ -n "$tracked_en" ]; then
   echo "git tracks files under input/translations/en/:"; echo "$tracked_en"; sstatus=1
 fi
-for twin in $(git ls-files -- input/translations/de/pagecontent input/translations/de/intro-notes input/translations/de/includes/menu.xml); do
+twins="$(git -c core.quotePath=false ls-files -- input/translations/de/pagecontent \
+  input/translations/de/intro-notes input/translations/de/includes/menu.xml)" \
+  || { echo "ERROR: git ls-files failed." >&2; exit 2; }
+# The header is matched literally (grep -F) with its terminating character:
+# "German translation of the English default page <src>." for pages and intro
+# notes, "German translation of <src> (" for the menu.
+while IFS= read -r twin; do
+  [ -n "$twin" ] || continue
   src="input/${twin#input/translations/de/}"
+  case "$twin" in
+    */includes/menu.xml) want="German translation of $src (";;
+    *) want="German translation of the English default page $src.";;
+  esac
   if [ ! -f "$src" ]; then
     echo "$twin: German twin without English source $src"; sstatus=1
-  elif ! tr '\n' ' ' < "$twin" | tr -s ' ' | grep -q -e "German translation of the English default page $src" -e "German translation of $src"; then
-    echo "$twin: header 'German translation of the English default page $src' missing"; sstatus=1
+  elif ! tr '\r\n' '  ' < "$twin" | tr -s ' ' | grep -q -F -e "<!-- $want"; then
+    echo "$twin: header '$want' missing"; sstatus=1
   fi
-done
+done <<EOF_TWINS
+$twins
+EOF_TWINS
 
 args=()
 for pattern in "${PATTERNS[@]}"; do

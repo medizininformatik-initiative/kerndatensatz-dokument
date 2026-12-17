@@ -86,9 +86,11 @@ Author identity is the configured human committer.
   the source pages are `input/pagecontent/**`, `input/intro-notes/**` and
   `input/includes/menu.xml`, the translation lives under `input/translations/de/**`. Every change to a source
   page has to be carried into its German twin in the same commit.
-  `scripts/language-model-check.sh` guards this model: it fails on prose that
-  calls German the default language or points to an English translation
-  folder.
+  `scripts/language-model-check.sh` guards this model: it checks the three
+  language settings in `sushi-config.yaml`, that git tracks no English
+  translation folder and that every German twin has an English source and the
+  header naming it, and it fails on prose that calls German the default
+  language or points to an English translation folder.
   The module was DE-first for `2027.0.0-rc.1` only (KDS-Governance v4.0 §4.4,
   decided 2026-12-15); the maintainer switched it back to EN-first on
   2026-12-17 for the next release.
