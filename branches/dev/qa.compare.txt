@@ -1,10 +1,10 @@
 MII_IG_Dokument : Validation Results
 =========================================
 
-err = 2, warn = 124, info = 490, broken links = 1
+err = 2, warn = 121, info = 490, broken links = 1
 $--
 Generated $--. FHIR version $-- for de.medizininformatikinitiative.kerndatensatz.dokument#$-- (canonical = https://www.medizininformatik-initiative.de/fhir/ext/modul-dokument)
- Build Errors : 2 / 4 / 0
+ Build Errors : 2 / 3 / 0
  /home/runner/work/kerndatensatz-dokument/kerndatensatz-dokument/fsh-generated/resources/CapabilityStatement-mii-cps-dokument-capabilitystatement : 0 / 0 / 27
  /home/runner/work/kerndatensatz-dokument/kerndatensatz-dokument/fsh-generated/resources/CodeSystem-mii-cs-dokument-nlp-processing-status : 0 / 1 / 22
  /home/runner/work/kerndatensatz-dokument/kerndatensatz-dokument/fsh-generated/resources/CodeSystem-mii-cs-meta-herkunftsprojekt : 0 / 1 / 4
@@ -16,7 +16,7 @@ Generated $--. FHIR version $-- for de.medizininformatikinitiative.kerndatensatz
  /home/runner/work/kerndatensatz-dokument/kerndatensatz-dokument/fsh-generated/resources/Encounter-AmandaAlzheimerEinrichtungskontakt : 0 / 2 / 4
  /home/runner/work/kerndatensatz-dokument/kerndatensatz-dokument/fsh-generated/resources/Encounter-AmandaAlzheimerVersorgungsstellenKontakt : 0 / 2 / 4
  /home/runner/work/kerndatensatz-dokument/kerndatensatz-dokument/fsh-generated/resources/ExampleScenario-NlpPipelineAmandaAlzheimer : 0 / 0 / 2
- /home/runner/work/kerndatensatz-dokument/kerndatensatz-dokument/fsh-generated/resources/ImplementationGuide-mii-ig-dokument : 1 / 10 / 48
+ /home/runner/work/kerndatensatz-dokument/kerndatensatz-dokument/fsh-generated/resources/ImplementationGuide-mii-ig-dokument : 1 / 8 / 48
  /home/runner/work/kerndatensatz-dokument/kerndatensatz-dokument/fsh-generated/resources/Patient-AmandaAlzheimer : 0 / 2 / 1
  /home/runner/work/kerndatensatz-dokument/kerndatensatz-dokument/fsh-generated/resources/StructureDefinition-mii-ex-dokument-nlp-processing-status : 0 / 0 / 21
  /home/runner/work/kerndatensatz-dokument/kerndatensatz-dokument/fsh-generated/resources/StructureDefinition-mii-lm-dokument : 0 / 77 / 33
@@ -39,7 +39,6 @@ ERROR: ImplementationGuide/mii-ig-dokument: This IG is for FHIR version 4.0.1, w
 WARNING: ImplementationGuide.dependency[2].url: The canonical URL for an Implementation Guide must point directly to the implementation guide resource, not to the Implementation Guide as a whole
 WARNING: ImplementationGuide.id: The Implementation Guide Resource id should be de.medizininformatikinitiative.kerndatensatz.dokument
 ERROR: validate.html#/html/body/div/div/div/p/span/img at Line 184, column 4: The image source '../assets/images/deu.svg' cannot be resolved
-WARNING: 5: An HTML fragment from the set [expansion-params.xhtml, expansion-params.xhtml] is not included anywhere in the produced implementation guide
 
 
 == fsh-generated/resources/CapabilityStatement-mii-cps-dokument-capabilitystatement.json ==
@@ -182,13 +181,11 @@ INFORMATION: ImplementationGuide/mii-ig-dokument: ImplementationGuide.extension[
 WARNING: ImplementationGuide/mii-ig-dokument: ImplementationGuide.dependsOn[0].uri: Canonical URL 'http://fhir.org/packages/de.basisprofil.r4/ImplementationGuide/de.basisprofil.r4' kann nicht aufgelöst werden
 WARNING: ImplementationGuide/mii-ig-dokument: ImplementationGuide.dependsOn[1].uri: Canonical URL 'http://fhir.org/packages/de.gematik.isik/ImplementationGuide/de.gematik.isik' kann nicht aufgelöst werden
 WARNING: ImplementationGuide/mii-ig-dokument: ImplementationGuide.dependsOn[5].uri: Canonical URL 'http://fhir.org/packages/dvmd.kdl.r4/ImplementationGuide/dvmd.kdl.r4' kann nicht aufgelöst werden
-WARNING: ImplementationGuide/mii-ig-dokument: ImplementationGuide.definition.resource[7].description: Wert sollte nicht mit Leerzeichen beginnen oder enden
 WARNING: ImplementationGuide/mii-ig-dokument: ImplementationGuide.dependsOn[0]: The canonical URL http://fhir.org/packages/de.basisprofil.r4/ImplementationGuide/de.basisprofil.r4 doesn't point to an actual ImplementationGuide resource
 WARNING: ImplementationGuide/mii-ig-dokument: ImplementationGuide.dependsOn[1]: The canonical URL http://fhir.org/packages/de.gematik.isik/ImplementationGuide/de.gematik.isik doesn't point to an actual ImplementationGuide resource
 ERROR: ImplementationGuide/mii-ig-dokument: ImplementationGuide.dependsOn[2]: The URL should refer directly to the ImplementationGuide resource (e.g. include '/ImplementationGuide/')
 WARNING: ImplementationGuide/mii-ig-dokument: ImplementationGuide.dependsOn[2]: The canonical URL http://fhir.de/packages/de.ihe-d.terminology doesn't point to an actual ImplementationGuide resource
 WARNING: ImplementationGuide/mii-ig-dokument: ImplementationGuide.dependsOn[5]: The canonical URL http://fhir.org/packages/dvmd.kdl.r4/ImplementationGuide/dvmd.kdl.r4 doesn't point to an actual ImplementationGuide resource
-WARNING: ImplementationGuide/mii-ig-dokument: ImplementationGuide.dependsOn[8]: The ImplementationGuide uses package ihe.formatcode.fhir#1.4.0 released on 2025-05-20, but the most recent appropriate version is 1.6.0. This reference is getting old and the more recent version should be considered
 INFORMATION: ImplementationGuide/mii-ig-dokument: ImplementationGuide.extension[0]: Dieses Element stimmt mit keinem bekannten Slicedefined in the profile http://hl7.org/fhir/uv/crmi/StructureDefinition/crmi-shareableimplementationguide|3.0.0-ballot überein.
 INFORMATION: ImplementationGuide/mii-ig-dokument: ImplementationGuide.extension[4]: Dieses Element stimmt mit keinem bekannten Slicedefined in the profile http://hl7.org/fhir/uv/crmi/StructureDefinition/crmi-shareableimplementationguide|3.0.0-ballot überein.
 INFORMATION: ImplementationGuide/mii-ig-dokument: ImplementationGuide.extension[5]: Dieses Element stimmt mit keinem bekannten Slicedefined in the profile http://hl7.org/fhir/uv/crmi/StructureDefinition/crmi-shareableimplementationguide|3.0.0-ballot überein.
@@ -680,17 +677,17 @@ WARNING: Resource: The resource ValueSet/mii-vs-dokument-fachgebiet should have 
 
 == fsh-generated/resources/ValueSet-mii-vs-dokument-format-code.json ==
 INFORMATION: ValueSet.meta.profile[0]: Pinned the version of http://hl7.org/fhir/StructureDefinition/shareablevalueset to 4.0.2
-INFORMATION: ValueSet.compose.include[0].valueSet[0]: Pinned the version of http://ihe.net/fhir/ihe.formatcode.fhir/ValueSet/formatcode to 1.4.0
+INFORMATION: ValueSet.compose.include[0].valueSet[0]: Pinned the version of http://ihe.net/fhir/ihe.formatcode.fhir/ValueSet/formatcode to 1.6.0
 INFORMATION: ValueSet.compose.include[1].valueSet[0]: Pinned the version of http://ihe-d.de/ValueSets/IHEXDSformatCodeDE to 2018-12-14T17:07:12
 INFORMATION: ValueSet/mii-vs-dokument-format-code: ValueSet.language: Reference to draft ValueSet http://hl7.org/fhir/ValueSet/languages|4.0.1
 INFORMATION: ValueSet/mii-vs-dokument-format-code: ValueSet.language: Reference to trial-use ValueSet http://hl7.org/fhir/ValueSet/languages|4.0.1
 WARNING: Resource: The resource ValueSet/mii-vs-dokument-format-code should have an OID assigned to cater for possible use with OID based terminology systems e.g. CDA usage (OIDs are easy to assign - see https://build.fhir.org/ig/FHIR/ig-guidance/oids.html)
-WARNING: ValueSet.where(id = 'mii-vs-dokument-format-code'): Unable to expand included value set 'http://ihe-d.de/ValueSets/IHEXDSformatCodeDE': Unable to expand included value set 'http://ihe-d.de/ValueSets/IHEXDSformatCodeINTL': Error from http://127.0.0.1:8090/fhir: Error: [4d5e077b-ca59-4414-ad9d-28a7cdada2a8]: A usable code system with URL urn:dicom:uid could not be resolved.
-Information: X-Request-Id: 2e461c64-641b-4a26-b7f6-f86a892e80fa (and Error from http://127.0.0.1:8090/fhir: Error: [e45e865c-fc3f-465f-9c71-d882321cef20]: A usable code system with URL urn:dicom:uid could not be resolved.
-Information: X-Request-Id: 44eaaf93-bad6-45c2-884a-0d606ab186e5)
-WARNING: ValueSet.where(id = 'mii-vs-dokument-format-code'): Unable to expand included value set 'http://ihe-d.de/ValueSets/IHEXDSformatCodeDE': Unable to expand included value set 'http://ihe-d.de/ValueSets/IHEXDSformatCodeINTL': Error from http://127.0.0.1:8090/fhir: Error: [4d5e077b-ca59-4414-ad9d-28a7cdada2a8]: A usable code system with URL urn:dicom:uid could not be resolved.
-Information: X-Request-Id: 2e461c64-641b-4a26-b7f6-f86a892e80fa (and Error from http://127.0.0.1:8090/fhir: Error: [1e722a81-29c4-4783-a744-e933cf43e9a3]: A usable code system with URL urn:dicom:uid could not be resolved.
-Information: X-Request-Id: 42488ea2-8fd0-4e67-b073-4912fbe63d46)
+WARNING: ValueSet.where(id = 'mii-vs-dokument-format-code'): Unable to expand included value set 'http://ihe-d.de/ValueSets/IHEXDSformatCodeDE': Unable to expand included value set 'http://ihe-d.de/ValueSets/IHEXDSformatCodeINTL': Error from http://127.0.0.1:8090/fhir: Error: [2afca709-851e-47eb-8370-4b9c0b6adb6c]: A usable code system with URL urn:dicom:uid could not be resolved.
+Information: X-Request-Id: f1b434d2-5ef2-4e57-a71a-8fd36fc092c6 (and Error from http://127.0.0.1:8090/fhir: Error: [b26a238d-a44c-418d-a019-41c70e3f0dd0]: A usable code system with URL urn:dicom:uid could not be resolved.
+Information: X-Request-Id: fdd2a275-215c-4682-8a14-fda94ac3d4b0)
+WARNING: ValueSet.where(id = 'mii-vs-dokument-format-code'): Unable to expand included value set 'http://ihe-d.de/ValueSets/IHEXDSformatCodeDE': Unable to expand included value set 'http://ihe-d.de/ValueSets/IHEXDSformatCodeINTL': Error from http://127.0.0.1:8090/fhir: Error: [2afca709-851e-47eb-8370-4b9c0b6adb6c]: A usable code system with URL urn:dicom:uid could not be resolved.
+Information: X-Request-Id: f1b434d2-5ef2-4e57-a71a-8fd36fc092c6 (and Error from http://127.0.0.1:8090/fhir: Error: [f884bee2-9061-4738-885e-b05e242d7ae4]: A usable code system with URL urn:dicom:uid could not be resolved.
+Information: X-Request-Id: a6762ee8-cb4f-43d9-93a5-5f94951b09f5)
 
 
 == fsh-generated/resources/ValueSet-mii-vs-dokument-herkunftsprojekt.json ==

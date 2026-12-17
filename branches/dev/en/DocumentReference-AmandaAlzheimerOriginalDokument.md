@@ -37,7 +37,7 @@ Profile: [MII PR Dokument Dokument](StructureDefinition-mii-pr-dokument-dokument
 | - | **ContentType** | **Language** | **Data** | **Size** | **Hash** | **Title** | **Creation** |
 | * | application/vnd.openxmlformats-officedocument.wordprocessingml.document | German (Austria) | `UEsDBBQAAAAAAGtjrFwAAAAAAAAAAAAA...`(base64 data - 17,100 base64 chars) | 12823 | `MqlIzzQAUAA4zSLKx8c4CX/6nyQ=` | Amanda_Alzheimer.docx | 2028-02-06 |
 
-**format**: [IHE Format Code set for use with Document Sharing: urn:ihe:iti:xds:2017:mimeTypeSufficient](https://profiles.ihe.net/fhir/ihe.formatcode.fhir/1.4.0/CodeSystem-formatcode.html#formatcode-urn.58ihe.58iti.58xds.582017.58mimeTypeSufficient) (mimeType Sufficient)
+**format**: [IHE Format Code set for use with Document Sharing: urn:ihe:iti:xds:2017:mimeTypeSufficient](https://profiles.ihe.net/fhir/ihe.formatcode.fhir/1.6.0/CodeSystem-formatcode.html#formatcode-urn.58ihe.58iti.58xds.582017.58mimeTypeSufficient) (mimeType Sufficient)
 
 ### Contexts
 

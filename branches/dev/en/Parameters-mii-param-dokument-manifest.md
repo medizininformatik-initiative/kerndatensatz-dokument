@@ -39,7 +39,7 @@
   },
   {
     "name" : "default-valueset-version",
-    "valueCanonical" : "http://ihe.net/fhir/ihe.formatcode.fhir/ValueSet/formatcode|1.4.0"
+    "valueCanonical" : "http://ihe.net/fhir/ihe.formatcode.fhir/ValueSet/formatcode|1.6.0"
   },
   {
     "name" : "default-valueset-version",

@@ -72,7 +72,7 @@ Formale Abhängigkeiten dieses Moduls (siehe `dependencies` in `sushi-config.yam
 | dvmd.kdl.r4 | 2026.0.0 |
 | hl7.fhir.uv.extensions.r4 | 5.4.1 |
 | hl7.terminology.r4 | 7.5.0 |
-| ihe.formatcode.fhir | 1.4.0 |
+| ihe.formatcode.fhir | 1.6.0 |
 | hl7.fhir.uv.crmi | 3.0.0-ballot |
 | hl7.fhir.uv.xver-r5.r4 | 0.1.0 |
 

@@ -79,7 +79,7 @@ This publication includes IP covered under the following statements.
 
 * Some content from IHE® Copyright © 2015 [IHE International, Inc](http://www.ihe.net/Governance/#Intellectual_Property) .
 
-* [IHE Format Code set for use with Document Sharing](https://profiles.ihe.net/fhir/ihe.formatcode.fhir/1.4.0/CodeSystem-formatcode.html): [DocumentReference/AmandaAlzheimerAnnotiertesDokument](DocumentReference-AmandaAlzheimerAnnotiertesDokument.md), [DocumentReference/AmandaAlzheimerDeIdentifiziertesDokument](DocumentReference-AmandaAlzheimerDeIdentifiziertesDokument.md), [DocumentReference/AmandaAlzheimerKlartextDokument](DocumentReference-AmandaAlzheimerKlartextDokument.md), [DocumentReference/AmandaAlzheimerOriginalDokument](DocumentReference-AmandaAlzheimerOriginalDokument.md) and [MII_PR_Dokument_Dokument](StructureDefinition-mii-pr-dokument-dokument.md)
+* [IHE Format Code set for use with Document Sharing](https://profiles.ihe.net/fhir/ihe.formatcode.fhir/1.6.0/CodeSystem-formatcode.html): [DocumentReference/AmandaAlzheimerAnnotiertesDokument](DocumentReference-AmandaAlzheimerAnnotiertesDokument.md), [DocumentReference/AmandaAlzheimerDeIdentifiziertesDokument](DocumentReference-AmandaAlzheimerDeIdentifiziertesDokument.md), [DocumentReference/AmandaAlzheimerKlartextDokument](DocumentReference-AmandaAlzheimerKlartextDokument.md), [DocumentReference/AmandaAlzheimerOriginalDokument](DocumentReference-AmandaAlzheimerOriginalDokument.md) and [MII_PR_Dokument_Dokument](StructureDefinition-mii-pr-dokument-dokument.md)
 
 
 * This material contains content from [LOINC](http://loinc.org). LOINC is copyright © 1995-2020, Regenstrief Institute, Inc. and the Logical Observation Identifiers Names and Codes (LOINC) Committee and is available at no cost under the [license](http://loinc.org/license). LOINC® is a registered United States trademark of Regenstrief Institute, Inc.
@@ -102,6 +102,83 @@ This publication includes IP covered under the following statements.
 ### IG Parameter Settings and Expansion Parameters
 
 Expansion parameters are query parameters that can be passed to a `ValueSet` `$expand` operation to control how the ValueSet is expanded — that is, how the full list of codes is generated from the ValueSet definition. The [IG Parameters](https://hl7.org/fhir/tools/en/CodeSystem-ig-parameters.html) used for this IG are declared in [`sushi-config.yaml`](https://github.com/medizininformatik-initiative/kerndatensatz-dokument/blob/main/sushi-config.yaml) (`parameters:`). This guide additionally pins its expansion parameters through a CRMI manifest: the resource [`Parameters/mii-param-dokument-manifest`](Parameters-mii-param-dokument-manifest.md) (SNOMED CT German Edition `20261115`), linked via `cqf-expansionParameters` and made known to the publisher through `path-expansion-params` / `pin-manifest`. The [Metadata Overview](metadata.md) page has the details.
+
+* Parameter: system-version
+  * Value: SNOMED CT[DE rel. null 0274]
+* Parameter: system-version
+  * Value: [Artifact Version Policy Codes v3.0.0](http://terminology.hl7.org/7.5.0/CodeSystem-artifact-version-policy-codes.html)
+* Parameter: default-canonical-version
+  * Value: [Shareable CodeSystem](http://hl7.org/fhir/uv/crmi/3.0.0-202701-ballot/StructureDefinition-shareablecodesystem.html)
+* Parameter: default-canonical-version
+  * Value: [Shareable ValueSet](http://hl7.org/fhir/uv/crmi/3.0.0-202701-ballot/StructureDefinition-shareablevalueset.html)
+* Parameter: default-valueset-version
+  * Value: [IHE XDS healthcareFacilityTypeCode v2021-07-06T21:23:52](https://simplifier.net/resolve?scope=de.gematik.isik@6.0.0&canonical=http://ihe-d.de/ValueSets/IHEXDShealthcareFacilityTypeCode)
+* Parameter: default-valueset-version
+  * Value: [IHE XDS practiceSettingCode v2019-05-17T13:46:31](https://simplifier.net/resolve?scope=de.gematik.isik@6.0.0&canonical=http://ihe-d.de/ValueSets/IHEXDSpracticeSettingCode)
+* Parameter: default-valueset-version
+  * Value: [IHE ValueSet of Format Codes for use with Document Sharing v1.6.0](https://profiles.ihe.net/fhir/ihe.formatcode.fhir/1.6.0/ValueSet-formatcode.html)
+* Parameter: default-valueset-version
+  * Value: [IHE XDS formatCode v2018-12-14T17:07:12](https://simplifier.net/resolve?scope=de.gematik.isik@6.0.0&canonical=http://ihe-d.de/ValueSets/IHEXDSformatCodeDE)
+* Parameter: system-version
+  * Value: [MII CS Meta Herkunftsprojekt v2027.0.0-rc.1](CodeSystem-mii-cs-meta-herkunftsprojekt.md)
+* Parameter: system-version
+  * Value: [MII CS Dokument NLP Processing Status v2027.0.0-rc.1](CodeSystem-mii-cs-dokument-nlp-processing-status.md)
+* Parameter: default-canonical-version
+  * Value: [MII PR Dokument Dokument](StructureDefinition-mii-pr-dokument-dokument.md)
+* Parameter: default-canonical-version
+  * Value: [http://hl7.org/fhir/SearchParameter/Resource-id|4.0.1](http://hl7.org/fhir/SearchParameter/Resource-id|4.0.1)
+* Parameter: default-canonical-version
+  * Value: [http://hl7.org/fhir/SearchParameter/Resource-profile|4.0.1](http://hl7.org/fhir/SearchParameter/Resource-profile|4.0.1)
+* Parameter: default-canonical-version
+  * Value: [http://hl7.org/fhir/SearchParameter/clinical-identifier|4.0.1](http://hl7.org/fhir/SearchParameter/clinical-identifier|4.0.1)
+* Parameter: default-canonical-version
+  * Value: [http://hl7.org/fhir/SearchParameter/DocumentReference-status|4.0.1](http://hl7.org/fhir/SearchParameter/DocumentReference-status|4.0.1)
+* Parameter: default-canonical-version
+  * Value: [MII_SP_Meta_DocumentReference_Document_Status](https://medizininformatik-initiative.github.io/kerndatensatz-meta/2027.0.0/SearchParameter-mii-sp-meta-dokument-documentreference-doc-status.html)
+* Parameter: default-canonical-version
+  * Value: [http://hl7.org/fhir/SearchParameter/clinical-type|4.0.1](http://hl7.org/fhir/SearchParameter/clinical-type|4.0.1)
+* Parameter: default-canonical-version
+  * Value: [http://hl7.org/fhir/SearchParameter/DocumentReference-category|4.0.1](http://hl7.org/fhir/SearchParameter/DocumentReference-category|4.0.1)
+* Parameter: default-canonical-version
+  * Value: [http://hl7.org/fhir/SearchParameter/clinical-patient|4.0.1](http://hl7.org/fhir/SearchParameter/clinical-patient|4.0.1)
+* Parameter: default-canonical-version
+  * Value: [http://hl7.org/fhir/SearchParameter/DocumentReference-relation|4.0.1](http://hl7.org/fhir/SearchParameter/DocumentReference-relation|4.0.1)
+* Parameter: default-canonical-version
+  * Value: [http://hl7.org/fhir/SearchParameter/DocumentReference-relatesto|4.0.1](http://hl7.org/fhir/SearchParameter/DocumentReference-relatesto|4.0.1)
+* Parameter: default-canonical-version
+  * Value: [http://hl7.org/fhir/SearchParameter/DocumentReference-relationship|4.0.1](http://hl7.org/fhir/SearchParameter/DocumentReference-relationship|4.0.1)
+* Parameter: default-canonical-version
+  * Value: [http://hl7.org/fhir/SearchParameter/DocumentReference-description|4.0.1](http://hl7.org/fhir/SearchParameter/DocumentReference-description|4.0.1)
+* Parameter: default-canonical-version
+  * Value: [http://hl7.org/fhir/SearchParameter/DocumentReference-security-label|4.0.1](http://hl7.org/fhir/SearchParameter/DocumentReference-security-label|4.0.1)
+* Parameter: default-canonical-version
+  * Value: [http://hl7.org/fhir/SearchParameter/DocumentReference-contenttype|4.0.1](http://hl7.org/fhir/SearchParameter/DocumentReference-contenttype|4.0.1)
+* Parameter: default-canonical-version
+  * Value: [http://hl7.org/fhir/SearchParameter/DocumentReference-language|4.0.1](http://hl7.org/fhir/SearchParameter/DocumentReference-language|4.0.1)
+* Parameter: default-canonical-version
+  * Value: [http://hl7.org/fhir/SearchParameter/DocumentReference-location|4.0.1](http://hl7.org/fhir/SearchParameter/DocumentReference-location|4.0.1)
+* Parameter: default-canonical-version
+  * Value: [MII_SP_Meta_DocumentReference_Attachment_Creation](https://medizininformatik-initiative.github.io/kerndatensatz-meta/2027.0.0/SearchParameter-mii-sp-meta-dokument-documentreference-attachment-creation.html)
+* Parameter: default-canonical-version
+  * Value: [http://hl7.org/fhir/SearchParameter/DocumentReference-format|4.0.1](http://hl7.org/fhir/SearchParameter/DocumentReference-format|4.0.1)
+* Parameter: default-canonical-version
+  * Value: [http://hl7.org/fhir/SearchParameter/clinical-encounter|4.0.1](http://hl7.org/fhir/SearchParameter/clinical-encounter|4.0.1)
+* Parameter: default-canonical-version
+  * Value: [http://hl7.org/fhir/SearchParameter/DocumentReference-event|4.0.1](http://hl7.org/fhir/SearchParameter/DocumentReference-event|4.0.1)
+* Parameter: default-canonical-version
+  * Value: [http://hl7.org/fhir/SearchParameter/DocumentReference-period|4.0.1](http://hl7.org/fhir/SearchParameter/DocumentReference-period|4.0.1)
+* Parameter: default-canonical-version
+  * Value: [http://hl7.org/fhir/SearchParameter/DocumentReference-facility|4.0.1](http://hl7.org/fhir/SearchParameter/DocumentReference-facility|4.0.1)
+* Parameter: default-canonical-version
+  * Value: [http://hl7.org/fhir/SearchParameter/DocumentReference-setting|4.0.1](http://hl7.org/fhir/SearchParameter/DocumentReference-setting|4.0.1)
+* Parameter: default-canonical-version
+  * Value: [MII_SP_Meta_DocumentReference_NLP_Processing_Status](https://medizininformatik-initiative.github.io/kerndatensatz-meta/2027.0.0/SearchParameter-mii-sp-meta-dokument-documentreference-nlp-processing-status.html)
+* Parameter: default-canonical-version
+  * Value: [CRMI Shareable ImplementationGuide](http://hl7.org/fhir/uv/crmi/3.0.0-202701-ballot/StructureDefinition-crmi-shareableimplementationguide.html)
+* Parameter: default-canonical-version
+  * Value: [CRMI Publishable ImplementationGuide](http://hl7.org/fhir/uv/crmi/3.0.0-202701-ballot/StructureDefinition-crmi-publishableimplementationguide.html)
+* Parameter: default-canonical-version
+  * Value: [CRMI ImplementationGuide](http://hl7.org/fhir/uv/crmi/3.0.0-202701-ballot/StructureDefinition-crmi-implementationguide.html)
 
 
 
@@ -324,7 +401,7 @@ Expansion parameters are query parameters that can be passed to a `ValueSet` `$e
     "id" : "ihe_formatcode_fhir",
     "uri" : "https://profiles.ihe.net/fhir/ihe.formatcode.fhir/ImplementationGuide/ihe.formatcode.fhir",
     "packageId" : "ihe.formatcode.fhir",
-    "version" : "1.4.0"
+    "version" : "1.6.0"
   },
   {
     "id" : "hl7_fhir_uv_crmi",
@@ -1013,7 +1090,7 @@ Expansion parameters are query parameters that can be passed to a `ValueSet` `$e
         "reference" : "CapabilityStatement/mii-cps-dokument-capabilitystatement"
       },
       "name" : "MII CPS Dokument CapabilityStatement",
-      "description" : "\n    Das vorliegende CapabilityStatement beschreibt alle verpflichtenden Interaktionen die ein konformes System unterstützen muss,\n    um das Modul Dokument der Medizininformatik Initiative zu implementieren.",
+      "description" : "Das vorliegende CapabilityStatement beschreibt alle verpflichtenden Interaktionen, die ein konformes System unterstützen muss, um das Modul Dokument der Medizininformatik Initiative zu implementieren.",
       "exampleBoolean" : false
     },
     {
