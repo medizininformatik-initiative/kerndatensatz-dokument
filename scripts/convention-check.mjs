@@ -267,8 +267,8 @@ export function evaluate({ sushiConfig = null, igIni = null, packageJson = null,
     const asymmetric = optionalPages.filter((p) => p.en !== p.de);
     for (const p of asymmetric) {
       add("M9 optional pages", "module", "fail",
-        `${p.page}: default=${p.en}, translation=${p.de}`,
-        `the OPTIONAL-PAGE marker of ${p.page} differs between the default-language page and its translation — ` +
+        `${p.page}: en=${p.en}, de=${p.de}`,
+        `the OPTIONAL-PAGE marker of ${p.page} differs between the English page and the German mirror — ` +
         "apply the keep/remove decision to BOTH languages (see docs/optional-pages.md)");
     }
     const undecided = optionalPages.filter((p) => p.en === "marked" && p.de === "marked");
@@ -305,8 +305,8 @@ export function evaluate({ sushiConfig = null, igIni = null, packageJson = null,
     const asymmetric = illustrativeExamples.filter((p) => p.en !== p.de);
     for (const p of asymmetric) {
       add("M11 illustrative examples", "module", "fail",
-        `${p.page}: default=${p.en}, translation=${p.de}`,
-        `the ILLUSTRATIVE-EXAMPLE marker of ${p.page} differs between the default-language page and its translation — ` +
+        `${p.page}: en=${p.en}, de=${p.de}`,
+        `the ILLUSTRATIVE-EXAMPLE marker of ${p.page} differs between the English page and the German mirror — ` +
         "remove the example box AND its marker comment from BOTH languages together");
     }
     const undecided = illustrativeExamples.filter((p) => p.en === "marked" && p.de === "marked");
@@ -497,9 +497,8 @@ export function scanReviewMarkers(root) {
 
 function scanDuplicateHeadings(root) {
   const norm = (s) => s.replace(/^[0-9.]+\s*/, "").trim().toLowerCase();
-  // page titles: the default language from sushi-config pages:, each
-  // translation from its IG-level .po (msgid = the default-language title)
-  const titlesDefault = {};
+  // page titles: en from sushi-config pages:, de from the IG-level .po
+  const titlesEn = {};
   const sushi = readIfExists(join(root, "sushi-config.yaml")) || "";
   let inPages = false, cur = null;
   for (const line of sushi.split("\n")) {
@@ -508,11 +507,11 @@ function scanDuplicateHeadings(root) {
     let m = /^\s+([A-Za-z0-9._{}-]+)\.md:\s*$/.exec(line);
     if (inPages && m) cur = m[1];
     m = /^\s+title:\s*(.+)$/.exec(line);
-    if (inPages && m && cur) titlesDefault[cur] = m[1].trim().replace(/^["']|["']$/g, "");
+    if (inPages && m && cur) titlesEn[cur] = m[1].trim().replace(/^["']|["']$/g, "");
   }
   // Translation languages come from sushi-config `i18n-lang:` (German-first modules
   // translate INTO en; template-default modules into de) — never hardcoded.
-  const dirs = [["input/pagecontent", titlesDefault], ["input/intro-notes", null]];
+  const dirs = [["input/pagecontent", titlesEn], ["input/intro-notes", null]];
   for (const lang of readTranslationLangs(sushi)) {
     const titlesLang = {};
     try {
@@ -521,7 +520,7 @@ function scanDuplicateHeadings(root) {
       if (po) {
         const raw = readFileSync(join(root, "input", "translations", lang, po), "utf8");
         for (const m of raw.matchAll(/msgid "([^"]+)"\nmsgstr "([^"]+)"/g)) {
-          for (const [page, title] of Object.entries(titlesDefault)) if (title === m[1]) titlesLang[page] = m[2];
+          for (const [page, en] of Object.entries(titlesEn)) if (en === m[1]) titlesLang[page] = m[2];
         }
       }
     } catch { /* no catalogue for this language: pages checked for parent-duplicates only */ }

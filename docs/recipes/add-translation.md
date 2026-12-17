@@ -13,11 +13,11 @@ contents**.
 
   ```yaml
   parameters:
-    i18n-default-lang: de
+    i18n-default-lang: en
     i18n-lang:
       - en
     translation-sources:
-      - input/translations/en
+      - input/translations/de
   ```
 
   A folder that is not in `translation-sources` is never read — no warning, no
@@ -25,20 +25,17 @@ contents**.
 
 The five layers are independent — translate only the ones you need.
 
-**Language policy.** This module is **German-default with an English translation**
-(DE-first: KDS-Governance v4.0 §4.4 has implementation guides written primarily
-in German; decided on 2026-12-15): German is the default
-rendering language (`i18n-default-lang: de`), English
-the recommended second rendering (`i18n-lang: [en]`, sources under
-`input/translations/en`). Everything below works the same for a further language
+**Language policy.** This module is **English-default with a German translation**
+(matching the sibling KDS modules): English is the default
+rendering language (`i18n-default-lang: en`), English
+the recommended second rendering (`i18n-lang: [de]`, sources under
+`input/translations/de`). Everything below works the same for a further language
 — replace `en` with that language code and add it to `i18n-lang` **and**
-`translation-sources`. `scripts/language-model-check.sh` accepts
-`i18n-lang: [en]` only, so a further language also extends its configuration
-check (section 1) in the same commit.
+`translation-sources`.
 
-> **Why translation is *additive*:** you never edit the German source to
+> **Why translation is *additive*:** you never edit the English source to
 > translate it. Each language gets its own file beside the source, and a part
-> with no translation falls back to the German source. Nothing added here can
+> with no translation falls back to the English source. Nothing added here can
 > break a build — at worst it is ignored.
 
 ---
@@ -52,7 +49,7 @@ Your IG's visible text comes from five places, each with its **own** mechanism:
 | 1 | **Narrative content** | your page prose | `input/translations/<lang>/pagecontent/<same-filename>.md` | **yes** |
 | 2 | **Menu** | `Home`, `Guidance` | `input/translations/<lang>/includes/menu.xml` | **yes** |
 | 3 | **Base UI chrome** (footer, buttons, boilerplate) | `Generated <date>`, `Table of Contents` | the UI-string catalogs of the base template, which the **IG template** pins | **no — inherited** |
-| 4 | **Conformance resources** | a profile element's `definition` | `input/translations/<lang>/<ResourceType>-<id>.po` | **yes** |
+| 4 | **Conformance resources** | a profile's `description` | `input/translations/<lang>/<ResourceType>-<id>.po` | **yes** |
 | 5 | **Page titles, breadcrumbs, table of contents** | the page heading `Guidance`, the breadcrumb trail, the ToC entries | `input/translations/<lang>/ImplementationGuide-<ig-id>.po` | **yes — and the file must be renamed** |
 
 > Layer 5 is the one that is easy to miss: without it a page whose *content* is
@@ -66,23 +63,17 @@ Your IG's visible text comes from five places, each with its **own** mechanism:
 ### 1. Narrative content (pages)
 
 Put the translated page under `pagecontent/` in the translation-source folder,
-with the **same file name** as the German source page:
+with the **same file name** as the English source page:
 
 ```text
-input/pagecontent/index.md                     # German  — the source
-input/translations/en/pagecontent/index.md     # English — renders on /en/
+input/pagecontent/index.md                     # English — the source
+input/translations/de/pagecontent/index.md     # English — renders on /de/
 ```
 
-- Keep structure, headings and links 1:1 with the German source page.
-- Give the English page the header
-  `<!-- English translation of the German default page input/pagecontent/<same-filename>.md. -->`
-  (an English intro note names `input/intro-notes/<file>` and keeps the comment
-  off its first line: IG Publisher 3.x stops the `-go-publish` run on an intro
-  note that starts with `<`, `FILE_MAY_BE_HTML`);
-  `scripts/language-model-check.sh` fails without it.
+- Keep structure, headings and links 1:1 with the English source page.
 - Translate prose, not identifiers: leave artifact links
   (`StructureDefinition-<id>.html`, …) and FHIR ids unchanged.
-- A page with no English translation falls back to the German source on `/en/`,
+- A page with no English translation falls back to the English source on `/en/`,
   with a "no translation available" note. Translate the pages that matter most
   first.
 
@@ -99,14 +90,12 @@ input/translations/en/pagecontent/index.md     # English — renders on /en/
 This module maintains its menu as **files**, one per language:
 
 ```text
-input/includes/menu.xml                      # German  — the source menu
-input/translations/en/includes/menu.xml      # English translation
+input/includes/menu.xml                      # English — the source menu
+input/translations/de/includes/menu.xml      # German translation
 ```
 
 When you add, rename or remove a page, update **both** files (and the `pages:`
-tree in `sushi-config.yaml`). The English menu keeps the header
-`<!-- English translation of the German default page input/includes/menu.xml. -->`;
-`scripts/language-model-check.sh` fails without it.
+tree in `sushi-config.yaml`).
 
 Rules:
 
@@ -148,45 +137,29 @@ For each resource whose text you want in English, add one supplement named
 exactly `<ResourceType>-<id>.po`:
 
 ```text
-input/translations/en/StructureDefinition-example-patient.po
+input/translations/de/StructureDefinition-example-patient.po
 ```
 
-Format (`msgid` = the German source, `msgstr` = the English translation):
+Format (`msgid` = the English source, `msgstr` = the English translation):
 
 ```po
-#: StructureDefinition.element.Patient.birthDate/definition
-msgid "Geburtsdatum der Patientin oder des Patienten"
-msgstr "Date of birth of the patient"
+#: StructureDefinition.description
+msgid "Minimales Beispielprofil …"
+msgstr "Minimal example profile …"
 ```
 
 - The `msgid` must match the generated German text **byte for byte** — copy it
   from `fsh-generated/resources/<Type>-<id>.json` after `sushi .` (quote style,
   umlauts and trailing punctuation included).
-- The location (`#:`) must be the one the publisher looks for: for a
-  StructureDefinition `StructureDefinition.element.<element id>/<field>`, for
-  other resources the element's path, which repeats the name of a nested
-  element (`CodeSystem.concept.concept.definition` for a concept one level
-  down).
 - The file name must match the **generated** `resourceType` + `id`, not the FSH
   name.
 
-### What actually renders (checked on IG Publisher 2.3.x)
-
-Checked on IG Publisher 2.3.0; the rows on StructureDefinitions, code systems
-and ExampleScenarios also with IG Publisher 2.3.2 on a German-first preview
-build from the migration of this module (branch
-`fix/examplescenario-instances`, 2026-09-11, gh-pages commit `2e645955f`) and
-in the publisher's import code. The workflows build with IG Publisher 3.0.11
-since PR #104; the table is not re-checked against it yet.
+### What actually renders (verified on IG Publisher 2.3.0)
 
 | Field | Translated by a `.po` supplement? |
 |---|---|
-| A StructureDefinition's element `short` / `definition` / `comment` / `requirements` | **Yes** |
-| A CodeSystem's (or Questionnaire's) resource-level `description` | **Yes** |
-| `CodeSystem.concept.definition` | **Yes** — mind the location of a nested concept (see above) |
-| `CodeSystem.concept.display` | **No** — localize with a language-tagged `designation` in the resource; a `.po` unit for the display overwrites that designation |
-| A StructureDefinition's resource-level `description`, its invariant texts and its slicing descriptions | **No** — the publisher's StructureDefinition import does not read them; they need a translation extension in the FSH |
-| ExampleScenario texts | **Only in the package** — the actor, process and instance tables the publisher renders stay in the source language; `process.step.operation.type` is not translated at all |
+| Resource-level `description` (StructureDefinition, CodeSystem, Questionnaire), and a StructureDefinition's element `definition` / `comment` / `requirements` | **Yes** |
+| `CodeSystem.concept.display` / `concept.definition` | **No** — localize with a language-tagged `designation` in the resource |
 | Resource `title` | **No** — it stays in the source language (German) in every rendering |
 | ValueSet texts | **No** — a supplement is silently ignored |
 | `ImplementationGuide.title`, `.publisher` and every `definition.page.title` | **Yes** — but through the IG-level catalogue, which is its own layer (§5) |
@@ -204,7 +177,7 @@ Page titles do **not** come from the page files. They come from
 catalogue for the ImplementationGuide resource itself:
 
 ```text
-input/translations/en/ImplementationGuide-<your-ig-id>.po
+input/translations/de/ImplementationGuide-<your-ig-id>.po
 ```
 
 This one file drives the page heading, the breadcrumb trail and the table of
@@ -214,11 +187,11 @@ contents on `/en/`. Without it, a page whose prose is fully English still render
 
 #### ⚠️ Rename the shipped catalogue — a file name that carries a placeholder
 
-*Inherited from the module template; the bootstrap of this module has done this
-step.* The module template ships this catalogue with a placeholder in its file
-name, `ImplementationGuide-mii-ig-{{MODULE_SLUG}}.po`, in its own translation
-folder. This module ships it as
-`input/translations/en/ImplementationGuide-mii-ig-dokument.po`.
+The scaffold ships the catalogue as:
+
+```text
+input/translations/de/ImplementationGuide-mii-ig-{{MODULE_SLUG}}.po
+```
 
 **The publisher matches the catalogue to its IG resource BY FILE NAME**
 (`<resourceType>-<id>`), so when you replace `{{MODULE_SLUG}}` in the file
@@ -227,9 +200,8 @@ folder. This module ships it as
 
 ```sh
 # your sushi-config.yaml has:  id: mii-ig-person
-# <translation folder> = the folder the catalogue ships in
-git mv '<translation folder>/ImplementationGuide-mii-ig-{{MODULE_SLUG}}.po' \
-       '<translation folder>/ImplementationGuide-mii-ig-person.po'
+git mv 'input/translations/de/ImplementationGuide-mii-ig-{{MODULE_SLUG}}.po' \
+       'input/translations/de/ImplementationGuide-mii-ig-person.po'
 ```
 
 > **Why this bites:** a catalogue whose name does not match an IG resource id is
@@ -289,11 +261,10 @@ sushi .
 2. `/en/` — menu in English; footer shows `Package … based on FHIR …` and
    `Generated <date>`.
 3. A translated page renders in English on `/en/`; an untranslated one falls back
-   to the German source.
-4. A translated profile element `definition` or code-system `description` is
-   English on that resource's own `/en/` page, German on `/de/`. The artifacts
-   index keeps the default-language (German) title and description in **both**
-   trees.
+   to the English source.
+4. A translated resource's `description` is English on that resource's own `/en/`
+   page, German on `/de/`. The artifacts index keeps the default-language
+   (German) title and description in **both** trees.
 5. On `/en/`, page **titles**, the **breadcrumb** trail (including its
    "Table of Contents" root) and the **table of contents** are English. If they
    are German, the IG-level catalogue is not being read — nine times out of ten
@@ -317,8 +288,8 @@ moves between them.
 | Menu QA error about `href="#"` | A dropdown parent has no real target | Point it at a real page (§2) |
 | Navigation differs between languages | An entry was added to one menu file only | Keep both menu files in step (§2) |
 | Base/footer labels blank in some language | Neither the pinned base template nor the IG template has a UI-string catalog for that language | Fix in the template repo (§3); rebuild once released — the URL reference in `ig.ini` fetches it |
-| A translated page does not appear on `/en/` | It is a `<name>-en.md` sibling, or the file name differs from the German source page | Move it to `input/translations/en/pagecontent/<same-filename>` (§1) |
-| A resource supplement does nothing | `msgid` mismatch, a location (`#:`) other than the publisher's, wrong file name, or an untranslatable field | Copy the `msgid` from `fsh-generated/resources/…`; check the location and the table in §4 |
+| A translated page does not appear on `/de/` | It is a `<name>-en.md` sibling, or the file name differs from the English source page | Move it to `input/translations/de/pagecontent/<same-filename>` (§1) |
+| A resource supplement does nothing | `msgid` mismatch, wrong file name, or an untranslatable field | Copy the `msgid` from `fsh-generated/resources/…`; check §4 |
 | **Page content is English but the title, breadcrumb and ToC entry stay German** | The IG-level catalogue was never renamed from `ImplementationGuide-mii-ig-{{MODULE_SLUG}}.po` to your IG id, so the publisher never matched it to the resource | Rename it to `ImplementationGuide-<your-ig-id>.po` (§5) |
 | One page title is English, another is not | That page's title is missing from the catalogue, or its `msgid` does not match the `pages:` title character for character | Add/correct the `msgid` (§5) |
 | The breadcrumb root is not translated on `/en/` | The catalogue has no `msgid "Table of Contents"` unit | Add that entry (§5) |
@@ -329,9 +300,7 @@ moves between them.
 ## Adding a third language
 
 1. Add the code to `i18n-lang` **and** a matching entry to `translation-sources`
-   in `sushi-config.yaml`. `scripts/language-model-check.sh` accepts
-   `i18n-lang: [en]` only, so extend its configuration check (section 1) in the
-   same commit.
+   in `sushi-config.yaml`.
 2. Create `input/translations/<lang>/` with `pagecontent/`, `includes/menu.xml`
    and any resource `.po` files.
 3. Copy the IG-level catalogue to

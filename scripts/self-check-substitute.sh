@@ -19,11 +19,10 @@
 #
 # WHAT IT TOUCHES
 #   sushi-config.yaml, ig.ini and every build input under input/ — contents AND
-#   file names (the IG-level catalogue ImplementationGuide-mii-ig-{{MODULE_SLUG}}.po
-#   in the template's translation folder must be RENAMED as well as substituted,
-#   or the publisher silently ignores it and the translated pages fall back to
-#   default-language titles). Nothing is ever committed: the workflows do not
-#   push source.
+#   file names (input/translations/de/ImplementationGuide-mii-ig-{{MODULE_SLUG}}.po
+#   must be RENAMED as well as substituted, or the publisher silently ignores it
+#   and English pages fall back to German titles). Nothing is ever committed:
+#   the workflows do not push source.
 #
 # THE DEMO VERSION — SELF_CHECK_RELEASE_TAG
 #   CALVER_VERSION is what the rendered demo displays as its version. Left to
@@ -133,7 +132,7 @@ done
 # (ImplementationGuide-mii-ig-{{MODULE_SLUG}}.po), and the publisher matches it
 # to fsh-generated/resources/<Type>-<id>.json BY NAME. Left unrenamed it is
 # silently ignored and the translated variant falls back to default-language
-# page titles — visible as untranslated breadcrumbs on a fully translated page.
+# page titles — visible as English breadcrumbs on a fully translated page.
 # Rename after the content pass so both are done.
 find input -depth -name '*{{*}}*' | while read -r placeheld; do
   renamed="${placeheld}"
