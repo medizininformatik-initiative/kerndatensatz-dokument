@@ -2,8 +2,6 @@
 
 ## Changelog
 
-This page includes translations from the original source language in which the guide was authored. Information on these translations and instructions on how to provide feedback on the translations can be found [here](translationinfo.md).
-
 This page contains a changelog describing the changes between versions.
 
 It records the changes between the released versions of the **Dokument** module, newest version first, and follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the KDS calendar versioning scheme described on the [Versioning](version-history.md) page.
@@ -47,7 +45,9 @@ Final version of release 2027, built against the released Meta 2027.0.0 and Base
 
 #### Changed
 
-* **Status** — the guide has the status `active` instead of `draft`.
+* **Status** — the guide has the status `active` instead of `draft`
+* **Language** — the guide renders in English by default again, with German as the translation on `/de/`, as up to `2027.0.0-ballot.2`; only `2027.0.0-rc.1` rendered in German by default. Browsers in a language other than German or English land on the English version; `ImplementationGuide.language` is `en`, and the page titles in the ImplementationGuide resource are English ([#131](https://github.com/medizininformatik-initiative/kerndatensatz-dokument/pull/131))
+* **English texts of the artifacts** — the English texts of the logical model, the ExampleScenario, the CodeSystem and the extension for the NLP processing status are translation extensions in the FSH instead of translation catalogues; the texts are unchanged. The mapping table on the [Logical Models](logical-models.md) page still shows the English definitions, now read from the translation extensions ([#131](https://github.com/medizininformatik-initiative/kerndatensatz-dokument/pull/131))
 * **Profile overview** — the [Profiles](profiles.md) page lists, below the differential and the snapshot, the seven invariants `MII_PR_Dokument_Dokument` defines itself (`mii-iv-dokument-dokument-type`, `mii-iv-dokument-dokument-category`, `mii-iv-dokument-nlp-1` to `-nlp-5`); for the inherited rules it links to the artifact page ([#124](https://github.com/medizininformatik-initiative/kerndatensatz-dokument/pull/124))
 * **Dependency** — `ihe.formatcode.fhir` 1.4.0 → 1.6.0; the `formatcode` CodeSystem and ValueSet are the same in both versions ([#127](https://github.com/medizininformatik-initiative/kerndatensatz-dokument/pull/127))
 * **ImplementationGuide page** — shows the guide's expansion parameters; the CapabilityStatement's description no longer starts with whitespace ([#127](https://github.com/medizininformatik-initiative/kerndatensatz-dokument/pull/127))
@@ -58,7 +58,7 @@ Final version of release 2027, built against the released Meta 2027.0.0 and Base
 
 * **Origin project** — unchanged from 2027.0.0-rc.1: the attribute is submitted to the NSG, the decision is pending. If the NSG decides otherwise, a later release changes or withdraws the slice `meta.tag:herkunftsprojekt`; that would be a breaking change ([#75](https://github.com/medizininformatik-initiative/kerndatensatz-dokument/issues/75))
 * **eventCodeList** — unchanged from 2027.0.0-rc.1 ([#33](https://github.com/medizininformatik-initiative/kerndatensatz-dokument/issues/33))
-* **Format code** — the ValueSet `MII_VS_Dokument_Format_Code` cannot be expanded: `IHEXDSformatCodeINTL` from `de.ihe-d.terminology` 3.0.1 includes a code from `urn:dicom:uid`, which neither SU-TermServ nor tx.fhir.org knows. The value set's page therefore shows no expansion; the replacement by `ihe-de.iti.xds-vs` is pending, as for the eventCodeList issue ([#33](https://github.com/medizininformatik-initiative/kerndatensatz-dokument/issues/33))
+* **Format code** — also affects 2027.0.0-rc.1: the ValueSet `MII_VS_Dokument_Format_Code` cannot be expanded: `IHEXDSformatCodeINTL` from `de.ihe-d.terminology` 3.0.1 includes a code from `urn:dicom:uid`, which neither SU-TermServ nor tx.fhir.org knows. The value set's page therefore shows no expansion; the replacement by `ihe-de.iti.xds-vs` is pending, as for the eventCodeList issue ([#33](https://github.com/medizininformatik-initiative/kerndatensatz-dokument/issues/33))
 * **Annotations in the NLP example** — unchanged from 2027.0.0-rc.1 ([#103](https://github.com/medizininformatik-initiative/kerndatensatz-dokument/issues/103))
 
 -------

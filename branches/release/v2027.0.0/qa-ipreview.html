@@ -277,7 +277,7 @@ This material derives from the HL7 Terminology (THO). THO is copyright &copy;198
                  HL7&reg;, FHIR&reg; and the FHIR flame design are registered trademarks of Health Level Seven International. Their use does not constitute endorsement by HL7.
 
           
-         (        <a href="en/version-history.html">src</a>
+         (        <a href="validate.html">src</a>
 )
       </li>
       <li>
@@ -309,7 +309,7 @@ This material derives from the HL7 Terminology (THO). THO is copyright &copy;198
                  HL7&reg;, FHIR&reg; and the FHIR flame design are registered trademarks of Health Level Seven International. Their use does not constitute endorsement by HL7.
 
           
-         (        <a href="validate.html">src</a>
+         (        <a href="de/version-history.html">src</a>
 )
       </li>
       <li>
@@ -542,7 +542,7 @@ Konformität<b class="caret"> </b>          </a>
           Package de.medizininformatikinitiative.kerndatensatz.dokument#2027.0.0 basiert auf           <a style="color: var(--footer-hyperlink-text-color)" href="http://hl7.org/fhir/R4/">FHIR 4.0.1</a>
 .
           Erstellt 
-            <span title="2026-12-17 16:23:00 +0000">
+            <span title="2026-12-17 19:02:00 +0000">
     2026-12-17
   </span>
 
@@ -10389,6 +10389,48 @@ beschreibt.
           <a href="de/changes.html">web</a>
         </td>
         <td>
+          <a href="https://github.com/medizininformatik-initiative/kerndatensatz-dokument/pull/131">github.com</a>
+        </td>
+        <td>
+          <strong>Sprache</strong>
+ — der Leitfaden erscheint wieder standardmäßig auf Englisch,
+Deutsch ist die Übersetzung unter           <code class="language-plaintext highlighter-rouge">/de/</code>
+, wie bis           <code class="language-plaintext highlighter-rouge">2027.0.0-ballot.2</code>
+; nur
+          <code class="language-plaintext highlighter-rouge">2027.0.0-rc.1</code>
+ erschien standardmäßig auf Deutsch. Browser in einer
+anderen Sprache als Deutsch oder Englisch landen auf der englischen Fassung;
+          <code class="language-plaintext highlighter-rouge">ImplementationGuide.language</code>
+ ist           <code class="language-plaintext highlighter-rouge">en</code>
+, die Seitentitel in der
+ImplementationGuide-Ressource sind englisch
+(          <a href="https://github.com/medizininformatik-initiative/kerndatensatz-dokument/pull/131">#131</a>
+)
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <a href="de/changes.html">web</a>
+        </td>
+        <td>
+          <a href="https://github.com/medizininformatik-initiative/kerndatensatz-dokument/pull/131">github.com</a>
+        </td>
+        <td>
+          <strong>Englische Texte der Artefakte</strong>
+ — die englischen Texte des Logischen
+Modells, des ExampleScenario sowie von CodeSystem und Extension zum
+NLP-Verarbeitungsstatus stehen als Übersetzungs-Extensions im FSH statt in
+Übersetzungskatalogen; die Texte sind unverändert. Die Mapping-Tabelle der
+englischen Seite Logical Models zeigt die englischen Definitionen weiterhin,
+jetzt aus den Übersetzungs-Extensions (          <a href="https://github.com/medizininformatik-initiative/kerndatensatz-dokument/pull/131">#131</a>
+)
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <a href="de/changes.html">web</a>
+        </td>
+        <td>
           <a href="https://github.com/medizininformatik-initiative/kerndatensatz-dokument/pull/124">github.com</a>
         </td>
         <td>
@@ -10433,7 +10475,7 @@ ValueSet           <code class="language-plaintext highlighter-rouge">formatcode
           <a href="https://github.com/medizininformatik-initiative/kerndatensatz-dokument/pull/127">github.com</a>
         </td>
         <td>
-          <strong>Seite des ImplementationGuide</strong>
+          <strong>Seite des ImplementationGuides</strong>
  — zeigt die Expansionsparameter des
 Leitfadens; die Beschreibung des CapabilityStatements beginnt nicht mehr mit
 Leerzeichen (          <a href="https://github.com/medizininformatik-initiative/kerndatensatz-dokument/pull/127">#127</a>
@@ -10511,7 +10553,7 @@ zurück; das wäre ein Breaking Change
         </td>
         <td>
           <strong>Format-Code</strong>
- — das ValueSet           <code class="language-plaintext highlighter-rouge">MII_VS_Dokument_Format_Code</code>
+ — betrifft auch 2027.0.0-rc.1: das ValueSet           <code class="language-plaintext highlighter-rouge">MII_VS_Dokument_Format_Code</code>
  lässt sich nicht
 expandieren:           <code class="language-plaintext highlighter-rouge">IHEXDSformatCodeINTL</code>
  aus           <code class="language-plaintext highlighter-rouge">de.ihe-d.terminology</code>
@@ -11789,40 +11831,14 @@ nicht dieser Leitfaden.
           <a href="de/translationinfo.html">web</a>
         </td>
         <td>
-          <a href="https://www.medizininformatik-initiative.de/sites/default/files/2026-07/KDS-Governance-v4.pdf">www.medizininformatik-initiative.de</a>
-        </td>
-        <td>
-Dieser Leitfaden ist           <strong>deutschsprachig</strong>
- (Standardsprache);           <strong>Englisch</strong>
- ist die
-Übersetzung. Das folgt der
-          <a href="https://www.medizininformatik-initiative.de/sites/default/files/2026-07/KDS-Governance-v4.pdf">KDS-Governance</a>
-
-(Version 4.0, Abschnitt 4.4), nach der Implementierungsleitfäden primär in
-deutscher Sprache ausgeführt werden. Adressen ohne Sprachordner leiten nach der
-Browsersprache auf           <code class="language-plaintext highlighter-rouge">/de/</code>
- oder           <code class="language-plaintext highlighter-rouge">/en/</code>
- weiter; Browser in anderen Sprachen landen
-auf           <code class="language-plaintext highlighter-rouge">/de/</code>
-. Über den Sprachumschalter oben rechts wechseln Sie zwischen           <code class="language-plaintext highlighter-rouge">/de/</code>
-
-und           <code class="language-plaintext highlighter-rouge">/en/</code>
-.
-        </td>
-      </tr>
-      <tr>
-        <td>
-          <a href="de/translationinfo.html">web</a>
-        </td>
-        <td>
           <a href="https://github.com/medizininformatik-initiative/kerndatensatz-dokument/blob/main/docs/recipes/add-translation.md">github.com</a>
         </td>
         <td>
-Übersetzte Seiten liegen unter           <code class="language-plaintext highlighter-rouge">input/translations/en/pagecontent/</code>
+Übersetzte Seiten liegen unter           <code class="language-plaintext highlighter-rouge">input/translations/de/pagecontent/</code>
  (gleicher
-Dateiname wie die deutsche Seite); Ressourcen-Übersetzungen als           <code class="language-plaintext highlighter-rouge">.po</code>
--Dateien
-unter           <code class="language-plaintext highlighter-rouge">input/translations/en/</code>
+Dateiname wie die englische Seite); die deutschen Seitentitel stehen im
+          <code class="language-plaintext highlighter-rouge">.po</code>
+-Katalog unter           <code class="language-plaintext highlighter-rouge">input/translations/de/</code>
 . Details:
           <a href="https://github.com/medizininformatik-initiative/kerndatensatz-dokument/blob/main/docs/recipes/add-translation.md">
 <code class="language-plaintext highlighter-rouge">docs/recipes/add-translation.md</code>          </a>
@@ -12127,7 +12143,7 @@ Conformance<b class="caret"> </b>          </a>
           Package de.medizininformatikinitiative.kerndatensatz.dokument#2027.0.0 based on           <a style="color: var(--footer-hyperlink-text-color)" href="http://hl7.org/fhir/R4/">FHIR 4.0.1</a>
 .
           Generated 
-            <span title="2026-12-17 16:23:00 +0000">
+            <span title="2026-12-17 19:02:00 +0000">
     2026-12-17
   </span>
 
@@ -12499,6 +12515,50 @@ versioning scheme described on the           <a href="version-history.html">Vers
           <a href="en/changes.html">web</a>
         </td>
         <td>
+          <a href="https://github.com/medizininformatik-initiative/kerndatensatz-dokument/pull/131">github.com</a>
+        </td>
+        <td>
+          <strong>Language</strong>
+ — the guide renders in English by default again, with German
+as the translation on           <code class="language-plaintext highlighter-rouge">/de/</code>
+, as up to           <code class="language-plaintext highlighter-rouge">2027.0.0-ballot.2</code>
+; only
+          <code class="language-plaintext highlighter-rouge">2027.0.0-rc.1</code>
+ rendered in German by default. Browsers in a language
+other than German or English land on the English version;
+          <code class="language-plaintext highlighter-rouge">ImplementationGuide.language</code>
+ is           <code class="language-plaintext highlighter-rouge">en</code>
+, and the page titles in the
+ImplementationGuide resource are English
+(          <a href="https://github.com/medizininformatik-initiative/kerndatensatz-dokument/pull/131">#131</a>
+)
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <a href="en/changes.html">web</a>
+        </td>
+        <td>
+          <a href="https://github.com/medizininformatik-initiative/kerndatensatz-dokument/pull/131">github.com</a>
+        </td>
+        <td>
+          <strong>English texts of the artifacts</strong>
+ — the English texts of the logical
+model, the ExampleScenario, the CodeSystem and the extension for the NLP
+processing status are translation extensions in the FSH instead of
+translation catalogues; the texts are unchanged. The mapping table on the
+          <a href="logical-models.html">Logical Models</a>
+ page still shows the English
+definitions, now read from the translation extensions
+(          <a href="https://github.com/medizininformatik-initiative/kerndatensatz-dokument/pull/131">#131</a>
+)
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <a href="en/changes.html">web</a>
+        </td>
+        <td>
           <a href="https://github.com/medizininformatik-initiative/kerndatensatz-dokument/pull/124">github.com</a>
         </td>
         <td>
@@ -12621,7 +12681,7 @@ that would be a breaking change
         </td>
         <td>
           <strong>Format code</strong>
- — the ValueSet           <code class="language-plaintext highlighter-rouge">MII_VS_Dokument_Format_Code</code>
+ — also affects 2027.0.0-rc.1: the ValueSet           <code class="language-plaintext highlighter-rouge">MII_VS_Dokument_Format_Code</code>
  cannot be
 expanded:           <code class="language-plaintext highlighter-rouge">IHEXDSformatCodeINTL</code>
  from           <code class="language-plaintext highlighter-rouge">de.ihe-d.terminology</code>
@@ -13891,39 +13951,14 @@ by the DIMP configuration, not by this guide.
           <a href="en/translationinfo.html">web</a>
         </td>
         <td>
-          <a href="https://www.medizininformatik-initiative.de/sites/default/files/2026-07/KDS-Governance-v4.pdf">www.medizininformatik-initiative.de</a>
-        </td>
-        <td>
-This guide is           <strong>German-language</strong>
- (default language);           <strong>English</strong>
- is the
-translation. This follows the
-          <a href="https://www.medizininformatik-initiative.de/sites/default/files/2026-07/KDS-Governance-v4.pdf">KDS governance</a>
-
-(version 4.0, section 4.4), under which implementation guides are written
-primarily in German. Addresses without a language folder redirect to           <code class="language-plaintext highlighter-rouge">/de/</code>
- or
-          <code class="language-plaintext highlighter-rouge">/en/</code>
- by browser language; browsers in any other language land on           <code class="language-plaintext highlighter-rouge">/de/</code>
-. Use
-the language switcher at the top right to change between           <code class="language-plaintext highlighter-rouge">/de/</code>
- and           <code class="language-plaintext highlighter-rouge">/en/</code>
-.
-        </td>
-      </tr>
-      <tr>
-        <td>
-          <a href="en/translationinfo.html">web</a>
-        </td>
-        <td>
           <a href="https://github.com/medizininformatik-initiative/kerndatensatz-dokument/blob/main/docs/recipes/add-translation.md">github.com</a>
         </td>
         <td>
-Translated pages live under           <code class="language-plaintext highlighter-rouge">input/translations/en/pagecontent/</code>
+Translated pages live under           <code class="language-plaintext highlighter-rouge">input/translations/de/pagecontent/</code>
  (same file
-name as the German page); resource translations are           <code class="language-plaintext highlighter-rouge">.po</code>
- files under
-          <code class="language-plaintext highlighter-rouge">input/translations/en/</code>
+name as the English page); the German page titles are in the           <code class="language-plaintext highlighter-rouge">.po</code>
+ catalogue
+under           <code class="language-plaintext highlighter-rouge">input/translations/de/</code>
 . Details:
           <a href="https://github.com/medizininformatik-initiative/kerndatensatz-dokument/blob/main/docs/recipes/add-translation.md">
 <code class="language-plaintext highlighter-rouge">docs/recipes/add-translation.md</code>          </a>

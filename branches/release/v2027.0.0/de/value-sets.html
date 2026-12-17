@@ -196,12 +196,8 @@
             </button>
             <a class="navbar-brand hidden" href="http://hl7.org/fhir/R4/index.html">FHIR</a>
             <div class="nav-collapse collapse navbar-inverse-collapse">
-              <!-- Menu in the IG's DEFAULT language (German); the English translation is
-     input/translations/en/includes/menu.xml.
-     The IG Publisher renders the navigation from this file. To translate it,
-     ship a per-language copy at input/translations/<lang>/includes/menu.xml —
-     the `menu:` property in sushi-config.yaml generates a single menu.xml and
-     cannot be translated. -->
+              <!-- German translation of input/includes/menu.xml (the English default menu).
+     Keep the href targets IDENTICAL to the source menu; translate only labels. -->
 <ul xmlns="http://www.w3.org/1999/xhtml" class="nav navbar-nav">
   <li><a href="index.html">Startseite</a></li>
   <li class="dropdown">
@@ -316,6 +312,13 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
 
 
 
+<div class="ig-highlight ig-highlight-grey">
+
+<p>Diese Seite enthält Übersetzungen aus der Originalsprache, in der der Leitfaden verfasst wurde.  Informationen zu diesen Übersetzungen und Anweisungen zum Abgeben von Feedback zu den Übersetzungen finden Sie <a href="translationinfo.html">hier</a>.</p>
+
+
+</div>
+
 
 
 
@@ -334,8 +337,10 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
 
 </div>
 <!-- markdownlint-disable MD041 -->
-<!-- Standardsprachseite (Deutsch; DE-first). Englische Übersetzung:
-     input/translations/en/pagecontent/value-sets.md (aufgeteilt aus
+<!-- German translation of the English default page input/pagecontent/value-sets.md.
+     Keep structure, headings and links 1:1 with the source; translate only the text. -->
+<!-- Deutsche Übersetzung; englische Standardseite:
+     input/pagecontent/value-sets.md (aufgeteilt aus
      der früheren Seite terminology.md gemäß der TF-KDS-abgestimmten Menüstruktur).
      Der IG-Publisher listet die ValueSets auf den Artefakt-Seiten automatisch;
      hier stehen die MII-Hinweise dazu sowie die Abschnitte zu den definierten
@@ -581,7 +586,7 @@ enthält alle Codes des CodeSystems
           IG © 2026+ <a style="color:var(--footer-hyperlink-text-color)" href="https://www.netzwerk-universitaetsmedizin.de">NUM-DIZ</a>.  
           Package de.medizininformatikinitiative.kerndatensatz.dokument#2027.0.0 basiert auf <a style="color: var(--footer-hyperlink-text-color)" href="http://hl7.org/fhir/R4/">FHIR 4.0.1</a>.
           Erstellt 
-  <span title="2026-12-17 16:23:00 +0000">
+  <span title="2026-12-17 19:02:00 +0000">
     2026-12-17
   </span>
 

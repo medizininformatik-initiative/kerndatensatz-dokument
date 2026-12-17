@@ -196,12 +196,8 @@
             </button>
             <a class="navbar-brand hidden" href="http://hl7.org/fhir/R4/index.html">FHIR</a>
             <div class="nav-collapse collapse navbar-inverse-collapse">
-              <!-- Menu in the IG's DEFAULT language (German); the English translation is
-     input/translations/en/includes/menu.xml.
-     The IG Publisher renders the navigation from this file. To translate it,
-     ship a per-language copy at input/translations/<lang>/includes/menu.xml —
-     the `menu:` property in sushi-config.yaml generates a single menu.xml and
-     cannot be translated. -->
+              <!-- German translation of input/includes/menu.xml (the English default menu).
+     Keep the href targets IDENTICAL to the source menu; translate only labels. -->
 <ul xmlns="http://www.w3.org/1999/xhtml" class="nav navbar-nav">
   <li><a href="index.html">Startseite</a></li>
   <li class="dropdown">
@@ -316,6 +312,13 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
 
 
 
+<div class="ig-highlight ig-highlight-grey">
+
+<p>Diese Seite enthält Übersetzungen aus der Originalsprache, in der der Leitfaden verfasst wurde.  Informationen zu diesen Übersetzungen und Anweisungen zum Abgeben von Feedback zu den Übersetzungen finden Sie <a href="translationinfo.html">hier</a>.</p>
+
+
+</div>
+
 
 
 
@@ -340,8 +343,10 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
 
 </div>
 <!-- markdownlint-disable MD041 -->
-<!-- Standardsprachseite (Deutsch). Die englische Übersetzung liegt unter
-     input/translations/en/pagecontent/changes.md — beide Dateien müssen dasselbe aussagen. Struktur aus kerndatensatz-basis
+<!-- German translation of the English default page input/pagecontent/changes.md.
+     Keep structure, headings and links 1:1 with the source; translate only the text. -->
+<!-- Deutsche Übersetzung. Die englische Standardseite liegt unter
+     input/pagecontent/changes.md — beide Dateien müssen dasselbe aussagen. Struktur aus kerndatensatz-basis
      input/pagecontent/changes.md (Branch main) — ein Abschnitt je Version,
      neueste zuerst — und aus der MII-Release-Notes-Vorlage
      (kerndatensatz-meta/implementation-guides/MedizininformatikInitiative-ImplementationGuide-Template/
@@ -439,7 +444,20 @@ kanonischen URL ausliefert (siehe <a href="version-history.html">Versionierung</
 <h4 id="geändert">Geändert</h4>
 
 <ul>
-  <li><strong>Status</strong> — der Leitfaden hat den Status <code class="language-plaintext highlighter-rouge">active</code> statt <code class="language-plaintext highlighter-rouge">draft</code>.</li>
+  <li><strong>Status</strong> — der Leitfaden hat den Status <code class="language-plaintext highlighter-rouge">active</code> statt <code class="language-plaintext highlighter-rouge">draft</code></li>
+  <li><strong>Sprache</strong> — der Leitfaden erscheint wieder standardmäßig auf Englisch,
+Deutsch ist die Übersetzung unter <code class="language-plaintext highlighter-rouge">/de/</code>, wie bis <code class="language-plaintext highlighter-rouge">2027.0.0-ballot.2</code>; nur
+<code class="language-plaintext highlighter-rouge">2027.0.0-rc.1</code> erschien standardmäßig auf Deutsch. Browser in einer
+anderen Sprache als Deutsch oder Englisch landen auf der englischen Fassung;
+<code class="language-plaintext highlighter-rouge">ImplementationGuide.language</code> ist <code class="language-plaintext highlighter-rouge">en</code>, die Seitentitel in der
+ImplementationGuide-Ressource sind englisch
+(<a href="https://github.com/medizininformatik-initiative/kerndatensatz-dokument/pull/131">#131</a>)</li>
+  <li><strong>Englische Texte der Artefakte</strong> — die englischen Texte des Logischen
+Modells, des ExampleScenario sowie von CodeSystem und Extension zum
+NLP-Verarbeitungsstatus stehen als Übersetzungs-Extensions im FSH statt in
+Übersetzungskatalogen; die Texte sind unverändert. Die Mapping-Tabelle der
+englischen Seite Logical Models zeigt die englischen Definitionen weiterhin,
+jetzt aus den Übersetzungs-Extensions (<a href="https://github.com/medizininformatik-initiative/kerndatensatz-dokument/pull/131">#131</a>)</li>
   <li><strong>Profilübersicht</strong> — die Seite <a href="profiles.html">Profile</a> listet unter
 Differential und Snapshot die sieben Invarianten, die
 <code class="language-plaintext highlighter-rouge">MII_PR_Dokument_Dokument</code> selbst festlegt (<code class="language-plaintext highlighter-rouge">mii-iv-dokument-dokument-type</code>,
@@ -449,7 +467,7 @@ für die geerbten Regeln verweist sie auf die Artefaktseite
   <li><strong>Abhängigkeit</strong> — <code class="language-plaintext highlighter-rouge">ihe.formatcode.fhir</code> 1.4.0 → 1.6.0; CodeSystem und
 ValueSet <code class="language-plaintext highlighter-rouge">formatcode</code> sind in beiden Versionen gleich
 (<a href="https://github.com/medizininformatik-initiative/kerndatensatz-dokument/pull/127">#127</a>)</li>
-  <li><strong>Seite des ImplementationGuide</strong> — zeigt die Expansionsparameter des
+  <li><strong>Seite des ImplementationGuides</strong> — zeigt die Expansionsparameter des
 Leitfadens; die Beschreibung des CapabilityStatements beginnt nicht mehr mit
 Leerzeichen (<a href="https://github.com/medizininformatik-initiative/kerndatensatz-dokument/pull/127">#127</a>)</li>
   <li><strong>QA</strong> — die verbleibenden Warnungen sind in <code class="language-plaintext highlighter-rouge">input/ignoreWarnings.txt</code>
@@ -468,7 +486,7 @@ zurück; das wäre ein Breaking Change
 (<a href="https://github.com/medizininformatik-initiative/kerndatensatz-dokument/issues/75">#75</a>)</li>
   <li><strong>eventCodeList</strong> — unverändert gegenüber 2027.0.0-rc.1
 (<a href="https://github.com/medizininformatik-initiative/kerndatensatz-dokument/issues/33">#33</a>)</li>
-  <li><strong>Format-Code</strong> — das ValueSet <code class="language-plaintext highlighter-rouge">MII_VS_Dokument_Format_Code</code> lässt sich nicht
+  <li><strong>Format-Code</strong> — betrifft auch 2027.0.0-rc.1: das ValueSet <code class="language-plaintext highlighter-rouge">MII_VS_Dokument_Format_Code</code> lässt sich nicht
 expandieren: <code class="language-plaintext highlighter-rouge">IHEXDSformatCodeINTL</code> aus <code class="language-plaintext highlighter-rouge">de.ihe-d.terminology</code> 3.0.1 enthält
 einen Code aus <code class="language-plaintext highlighter-rouge">urn:dicom:uid</code>, den weder SU-TermServ noch tx.fhir.org
 kennen. Die Seite des ValueSets zeigt daher keine Expansion; die Ablösung
@@ -888,7 +906,7 @@ siehe
           IG © 2026+ <a style="color:var(--footer-hyperlink-text-color)" href="https://www.netzwerk-universitaetsmedizin.de">NUM-DIZ</a>.  
           Package de.medizininformatikinitiative.kerndatensatz.dokument#2027.0.0 basiert auf <a style="color: var(--footer-hyperlink-text-color)" href="http://hl7.org/fhir/R4/">FHIR 4.0.1</a>.
           Erstellt 
-  <span title="2026-12-17 16:23:00 +0000">
+  <span title="2026-12-17 19:02:00 +0000">
     2026-12-17
   </span>
 

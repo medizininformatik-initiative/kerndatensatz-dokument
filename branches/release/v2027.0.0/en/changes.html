@@ -196,8 +196,12 @@
             </button>
             <a class="navbar-brand hidden" href="http://hl7.org/fhir/R4/index.html">FHIR</a>
             <div class="nav-collapse collapse navbar-inverse-collapse">
-              <!-- English translation of the German default page input/includes/menu.xml.
-     Keep the href targets IDENTICAL to the source menu; translate only labels. -->
+              <!-- Menu in the IG's DEFAULT language (English); the German translation is
+     input/translations/de/includes/menu.xml.
+     The IG Publisher renders the navigation from this file. To translate it,
+     ship a per-language copy at input/translations/<lang>/includes/menu.xml —
+     the `menu:` property in sushi-config.yaml generates a single menu.xml and
+     cannot be translated. -->
 <ul xmlns="http://www.w3.org/1999/xhtml" class="nav navbar-nav">
   <li><a href="index.html">Home</a></li>
   <li class="dropdown">
@@ -312,13 +316,6 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
 
 
 
-<div class="ig-highlight ig-highlight-grey">
-
-<p>This page includes translations from the original source language in which the guide was authored.  Information on these translations and instructions on how to provide feedback on the translations can be found <a href="translationinfo.html">here</a>.</p>
-
-
-</div>
-
 
 
 
@@ -343,8 +340,8 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
 
 </div>
 <!-- markdownlint-disable MD041 -->
-<!-- English translation of the German default page
-     input/pagecontent/changes.md (DE-first) — keep both files in step.
+<!-- Default-language page (English, EN-first). German translation:
+     input/translations/de/pagecontent/changes.md — keep both files in step.
      Structure ported from kerndatensatz-basis input/pagecontent/changes.md
      (branch main) — one section per version, newest first — and from the MII IG
      release-notes template
@@ -435,7 +432,21 @@ only once the MII website serves the publication history at the canonical URL
 <h4 id="changed">Changed</h4>
 
 <ul>
-  <li><strong>Status</strong> — the guide has the status <code class="language-plaintext highlighter-rouge">active</code> instead of <code class="language-plaintext highlighter-rouge">draft</code>.</li>
+  <li><strong>Status</strong> — the guide has the status <code class="language-plaintext highlighter-rouge">active</code> instead of <code class="language-plaintext highlighter-rouge">draft</code></li>
+  <li><strong>Language</strong> — the guide renders in English by default again, with German
+as the translation on <code class="language-plaintext highlighter-rouge">/de/</code>, as up to <code class="language-plaintext highlighter-rouge">2027.0.0-ballot.2</code>; only
+<code class="language-plaintext highlighter-rouge">2027.0.0-rc.1</code> rendered in German by default. Browsers in a language
+other than German or English land on the English version;
+<code class="language-plaintext highlighter-rouge">ImplementationGuide.language</code> is <code class="language-plaintext highlighter-rouge">en</code>, and the page titles in the
+ImplementationGuide resource are English
+(<a href="https://github.com/medizininformatik-initiative/kerndatensatz-dokument/pull/131">#131</a>)</li>
+  <li><strong>English texts of the artifacts</strong> — the English texts of the logical
+model, the ExampleScenario, the CodeSystem and the extension for the NLP
+processing status are translation extensions in the FSH instead of
+translation catalogues; the texts are unchanged. The mapping table on the
+<a href="logical-models.html">Logical Models</a> page still shows the English
+definitions, now read from the translation extensions
+(<a href="https://github.com/medizininformatik-initiative/kerndatensatz-dokument/pull/131">#131</a>)</li>
   <li><strong>Profile overview</strong> — the <a href="profiles.html">Profiles</a> page lists, below
 the differential and the snapshot, the seven invariants
 <code class="language-plaintext highlighter-rouge">MII_PR_Dokument_Dokument</code> defines itself (<code class="language-plaintext highlighter-rouge">mii-iv-dokument-dokument-type</code>,
@@ -464,7 +475,7 @@ that would be a breaking change
 (<a href="https://github.com/medizininformatik-initiative/kerndatensatz-dokument/issues/75">#75</a>)</li>
   <li><strong>eventCodeList</strong> — unchanged from 2027.0.0-rc.1
 (<a href="https://github.com/medizininformatik-initiative/kerndatensatz-dokument/issues/33">#33</a>)</li>
-  <li><strong>Format code</strong> — the ValueSet <code class="language-plaintext highlighter-rouge">MII_VS_Dokument_Format_Code</code> cannot be
+  <li><strong>Format code</strong> — also affects 2027.0.0-rc.1: the ValueSet <code class="language-plaintext highlighter-rouge">MII_VS_Dokument_Format_Code</code> cannot be
 expanded: <code class="language-plaintext highlighter-rouge">IHEXDSformatCodeINTL</code> from <code class="language-plaintext highlighter-rouge">de.ihe-d.terminology</code> 3.0.1 includes
 a code from <code class="language-plaintext highlighter-rouge">urn:dicom:uid</code>, which neither SU-TermServ nor tx.fhir.org
 knows. The value set's page therefore shows no expansion; the replacement by
@@ -880,7 +891,7 @@ see
           IG © 2026+ <a style="color:var(--footer-hyperlink-text-color)" href="https://www.netzwerk-universitaetsmedizin.de">NUM-DIZ</a>.  
           Package de.medizininformatikinitiative.kerndatensatz.dokument#2027.0.0 based on <a style="color: var(--footer-hyperlink-text-color)" href="http://hl7.org/fhir/R4/">FHIR 4.0.1</a>.
           Generated 
-  <span title="2026-12-17 16:23:00 +0000">
+  <span title="2026-12-17 19:02:00 +0000">
     2026-12-17
   </span>
 

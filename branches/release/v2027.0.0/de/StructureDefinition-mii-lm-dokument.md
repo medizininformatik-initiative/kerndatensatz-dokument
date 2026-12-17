@@ -52,35 +52,9 @@ Weitere Repräsentationen des Profils: [CSV](../StructureDefinition-mii-lm-dokum
   "url" : "https://www.medizininformatik-initiative.de/fhir/ext/modul-dokument/StructureDefinition/mii-lm-dokument",
   "version" : "2027.0.0",
   "name" : "MII_LM_Dokument",
-  "_name" : {
-    "extension" : [{
-      "extension" : [{
-        "url" : "lang",
-        "valueCode" : "en"
-      },
-      {
-        "url" : "content",
-        "valueString" : "MII_LM_Dokument"
-      }],
-      "url" : "http://hl7.org/fhir/StructureDefinition/translation"
-    }]
-  },
   "title" : "MII LM Dokument",
-  "_title" : {
-    "extension" : [{
-      "extension" : [{
-        "url" : "lang",
-        "valueCode" : "en"
-      },
-      {
-        "url" : "content",
-        "valueString" : "MII LM Dokument"
-      }],
-      "url" : "http://hl7.org/fhir/StructureDefinition/translation"
-    }]
-  },
   "status" : "active",
-  "date" : "2026-12-17T16:23:36+00:00",
+  "date" : "2026-12-17T19:02:58+00:00",
   "publisher" : "NUM-DIZ",
   "contact" : [{
     "name" : "NUM-DIZ",
@@ -101,33 +75,7 @@ Weitere Repräsentationen des Profils: [CSV](../StructureDefinition-mii-lm-dokum
   "mapping" : [{
     "identity" : "mii-map-dokument",
     "name" : "MII MAP Dokument",
-    "_name" : {
-      "extension" : [{
-        "extension" : [{
-          "url" : "lang",
-          "valueCode" : "en"
-        },
-        {
-          "url" : "content",
-          "valueString" : "MII MAP Dokument"
-        }],
-        "url" : "http://hl7.org/fhir/StructureDefinition/translation"
-      }]
-    },
-    "comment" : "MII Mappings KDS-Modul Dokument",
-    "_comment" : {
-      "extension" : [{
-        "extension" : [{
-          "url" : "lang",
-          "valueCode" : "en"
-        },
-        {
-          "url" : "content",
-          "valueString" : "MII mappings for the KDS module Dokument"
-        }],
-        "url" : "http://hl7.org/fhir/StructureDefinition/translation"
-      }]
-    }
+    "comment" : "MII Mappings KDS-Modul Dokument"
   }],
   "kind" : "logical",
   "abstract" : false,
@@ -139,19 +87,6 @@ Weitere Repräsentationen des Profils: [CSV](../StructureDefinition-mii-lm-dokum
       "id" : "mii-lm-dokument",
       "path" : "mii-lm-dokument",
       "short" : "MII LM Dokument",
-      "_short" : {
-        "extension" : [{
-          "extension" : [{
-            "url" : "lang",
-            "valueCode" : "en"
-          },
-          {
-            "url" : "content",
-            "valueString" : "MII LM Dokument"
-          }],
-          "url" : "http://hl7.org/fhir/StructureDefinition/translation"
-        }]
-      },
       "definition" : "MII Logical Model KDS-Modul Dokument",
       "_definition" : {
         "extension" : [{
@@ -171,19 +106,6 @@ Weitere Repräsentationen des Profils: [CSV](../StructureDefinition-mii-lm-dokum
       "id" : "mii-lm-dokument.Dokument",
       "path" : "mii-lm-dokument.Dokument",
       "short" : "Dokument",
-      "_short" : {
-        "extension" : [{
-          "extension" : [{
-            "url" : "lang",
-            "valueCode" : "en"
-          },
-          {
-            "url" : "content",
-            "valueString" : "Dokument"
-          }],
-          "url" : "http://hl7.org/fhir/StructureDefinition/translation"
-        }]
-      },
       "definition" : "Klinisches Dokument inkl. Metadaten, Inhalt, Erzeugungskontext und Beziehungen",
       "_definition" : {
         "extension" : [{

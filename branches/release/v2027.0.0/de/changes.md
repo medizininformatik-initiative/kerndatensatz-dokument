@@ -2,6 +2,8 @@
 
 ## Änderungshistorie
 
+Diese Seite enthält Übersetzungen aus der Originalsprache, in der der Leitfaden verfasst wurde. Informationen zu diesen Übersetzungen und Anweisungen zum Abgeben von Feedback zu den Übersetzungen finden Sie [hier](translationinfo.md).
+
 Diese Seite enthält einen Changelog mit Beschreibung der Änderungen zwischen Versionen.
 
 Sie hält die Änderungen zwischen den veröffentlichten Versionen des Moduls **Dokument** fest, die neueste Version zuerst, und folgt [Keep a Changelog](https://keepachangelog.com/de/1.1.0/) und dem KDS-CalVer-Schema, das die Seite [Versionierung](version-history.md) beschreibt.
@@ -45,10 +47,12 @@ Finale Version des Release 2027, gebaut gegen die veröffentlichten Module Meta 
 
 #### Geändert
 
-* **Status** — der Leitfaden hat den Status `active` statt `draft`.
+* **Status** — der Leitfaden hat den Status `active` statt `draft`
+* **Sprache** — der Leitfaden erscheint wieder standardmäßig auf Englisch, Deutsch ist die Übersetzung unter `/de/`, wie bis `2027.0.0-ballot.2`; nur `2027.0.0-rc.1` erschien standardmäßig auf Deutsch. Browser in einer anderen Sprache als Deutsch oder Englisch landen auf der englischen Fassung; `ImplementationGuide.language` ist `en`, die Seitentitel in der ImplementationGuide-Ressource sind englisch ([#131](https://github.com/medizininformatik-initiative/kerndatensatz-dokument/pull/131))
+* **Englische Texte der Artefakte** — die englischen Texte des Logischen Modells, des ExampleScenario sowie von CodeSystem und Extension zum NLP-Verarbeitungsstatus stehen als Übersetzungs-Extensions im FSH statt in Übersetzungskatalogen; die Texte sind unverändert. Die Mapping-Tabelle der englischen Seite Logical Models zeigt die englischen Definitionen weiterhin, jetzt aus den Übersetzungs-Extensions ([#131](https://github.com/medizininformatik-initiative/kerndatensatz-dokument/pull/131))
 * **Profilübersicht** — die Seite [Profile](profiles.md) listet unter Differential und Snapshot die sieben Invarianten, die `MII_PR_Dokument_Dokument` selbst festlegt (`mii-iv-dokument-dokument-type`, `mii-iv-dokument-dokument-category`, `mii-iv-dokument-nlp-1` bis `-nlp-5`); für die geerbten Regeln verweist sie auf die Artefaktseite ([#124](https://github.com/medizininformatik-initiative/kerndatensatz-dokument/pull/124))
 * **Abhängigkeit** — `ihe.formatcode.fhir` 1.4.0 → 1.6.0; CodeSystem und ValueSet `formatcode` sind in beiden Versionen gleich ([#127](https://github.com/medizininformatik-initiative/kerndatensatz-dokument/pull/127))
-* **Seite des ImplementationGuide** — zeigt die Expansionsparameter des Leitfadens; die Beschreibung des CapabilityStatements beginnt nicht mehr mit Leerzeichen ([#127](https://github.com/medizininformatik-initiative/kerndatensatz-dokument/pull/127))
+* **Seite des ImplementationGuides** — zeigt die Expansionsparameter des Leitfadens; die Beschreibung des CapabilityStatements beginnt nicht mehr mit Leerzeichen ([#127](https://github.com/medizininformatik-initiative/kerndatensatz-dokument/pull/127))
 * **QA** — die verbleibenden Warnungen sind in `input/ignoreWarnings.txt` begründet unterdrückt ([#127](https://github.com/medizininformatik-initiative/kerndatensatz-dokument/pull/127))
 * **Versionsvergleich** — `version-comparison: "2026.0.1"` ist gesetzt ([#128](https://github.com/medizininformatik-initiative/kerndatensatz-dokument/pull/128))
 
@@ -56,7 +60,7 @@ Finale Version des Release 2027, gebaut gegen die veröffentlichten Module Meta 
 
 * **Herkunftsprojekt** — unverändert gegenüber 2027.0.0-rc.1: das Attribut ist beim NSG eingereicht, der Beschluss steht aus. Entscheidet das NSG anders, ändert ein Folgerelease den Slice `meta.tag:herkunftsprojekt` oder nimmt ihn zurück; das wäre ein Breaking Change ([#75](https://github.com/medizininformatik-initiative/kerndatensatz-dokument/issues/75))
 * **eventCodeList** — unverändert gegenüber 2027.0.0-rc.1 ([#33](https://github.com/medizininformatik-initiative/kerndatensatz-dokument/issues/33))
-* **Format-Code** — das ValueSet `MII_VS_Dokument_Format_Code` lässt sich nicht expandieren: `IHEXDSformatCodeINTL` aus `de.ihe-d.terminology` 3.0.1 enthält einen Code aus `urn:dicom:uid`, den weder SU-TermServ noch tx.fhir.org kennen. Die Seite des ValueSets zeigt daher keine Expansion; die Ablösung durch `ihe-de.iti.xds-vs` steht aus, wie beim eventCodeList-Problem ([#33](https://github.com/medizininformatik-initiative/kerndatensatz-dokument/issues/33))
+* **Format-Code** — betrifft auch 2027.0.0-rc.1: das ValueSet `MII_VS_Dokument_Format_Code` lässt sich nicht expandieren: `IHEXDSformatCodeINTL` aus `de.ihe-d.terminology` 3.0.1 enthält einen Code aus `urn:dicom:uid`, den weder SU-TermServ noch tx.fhir.org kennen. Die Seite des ValueSets zeigt daher keine Expansion; die Ablösung durch `ihe-de.iti.xds-vs` steht aus, wie beim eventCodeList-Problem ([#33](https://github.com/medizininformatik-initiative/kerndatensatz-dokument/issues/33))
 * **Annotationen im NLP-Beispiel** — unverändert gegenüber 2027.0.0-rc.1 ([#103](https://github.com/medizininformatik-initiative/kerndatensatz-dokument/issues/103))
 
 -------

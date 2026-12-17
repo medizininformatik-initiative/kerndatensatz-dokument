@@ -2,8 +2,6 @@
 
 ## Logical Models
 
-This page includes translations from the original source language in which the guide was authored. Information on these translations and instructions on how to provide feedback on the translations can be found [here](translationinfo.md).
-
 The logical data models of the **Dokument** module describe the domain dataset independently of its concrete FHIR representation.
 
 The information model decided by the MII National Steering Committee (NSG) is shown on the [UML Diagrams](uml-diagrams.md) page; it is binding for this module. The logical model represents it as a FHIR Logical Model, and the FHIR profile implements it:
@@ -26,6 +24,7 @@ The IG Publisher does not render this element-to-resource mapping on the Logical
 
 | | | |
 | :--- | :--- | :--- |
+| Logical dataset element | FHIR mapping | Description |
 | Dokument | DocumentReference | Clinical document including metadata, content, creation context and relationships |
 | Dokument.Herkunftsprojekt | DocumentReference.meta.tag:herkunftsprojekt | Project in which the document resource was created or prepared, regardless of the funding initiative |
 | Dokument.Erweiterung | DocumentReference.extension | Additional information on the document beyond the base resource, e.g. the NLP processing status |
