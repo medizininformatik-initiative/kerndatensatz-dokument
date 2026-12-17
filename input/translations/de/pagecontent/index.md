@@ -164,7 +164,7 @@ stets gern entgegengenommen.
 Fachliche Ansprechpartner:innen dieses Moduls:
 
 * Frank Meineke, SMITH
-* Marcel Susky, MIRACUM/DigiHub
+* Marcel Susky, MIRACUM/DigiHub MiHUB
 
 ### Autor:innen (in alphabetischer Reihenfolge)
 

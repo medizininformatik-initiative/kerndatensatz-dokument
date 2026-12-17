@@ -154,7 +154,7 @@ the [GitHub project](https://github.com/medizininformatik-initiative/kerndatensa
 Domain contacts for this module:
 
 * Frank Meineke, SMITH
-* Marcel Susky, MIRACUM/DigiHub
+* Marcel Susky, MIRACUM/DigiHub MiHUB
 
 ### Authors (in alphabetical order)
 
