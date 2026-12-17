@@ -71,6 +71,7 @@ scripts/language-model-check.sh|i18n-default-lang
 scripts/language-model-check.sh|input/translations/en
 input/pagecontent/changes.md|German is the default language
 input/pagecontent/changes.md|named German as the default
+input/pagecontent/changes.md|rendered in German by default
 AGENTS.md|it fails on prose that calls German the default'
 
 # Structural checks: the configuration, the translation folder and the header
