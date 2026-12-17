@@ -80,7 +80,7 @@ Weitere Repräsentationen des Profils: [CSV](../StructureDefinition-mii-lm-dokum
     }]
   },
   "status" : "active",
-  "date" : "2026-12-17T16:17:44+00:00",
+  "date" : "2026-12-17T17:59:03+00:00",
   "publisher" : "NUM-DIZ",
   "contact" : [{
     "name" : "NUM-DIZ",
