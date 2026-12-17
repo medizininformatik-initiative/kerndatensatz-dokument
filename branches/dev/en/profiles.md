@@ -12,3 +12,7 @@ The module defines one profile: [MII PR Dokument Dokument](StructureDefinition-m
 
 The module defines one profile: [MII PR Dokument Dokument](StructureDefinition-mii-pr-dokument-dokument.md) on `DocumentReference` — "clinical document with its metadata". The domain notes, the mapping to the logical dataset and the examples are on the artifact page; the structure is rendered here directly (the profile's XML and JSON are embedded only on the artifact page because of their size).
 
+#### Profile constraints
+
+Invariants the profile defines itself. The rules inherited from the base resource are listed on the [artifact page](StructureDefinition-mii-pr-dokument-dokument.md#constraints).
+

@@ -34,7 +34,7 @@
   "title" : "MII VS Dokument Herkunftsprojekt",
   "status" : "active",
   "experimental" : false,
-  "date" : "2026-12-16T21:47:00+00:00",
+  "date" : "2026-12-17T14:41:49+00:00",
   "publisher" : "NUM-DIZ",
   "contact" : [{
     "name" : "NUM-DIZ",

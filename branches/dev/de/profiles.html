@@ -1916,6 +1916,153 @@ Modifier extensions SHALL NOT change the meaning of any elements on Resource or 
   </div>
 </div>
 
+<h4 id="constraints-des-profils">Constraints des Profils</h4>
+
+<p>Invarianten, die das Profil selbst festlegt. Die geerbten Regeln der Basisressource
+stehen auf der <a href="StructureDefinition-mii-pr-dokument-dokument.html#constraints">Artefaktseite</a>.</p>
+
+<div class="mii-invs">
+
+<table class="list presentation" data-fhir="generated-heirarchy">
+  <tr>
+    <td width="60">
+      <b>Id</b>
+    </td>
+    <td>
+      <b>Grade</b>
+    </td>
+    <td>
+      <b>Path(s)</b>
+    </td>
+    <td>
+      <b>Beschreibung</b>
+    </td>
+    <td>
+      <b>Expression</b>
+    </td>
+  </tr>
+  <tr>
+    <td>mii-iv-dokument-dokument-category</td>
+    <td>warning</td>
+    <td>DocumentReference.category</td>
+    <td>Empfehlung: Eine Kodierungen aus XDS SOLLTE in `category` vorhanden sein</td>
+    <td>
+      <code>coding.where(system = 'http://ihe-d.de/CodeSystems/IHEXDSclassCode').exists()</code>
+    </td>
+  </tr>
+  <tr>
+    <td>mii-iv-dokument-dokument-type</td>
+    <td>warning</td>
+    <td>DocumentReference.type</td>
+    <td>Empfehlung: Mindestens eine Kodierungen aus KDL oder XDS SOLLTE in `type` vorhanden sein</td>
+    <td>
+      <code>coding.where(system = 'http://dvmd.de/fhir/CodeSystem/kdl').exists() or coding.where(system = 'http://ihe-d.de/CodeSystems/IHEXDStypeCode').exists()</code>
+    </td>
+  </tr>
+  <tr>
+    <td>mii-iv-dokument-nlp-1</td>
+    <td>best practice</td>
+    <td>DocumentReference</td>
+    <td>
+Der NLP-Verarbeitungsstatus `unprocessed` DARF NICHT zusammen mit einem anderen Status angegeben werden.      <br />
+Requirements:       <div>
+        <p>
+Das CodeSystem definiert           <code>unprocessed</code>
+ als Dokument im Original. Jeder andere Status gibt eine erfolgte Verarbeitung an; beide Angaben zusammen widersprechen sich.
+        </p>
+
+
+      </div>
+    </td>
+    <td>
+      <code>(extension('https://www.medizininformatik-initiative.de/fhir/ext/modul-dokument/StructureDefinition/mii-ex-dokument-nlp-processing-status').value.coding.code contains 'unprocessed') implies extension('https://www.medizininformatik-initiative.de/fhir/ext/modul-dokument/StructureDefinition/mii-ex-dokument-nlp-processing-status').value.coding.code.where($this != 'unprocessed').empty()</code>
+    </td>
+  </tr>
+  <tr>
+    <td>mii-iv-dokument-nlp-2</td>
+    <td>best practice</td>
+    <td>DocumentReference</td>
+    <td>
+Jeder NLP-Verarbeitungsstatus SOLLTE nur einmal angegeben werden.      <br />
+Requirements:       <div>
+        <p>Alle Codings aller Wiederholungen beschreiben zusammen den erreichten Verarbeitungsstand; Reihenfolge und Anzahl tragen keine Bedeutung. Eine doppelte Angabe fügt nichts hinzu und entsteht leicht, wenn Status auf mehrere Codings und Wiederholungen verteilt werden.</p>
+
+
+      </div>
+    </td>
+    <td>
+      <code>extension('https://www.medizininformatik-initiative.de/fhir/ext/modul-dokument/StructureDefinition/mii-ex-dokument-nlp-processing-status').value.coding.code.isDistinct()</code>
+    </td>
+  </tr>
+  <tr>
+    <td>mii-iv-dokument-nlp-3</td>
+    <td>best practice</td>
+    <td>DocumentReference</td>
+    <td>
+Die Status `format-change` und `content-change` MÜSSEN zusammen mit dem übergeordneten Status `preprocessed` angegeben werden.      <br />
+Requirements:       <div>
+        <p>
+Die Beschreibung der Extension verlangt zu einer Lvl-2-Angabe den zugehörigen Lvl-1-Status. Die Suche vergleicht Codes wörtlich, ohne die Hierarchie des CodeSystems: Ohne           <code>preprocessed</code>
+ findet eine Suche nach           <code>preprocessed</code>
+ das Dokument nicht.
+        </p>
+
+
+      </div>
+    </td>
+    <td>
+      <code>extension('https://www.medizininformatik-initiative.de/fhir/ext/modul-dokument/StructureDefinition/mii-ex-dokument-nlp-processing-status').value.coding.code.where($this in ('format-change' | 'content-change')).exists() implies (extension('https://www.medizininformatik-initiative.de/fhir/ext/modul-dokument/StructureDefinition/mii-ex-dokument-nlp-processing-status').value.coding.code contains 'preprocessed')</code>
+    </td>
+  </tr>
+  <tr>
+    <td>mii-iv-dokument-nlp-4</td>
+    <td>best practice</td>
+    <td>DocumentReference</td>
+    <td>
+Die Status `preanno`, `deid` und `semantic` MÜSSEN zusammen mit dem übergeordneten Status `annotated` angegeben werden.      <br />
+Requirements:       <div>
+        <p>
+Die Beschreibung der Extension verlangt zu einer Lvl-2-Angabe den zugehörigen Lvl-1-Status: Ohne           <code>annotated</code>
+ könnte           <code>deid</code>
+ als vollständig de-identifiziertes Dokument missverstanden werden. Die Suche vergleicht Codes wörtlich, ohne die Hierarchie des CodeSystems: Ohne           <code>annotated</code>
+ findet eine Suche nach           <code>annotated</code>
+ das Dokument nicht.
+        </p>
+
+
+      </div>
+    </td>
+    <td>
+      <code>extension('https://www.medizininformatik-initiative.de/fhir/ext/modul-dokument/StructureDefinition/mii-ex-dokument-nlp-processing-status').value.coding.code.where($this in ('preanno' | 'deid' | 'semantic')).exists() implies (extension('https://www.medizininformatik-initiative.de/fhir/ext/modul-dokument/StructureDefinition/mii-ex-dokument-nlp-processing-status').value.coding.code contains 'annotated')</code>
+    </td>
+  </tr>
+  <tr>
+    <td>mii-iv-dokument-nlp-5</td>
+    <td>best practice</td>
+    <td>DocumentReference</td>
+    <td>
+Empfehlung: Der Status `preanno` SOLLTE zusammen mit `deid` oder `semantic` angegeben werden.      <br />
+Requirements:       <div>
+        <p>
+          <code>preanno</code>
+ gibt an, dass die Annotationen maschinell entstanden sind;           <code>deid</code>
+ und           <code>semantic</code>
+ geben an, worauf sie sich beziehen. Erst beides zusammen sagt Empfängern, was vorannotiert wurde.           <code>annotated</code>
+ mit           <code>preanno</code>
+ allein bleibt nach dem CodeSystem eine zulässige Angabe.
+        </p>
+
+
+      </div>
+    </td>
+    <td>
+      <code>(extension('https://www.medizininformatik-initiative.de/fhir/ext/modul-dokument/StructureDefinition/mii-ex-dokument-nlp-processing-status').value.coding.code contains 'preanno') implies extension('https://www.medizininformatik-initiative.de/fhir/ext/modul-dokument/StructureDefinition/mii-ex-dokument-nlp-processing-status').value.coding.code.where($this in ('deid' | 'semantic')).exists()</code>
+    </td>
+  </tr>
+</table>
+
+</div>
+
 
 
 
@@ -1944,8 +2091,8 @@ Modifier extensions SHALL NOT change the meaning of any elements on Resource or 
           IG © 2026+ <a style="color:var(--footer-hyperlink-text-color)" href="https://www.netzwerk-universitaetsmedizin.de">NUM-DIZ</a>.  
           Package de.medizininformatikinitiative.kerndatensatz.dokument#2027.0.0-rc.1 basiert auf <a style="color: var(--footer-hyperlink-text-color)" href="http://hl7.org/fhir/R4/">FHIR 4.0.1</a>.
           Erstellt 
-  <span title="2026-12-16 21:47:00 +0000">
-    2026-12-16
+  <span title="2026-12-17 14:41:00 +0000">
+    2026-12-17
   </span>
 
           <br/>

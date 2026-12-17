@@ -10,3 +10,7 @@ Das Modul definiert ein Profil: [MII PR Dokument Dokument](StructureDefinition-m
 
 Das Modul definiert ein Profil: [MII PR Dokument Dokument](StructureDefinition-mii-pr-dokument-dokument.md) auf `DocumentReference` — „Klinisches Dokument mit zugehörigen Metadaten“. Die fachlichen Hinweise, das Mapping auf den logischen Datensatz und die Beispiele stehen auf der Artefaktseite; die Struktur wird hier direkt gerendert (XML und JSON des Profils sind wegen ihrer Größe nur auf der Artefaktseite eingebunden).
 
+#### Constraints des Profils
+
+Invarianten, die das Profil selbst festlegt. Die geerbten Regeln der Basisressource stehen auf der [Artefaktseite](StructureDefinition-mii-pr-dokument-dokument.md#constraints).
+

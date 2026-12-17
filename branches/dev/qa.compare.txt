@@ -685,12 +685,12 @@ INFORMATION: ValueSet.compose.include[1].valueSet[0]: Pinned the version of http
 INFORMATION: ValueSet/mii-vs-dokument-format-code: ValueSet.language: Reference to draft ValueSet http://hl7.org/fhir/ValueSet/languages|4.0.1
 INFORMATION: ValueSet/mii-vs-dokument-format-code: ValueSet.language: Reference to trial-use ValueSet http://hl7.org/fhir/ValueSet/languages|4.0.1
 WARNING: Resource: The resource ValueSet/mii-vs-dokument-format-code should have an OID assigned to cater for possible use with OID based terminology systems e.g. CDA usage (OIDs are easy to assign - see https://build.fhir.org/ig/FHIR/ig-guidance/oids.html)
-WARNING: ValueSet.where(id = 'mii-vs-dokument-format-code'): Unable to expand included value set 'http://ihe-d.de/ValueSets/IHEXDSformatCodeDE': Unable to expand included value set 'http://ihe-d.de/ValueSets/IHEXDSformatCodeINTL': Error from http://127.0.0.1:8090/fhir: Error: [f06f21eb-1c63-4635-bff9-956c25904e88]: A usable code system with URL urn:dicom:uid could not be resolved.
-Information: X-Request-Id: 8b7a280e-f123-4087-9cc4-bb57d021324d (and Error from http://127.0.0.1:8090/fhir: Error: [7023ce21-8dc8-4de8-b39b-4f232398c57c]: A usable code system with URL urn:dicom:uid could not be resolved.
-Information: X-Request-Id: 1dbeb2e0-90c0-4d3c-ad36-a0d70cc089bf)
-WARNING: ValueSet.where(id = 'mii-vs-dokument-format-code'): Unable to expand included value set 'http://ihe-d.de/ValueSets/IHEXDSformatCodeDE': Unable to expand included value set 'http://ihe-d.de/ValueSets/IHEXDSformatCodeINTL': Error from http://127.0.0.1:8090/fhir: Error: [f06f21eb-1c63-4635-bff9-956c25904e88]: A usable code system with URL urn:dicom:uid could not be resolved.
-Information: X-Request-Id: 8b7a280e-f123-4087-9cc4-bb57d021324d (and Error from http://127.0.0.1:8090/fhir: Error: [10fed121-efa6-476e-8764-e895d4caaed9]: A usable code system with URL urn:dicom:uid could not be resolved.
-Information: X-Request-Id: 6c314b40-423f-47fe-9207-3d072d4b5d32)
+WARNING: ValueSet.where(id = 'mii-vs-dokument-format-code'): Unable to expand included value set 'http://ihe-d.de/ValueSets/IHEXDSformatCodeDE': Unable to expand included value set 'http://ihe-d.de/ValueSets/IHEXDSformatCodeINTL': Error from http://127.0.0.1:8090/fhir: Error: [959f12d7-a17b-4082-ae3a-4c58e52d0df8]: A usable code system with URL urn:dicom:uid could not be resolved.
+Information: X-Request-Id: 337862ae-3667-4225-9d89-a08ec0c5e937 (and Error from http://127.0.0.1:8090/fhir: Error: [10dbd372-aace-4683-9465-870c276cd650]: A usable code system with URL urn:dicom:uid could not be resolved.
+Information: X-Request-Id: d7ca0d88-5b23-4cb4-ad03-95e1d7a0e9ef)
+WARNING: ValueSet.where(id = 'mii-vs-dokument-format-code'): Unable to expand included value set 'http://ihe-d.de/ValueSets/IHEXDSformatCodeDE': Unable to expand included value set 'http://ihe-d.de/ValueSets/IHEXDSformatCodeINTL': Error from http://127.0.0.1:8090/fhir: Error: [959f12d7-a17b-4082-ae3a-4c58e52d0df8]: A usable code system with URL urn:dicom:uid could not be resolved.
+Information: X-Request-Id: 337862ae-3667-4225-9d89-a08ec0c5e937 (and Error from http://127.0.0.1:8090/fhir: Error: [f5af80f7-cc9b-40c4-9b00-aea4d730f3d2]: A usable code system with URL urn:dicom:uid could not be resolved.
+Information: X-Request-Id: 6528a8f0-600e-40c1-95f5-b04f08628078)
 
 
 == fsh-generated/resources/ValueSet-mii-vs-dokument-herkunftsprojekt.json ==
