@@ -33,7 +33,7 @@
 #
 # Not scanned: input/translations/de/** (the German translation itself),
 # migration-log/** (the historical record of the migration, which quotes the
-# template's model), and this file. Binary files are skipped by `git grep -I`.
+# template's model), this file and its tests (which quote the patterns). Binary files are skipped by `git grep -I`.
 #
 # Bash 3.2 compatible.
 set -u
@@ -71,7 +71,7 @@ scripts/language-model-check.sh|i18n-default-lang
 scripts/language-model-check.sh|input/translations/en
 input/pagecontent/changes.md|German is the default language
 input/pagecontent/changes.md|named German as the default
-AGENTS.md|calls German the default language'
+AGENTS.md|it fails on prose that calls German the default'
 
 # Structural checks: the configuration, the translation folder and the header
 # of every German twin. A failure here is reported, then the prose scan runs.
@@ -132,7 +132,8 @@ done
 hits="$(git grep -n -I -i -E "${args[@]}" -- . \
   ':(exclude)input/translations/de' \
   ':(exclude)migration-log' \
-  ':(exclude)scripts/language-model-check.sh')"
+  ':(exclude)scripts/language-model-check.sh' \
+  ':(exclude)scripts/language-model-check.test.mjs')"
 rc=$?
 
 # git grep exits 0 on a hit, 1 on no hit, and >1 on an error. The error case
