@@ -71,8 +71,6 @@ Projects such as the method platform GeMTeX build document archives and corpora 
 * **Provenance concept.** The tag is the first reference example of the provenance concept of the Taskforce Metadaten, which records statements about a resource as tags from centrally maintained vocabularies.
 * **Examples.** The three documents that the NLP pipeline derives from the original carry the tag: [plain-text document](DocumentReference-AmandaAlzheimerKlartextDokument.md), [de-identified document](DocumentReference-AmandaAlzheimerDeIdentifiziertesDokument.md) and [annotated document](DocumentReference-AmandaAlzheimerAnnotiertesDokument.md).
 
-The attribute **Herkunftsprojekt** is a proposed addition to the information model. It has been submitted to the NSG; the decision is pending ([issue 75](https://github.com/medizininformatik-initiative/kerndatensatz-dokument/issues/75)).
-
 -------
 
 The field-by-field comparison with ISiK document exchange, KBV MIO Basis and IHE MHD is on the [Compatibility](kompatibilitaet.md) page; the module's technical artifacts are under [Profiles](profiles.md). The KDS-wide conformance requirements (requirement language, Must Support, handling of missing data) are maintained centrally by the [Meta module](https://github.com/medizininformatik-initiative/kerndatensatz-meta/wiki/Conformance); they apply to this module unchanged.

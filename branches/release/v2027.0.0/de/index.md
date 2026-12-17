@@ -15,7 +15,7 @@ Der Kerndatensatz der Medizininformatik-Initiative (MII) dient der standardisier
 | | | |
 | :--- | :--- | :--- |
 | Version | Datum | Status |
-| 2027.0.0 | 2026-12-17 | active |
+| 2027.0.0 | 2026-12-18 | active |
 
 Realm: DE (Jurisdiktion Deutschland). Versionierung nach CalVer `JJJJ.n.n`.
 
@@ -33,7 +33,7 @@ Das Informationsmodell trennt Angaben zur Referenz selbst und den Metadaten der 
 
 Der Textkörper kann vielfältige identifizierende Daten und/oder Metadaten (z.B. Namen, Patienten-ID) enthalten. Der Datenhalter kann eine erfolgte De-Identifizierung dieser Daten durch geeignete `securityLabel` und/oder Codes der Erweiterung NLP-Processing Status ([MII EX Dokument NLP Processing Status](StructureDefinition-mii-ex-dokument-nlp-processing-status.md)) ausdrücken.
 
-Außerdem lässt sich das Herkunftsprojekt einer Dokumentenressource angeben: das Projekt, in dessen Rahmen die Ressource erzeugt oder aufbereitet wurde (zum Beispiel die Methodenplattform GeMTeX), unabhängig von der Initiative, die das Projekt fördert. Es wird als Tag (`meta.tag`) mit einem Code aus dem CodeSystem [MII CS Meta Herkunftsprojekt](CodeSystem-mii-cs-meta-herkunftsprojekt.md) angegeben (siehe [Herkunftsprojekt](implementer-guidance.md#herkunftsprojekt)). Das Attribut **Herkunftsprojekt** ist eine vorgeschlagene Ergänzung des Informationsmodells. Es ist beim Nationalen Steuerungsgremium (NSG) der MII eingereicht; der Beschluss steht aus.
+Außerdem lässt sich das Herkunftsprojekt einer Dokumentenressource angeben: das Projekt, in dessen Rahmen die Ressource erzeugt oder aufbereitet wurde (zum Beispiel die Methodenplattform GeMTeX), unabhängig von der Initiative, die das Projekt fördert. Es wird als Tag (`meta.tag`) mit einem Code aus dem CodeSystem [MII CS Meta Herkunftsprojekt](CodeSystem-mii-cs-meta-herkunftsprojekt.md) angegeben (siehe [Herkunftsprojekt](implementer-guidance.md#herkunftsprojekt)).
 
 ### Zielgruppe
 

@@ -342,8 +342,6 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
 
 <p><a href="StructureDefinition-mii-lm-dokument.html">MII LM Dokument</a></p>
 
-<p>The element <em>Herkunftsprojekt</em> is the exception: it is a proposed addition that has been submitted to the NSG but not yet decided; the diagram already includes it (see <a href="implementer-guidance.html#origin-project">Origin project</a>).</p>
-
 <h3 id="element-dictionary">Element dictionary</h3>
 
 <p>The following dictionary lists every element of the logical model with its path and description.</p>
@@ -600,11 +598,6 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
       <td>The profile keeps the element. A model element for the format code is to be proposed to the NSG.</td>
     </tr>
     <tr>
-      <td><em>Herkunftsprojekt</em> 0..*, a proposed addition</td>
-      <td>optional slice <code class="language-plaintext highlighter-rouge">meta.tag:herkunftsprojekt</code> (see <a href="implementer-guidance.html#origin-project">Origin project</a>)</td>
-      <td>Submitted to the NSG; the decision is pending.</td>
-    </tr>
-    <tr>
       <td><em>NLP Processing Status</em> 0..*, one <em>Status</em> each</td>
       <td>several statuses may also be given as several codings of one <code class="language-plaintext highlighter-rouge">nlp-processing-status</code> extension (see <a href="StructureDefinition-mii-ex-dokument-nlp-processing-status.html#several-statuses">Several statuses</a>)</td>
       <td>Both forms stay valid.</td>
@@ -640,7 +633,7 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
           IG © 2026+ <a style="color:var(--footer-hyperlink-text-color)" href="https://www.netzwerk-universitaetsmedizin.de">NUM-DIZ</a>.  
           Package de.medizininformatikinitiative.kerndatensatz.dokument#2027.0.0 based on <a style="color: var(--footer-hyperlink-text-color)" href="http://hl7.org/fhir/R4/">FHIR 4.0.1</a>.
           Generated 
-  <span title="2026-12-17 19:02:00 +0000">
+  <span title="2026-12-17 20:14:00 +0000">
     2026-12-17
   </span>
 

@@ -73,8 +73,6 @@ Projekte wie die Methodenplattform GeMTeX bauen aus Texten der Patientenversorgu
 * **Provenance-Konzept.** Der Tag ist das erste Referenzbeispiel für das Provenance-Konzept der Taskforce Metadaten, das Aussagen über eine Ressource als Tags aus zentral gepflegten Vokabularen festhält.
 * **Beispiele.** Die drei Dokumente, die die NLP-Pipeline aus dem Original ableitet, tragen den Tag: [Klartext-Dokument](DocumentReference-AmandaAlzheimerKlartextDokument.md), [deidentifiziertes Dokument](DocumentReference-AmandaAlzheimerDeIdentifiziertesDokument.md) und [annotiertes Dokument](DocumentReference-AmandaAlzheimerAnnotiertesDokument.md).
 
-Das Attribut **Herkunftsprojekt** ist eine vorgeschlagene Ergänzung des Informationsmodells. Es ist beim NSG eingereicht; der Beschluss steht aus ([Issue 75](https://github.com/medizininformatik-initiative/kerndatensatz-dokument/issues/75)).
-
 -------
 
 Die feldweise Gegenüberstellung zu ISiK Dokumentenaustausch, KBV MIO Basis und IHE MHD steht auf der Seite [Kompatibilität](kompatibilitaet.md); die technischen Artefakte des Moduls finden sich unter [Profile](profiles.md). Die KDS-weiten Konformitätsanforderungen (Anforderungssprache, Must-Support, Umgang mit fehlenden Daten) pflegt zentral das [Meta-Modul](https://github.com/medizininformatik-initiative/kerndatensatz-meta/wiki/Conformance); sie gelten für dieses Modul unverändert.

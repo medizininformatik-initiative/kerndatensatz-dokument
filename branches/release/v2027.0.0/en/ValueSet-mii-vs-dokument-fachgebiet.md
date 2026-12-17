@@ -34,7 +34,7 @@
   "title" : "MII VS Dokument Fachgebiet",
   "status" : "active",
   "experimental" : false,
-  "date" : "2026-12-17T19:02:58+00:00",
+  "date" : "2026-12-17T20:14:34+00:00",
   "publisher" : "NUM-DIZ",
   "contact" : [{
     "name" : "NUM-DIZ",

@@ -41,7 +41,7 @@ Kennzeichnen Sie solche Einträge deutlich (zum Beispiel mit dem Präfix **BREAK
 
 ### Version 2027.0.0
 
-**Datum** 2026-12-17 · **Status** Release (Release 2027)
+**Datum** 2026-12-18 · **Status** Release (Release 2027)
 
 Finale Version des Release 2027, gebaut gegen die veröffentlichten Module Meta 2027.0.0 und Basis 2027.0.0. Sie enthält den Release-Kandidaten [2027.0.0-rc.1](#version-202700-rc1) und die folgenden Änderungen. Die Profile sind unverändert; bei den Abhängigkeiten ändert sich nur `ihe.formatcode.fhir`. Der Versionsvergleich gegen 2026.0.1 ist eingerichtet, erzeugt aber erst dann einen Bericht, wenn die MII-Website die Publikationshistorie unter der kanonischen URL ausliefert (siehe [Versionierung](version-history.md)).
 
@@ -58,7 +58,6 @@ Finale Version des Release 2027, gebaut gegen die veröffentlichten Module Meta 
 
 #### Bekannte Probleme
 
-* **Herkunftsprojekt** — unverändert gegenüber 2027.0.0-rc.1: das Attribut ist beim NSG eingereicht, der Beschluss steht aus. Entscheidet das NSG anders, ändert ein Folgerelease den Slice `meta.tag:herkunftsprojekt` oder nimmt ihn zurück; das wäre ein Breaking Change ([#75](https://github.com/medizininformatik-initiative/kerndatensatz-dokument/issues/75))
 * **eventCodeList** — unverändert gegenüber 2027.0.0-rc.1 ([#33](https://github.com/medizininformatik-initiative/kerndatensatz-dokument/issues/33))
 * **Format-Code** — betrifft auch 2027.0.0-rc.1: das ValueSet `MII_VS_Dokument_Format_Code` lässt sich nicht expandieren: `IHEXDSformatCodeINTL` aus `de.ihe-d.terminology` 3.0.1 enthält einen Code aus `urn:dicom:uid`, den weder SU-TermServ noch tx.fhir.org kennen. Die Seite des ValueSets zeigt daher keine Expansion; die Ablösung durch `ihe-de.iti.xds-vs` steht aus, wie beim eventCodeList-Problem ([#33](https://github.com/medizininformatik-initiative/kerndatensatz-dokument/issues/33))
 * **Annotationen im NLP-Beispiel** — unverändert gegenüber 2027.0.0-rc.1 ([#103](https://github.com/medizininformatik-initiative/kerndatensatz-dokument/issues/103))
