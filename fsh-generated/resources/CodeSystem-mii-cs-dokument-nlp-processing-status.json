@@ -6,12 +6,46 @@
   "id": "mii-cs-dokument-nlp-processing-status",
   "title": "MII CS Dokument NLP Processing Status",
   "description": "Status der NLP-Verarbeitung des referenzierten Dokuments",
+  "_description": {
+    "extension": [
+      {
+        "url": "http://hl7.org/fhir/StructureDefinition/translation",
+        "extension": [
+          {
+            "url": "lang",
+            "valueCode": "en"
+          },
+          {
+            "url": "content",
+            "valueString": "Status of the NLP processing of the referenced document"
+          }
+        ]
+      }
+    ]
+  },
   "url": "https://www.medizininformatik-initiative.de/fhir/ext/modul-dokument/CodeSystem/mii-cs-dokument-nlp-processing-status",
   "concept": [
     {
       "code": "unprocessed",
       "display": "Original",
       "definition": "Dokument im Original",
+      "_definition": {
+        "extension": [
+          {
+            "url": "http://hl7.org/fhir/StructureDefinition/translation",
+            "extension": [
+              {
+                "url": "lang",
+                "valueCode": "en"
+              },
+              {
+                "url": "content",
+                "valueString": "Document in its original form"
+              }
+            ]
+          }
+        ]
+      },
       "designation": [
         {
           "language": "en",
@@ -23,11 +57,45 @@
       "code": "preprocessed",
       "display": "Vorverarbeitetes Dokument",
       "definition": "Aufbereitung und Bearbeitung von Textinformation zur weiteren Verarbeitung",
+      "_definition": {
+        "extension": [
+          {
+            "url": "http://hl7.org/fhir/StructureDefinition/translation",
+            "extension": [
+              {
+                "url": "lang",
+                "valueCode": "en"
+              },
+              {
+                "url": "content",
+                "valueString": "Preparation and editing of textual information for further processing"
+              }
+            ]
+          }
+        ]
+      },
       "concept": [
         {
           "code": "format-change",
           "display": "Formatänderung",
           "definition": "Vorverarbeitung mit Transformation des Formats",
+          "_definition": {
+            "extension": [
+              {
+                "url": "http://hl7.org/fhir/StructureDefinition/translation",
+                "extension": [
+                  {
+                    "url": "lang",
+                    "valueCode": "en"
+                  },
+                  {
+                    "url": "content",
+                    "valueString": "Preprocessing with a transformation of the format"
+                  }
+                ]
+              }
+            ]
+          },
           "designation": [
             {
               "language": "en",
@@ -39,6 +107,23 @@
           "code": "content-change",
           "display": "Inhaltsänderung",
           "definition": "Vorverarbeitung mit inhaltlicher Änderung, z.B. Headerentfernung",
+          "_definition": {
+            "extension": [
+              {
+                "url": "http://hl7.org/fhir/StructureDefinition/translation",
+                "extension": [
+                  {
+                    "url": "lang",
+                    "valueCode": "en"
+                  },
+                  {
+                    "url": "content",
+                    "valueString": "Preprocessing with a change of content, e.g. removal of the document header"
+                  }
+                ]
+              }
+            ]
+          },
           "designation": [
             {
               "language": "en",
@@ -58,11 +143,45 @@
       "code": "annotated",
       "display": "Annotiertes Dokument",
       "definition": "Dokument mit Annotationen in Bezug auf deidentifizierende oder semantische Inhalte oder automatisierte Verfahren",
+      "_definition": {
+        "extension": [
+          {
+            "url": "http://hl7.org/fhir/StructureDefinition/translation",
+            "extension": [
+              {
+                "url": "lang",
+                "valueCode": "en"
+              },
+              {
+                "url": "content",
+                "valueString": "Document with annotations relating to de-identifying or semantic content or to automated procedures"
+              }
+            ]
+          }
+        ]
+      },
       "concept": [
         {
           "code": "preanno",
           "display": "Vorannotiertes Dokument",
           "definition": "Maschinelle Vorannotation",
+          "_definition": {
+            "extension": [
+              {
+                "url": "http://hl7.org/fhir/StructureDefinition/translation",
+                "extension": [
+                  {
+                    "url": "lang",
+                    "valueCode": "en"
+                  },
+                  {
+                    "url": "content",
+                    "valueString": "Machine pre-annotation"
+                  }
+                ]
+              }
+            ]
+          },
           "designation": [
             {
               "language": "en",
@@ -74,6 +193,23 @@
           "code": "deid",
           "display": "Deidentifiziertes Dokument",
           "definition": "Annotationen zum Zwecke einer Deidentifizierung",
+          "_definition": {
+            "extension": [
+              {
+                "url": "http://hl7.org/fhir/StructureDefinition/translation",
+                "extension": [
+                  {
+                    "url": "lang",
+                    "valueCode": "en"
+                  },
+                  {
+                    "url": "content",
+                    "valueString": "Annotations for the purpose of de-identification"
+                  }
+                ]
+              }
+            ]
+          },
           "designation": [
             {
               "language": "en",
@@ -85,6 +221,23 @@
           "code": "semantic",
           "display": "Semantisch annotiertes Dokument",
           "definition": "Semantische Annotationen",
+          "_definition": {
+            "extension": [
+              {
+                "url": "http://hl7.org/fhir/StructureDefinition/translation",
+                "extension": [
+                  {
+                    "url": "lang",
+                    "valueCode": "en"
+                  },
+                  {
+                    "url": "content",
+                    "valueString": "Semantic annotations"
+                  }
+                ]
+              }
+            ]
+          },
           "designation": [
             {
               "language": "en",
@@ -104,6 +257,23 @@
       "code": "surrogated",
       "display": "Surrogiertes Dokument",
       "definition": "Ausgewählte Informationen des Dokuments wurden mit neuen Informationen ersetzt. In aller Regel im Zuge einer Pseudonymisierung. Zuvor annotierte Personal Identifier Konzepte werden beispielsweise durch fiktive Konzepte ersetzt.",
+      "_definition": {
+        "extension": [
+          {
+            "url": "http://hl7.org/fhir/StructureDefinition/translation",
+            "extension": [
+              {
+                "url": "lang",
+                "valueCode": "en"
+              },
+              {
+                "url": "content",
+                "valueString": "Selected information in the document has been replaced with new information. As a rule this happens in the course of pseudonymisation. Previously annotated personal identifier concepts are replaced, for example, by fictitious concepts."
+              }
+            ]
+          }
+        ]
+      },
       "designation": [
         {
           "language": "en",

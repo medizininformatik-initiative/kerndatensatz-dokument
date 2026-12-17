@@ -20,18 +20,20 @@ The logical model takes over the data elements of the information model with the
 
 The IG Publisher does not render this element-to-resource mapping on the Logical Model's artifact page (the "Mappings" tab stays empty there). The following table therefore lists it here.
 
-<!-- Generated at build time: the rows come from the logical model in package.db
-     (publisher sqlToData directive); the English definitions are looked up in
-     input/data/translations_en.json, which scripts/po-to-data.mjs derives from
-     input/translations/de/StructureDefinition-mii-lm-dokument.po (convention-check M14
-     keeps both in step). Source of truth: input/fsh/logical-model/*.fsh + the .po. -->
-{% sqlToData lmmapping select replace(json_extract(e.value,'$.path'),'mii-lm-dokument.','') as Element, (select json_extract(m.value,'$.map') from json_each(e.value,'$.mapping') m where json_extract(m.value,'$.identity')='mii-map-dokument') as Mapping, json_extract(e.value,'$.definition') as Definition from Resources r, json_each(r.Json,'$.differential.element') e where r.Id='mii-lm-dokument' and json_extract(e.value,'$.path') <> 'mii-lm-dokument' %}
-{% assign lmtx = site.data.translations_en['StructureDefinition-mii-lm-dokument'] %}
-
-| Logical dataset element | FHIR mapping | Description |
-| --- | --- | --- |
-{% for row in lmmapping %}| {{ row.Element }} | {{ row.Mapping }} | {{ lmtx[row.Definition] | default: row.Definition }} |
-{% endfor %}{: .grid .sql-table}
+<!-- Generated at build time from the logical model in package.db (publisher sql
+     directive over the differential and its mii-map-dokument mapping). The
+     description is the English translation extension on each element's
+     definition, falling back to the German definition. Source of truth:
+     input/fsh/logical-model/mii-lm-dokument.fsh + mii-map-dokument.fsh. -->
+{% sql {
+ "query" : "select replace(json_extract(e.value,'$.path'),'mii-lm-dokument.','') as Element, (select json_extract(m.value,'$.map') from json_each(e.value,'$.mapping') m where json_extract(m.value,'$.identity')='mii-map-dokument') as Mapping, coalesce((select json_extract(t.value,'$.extension[1].valueString') from json_each(e.value,'$._definition.extension') t where json_extract(t.value,'$.url')='http://hl7.org/fhir/StructureDefinition/translation' and json_extract(t.value,'$.extension[0].valueCode')='en'), json_extract(e.value,'$.definition')) as Definition from Resources r, json_each(r.Json,'$.differential.element') e where r.Id='mii-lm-dokument' and json_extract(e.value,'$.path') <> 'mii-lm-dokument'",
+ "class" : "grid sql-table",
+ "columns" : [
+  { "title" : "Logical dataset element", "type" : "text", "source" : "Element" },
+  { "title" : "FHIR mapping", "type" : "text", "source" : "Mapping" },
+  { "title" : "Description", "type" : "markdown", "source" : "Definition" }
+ ]
+} %}
 
 ### Where the FHIR profile differs from the information model
 
