@@ -28,7 +28,7 @@ Dieses CodeSystem wird in der Definition der folgenden ValueSets referenziert:
   "title" : "MII CS Dokument NLP Processing Status",
   "status" : "active",
   "experimental" : false,
-  "date" : "2026-12-17T18:20:23+00:00",
+  "date" : "2026-12-17T18:29:36+00:00",
   "publisher" : "NUM-DIZ",
   "contact" : [{
     "name" : "NUM-DIZ",
@@ -38,6 +38,19 @@ Dieses CodeSystem wird in der Definition der folgenden ValueSets referenziert:
     }]
   }],
   "description" : "Status der NLP-Verarbeitung des referenzierten Dokuments",
+  "_description" : {
+    "extension" : [{
+      "extension" : [{
+        "url" : "lang",
+        "valueCode" : "en"
+      },
+      {
+        "url" : "content",
+        "valueString" : "Status of the NLP processing of the referenced document"
+      }],
+      "url" : "http://hl7.org/fhir/StructureDefinition/translation"
+    }]
+  },
   "jurisdiction" : [{
     "coding" : [{
       "system" : "urn:iso:std:iso:3166",
@@ -53,6 +66,19 @@ Dieses CodeSystem wird in der Definition der folgenden ValueSets referenziert:
     "code" : "unprocessed",
     "display" : "Original",
     "definition" : "Dokument im Original",
+    "_definition" : {
+      "extension" : [{
+        "extension" : [{
+          "url" : "lang",
+          "valueCode" : "en"
+        },
+        {
+          "url" : "content",
+          "valueString" : "Document in its original form"
+        }],
+        "url" : "http://hl7.org/fhir/StructureDefinition/translation"
+      }]
+    },
     "designation" : [{
       "language" : "en",
       "value" : "Original document"
@@ -62,6 +88,19 @@ Dieses CodeSystem wird in der Definition der folgenden ValueSets referenziert:
     "code" : "preprocessed",
     "display" : "Vorverarbeitetes Dokument",
     "definition" : "Aufbereitung und Bearbeitung von Textinformation zur weiteren Verarbeitung",
+    "_definition" : {
+      "extension" : [{
+        "extension" : [{
+          "url" : "lang",
+          "valueCode" : "en"
+        },
+        {
+          "url" : "content",
+          "valueString" : "Preparation and editing of textual information for further processing"
+        }],
+        "url" : "http://hl7.org/fhir/StructureDefinition/translation"
+      }]
+    },
     "designation" : [{
       "language" : "en",
       "value" : "Preprocessed document"
@@ -70,6 +109,19 @@ Dieses CodeSystem wird in der Definition der folgenden ValueSets referenziert:
       "code" : "format-change",
       "display" : "Formatänderung",
       "definition" : "Vorverarbeitung mit Transformation des Formats",
+      "_definition" : {
+        "extension" : [{
+          "extension" : [{
+            "url" : "lang",
+            "valueCode" : "en"
+          },
+          {
+            "url" : "content",
+            "valueString" : "Preprocessing with a transformation of the format"
+          }],
+          "url" : "http://hl7.org/fhir/StructureDefinition/translation"
+        }]
+      },
       "designation" : [{
         "language" : "en",
         "value" : "Format changed"
@@ -79,6 +131,19 @@ Dieses CodeSystem wird in der Definition der folgenden ValueSets referenziert:
       "code" : "content-change",
       "display" : "Inhaltsänderung",
       "definition" : "Vorverarbeitung mit inhaltlicher Änderung, z.B. Headerentfernung",
+      "_definition" : {
+        "extension" : [{
+          "extension" : [{
+            "url" : "lang",
+            "valueCode" : "en"
+          },
+          {
+            "url" : "content",
+            "valueString" : "Preprocessing with a change of content, e.g. removal of the document header"
+          }],
+          "url" : "http://hl7.org/fhir/StructureDefinition/translation"
+        }]
+      },
       "designation" : [{
         "language" : "en",
         "value" : "Content changed"
@@ -89,6 +154,19 @@ Dieses CodeSystem wird in der Definition der folgenden ValueSets referenziert:
     "code" : "annotated",
     "display" : "Annotiertes Dokument",
     "definition" : "Dokument mit Annotationen in Bezug auf deidentifizierende oder semantische Inhalte oder automatisierte Verfahren",
+    "_definition" : {
+      "extension" : [{
+        "extension" : [{
+          "url" : "lang",
+          "valueCode" : "en"
+        },
+        {
+          "url" : "content",
+          "valueString" : "Document with annotations relating to de-identifying or semantic content or to automated procedures"
+        }],
+        "url" : "http://hl7.org/fhir/StructureDefinition/translation"
+      }]
+    },
     "designation" : [{
       "language" : "en",
       "value" : "Annotated document"
@@ -97,6 +175,19 @@ Dieses CodeSystem wird in der Definition der folgenden ValueSets referenziert:
       "code" : "preanno",
       "display" : "Vorannotiertes Dokument",
       "definition" : "Maschinelle Vorannotation",
+      "_definition" : {
+        "extension" : [{
+          "extension" : [{
+            "url" : "lang",
+            "valueCode" : "en"
+          },
+          {
+            "url" : "content",
+            "valueString" : "Machine pre-annotation"
+          }],
+          "url" : "http://hl7.org/fhir/StructureDefinition/translation"
+        }]
+      },
       "designation" : [{
         "language" : "en",
         "value" : "Pre-annotated document"
@@ -106,6 +197,19 @@ Dieses CodeSystem wird in der Definition der folgenden ValueSets referenziert:
       "code" : "deid",
       "display" : "Deidentifiziertes Dokument",
       "definition" : "Annotationen zum Zwecke einer Deidentifizierung",
+      "_definition" : {
+        "extension" : [{
+          "extension" : [{
+            "url" : "lang",
+            "valueCode" : "en"
+          },
+          {
+            "url" : "content",
+            "valueString" : "Annotations for the purpose of de-identification"
+          }],
+          "url" : "http://hl7.org/fhir/StructureDefinition/translation"
+        }]
+      },
       "designation" : [{
         "language" : "en",
         "value" : "De-identified document"
@@ -115,6 +219,19 @@ Dieses CodeSystem wird in der Definition der folgenden ValueSets referenziert:
       "code" : "semantic",
       "display" : "Semantisch annotiertes Dokument",
       "definition" : "Semantische Annotationen",
+      "_definition" : {
+        "extension" : [{
+          "extension" : [{
+            "url" : "lang",
+            "valueCode" : "en"
+          },
+          {
+            "url" : "content",
+            "valueString" : "Semantic annotations"
+          }],
+          "url" : "http://hl7.org/fhir/StructureDefinition/translation"
+        }]
+      },
       "designation" : [{
         "language" : "en",
         "value" : "Semantically annotated document"
@@ -125,6 +242,19 @@ Dieses CodeSystem wird in der Definition der folgenden ValueSets referenziert:
     "code" : "surrogated",
     "display" : "Surrogiertes Dokument",
     "definition" : "Ausgewählte Informationen des Dokuments wurden mit neuen Informationen ersetzt. In aller Regel im Zuge einer Pseudonymisierung. Zuvor annotierte Personal Identifier Konzepte werden beispielsweise durch fiktive Konzepte ersetzt.",
+    "_definition" : {
+      "extension" : [{
+        "extension" : [{
+          "url" : "lang",
+          "valueCode" : "en"
+        },
+        {
+          "url" : "content",
+          "valueString" : "Selected information in the document has been replaced with new information. As a rule this happens in the course of pseudonymisation. Previously annotated personal identifier concepts are replaced, for example, by fictitious concepts."
+        }],
+        "url" : "http://hl7.org/fhir/StructureDefinition/translation"
+      }]
+    },
     "designation" : [{
       "language" : "en",
       "value" : "Surrogated document"

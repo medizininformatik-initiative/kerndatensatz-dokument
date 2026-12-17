@@ -124,7 +124,7 @@ Weitere Repräsentationen des Profils: [CSV](../StructureDefinition-mii-ex-dokum
   "name" : "MII_EX_Dokument_NLP_Processing_Status",
   "title" : "MII EX Dokument NLP Processing Status",
   "status" : "active",
-  "date" : "2026-12-17T18:20:23+00:00",
+  "date" : "2026-12-17T18:29:36+00:00",
   "publisher" : "NUM-DIZ",
   "contact" : [{
     "name" : "NUM-DIZ",
@@ -156,7 +156,20 @@ Weitere Repräsentationen des Profils: [CSV](../StructureDefinition-mii-ex-dokum
       "id" : "Extension",
       "path" : "Extension",
       "short" : "MII EX Dokument NLP Processing Status",
-      "definition" : "Status der NLP-Verarbeitung des referenzierten Dokuments"
+      "definition" : "Status der NLP-Verarbeitung des referenzierten Dokuments",
+      "_definition" : {
+        "extension" : [{
+          "extension" : [{
+            "url" : "lang",
+            "valueCode" : "en"
+          },
+          {
+            "url" : "content",
+            "valueString" : "Status of the NLP processing of the referenced document"
+          }],
+          "url" : "http://hl7.org/fhir/StructureDefinition/translation"
+        }]
+      }
     },
     {
       "id" : "Extension.extension",

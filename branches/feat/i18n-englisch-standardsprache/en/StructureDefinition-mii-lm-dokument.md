@@ -29,7 +29,7 @@ Other representations of profile: [CSV](../StructureDefinition-mii-lm-dokument.c
   "name" : "MII_LM_Dokument",
   "title" : "MII LM Dokument",
   "status" : "active",
-  "date" : "2026-12-17T18:20:23+00:00",
+  "date" : "2026-12-17T18:29:36+00:00",
   "publisher" : "NUM-DIZ",
   "contact" : [{
     "name" : "NUM-DIZ",
@@ -62,13 +62,39 @@ Other representations of profile: [CSV](../StructureDefinition-mii-lm-dokument.c
       "id" : "mii-lm-dokument",
       "path" : "mii-lm-dokument",
       "short" : "MII LM Dokument",
-      "definition" : "MII Logical Model KDS-Modul Dokument"
+      "definition" : "MII Logical Model KDS-Modul Dokument",
+      "_definition" : {
+        "extension" : [{
+          "extension" : [{
+            "url" : "lang",
+            "valueCode" : "en"
+          },
+          {
+            "url" : "content",
+            "valueString" : "MII logical model for the KDS module Dokument"
+          }],
+          "url" : "http://hl7.org/fhir/StructureDefinition/translation"
+        }]
+      }
     },
     {
       "id" : "mii-lm-dokument.Dokument",
       "path" : "mii-lm-dokument.Dokument",
       "short" : "Dokument",
       "definition" : "Klinisches Dokument inkl. Metadaten, Inhalt, Erzeugungskontext und Beziehungen",
+      "_definition" : {
+        "extension" : [{
+          "extension" : [{
+            "url" : "lang",
+            "valueCode" : "en"
+          },
+          {
+            "url" : "content",
+            "valueString" : "Clinical document including metadata, content, creation context and relationships"
+          }],
+          "url" : "http://hl7.org/fhir/StructureDefinition/translation"
+        }]
+      },
       "min" : 1,
       "max" : "1",
       "type" : [{
@@ -83,7 +109,33 @@ Other representations of profile: [CSV](../StructureDefinition-mii-lm-dokument.c
       "id" : "mii-lm-dokument.Dokument.Herkunftsprojekt",
       "path" : "mii-lm-dokument.Dokument.Herkunftsprojekt",
       "short" : "Herkunftsprojekt",
+      "_short" : {
+        "extension" : [{
+          "extension" : [{
+            "url" : "lang",
+            "valueCode" : "en"
+          },
+          {
+            "url" : "content",
+            "valueString" : "Origin project"
+          }],
+          "url" : "http://hl7.org/fhir/StructureDefinition/translation"
+        }]
+      },
       "definition" : "Projekt, in dessen Rahmen die Dokumentenressource erzeugt oder aufbereitet wurde, unabhängig von der fördernden Initiative",
+      "_definition" : {
+        "extension" : [{
+          "extension" : [{
+            "url" : "lang",
+            "valueCode" : "en"
+          },
+          {
+            "url" : "content",
+            "valueString" : "Project in which the document resource was created or prepared, regardless of the funding initiative"
+          }],
+          "url" : "http://hl7.org/fhir/StructureDefinition/translation"
+        }]
+      },
       "min" : 0,
       "max" : "*",
       "type" : [{
@@ -98,7 +150,33 @@ Other representations of profile: [CSV](../StructureDefinition-mii-lm-dokument.c
       "id" : "mii-lm-dokument.Dokument.Erweiterung",
       "path" : "mii-lm-dokument.Dokument.Erweiterung",
       "short" : "Erweiterungen des Dokuments",
+      "_short" : {
+        "extension" : [{
+          "extension" : [{
+            "url" : "lang",
+            "valueCode" : "en"
+          },
+          {
+            "url" : "content",
+            "valueString" : "Extensions of the document"
+          }],
+          "url" : "http://hl7.org/fhir/StructureDefinition/translation"
+        }]
+      },
       "definition" : "Zusätzliche Angaben zum Dokument, die über die Basisressource hinausgehen, z. B. der NLP-Verarbeitungsstatus",
+      "_definition" : {
+        "extension" : [{
+          "extension" : [{
+            "url" : "lang",
+            "valueCode" : "en"
+          },
+          {
+            "url" : "content",
+            "valueString" : "Additional information on the document beyond the base resource, e.g. the NLP processing status"
+          }],
+          "url" : "http://hl7.org/fhir/StructureDefinition/translation"
+        }]
+      },
       "min" : 0,
       "max" : "*",
       "type" : [{
@@ -113,7 +191,33 @@ Other representations of profile: [CSV](../StructureDefinition-mii-lm-dokument.c
       "id" : "mii-lm-dokument.Dokument.Masteridentifikator",
       "path" : "mii-lm-dokument.Dokument.Masteridentifikator",
       "short" : "Versionsspezifische Kennung",
+      "_short" : {
+        "extension" : [{
+          "extension" : [{
+            "url" : "lang",
+            "valueCode" : "en"
+          },
+          {
+            "url" : "content",
+            "valueString" : "Version-specific identifier"
+          }],
+          "url" : "http://hl7.org/fhir/StructureDefinition/translation"
+        }]
+      },
       "definition" : "Versionsspezifische eindeutige Kennung, die dem Dokument durch die Dokumentenquelle zugewiesen wurde",
+      "_definition" : {
+        "extension" : [{
+          "extension" : [{
+            "url" : "lang",
+            "valueCode" : "en"
+          },
+          {
+            "url" : "content",
+            "valueString" : "Version-specific unique identifier assigned to the document by the document source"
+          }],
+          "url" : "http://hl7.org/fhir/StructureDefinition/translation"
+        }]
+      },
       "min" : 0,
       "max" : "1",
       "type" : [{
@@ -128,7 +232,33 @@ Other representations of profile: [CSV](../StructureDefinition-mii-lm-dokument.c
       "id" : "mii-lm-dokument.Dokument.Businessidentifikator",
       "path" : "mii-lm-dokument.Dokument.Businessidentifikator",
       "short" : "Versionsunabhängige Kennung",
+      "_short" : {
+        "extension" : [{
+          "extension" : [{
+            "url" : "lang",
+            "valueCode" : "en"
+          },
+          {
+            "url" : "content",
+            "valueString" : "Version-independent identifier"
+          }],
+          "url" : "http://hl7.org/fhir/StructureDefinition/translation"
+        }]
+      },
       "definition" : "Andere versionsunabhängige Kennung, die dem Dokument (z.B. durch weitere dokumentenverarbeitende Systeme) zugewiesen wurde",
+      "_definition" : {
+        "extension" : [{
+          "extension" : [{
+            "url" : "lang",
+            "valueCode" : "en"
+          },
+          {
+            "url" : "content",
+            "valueString" : "Other version-independent identifier assigned to the document (e.g. by further document-processing systems)"
+          }],
+          "url" : "http://hl7.org/fhir/StructureDefinition/translation"
+        }]
+      },
       "min" : 0,
       "max" : "1",
       "type" : [{
@@ -143,7 +273,33 @@ Other representations of profile: [CSV](../StructureDefinition-mii-lm-dokument.c
       "id" : "mii-lm-dokument.Dokument.Dokumentenreferenzstatus",
       "path" : "mii-lm-dokument.Dokument.Dokumentenreferenzstatus",
       "short" : "Status der Dokumentenreferenz",
+      "_short" : {
+        "extension" : [{
+          "extension" : [{
+            "url" : "lang",
+            "valueCode" : "en"
+          },
+          {
+            "url" : "content",
+            "valueString" : "Status of the document reference"
+          }],
+          "url" : "http://hl7.org/fhir/StructureDefinition/translation"
+        }]
+      },
       "definition" : "Status dieser Dokumentenreferenz (aktuell, überholt oder irrtümlich eingegeben)",
+      "_definition" : {
+        "extension" : [{
+          "extension" : [{
+            "url" : "lang",
+            "valueCode" : "en"
+          },
+          {
+            "url" : "content",
+            "valueString" : "Status of this document reference (current, superseded, or entered in error)"
+          }],
+          "url" : "http://hl7.org/fhir/StructureDefinition/translation"
+        }]
+      },
       "min" : 1,
       "max" : "1",
       "type" : [{
@@ -158,7 +314,33 @@ Other representations of profile: [CSV](../StructureDefinition-mii-lm-dokument.c
       "id" : "mii-lm-dokument.Dokument.Dokumentenstatus",
       "path" : "mii-lm-dokument.Dokument.Dokumentenstatus",
       "short" : "Status des Dokuments",
+      "_short" : {
+        "extension" : [{
+          "extension" : [{
+            "url" : "lang",
+            "valueCode" : "en"
+          },
+          {
+            "url" : "content",
+            "valueString" : "Status of the document"
+          }],
+          "url" : "http://hl7.org/fhir/StructureDefinition/translation"
+        }]
+      },
       "definition" : "Status des zugrunde liegenden Dokuments (vorläufig, final, geändert oder irrtümlich eingegeben)",
+      "_definition" : {
+        "extension" : [{
+          "extension" : [{
+            "url" : "lang",
+            "valueCode" : "en"
+          },
+          {
+            "url" : "content",
+            "valueString" : "Status of the underlying document (preliminary, final, amended, or entered in error)"
+          }],
+          "url" : "http://hl7.org/fhir/StructureDefinition/translation"
+        }]
+      },
       "min" : 0,
       "max" : "1",
       "type" : [{
@@ -173,7 +355,33 @@ Other representations of profile: [CSV](../StructureDefinition-mii-lm-dokument.c
       "id" : "mii-lm-dokument.Dokument.Dokumententyp",
       "path" : "mii-lm-dokument.Dokument.Dokumententyp",
       "short" : "Art des Dokuments",
+      "_short" : {
+        "extension" : [{
+          "extension" : [{
+            "url" : "lang",
+            "valueCode" : "en"
+          },
+          {
+            "url" : "content",
+            "valueString" : "Type of document"
+          }],
+          "url" : "http://hl7.org/fhir/StructureDefinition/translation"
+        }]
+      },
       "definition" : "Art des Dokuments auf das verwiesen wird (z.B. Anamnese und Untersuchung, Entlassungsbericht, Verlaufsbericht)",
+      "_definition" : {
+        "extension" : [{
+          "extension" : [{
+            "url" : "lang",
+            "valueCode" : "en"
+          },
+          {
+            "url" : "content",
+            "valueString" : "Type of the referenced document (e.g. history and examination, discharge summary, progress report)"
+          }],
+          "url" : "http://hl7.org/fhir/StructureDefinition/translation"
+        }]
+      },
       "min" : 0,
       "max" : "1",
       "type" : [{
@@ -188,7 +396,33 @@ Other representations of profile: [CSV](../StructureDefinition-mii-lm-dokument.c
       "id" : "mii-lm-dokument.Dokument.Dokumentenkategorie",
       "path" : "mii-lm-dokument.Dokument.Dokumentenkategorie",
       "short" : "Kategorien des Dokuments",
+      "_short" : {
+        "extension" : [{
+          "extension" : [{
+            "url" : "lang",
+            "valueCode" : "en"
+          },
+          {
+            "url" : "content",
+            "valueString" : "Categories of the document"
+          }],
+          "url" : "http://hl7.org/fhir/StructureDefinition/translation"
+        }]
+      },
       "definition" : "Übergeordnete Kategorie des Dokuments auf das verwiesen wird (z.B. Arztberichte oder Arztdokumentation)",
+      "_definition" : {
+        "extension" : [{
+          "extension" : [{
+            "url" : "lang",
+            "valueCode" : "en"
+          },
+          {
+            "url" : "content",
+            "valueString" : "Higher-level category of the referenced document (e.g. physician reports or physician documentation)"
+          }],
+          "url" : "http://hl7.org/fhir/StructureDefinition/translation"
+        }]
+      },
       "min" : 0,
       "max" : "*",
       "type" : [{
@@ -203,7 +437,33 @@ Other representations of profile: [CSV](../StructureDefinition-mii-lm-dokument.c
       "id" : "mii-lm-dokument.Dokument.Patient",
       "path" : "mii-lm-dokument.Dokument.Patient",
       "short" : "Verweis auf Patient",
+      "_short" : {
+        "extension" : [{
+          "extension" : [{
+            "url" : "lang",
+            "valueCode" : "en"
+          },
+          {
+            "url" : "content",
+            "valueString" : "Reference to patient"
+          }],
+          "url" : "http://hl7.org/fhir/StructureDefinition/translation"
+        }]
+      },
       "definition" : "Patient auf den sich das verwiesene Dokument bezieht",
+      "_definition" : {
+        "extension" : [{
+          "extension" : [{
+            "url" : "lang",
+            "valueCode" : "en"
+          },
+          {
+            "url" : "content",
+            "valueString" : "Patient to whom the referenced document relates"
+          }],
+          "url" : "http://hl7.org/fhir/StructureDefinition/translation"
+        }]
+      },
       "min" : 0,
       "max" : "1",
       "type" : [{
@@ -218,7 +478,33 @@ Other representations of profile: [CSV](../StructureDefinition-mii-lm-dokument.c
       "id" : "mii-lm-dokument.Dokument.Beschreibung",
       "path" : "mii-lm-dokument.Dokument.Beschreibung",
       "short" : "Beschreibung des Dokuments",
+      "_short" : {
+        "extension" : [{
+          "extension" : [{
+            "url" : "lang",
+            "valueCode" : "en"
+          },
+          {
+            "url" : "content",
+            "valueString" : "Description of the document"
+          }],
+          "url" : "http://hl7.org/fhir/StructureDefinition/translation"
+        }]
+      },
       "definition" : "Menschenlesbare Beschreibung zum verwiesenen Dokuments",
+      "_definition" : {
+        "extension" : [{
+          "extension" : [{
+            "url" : "lang",
+            "valueCode" : "en"
+          },
+          {
+            "url" : "content",
+            "valueString" : "Human-readable description of the referenced document"
+          }],
+          "url" : "http://hl7.org/fhir/StructureDefinition/translation"
+        }]
+      },
       "min" : 0,
       "max" : "1",
       "type" : [{
@@ -233,7 +519,33 @@ Other representations of profile: [CSV](../StructureDefinition-mii-lm-dokument.c
       "id" : "mii-lm-dokument.Dokument.Sicherheitsstufe",
       "path" : "mii-lm-dokument.Dokument.Sicherheitsstufe",
       "short" : "Vertraulichkeit des Dokuments",
+      "_short" : {
+        "extension" : [{
+          "extension" : [{
+            "url" : "lang",
+            "valueCode" : "en"
+          },
+          {
+            "url" : "content",
+            "valueString" : "Confidentiality of the document"
+          }],
+          "url" : "http://hl7.org/fhir/StructureDefinition/translation"
+        }]
+      },
       "definition" : "Grad der Vertraulichkeit/Sicherheit des verwiesenen Dokuments (z. B. uneingeschränkt, gering, mittel, normal oder eingeschränkt)",
+      "_definition" : {
+        "extension" : [{
+          "extension" : [{
+            "url" : "lang",
+            "valueCode" : "en"
+          },
+          {
+            "url" : "content",
+            "valueString" : "Degree of confidentiality/security of the referenced document (e.g. unrestricted, low, moderate, normal, or restricted)"
+          }],
+          "url" : "http://hl7.org/fhir/StructureDefinition/translation"
+        }]
+      },
       "min" : 0,
       "max" : "*",
       "type" : [{
@@ -248,7 +560,33 @@ Other representations of profile: [CSV](../StructureDefinition-mii-lm-dokument.c
       "id" : "mii-lm-dokument.Dokument.Dokumentenbeziehungen",
       "path" : "mii-lm-dokument.Dokument.Dokumentenbeziehungen",
       "short" : "Beziehungen des Dokuments",
+      "_short" : {
+        "extension" : [{
+          "extension" : [{
+            "url" : "lang",
+            "valueCode" : "en"
+          },
+          {
+            "url" : "content",
+            "valueString" : "Relationships of the document"
+          }],
+          "url" : "http://hl7.org/fhir/StructureDefinition/translation"
+        }]
+      },
       "definition" : "Beziehungen des verwiesenen Dokuments zu anderen Dokumenten",
+      "_definition" : {
+        "extension" : [{
+          "extension" : [{
+            "url" : "lang",
+            "valueCode" : "en"
+          },
+          {
+            "url" : "content",
+            "valueString" : "Relationships of the referenced document to other documents"
+          }],
+          "url" : "http://hl7.org/fhir/StructureDefinition/translation"
+        }]
+      },
       "min" : 0,
       "max" : "*",
       "type" : [{
@@ -263,7 +601,33 @@ Other representations of profile: [CSV](../StructureDefinition-mii-lm-dokument.c
       "id" : "mii-lm-dokument.Dokument.Dokumentenbeziehungen.Beziehungstyp",
       "path" : "mii-lm-dokument.Dokument.Dokumentenbeziehungen.Beziehungstyp",
       "short" : "Art der Beziehung",
+      "_short" : {
+        "extension" : [{
+          "extension" : [{
+            "url" : "lang",
+            "valueCode" : "en"
+          },
+          {
+            "url" : "content",
+            "valueString" : "Type of the relationship"
+          }],
+          "url" : "http://hl7.org/fhir/StructureDefinition/translation"
+        }]
+      },
       "definition" : "Beziehung zu anderen Dokumenten",
+      "_definition" : {
+        "extension" : [{
+          "extension" : [{
+            "url" : "lang",
+            "valueCode" : "en"
+          },
+          {
+            "url" : "content",
+            "valueString" : "Relationship to other documents"
+          }],
+          "url" : "http://hl7.org/fhir/StructureDefinition/translation"
+        }]
+      },
       "min" : 1,
       "max" : "1",
       "type" : [{
@@ -278,7 +642,33 @@ Other representations of profile: [CSV](../StructureDefinition-mii-lm-dokument.c
       "id" : "mii-lm-dokument.Dokument.Dokumentenbeziehungen.Beziehungsreferenz",
       "path" : "mii-lm-dokument.Dokument.Dokumentenbeziehungen.Beziehungsreferenz",
       "short" : "Verweis auf Dokument",
+      "_short" : {
+        "extension" : [{
+          "extension" : [{
+            "url" : "lang",
+            "valueCode" : "en"
+          },
+          {
+            "url" : "content",
+            "valueString" : "Reference to document"
+          }],
+          "url" : "http://hl7.org/fhir/StructureDefinition/translation"
+        }]
+      },
       "definition" : "Ziel der Dokumentenbeziehung",
+      "_definition" : {
+        "extension" : [{
+          "extension" : [{
+            "url" : "lang",
+            "valueCode" : "en"
+          },
+          {
+            "url" : "content",
+            "valueString" : "Target of the document relationship"
+          }],
+          "url" : "http://hl7.org/fhir/StructureDefinition/translation"
+        }]
+      },
       "min" : 1,
       "max" : "1",
       "type" : [{
@@ -293,7 +683,33 @@ Other representations of profile: [CSV](../StructureDefinition-mii-lm-dokument.c
       "id" : "mii-lm-dokument.Dokument.Anhang",
       "path" : "mii-lm-dokument.Dokument.Anhang",
       "short" : "Inhalt des Dokuments",
+      "_short" : {
+        "extension" : [{
+          "extension" : [{
+            "url" : "lang",
+            "valueCode" : "en"
+          },
+          {
+            "url" : "content",
+            "valueString" : "Content of the document"
+          }],
+          "url" : "http://hl7.org/fhir/StructureDefinition/translation"
+        }]
+      },
       "definition" : "Inhalt des Dokuments mit relevanten Metadaten zum Anhang: entweder Binärdaten (Base64-kodierte Daten) oder Verweis (URL); genau eines von Daten und DokumentenUrl ist anzugeben",
+      "_definition" : {
+        "extension" : [{
+          "extension" : [{
+            "url" : "lang",
+            "valueCode" : "en"
+          },
+          {
+            "url" : "content",
+            "valueString" : "Content of the document with relevant metadata for the attachment: either binary data (base64-encoded data) or a reference (URL); exactly one of Daten and DokumentenUrl must be given"
+          }],
+          "url" : "http://hl7.org/fhir/StructureDefinition/translation"
+        }]
+      },
       "min" : 1,
       "max" : "*",
       "type" : [{
@@ -328,7 +744,33 @@ Other representations of profile: [CSV](../StructureDefinition-mii-lm-dokument.c
       "id" : "mii-lm-dokument.Dokument.Anhang.Sprache",
       "path" : "mii-lm-dokument.Dokument.Anhang.Sprache",
       "short" : "Verfassungssprache des Inhalts",
+      "_short" : {
+        "extension" : [{
+          "extension" : [{
+            "url" : "lang",
+            "valueCode" : "en"
+          },
+          {
+            "url" : "content",
+            "valueString" : "Language the content was written in"
+          }],
+          "url" : "http://hl7.org/fhir/StructureDefinition/translation"
+        }]
+      },
       "definition" : "Verwendete Sprache in dem Dokument",
+      "_definition" : {
+        "extension" : [{
+          "extension" : [{
+            "url" : "lang",
+            "valueCode" : "en"
+          },
+          {
+            "url" : "content",
+            "valueString" : "Language used in the document"
+          }],
+          "url" : "http://hl7.org/fhir/StructureDefinition/translation"
+        }]
+      },
       "min" : 0,
       "max" : "1",
       "type" : [{
@@ -343,7 +785,33 @@ Other representations of profile: [CSV](../StructureDefinition-mii-lm-dokument.c
       "id" : "mii-lm-dokument.Dokument.Anhang.Erstellungsdatum",
       "path" : "mii-lm-dokument.Dokument.Anhang.Erstellungsdatum",
       "short" : "Erstellungsdatum des Inhalts",
+      "_short" : {
+        "extension" : [{
+          "extension" : [{
+            "url" : "lang",
+            "valueCode" : "en"
+          },
+          {
+            "url" : "content",
+            "valueString" : "Creation date of the content"
+          }],
+          "url" : "http://hl7.org/fhir/StructureDefinition/translation"
+        }]
+      },
       "definition" : "Datum der Erstellung des Dokumentes",
+      "_definition" : {
+        "extension" : [{
+          "extension" : [{
+            "url" : "lang",
+            "valueCode" : "en"
+          },
+          {
+            "url" : "content",
+            "valueString" : "Date the document was created"
+          }],
+          "url" : "http://hl7.org/fhir/StructureDefinition/translation"
+        }]
+      },
       "min" : 0,
       "max" : "1",
       "type" : [{
@@ -358,7 +826,33 @@ Other representations of profile: [CSV](../StructureDefinition-mii-lm-dokument.c
       "id" : "mii-lm-dokument.Dokument.Anhang.Daten",
       "path" : "mii-lm-dokument.Dokument.Anhang.Daten",
       "short" : "Binärdaten zum Inhalt",
+      "_short" : {
+        "extension" : [{
+          "extension" : [{
+            "url" : "lang",
+            "valueCode" : "en"
+          },
+          {
+            "url" : "content",
+            "valueString" : "Binary data of the content"
+          }],
+          "url" : "http://hl7.org/fhir/StructureDefinition/translation"
+        }]
+      },
       "definition" : "Dokument als Binärdaten (Anhang vom Typ Binärdaten)",
+      "_definition" : {
+        "extension" : [{
+          "extension" : [{
+            "url" : "lang",
+            "valueCode" : "en"
+          },
+          {
+            "url" : "content",
+            "valueString" : "Document as binary data (attachment of type binary data)"
+          }],
+          "url" : "http://hl7.org/fhir/StructureDefinition/translation"
+        }]
+      },
       "min" : 0,
       "max" : "1",
       "type" : [{
@@ -373,7 +867,33 @@ Other representations of profile: [CSV](../StructureDefinition-mii-lm-dokument.c
       "id" : "mii-lm-dokument.Dokument.Anhang.DokumentenUrl",
       "path" : "mii-lm-dokument.Dokument.Anhang.DokumentenUrl",
       "short" : "URL zum Inhalt",
+      "_short" : {
+        "extension" : [{
+          "extension" : [{
+            "url" : "lang",
+            "valueCode" : "en"
+          },
+          {
+            "url" : "content",
+            "valueString" : "URL of the content"
+          }],
+          "url" : "http://hl7.org/fhir/StructureDefinition/translation"
+        }]
+      },
       "definition" : "Verweis auf den (lokalen) Ablageort des Dokuments (Anhang vom Typ Verweis)",
+      "_definition" : {
+        "extension" : [{
+          "extension" : [{
+            "url" : "lang",
+            "valueCode" : "en"
+          },
+          {
+            "url" : "content",
+            "valueString" : "Reference to the (local) storage location of the document (attachment of type reference)"
+          }],
+          "url" : "http://hl7.org/fhir/StructureDefinition/translation"
+        }]
+      },
       "min" : 0,
       "max" : "1",
       "type" : [{
@@ -388,7 +908,33 @@ Other representations of profile: [CSV](../StructureDefinition-mii-lm-dokument.c
       "id" : "mii-lm-dokument.Dokument.Anhang.Dokumentenformat",
       "path" : "mii-lm-dokument.Dokument.Anhang.Dokumentenformat",
       "short" : "MIME-Typ zum Inhalt",
+      "_short" : {
+        "extension" : [{
+          "extension" : [{
+            "url" : "lang",
+            "valueCode" : "en"
+          },
+          {
+            "url" : "content",
+            "valueString" : "MIME type of the content"
+          }],
+          "url" : "http://hl7.org/fhir/StructureDefinition/translation"
+        }]
+      },
       "definition" : "MIME-Typ des Dokumenteninhalts",
+      "_definition" : {
+        "extension" : [{
+          "extension" : [{
+            "url" : "lang",
+            "valueCode" : "en"
+          },
+          {
+            "url" : "content",
+            "valueString" : "MIME type of the document content"
+          }],
+          "url" : "http://hl7.org/fhir/StructureDefinition/translation"
+        }]
+      },
       "min" : 0,
       "max" : "1",
       "type" : [{
@@ -403,7 +949,33 @@ Other representations of profile: [CSV](../StructureDefinition-mii-lm-dokument.c
       "id" : "mii-lm-dokument.Dokument.Kontext",
       "path" : "mii-lm-dokument.Dokument.Kontext",
       "short" : "Erzeugungskontext des Dokuments",
+      "_short" : {
+        "extension" : [{
+          "extension" : [{
+            "url" : "lang",
+            "valueCode" : "en"
+          },
+          {
+            "url" : "content",
+            "valueString" : "Creation context of the document"
+          }],
+          "url" : "http://hl7.org/fhir/StructureDefinition/translation"
+        }]
+      },
       "definition" : "Klinischer Kontext, in welchem das Dokument erzeugt wurde",
+      "_definition" : {
+        "extension" : [{
+          "extension" : [{
+            "url" : "lang",
+            "valueCode" : "en"
+          },
+          {
+            "url" : "content",
+            "valueString" : "Clinical context in which the document was created"
+          }],
+          "url" : "http://hl7.org/fhir/StructureDefinition/translation"
+        }]
+      },
       "min" : 0,
       "max" : "1",
       "type" : [{
@@ -418,7 +990,33 @@ Other representations of profile: [CSV](../StructureDefinition-mii-lm-dokument.c
       "id" : "mii-lm-dokument.Dokument.Kontext.Gesundheitseinrichtungskontakt",
       "path" : "mii-lm-dokument.Dokument.Kontext.Gesundheitseinrichtungskontakt",
       "short" : "Verweis auf Kontakt (Modul Fall)",
+      "_short" : {
+        "extension" : [{
+          "extension" : [{
+            "url" : "lang",
+            "valueCode" : "en"
+          },
+          {
+            "url" : "content",
+            "valueString" : "Reference to encounter (Fall module)"
+          }],
+          "url" : "http://hl7.org/fhir/StructureDefinition/translation"
+        }]
+      },
       "definition" : "Kontakt zur Gesundheitseinrichtung (Einrichtungs-, Abteilungs- oder Versorgungsstellenkontakt des Moduls Fall), der mit dem Dokumenteninhalt assoziiert ist",
+      "_definition" : {
+        "extension" : [{
+          "extension" : [{
+            "url" : "lang",
+            "valueCode" : "en"
+          },
+          {
+            "url" : "content",
+            "valueString" : "Encounter with the healthcare facility (facility, department or care-unit encounter of the Fall module) associated with the document content"
+          }],
+          "url" : "http://hl7.org/fhir/StructureDefinition/translation"
+        }]
+      },
       "min" : 0,
       "max" : "*",
       "type" : [{
@@ -433,7 +1031,33 @@ Other representations of profile: [CSV](../StructureDefinition-mii-lm-dokument.c
       "id" : "mii-lm-dokument.Dokument.Kontext.Vorgang",
       "path" : "mii-lm-dokument.Dokument.Kontext.Vorgang",
       "short" : "Dokumentierter Vorgang",
+      "_short" : {
+        "extension" : [{
+          "extension" : [{
+            "url" : "lang",
+            "valueCode" : "en"
+          },
+          {
+            "url" : "content",
+            "valueString" : "Documented activity"
+          }],
+          "url" : "http://hl7.org/fhir/StructureDefinition/translation"
+        }]
+      },
       "definition" : "Handlungen oder Prozeduren, die im Kontext dokumentiert wurden",
+      "_definition" : {
+        "extension" : [{
+          "extension" : [{
+            "url" : "lang",
+            "valueCode" : "en"
+          },
+          {
+            "url" : "content",
+            "valueString" : "Acts or procedures documented in the context"
+          }],
+          "url" : "http://hl7.org/fhir/StructureDefinition/translation"
+        }]
+      },
       "min" : 0,
       "max" : "*",
       "type" : [{
@@ -448,7 +1072,33 @@ Other representations of profile: [CSV](../StructureDefinition-mii-lm-dokument.c
       "id" : "mii-lm-dokument.Dokument.Kontext.Fachgebiet",
       "path" : "mii-lm-dokument.Dokument.Kontext.Fachgebiet",
       "short" : "Klinisches Fachgebiet zum Vorgang",
+      "_short" : {
+        "extension" : [{
+          "extension" : [{
+            "url" : "lang",
+            "valueCode" : "en"
+          },
+          {
+            "url" : "content",
+            "valueString" : "Clinical specialty of the activity"
+          }],
+          "url" : "http://hl7.org/fhir/StructureDefinition/translation"
+        }]
+      },
       "definition" : "Klinisches Fachgebiet, in dem Dokumenteninhalt erstellt wurde",
+      "_definition" : {
+        "extension" : [{
+          "extension" : [{
+            "url" : "lang",
+            "valueCode" : "en"
+          },
+          {
+            "url" : "content",
+            "valueString" : "Clinical specialty in which the document content was created"
+          }],
+          "url" : "http://hl7.org/fhir/StructureDefinition/translation"
+        }]
+      },
       "min" : 0,
       "max" : "1",
       "type" : [{
@@ -463,7 +1113,33 @@ Other representations of profile: [CSV](../StructureDefinition-mii-lm-dokument.c
       "id" : "mii-lm-dokument.Dokument.Kontext.Dokumentationszeitraum",
       "path" : "mii-lm-dokument.Dokument.Kontext.Dokumentationszeitraum",
       "short" : "Durchführungszeitraum zum Vorgang",
+      "_short" : {
+        "extension" : [{
+          "extension" : [{
+            "url" : "lang",
+            "valueCode" : "en"
+          },
+          {
+            "url" : "content",
+            "valueString" : "Period of performance of the activity"
+          }],
+          "url" : "http://hl7.org/fhir/StructureDefinition/translation"
+        }]
+      },
       "definition" : "Zeitraum, in dem die in dem Dokument beschriebene Handlung oder Prozedur durchgeführt wurde",
+      "_definition" : {
+        "extension" : [{
+          "extension" : [{
+            "url" : "lang",
+            "valueCode" : "en"
+          },
+          {
+            "url" : "content",
+            "valueString" : "Period during which the act or procedure described in the document was performed"
+          }],
+          "url" : "http://hl7.org/fhir/StructureDefinition/translation"
+        }]
+      },
       "min" : 0,
       "max" : "1",
       "type" : [{
@@ -478,7 +1154,33 @@ Other representations of profile: [CSV](../StructureDefinition-mii-lm-dokument.c
       "id" : "mii-lm-dokument.Dokument.Kontext.Einrichtungsart",
       "path" : "mii-lm-dokument.Dokument.Kontext.Einrichtungsart",
       "short" : "Art der Einrichtung zum Vorgang",
+      "_short" : {
+        "extension" : [{
+          "extension" : [{
+            "url" : "lang",
+            "valueCode" : "en"
+          },
+          {
+            "url" : "content",
+            "valueString" : "Type of facility of the activity"
+          }],
+          "url" : "http://hl7.org/fhir/StructureDefinition/translation"
+        }]
+      },
       "definition" : "Art der Einrichtung, in der die Handlung oder Prozedur am Patienten erfolgte",
+      "_definition" : {
+        "extension" : [{
+          "extension" : [{
+            "url" : "lang",
+            "valueCode" : "en"
+          },
+          {
+            "url" : "content",
+            "valueString" : "Type of facility in which the act or procedure was performed on the patient"
+          }],
+          "url" : "http://hl7.org/fhir/StructureDefinition/translation"
+        }]
+      },
       "min" : 0,
       "max" : "1",
       "type" : [{
@@ -493,7 +1195,33 @@ Other representations of profile: [CSV](../StructureDefinition-mii-lm-dokument.c
       "id" : "mii-lm-dokument.Dokument.NlpProcessingStatus",
       "path" : "mii-lm-dokument.Dokument.NlpProcessingStatus",
       "short" : "NLP-Verarbeitungsstatus",
+      "_short" : {
+        "extension" : [{
+          "extension" : [{
+            "url" : "lang",
+            "valueCode" : "en"
+          },
+          {
+            "url" : "content",
+            "valueString" : "NLP processing status"
+          }],
+          "url" : "http://hl7.org/fhir/StructureDefinition/translation"
+        }]
+      },
       "definition" : "Erreichter Verarbeitungsstatus des Dokuments in einer NLP-Pipeline; mehrere Angaben beschreiben zusammen den erreichten Verarbeitungsstand",
+      "_definition" : {
+        "extension" : [{
+          "extension" : [{
+            "url" : "lang",
+            "valueCode" : "en"
+          },
+          {
+            "url" : "content",
+            "valueString" : "Processing status the document has reached in an NLP pipeline; several entries together describe the processing state reached"
+          }],
+          "url" : "http://hl7.org/fhir/StructureDefinition/translation"
+        }]
+      },
       "min" : 0,
       "max" : "*",
       "type" : [{
@@ -508,7 +1236,33 @@ Other representations of profile: [CSV](../StructureDefinition-mii-lm-dokument.c
       "id" : "mii-lm-dokument.Dokument.NlpProcessingStatus.Status",
       "path" : "mii-lm-dokument.Dokument.NlpProcessingStatus.Status",
       "short" : "Verarbeitungsstatus",
+      "_short" : {
+        "extension" : [{
+          "extension" : [{
+            "url" : "lang",
+            "valueCode" : "en"
+          },
+          {
+            "url" : "content",
+            "valueString" : "Processing status"
+          }],
+          "url" : "http://hl7.org/fhir/StructureDefinition/translation"
+        }]
+      },
       "definition" : "Erreichter Verarbeitungsstatus aus dem CodeSystem MII CS Dokument NLP Processing Status",
+      "_definition" : {
+        "extension" : [{
+          "extension" : [{
+            "url" : "lang",
+            "valueCode" : "en"
+          },
+          {
+            "url" : "content",
+            "valueString" : "Reached processing status from the CodeSystem MII CS Dokument NLP Processing Status"
+          }],
+          "url" : "http://hl7.org/fhir/StructureDefinition/translation"
+        }]
+      },
       "min" : 1,
       "max" : "1",
       "type" : [{

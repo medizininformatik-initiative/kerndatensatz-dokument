@@ -24,35 +24,36 @@ The IG Publisher does not render this element-to-resource mapping on the Logical
 
 | | | |
 | :--- | :--- | :--- |
-| Dokument | DocumentReference | Klinisches Dokument inkl. Metadaten, Inhalt, Erzeugungskontext und Beziehungen |
-| Dokument.Herkunftsprojekt | DocumentReference.meta.tag:herkunftsprojekt | Projekt, in dessen Rahmen die Dokumentenressource erzeugt oder aufbereitet wurde, unabhängig von der fördernden Initiative |
-| Dokument.Erweiterung | DocumentReference.extension | Zusätzliche Angaben zum Dokument, die über die Basisressource hinausgehen, z. B. der NLP-Verarbeitungsstatus |
-| Dokument.Masteridentifikator | DocumentReference.masterIdentifier | Versionsspezifische eindeutige Kennung, die dem Dokument durch die Dokumentenquelle zugewiesen wurde |
-| Dokument.Businessidentifikator | DocumentReference.identifier | Andere versionsunabhängige Kennung, die dem Dokument (z.B. durch weitere dokumentenverarbeitende Systeme) zugewiesen wurde |
-| Dokument.Dokumentenreferenzstatus | DocumentReference.status | Status dieser Dokumentenreferenz (aktuell, überholt oder irrtümlich eingegeben) |
-| Dokument.Dokumentenstatus | DocumentReference.docStatus | Status des zugrunde liegenden Dokuments (vorläufig, final, geändert oder irrtümlich eingegeben) |
-| Dokument.Dokumententyp | DocumentReference.type | Art des Dokuments auf das verwiesen wird (z.B. Anamnese und Untersuchung, Entlassungsbericht, Verlaufsbericht) |
-| Dokument.Dokumentenkategorie | DocumentReference.category | Übergeordnete Kategorie des Dokuments auf das verwiesen wird (z.B. Arztberichte oder Arztdokumentation) |
-| Dokument.Patient | DocumentReference.subject | Patient auf den sich das verwiesene Dokument bezieht |
-| Dokument.Beschreibung | DocumentReference.description | Menschenlesbare Beschreibung zum verwiesenen Dokuments |
-| Dokument.Sicherheitsstufe | DocumentReference.securityLabel | Grad der Vertraulichkeit/Sicherheit des verwiesenen Dokuments (z. B. uneingeschränkt, gering, mittel, normal oder eingeschränkt) |
-| Dokument.Dokumentenbeziehungen | DocumentReference.relatesTo | Beziehungen des verwiesenen Dokuments zu anderen Dokumenten |
-| Dokument.Dokumentenbeziehungen.Beziehungstyp | DocumentReference.relatesTo.code | Beziehung zu anderen Dokumenten |
-| Dokument.Dokumentenbeziehungen.Beziehungsreferenz | DocumentReference.relatesTo.target | Ziel der Dokumentenbeziehung |
-| Dokument.Anhang | DocumentReference.content | Inhalt des Dokuments mit relevanten Metadaten zum Anhang: entweder Binärdaten (Base64-kodierte Daten) oder Verweis (URL); genau eines von Daten und DokumentenUrl ist anzugeben |
-| Dokument.Anhang.Sprache | DocumentReference.content.attachment.language | Verwendete Sprache in dem Dokument |
-| Dokument.Anhang.Erstellungsdatum | DocumentReference.content.attachment.creation | Datum der Erstellung des Dokumentes |
-| Dokument.Anhang.Daten | DocumentReference.content:Binaerdaten.attachment.data | Dokument als Binärdaten (Anhang vom Typ Binärdaten) |
-| Dokument.Anhang.DokumentenUrl | DocumentReference.content:Verweis.attachment.url | Verweis auf den (lokalen) Ablageort des Dokuments (Anhang vom Typ Verweis) |
-| Dokument.Anhang.Dokumentenformat | DocumentReference.content.attachment.contentType | MIME-Typ des Dokumenteninhalts |
-| Dokument.Kontext | DocumentReference.context | Klinischer Kontext, in welchem das Dokument erzeugt wurde |
-| Dokument.Kontext.Gesundheitseinrichtungskontakt | DocumentReference.context.encounter | Kontakt zur Gesundheitseinrichtung (Einrichtungs-, Abteilungs- oder Versorgungsstellenkontakt des Moduls Fall), der mit dem Dokumenteninhalt assoziiert ist |
-| Dokument.Kontext.Vorgang | DocumentReference.context.event | Handlungen oder Prozeduren, die im Kontext dokumentiert wurden |
-| Dokument.Kontext.Fachgebiet | DocumentReference.context.practiceSetting | Klinisches Fachgebiet, in dem Dokumenteninhalt erstellt wurde |
-| Dokument.Kontext.Dokumentationszeitraum | DocumentReference.context.period | Zeitraum, in dem die in dem Dokument beschriebene Handlung oder Prozedur durchgeführt wurde |
-| Dokument.Kontext.Einrichtungsart | DocumentReference.context.facilityType | Art der Einrichtung, in der die Handlung oder Prozedur am Patienten erfolgte |
-| Dokument.NlpProcessingStatus | DocumentReference.extension:nlp-processing-status | Erreichter Verarbeitungsstatus des Dokuments in einer NLP-Pipeline; mehrere Angaben beschreiben zusammen den erreichten Verarbeitungsstand |
-| Dokument.NlpProcessingStatus.Status | DocumentReference.extension:nlp-processing-status.value[x] | Erreichter Verarbeitungsstatus aus dem CodeSystem MII CS Dokument NLP Processing Status |
+| Logical dataset element | FHIR mapping | Description |
+| Dokument | DocumentReference | Clinical document including metadata, content, creation context and relationships |
+| Dokument.Herkunftsprojekt | DocumentReference.meta.tag:herkunftsprojekt | Project in which the document resource was created or prepared, regardless of the funding initiative |
+| Dokument.Erweiterung | DocumentReference.extension | Additional information on the document beyond the base resource, e.g. the NLP processing status |
+| Dokument.Masteridentifikator | DocumentReference.masterIdentifier | Version-specific unique identifier assigned to the document by the document source |
+| Dokument.Businessidentifikator | DocumentReference.identifier | Other version-independent identifier assigned to the document (e.g. by further document-processing systems) |
+| Dokument.Dokumentenreferenzstatus | DocumentReference.status | Status of this document reference (current, superseded, or entered in error) |
+| Dokument.Dokumentenstatus | DocumentReference.docStatus | Status of the underlying document (preliminary, final, amended, or entered in error) |
+| Dokument.Dokumententyp | DocumentReference.type | Type of the referenced document (e.g. history and examination, discharge summary, progress report) |
+| Dokument.Dokumentenkategorie | DocumentReference.category | Higher-level category of the referenced document (e.g. physician reports or physician documentation) |
+| Dokument.Patient | DocumentReference.subject | Patient to whom the referenced document relates |
+| Dokument.Beschreibung | DocumentReference.description | Human-readable description of the referenced document |
+| Dokument.Sicherheitsstufe | DocumentReference.securityLabel | Degree of confidentiality/security of the referenced document (e.g. unrestricted, low, moderate, normal, or restricted) |
+| Dokument.Dokumentenbeziehungen | DocumentReference.relatesTo | Relationships of the referenced document to other documents |
+| Dokument.Dokumentenbeziehungen.Beziehungstyp | DocumentReference.relatesTo.code | Relationship to other documents |
+| Dokument.Dokumentenbeziehungen.Beziehungsreferenz | DocumentReference.relatesTo.target | Target of the document relationship |
+| Dokument.Anhang | DocumentReference.content | Content of the document with relevant metadata for the attachment: either binary data (base64-encoded data) or a reference (URL); exactly one of Daten and DokumentenUrl must be given |
+| Dokument.Anhang.Sprache | DocumentReference.content.attachment.language | Language used in the document |
+| Dokument.Anhang.Erstellungsdatum | DocumentReference.content.attachment.creation | Date the document was created |
+| Dokument.Anhang.Daten | DocumentReference.content:Binaerdaten.attachment.data | Document as binary data (attachment of type binary data) |
+| Dokument.Anhang.DokumentenUrl | DocumentReference.content:Verweis.attachment.url | Reference to the (local) storage location of the document (attachment of type reference) |
+| Dokument.Anhang.Dokumentenformat | DocumentReference.content.attachment.contentType | MIME type of the document content |
+| Dokument.Kontext | DocumentReference.context | Clinical context in which the document was created |
+| Dokument.Kontext.Gesundheitseinrichtungskontakt | DocumentReference.context.encounter | Encounter with the healthcare facility (facility, department or care-unit encounter of the Fall module) associated with the document content |
+| Dokument.Kontext.Vorgang | DocumentReference.context.event | Acts or procedures documented in the context |
+| Dokument.Kontext.Fachgebiet | DocumentReference.context.practiceSetting | Clinical specialty in which the document content was created |
+| Dokument.Kontext.Dokumentationszeitraum | DocumentReference.context.period | Period during which the act or procedure described in the document was performed |
+| Dokument.Kontext.Einrichtungsart | DocumentReference.context.facilityType | Type of facility in which the act or procedure was performed on the patient |
+| Dokument.NlpProcessingStatus | DocumentReference.extension:nlp-processing-status | Processing status the document has reached in an NLP pipeline; several entries together describe the processing state reached |
+| Dokument.NlpProcessingStatus.Status | DocumentReference.extension:nlp-processing-status.value[x] | Reached processing status from the CodeSystem MII CS Dokument NLP Processing Status |
 
 ### Where the FHIR profile differs from the information model
 
