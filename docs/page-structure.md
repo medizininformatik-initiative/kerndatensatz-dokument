@@ -179,7 +179,7 @@ observation").
   MII structure**: keep them; decide the (0..1) entries per
   [optional-pages.md](optional-pages.md).
 - The **menu** is maintained as `input/includes/menu.xml` (English, the default
-  language) plus an English translation at
+  language) plus a German translation at
   `input/translations/de/includes/menu.xml` — not via the `menu:` property,
   which cannot be translated. Update both files, the `pages:` tree and the
   IG-level `.po` catalogue together (same commit).

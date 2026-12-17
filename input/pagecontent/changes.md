@@ -1,6 +1,6 @@
 <!-- markdownlint-disable MD041 -->
-<!-- English translation of the English default page
-     input/pagecontent/changes.md (EN-first) — keep both files in step.
+<!-- Default-language page (English, EN-first). German translation:
+     input/translations/de/pagecontent/changes.md — keep both files in step.
      Structure ported from kerndatensatz-basis input/pagecontent/changes.md
      (branch main) — one section per version, newest first — and from the MII IG
      release-notes template

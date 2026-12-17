@@ -1,6 +1,6 @@
 <!-- markdownlint-disable MD041 -->
-<!-- English translation of the English default page
-     input/pagecontent/ImplementationGuide-mii-ig-dokument.md (EN-first) — keep
+<!-- Default-language page (English, EN-first). German translation:
+     input/translations/de/pagecontent/ImplementationGuide-mii-ig-dokument.md — keep
      both files in step. It is the intro for the ImplementationGuide RESOURCE
      page — the artifact page the IG Publisher generates for the IG resource
      itself (ImplementationGuide-<id>.html). Without this file the page renders
@@ -8,7 +8,7 @@
      statements. Ported from kerndatensatz-basis
      input/pagecontent/ImplementationGuide-mii-ig-base.md and adapted.
      FILE NAME CARRIES THE IG ID: like the IG-level .po catalogue, this file and
-     the English default page must be RENAMED to your concrete IG id when you
+     its German translation must be RENAMED to your concrete IG id when you
      create a module (bootstrap step, completed) — the pages: entry in
      sushi-config.yaml references it by that name. The template repo's CI
      self-check renames all three automatically for the preview. -->

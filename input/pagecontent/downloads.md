@@ -1,6 +1,6 @@
 <!-- markdownlint-disable MD041 -->
-<!-- English translation of the English default page
-     input/pagecontent/downloads.md (EN-first) — keep both files in step.
+<!-- Default-language page (English, EN-first). German translation:
+     input/translations/de/pagecontent/downloads.md — keep both files in step.
      Content ported from kerndatensatz-basis input/pagecontent/downloads.md
      (branch main).
 

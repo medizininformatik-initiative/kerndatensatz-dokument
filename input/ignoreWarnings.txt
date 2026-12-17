@@ -70,16 +70,12 @@ No definition could be found for URL value 'https://uk-musterstadt.de/pid'
 # SUSHI writes a dependsOn uri for every dependency. de.basisprofil.r4 1.6.0 ships an ImplementationGuide
 # resource without a usable url, de.gematik.isik 6.0.0 and dvmd.kdl.r4 2026.0.0 ship none, so SUSHI writes
 # the placeholder http://fhir.org/packages/<id>/ImplementationGuide/<id>; de.ihe-d.terminology 3.0.1 carries
-# only its package canonical (see the unsuppressible dependsOn ERROR above). "kann nicht aufgelöst werden"
-# has a German text, so both languages are listed; the other two texts are English only.
+# only its package canonical (see the unsuppressible dependsOn ERROR above).
 # The dependency packages publish no resolvable ImplementationGuide canonical; they resolve by packageId#version.
 The canonical URL http://fhir.org/packages/de.basisprofil.r4/ImplementationGuide/de.basisprofil.r4 doesn't point to an actual ImplementationGuide resource
 The canonical URL http://fhir.org/packages/de.gematik.isik/ImplementationGuide/de.gematik.isik doesn't point to an actual ImplementationGuide resource
 The canonical URL http://fhir.org/packages/dvmd.kdl.r4/ImplementationGuide/dvmd.kdl.r4 doesn't point to an actual ImplementationGuide resource
 The canonical URL http://fhir.de/packages/de.ihe-d.terminology doesn't point to an actual ImplementationGuide resource
-Canonical URL 'http://fhir.org/packages/de.basisprofil.r4/ImplementationGuide/de.basisprofil.r4' kann nicht aufgelöst werden
-Canonical URL 'http://fhir.org/packages/de.gematik.isik/ImplementationGuide/de.gematik.isik' kann nicht aufgelöst werden
-Canonical URL 'http://fhir.org/packages/dvmd.kdl.r4/ImplementationGuide/dvmd.kdl.r4' kann nicht aufgelöst werden
 A definition could not be found for Canonical URL 'http://fhir.org/packages/de.basisprofil.r4/ImplementationGuide/de.basisprofil.r4'
 A definition could not be found for Canonical URL 'http://fhir.org/packages/de.gematik.isik/ImplementationGuide/de.gematik.isik'
 A definition could not be found for Canonical URL 'http://fhir.org/packages/dvmd.kdl.r4/ImplementationGuide/dvmd.kdl.r4'
@@ -89,11 +85,10 @@ The canonical URL for an Implementation Guide must point directly to the impleme
 The Implementation Guide Resource id should be de.medizininformatikinitiative.kerndatensatz.dokument
 
 # The uri sub-extension of package-source carries the module base URL, which by design identifies no artifact (as in Labor and Mikrobiologie).
-URL-Wert 'https://www.medizininformatik-initiative.de/fhir/ext/modul-dokument' löst nicht auf
 No definition could be found for URL value 'https://www.medizininformatik-initiative.de/fhir/ext/modul-dokument'
 
 # de.gematik.isik 6.0.0 ships CodeSystem urn:ietf:bcp:13 as a 4-code fragment (version 6.0.0); the validator checks the
-# examples' MIME types against it. UNKNOWN_CODE_IN_FRAGMENT has no German text. Goes away if ISiK is dropped (kept for
+# examples' MIME types against it. Goes away if ISiK is dropped (kept for
 # release 2027 by maintainer decision 2026-12-17: no dependency change between 2027.0.0-rc.1 and 2027.0.0).
 # Valid BCP 13 MIME types, reported only because of ISiK's MIME-type fragment CodeSystem.
 Unknown Code 'application/zip' in the CodeSystem 'urn:ietf:bcp:13' version '6.0.0' - note that the code system is labeled as a fragment, so the code may be valid in some other fragment
@@ -102,7 +97,7 @@ Unknown Code 'application/vnd.openxmlformats-officedocument.wordprocessingml.doc
 
 # de.gematik.isik 6.0.0 brings kerndatensatz.base 2026.0.0 and (via de.gematik.terminology) dvmd.kdl.r4 2025 into the
 # package tree next to the declared Base 2027.0.0 and KDL 2026.0.0; pin-canonicals (pin-all) pins every reference to the
-# declared versions on publication. One line per canonical; this message has no German text. Goes away if ISiK is dropped.
+# declared versions on publication. One line per canonical. Goes away if ISiK is dropped.
 # Reference versions are fixed by pin-canonicals; the second version comes only through ISiK's dependencies.
 %multiple different potential matches for the url 'https://www.medizininformatik-initiative.de/fhir/core/modul-person/StructureDefinition/Patient'%
 %multiple different potential matches for the url 'https://www.medizininformatik-initiative.de/fhir/core/modul-person/StructureDefinition/PatientPseudonymisiert'%
@@ -112,7 +107,7 @@ Unknown Code 'application/vnd.openxmlformats-officedocument.wordprocessingml.doc
 # IHEXDSformatCodeINTL (de.ihe-d.terminology 3.0.1) includes one code from urn:dicom:uid, which neither SU-TermServ
 # nor tx.fhir.org knows, so the format-code ValueSet cannot be expanded. Same package as the eventCodeList defect
 # of issue #33, which tracks the replacement package ihe-de.iti.xds-vs; the changelog of 2027.0.0 lists it as a
-# known issue. The trailing % covers the server URL and request id; this message has no German text.
+# known issue. The trailing % covers the server URL and request id.
 # Upstream terminology defect in de.ihe-d.terminology 3.0.1; not fixable in this module.
 Unable to expand included value set 'http://ihe-d.de/ValueSets/IHEXDSformatCodeDE': Unable to expand included value set 'http://ihe-d.de/ValueSets/IHEXDSformatCodeINTL'%
 

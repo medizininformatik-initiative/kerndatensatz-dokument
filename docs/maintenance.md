@@ -137,10 +137,10 @@ should re-check them.
   documents the `§…§` marker and the `§§§` table but names no Expectation
   column. To settle it, run one build with a German-marked statement and record
   what the table shows in this file.
-- **The `de-DE` Translation extension on `^title` does not reach the artifacts
-  index.** The German `^description` renders on the artifact's own page; the
-  German `^title` renders nowhere, and `artifacts.html` keeps the
-  default-language text. Recorded where the mechanism is documented.
+- **A Translation extension on `^title` (here `en`) does not reach the
+  artifacts index.** A translated `^description` renders on the artifact's own
+  page; a translated `^title` renders nowhere, and `artifacts.html` keeps the
+  artifact's own (German) text. Recorded where the mechanism is documented.
 
 ### Known limits of the guards
 
@@ -155,10 +155,12 @@ rather than assumed.
 - **`qc/custom.rules.yaml` is only as good as its `parse` glob.** The .NET job
   that reads it is configured upstream to pass regardless of findings, so a
   mis-scoped glob costs coverage silently, not a red check — read its log.
-- **`scripts/language-model-check.sh` is curated, not exhaustive.** It matches
-  line by line, so a claim split across a line break passes. It was tested
-  against 20 phrasings and catches every wording that has actually occurred
-  here. If you add a phrasing, add the pattern; do not weaken the existing ones.
+- **`scripts/language-model-check.sh` is curated, not exhaustive.** It checks
+  the language settings in `sushi-config.yaml`, that git tracks no English
+  translation folder, and that every German twin (pages, intro notes,
+  menu) has an English source and the header naming it. Its prose patterns
+  match line by line, so a claim split across a line break passes. If you add a
+  phrasing, add the pattern; do not weaken the existing ones.
 - **Three SHA-pinned support repositories are not watched by the dependency
   checker** (`HL7/fhir-ig-history-template`, `HL7/fhir-web-templates`,
   `medizininformatik-initiative/kerndatensatz-meta`). They are re-resolved by

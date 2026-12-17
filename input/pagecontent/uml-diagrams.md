@@ -1,5 +1,6 @@
 <!-- markdownlint-disable MD041 -->
-<!-- English default page: input/pagecontent/uml-diagrams.md. -->
+<!-- Default-language page (English). German translation:
+     input/translations/de/pagecontent/uml-diagrams.md. -->
 
 The information model of the module is specified in the following diagram in the Unified Modeling Language (UML). It shows the domain concepts, their relationships and the connection to other MII KDS modules. The information model was decided by the MII National Steering Committee (NSG); the [logical model](logical-models.html) and the FHIR profiles implement it.
 

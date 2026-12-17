@@ -23,18 +23,22 @@
    Id: mii-pr-person-patient
    Title: "MII PR Person Patient"
    Description: "…"
-   // Copy the shared MII metadata block (insert Translation, PR_CS_VS_Version,
-   // Publisher, the licence and the CRMI rules) verbatim from
+   // Copy the shared MII metadata block (* insert PR_Header, defined in
+   // input/fsh/common/Header.fsh) verbatim from
    // input/fsh/profiles/mii-pr-dokument-dokument.fsh — every MII conformance resource
-   // carries it. See input/fsh/rulesets/README.md.
+   // carries it.
    * name 1..* MS
    * birthDate 1..1 MS
    ```
-   `Title` and `Description` follow the MII naming conventions, which prefer
-   German wording for a conformance resource, independently of which language
-   the narrative guide renders in.
-   language; English goes in additively via the `Translation` RuleSet, as the
-   starter shows.
+   `Title` and `Description` are authored in **German**, following the MII
+   naming conventions for conformance resources, although the narrative guide
+   renders in English by default. English element texts go in additively with
+   the `DescriptionIntl` and `CommentedDescriptionIntl` RuleSets, as in the
+   module's profile. A `.po` catalogue cannot supply English text: English is
+   the default language, and `input/translations/de/` only translates into
+   German ([add-translation.md](add-translation.md) §4). English for the
+   profile's `Description` takes a translation extension on `^description` in
+   the FSH.
    > **Why start terminology-light:** a profile that binds to external code systems
    > needs a terminology server to validate. Cardinality + Must-Support constraints
    > build cleanly on the `tx.fhir.de` fallback — add coded bindings once your

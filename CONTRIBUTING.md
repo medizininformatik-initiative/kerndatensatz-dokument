@@ -114,6 +114,11 @@ the commit body.
   for the next release — the change is not finished until `main` has been merged
   back into `dev`. Skipping the back-merge is what makes the two branches
   diverge.
+- **Both languages in the same commit.** English is the guide's default
+  language: a change to a page under `input/pagecontent/` or
+  `input/intro-notes/`, or to `input/includes/menu.xml`, is carried into its
+  German twin under `input/translations/de/` in the same commit
+  ([`docs/recipes/add-translation.md`](docs/recipes/add-translation.md)).
 - CI must be green before merge.
 - Please follow the [Code of Conduct](CODE_OF_CONDUCT.md).
 

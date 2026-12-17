@@ -18,6 +18,12 @@
 # 2026-12-17. If the German-first decision is reasserted, flip this file and
 # sushi-config.yaml back together.
 #
+# It also checks the structure: the three language settings in
+# sushi-config.yaml, that git tracks nothing under input/translations/en/, and
+# that every German twin under input/translations/de/{pagecontent,intro-notes}
+# and its menu has an English source and the header
+# "German translation of the English default page <source path>".
+#
 #   scripts/language-model-check.sh        # scan the tracked text files
 #
 # Exit 0 = clean, 1 = residue found. Run by .github/workflows/convention-check.yml.
@@ -67,6 +73,32 @@ input/pagecontent/changes.md|German is the default language
 input/pagecontent/changes.md|named German as the default
 AGENTS.md|calls German the default language'
 
+# Structural checks: the configuration, the translation folder and the header
+# of every German twin. A failure here is reported, then the prose scan runs.
+sstatus=0
+cfg=sushi-config.yaml
+if ! grep -q '^  i18n-default-lang: en$' "$cfg"; then
+  echo "$cfg: i18n-default-lang is not 'en'"; sstatus=1
+fi
+if [ "$(awk '/^  i18n-lang:$/{f=1;next} f&&/^    - /{print $2;next} {f=0}' "$cfg")" != "de" ]; then
+  echo "$cfg: i18n-lang must list exactly 'de'"; sstatus=1
+fi
+if [ "$(awk '/^  translation-sources:$/{f=1;next} f&&/^    - /{print $2;next} {f=0}' "$cfg")" != "input/translations/de" ]; then
+  echo "$cfg: translation-sources must list exactly 'input/translations/de'"; sstatus=1
+fi
+tracked_en="$(git ls-files -- input/translations/en)"
+if [ -n "$tracked_en" ]; then
+  echo "git tracks files under input/translations/en/:"; echo "$tracked_en"; sstatus=1
+fi
+for twin in $(git ls-files -- input/translations/de/pagecontent input/translations/de/intro-notes input/translations/de/includes/menu.xml); do
+  src="input/${twin#input/translations/de/}"
+  if [ ! -f "$src" ]; then
+    echo "$twin: German twin without English source $src"; sstatus=1
+  elif ! tr '\n' ' ' < "$twin" | tr -s ' ' | grep -q -e "German translation of the English default page $src" -e "German translation of $src"; then
+    echo "$twin: header 'German translation of the English default page $src' missing"; sstatus=1
+  fi
+done
+
 args=()
 for pattern in "${PATTERNS[@]}"; do
   args+=(-e "$pattern")
@@ -81,7 +113,12 @@ rc=$?
 # git grep exits 0 on a hit, 1 on no hit, and >1 on an error. The error case
 # must not be mistaken for a clean tree, so the status is handled explicitly.
 case "$rc" in
-  1) echo "language-model-check: no German-default residue found."; exit 0;;
+  1)
+    if [ "$sstatus" != 0 ]; then
+      echo "language-model-check: structural check failed (see the lines above)." >&2
+      exit 1
+    fi
+    echo "language-model-check: no German-default residue found."; exit 0;;
   0) ;;
   *) echo "ERROR: git grep failed (exit $rc)." >&2; exit "$rc";;
 esac
@@ -123,6 +160,9 @@ German-first is the usual source of a hit — rewrite it, never the facts.
 If a hit is legitimate, add it to ALLOW in scripts/language-model-check.sh with a
 reason in the commit message. Do not widen the exclusions or relax PATTERNS.
 MSG
+elif [ "$sstatus" != 0 ]; then
+  echo "language-model-check: structural check failed (see the lines above)." >&2
+  status=1
 else
   echo "language-model-check: no German-default residue found."
 fi
