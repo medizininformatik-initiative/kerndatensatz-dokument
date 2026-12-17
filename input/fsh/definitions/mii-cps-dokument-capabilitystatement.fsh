@@ -8,9 +8,7 @@ Usage: #definition
 
 * name = "MII_CPS_Dokument_CapabilityStatement"
 * title = "MII CPS Dokument CapabilityStatement"
-* description = "
-    Das vorliegende CapabilityStatement beschreibt alle verpflichtenden Interaktionen die ein konformes System unterstützen muss,
-    um das Modul Dokument der Medizininformatik Initiative zu implementieren."
+* description = "Das vorliegende CapabilityStatement beschreibt alle verpflichtenden Interaktionen, die ein konformes System unterstützen muss, um das Modul Dokument der Medizininformatik Initiative zu implementieren."
 
 * status = #active
 * experimental = false

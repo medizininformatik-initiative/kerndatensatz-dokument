@@ -69,3 +69,5 @@ zusätzlich über ein CRMI-Manifest: die Ressource
 `cqf-expansionParameters` und dem Publisher über `path-expansion-params` /
 `pin-manifest` bekannt gemacht. Einzelheiten beschreibt die Seite
 [Metadaten-Übersicht](metadata.html).
+
+{% include expansion-params-de.xhtml %}
