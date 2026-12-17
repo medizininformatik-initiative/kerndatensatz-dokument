@@ -1,4 +1,4 @@
-# MII CPS Dokument CapabilityStatement - MII IG Dokument v2027.0.0-rc.1
+# MII CPS Dokument CapabilityStatement - MII IG Dokument v2027.0.0
 
 ## CapabilityStatement: MII CPS Dokument CapabilityStatement 
 
@@ -13,7 +13,7 @@
   "resourceType" : "CapabilityStatement",
   "id" : "mii-cps-dokument-capabilitystatement",
   "url" : "https://www.medizininformatik-initiative.de/fhir/ext/modul-dokument/CapabilityStatement/mii-cps-dokument-capabilitystatement",
-  "version" : "2027.0.0-rc.1",
+  "version" : "2027.0.0",
   "name" : "MII_CPS_Dokument_CapabilityStatement",
   "title" : "MII CPS Dokument CapabilityStatement",
   "status" : "active",

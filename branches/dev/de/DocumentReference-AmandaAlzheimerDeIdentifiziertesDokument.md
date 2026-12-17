@@ -1,4 +1,4 @@
-# De-identifiziertes Dokument - MII IG Dokument v2027.0.0-rc.1
+# De-identifiziertes Dokument - MII IG Dokument v2027.0.0
 
 ## Beispiel DocumentReference: De-identifiziertes Dokument
 

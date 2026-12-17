@@ -1,4 +1,4 @@
-# Compatibility with Other Specifications - MII IG Dokument v2027.0.0-rc.1
+# Compatibility with Other Specifications - MII IG Dokument v2027.0.0
 
 ## Compatibility with Other Specifications
 

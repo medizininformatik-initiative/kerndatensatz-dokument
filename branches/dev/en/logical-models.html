@@ -7,7 +7,7 @@
 <html xml:lang="en" xmlns="http://www.w3.org/1999/xhtml" lang="en" dir="ltr">
   <head>
     <meta content="text/html;charset=utf-8" http-equiv="Content-Type"/>
-    <title>Logical Models - MII IG Dokument v2027.0.0-rc.1</title>
+    <title>Logical Models - MII IG Dokument v2027.0.0</title>
 
     <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
     <meta name="author" content="http://hl7.org/fhir"/>
@@ -167,7 +167,7 @@
         <div id="ig-status" data-fhir="generated">
           <p><span style="font-size:12pt;font-weight:bold">MII IG Dokument</span>
             <br/>
-            <span style="display:inline-block;">2027.0.0-rc.1 - Release
+            <span style="display:inline-block;">2027.0.0 - Release
 
 
 
@@ -309,7 +309,7 @@ h5:before{color:silver;counter-increment:detail;content:var(--heading-prefix) ".
 h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefix) "." counter(sub-section) "." counter(composite) "." counter(detail) "." counter(more-detail)" ";}
 </style>
 <div class="col-12">
-  <!--ReleaseHeader--><p id="publish-box">MII IG Dokument - Local Development build (v2027.0.0-rc.1) built by the FHIR (HL7® FHIR® Standard) Build Tools. See the <a href='https://www.medizininformatik-initiative.de/fhir/ext/modul-dokument/history.html'>Directory of published versions</a></p><!--EndReleaseHeader-->
+  <!--ReleaseHeader--><p id="publish-box">MII IG Dokument - Local Development build (v2027.0.0) built by the FHIR (HL7® FHIR® Standard) Build Tools. See the <a href='https://www.medizininformatik-initiative.de/fhir/ext/modul-dokument/history.html'>Directory of published versions</a></p><!--EndReleaseHeader-->
   <h2>Logical Models</h2>
   
 
@@ -341,8 +341,6 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
 <p>The information model decided by the MII National Steering Committee (NSG) is shown on the <a href="uml-diagrams.html">UML Diagrams</a> page; it is binding for this module. The logical model represents it as a FHIR Logical Model, and the FHIR profile implements it:</p>
 
 <p><a href="StructureDefinition-mii-lm-dokument.html">MII LM Dokument</a></p>
-
-<p>The element <em>Herkunftsprojekt</em> is the exception: it is a proposed addition that has been submitted to the NSG but not yet decided; the diagram already includes it (see <a href="implementer-guidance.html#origin-project">Origin project</a>).</p>
 
 <h3 id="element-dictionary">Element dictionary</h3>
 
@@ -600,11 +598,6 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
       <td>The profile keeps the element. A model element for the format code is to be proposed to the NSG.</td>
     </tr>
     <tr>
-      <td><em>Herkunftsprojekt</em> 0..*, a proposed addition</td>
-      <td>optional slice <code class="language-plaintext highlighter-rouge">meta.tag:herkunftsprojekt</code> (see <a href="implementer-guidance.html#origin-project">Origin project</a>)</td>
-      <td>Submitted to the NSG; the decision is pending.</td>
-    </tr>
-    <tr>
       <td><em>NLP Processing Status</em> 0..*, one <em>Status</em> each</td>
       <td>several statuses may also be given as several codings of one <code class="language-plaintext highlighter-rouge">nlp-processing-status</code> extension (see <a href="StructureDefinition-mii-ex-dokument-nlp-processing-status.html#several-statuses">Several statuses</a>)</td>
       <td>Both forms stay valid.</td>
@@ -638,9 +631,9 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
 
 
           IG © 2026+ <a style="color:var(--footer-hyperlink-text-color)" href="https://www.netzwerk-universitaetsmedizin.de">NUM-DIZ</a>.  
-          Package de.medizininformatikinitiative.kerndatensatz.dokument#2027.0.0-rc.1 based on <a style="color: var(--footer-hyperlink-text-color)" href="http://hl7.org/fhir/R4/">FHIR 4.0.1</a>.
+          Package de.medizininformatikinitiative.kerndatensatz.dokument#2027.0.0 based on <a style="color: var(--footer-hyperlink-text-color)" href="http://hl7.org/fhir/R4/">FHIR 4.0.1</a>.
           Generated 
-  <span title="2026-12-17 18:57:00 +0000">
+  <span title="2026-12-17 21:34:00 +0000">
     2026-12-17
   </span>
 

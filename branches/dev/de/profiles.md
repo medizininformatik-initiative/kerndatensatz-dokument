@@ -1,4 +1,4 @@
-# Profile - MII IG Dokument v2027.0.0-rc.1
+# Profile - MII IG Dokument v2027.0.0
 
 ## Profile
 

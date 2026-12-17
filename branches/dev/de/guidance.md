@@ -1,4 +1,4 @@
-# Anleitung - MII IG Dokument v2027.0.0-rc.1
+# Anleitung - MII IG Dokument v2027.0.0
 
 ## Anleitung
 

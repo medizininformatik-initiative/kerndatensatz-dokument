@@ -1,4 +1,4 @@
-# MII CS Meta Herkunftsprojekt - MII IG Dokument v2027.0.0-rc.1
+# MII CS Meta Herkunftsprojekt - MII IG Dokument v2027.0.0
 
 ## CodeSystem: MII CS Meta Herkunftsprojekt 
 
@@ -23,12 +23,12 @@ This Code system is referenced in the definition of the following value sets:
   },
   "language" : "de",
   "url" : "https://www.medizininformatik-initiative.de/fhir/modul-meta/CodeSystem/mii-cs-meta-herkunftsprojekt",
-  "version" : "2027.0.0-rc.1",
+  "version" : "2027.0.0",
   "name" : "MII_CS_Meta_Herkunftsprojekt",
   "title" : "MII CS Meta Herkunftsprojekt",
   "status" : "active",
   "experimental" : false,
-  "date" : "2026-12-17T18:57:04+00:00",
+  "date" : "2026-12-17T21:34:23+00:00",
   "publisher" : "NUM-DIZ",
   "contact" : [{
     "name" : "NUM-DIZ",

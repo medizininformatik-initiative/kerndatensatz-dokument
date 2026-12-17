@@ -1,4 +1,4 @@
-# Suchparameter - MII IG Dokument v2027.0.0-rc.1
+# Suchparameter - MII IG Dokument v2027.0.0
 
 ## Suchparameter
 

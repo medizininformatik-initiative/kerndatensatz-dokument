@@ -7,7 +7,7 @@
 <html xml:lang="de" xmlns="http://www.w3.org/1999/xhtml" lang="de" dir="ltr">
   <head>
     <meta content="text/html;charset=utf-8" http-equiv="Content-Type"/>
-    <title>Änderungshistorie - MII IG Dokument v2027.0.0-rc.1</title>
+    <title>Änderungshistorie - MII IG Dokument v2027.0.0</title>
 
     <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
     <meta name="author" content="http://hl7.org/fhir"/>
@@ -167,7 +167,7 @@
         <div id="ig-status" data-fhir="generated">
           <p><span style="font-size:12pt;font-weight:bold">MII IG Dokument</span>
             <br/>
-            <span style="display:inline-block;">2027.0.0-rc.1 - Release
+            <span style="display:inline-block;">2027.0.0 - Release
 
 
 
@@ -305,7 +305,7 @@ h5:before{color:silver;counter-increment:detail;content:var(--heading-prefix) ".
 h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefix) "." counter(sub-section) "." counter(composite) "." counter(detail) "." counter(more-detail)" ";}
 </style>
 <div class="col-12">
-  <!--ReleaseHeader--><p id="publish-box">MII IG Dokument - Local Development build (v2027.0.0-rc.1) built by the FHIR (HL7® FHIR® Standard) Build Tools. See the <a href='https://www.medizininformatik-initiative.de/fhir/ext/modul-dokument/history.html'>Directory of published versions</a></p><!--EndReleaseHeader-->
+  <!--ReleaseHeader--><p id="publish-box">MII IG Dokument - Local Development build (v2027.0.0) built by the FHIR (HL7® FHIR® Standard) Build Tools. See the <a href='https://www.medizininformatik-initiative.de/fhir/ext/modul-dokument/history.html'>Directory of published versions</a></p><!--EndReleaseHeader-->
   <h2>Änderungshistorie</h2>
   
 
@@ -331,6 +331,7 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
     <p><!-- white space is critical inside of capture --></p>
 <div class="markdown-toc">
 <ul id="markdown-toc">
+  <li><a href="#version-202700" id="markdown-toc-version-202700">Version 2027.0.0</a></li>
   <li><a href="#version-202700-rc1" id="markdown-toc-version-202700-rc1">Version 2027.0.0-rc.1</a></li>
   <li><a href="#version-202700-ballot2" id="markdown-toc-version-202700-ballot2">Version 2027.0.0-ballot.2</a></li>
   <li><a href="#version-202700-ballot" id="markdown-toc-version-202700-ballot">Version 2027.0.0-ballot</a></li>
@@ -428,6 +429,73 @@ werden können.</p>
 
 <hr />
 
+<h3 id="version-202700">Version 2027.0.0</h3>
+
+<p><strong>Datum</strong> 2026-12-18 · <strong>Status</strong> Release (Release 2027)</p>
+
+<p>Finale Version des Release 2027, gebaut gegen die veröffentlichten Module
+Meta 2027.0.0 und Basis 2027.0.0. Sie enthält den Release-Kandidaten
+<a href="#version-202700-rc1">2027.0.0-rc.1</a> und die folgenden Änderungen. Die Profile
+sind unverändert; bei den Abhängigkeiten ändert sich nur <code class="language-plaintext highlighter-rouge">ihe.formatcode.fhir</code>.
+Der Versionsvergleich gegen 2026.0.1 ist eingerichtet, erzeugt aber erst dann
+einen Bericht, wenn die MII-Website die Publikationshistorie unter der
+kanonischen URL ausliefert (siehe <a href="version-history.html">Versionierung</a>).</p>
+
+<h4 id="geändert">Geändert</h4>
+
+<ul>
+  <li><strong>Status</strong> — der Leitfaden hat den Status <code class="language-plaintext highlighter-rouge">active</code> statt <code class="language-plaintext highlighter-rouge">draft</code></li>
+  <li><strong>Ansprechpartner</strong> — Marcel Susky (MIRACUM/DigiHub MiHUB) ersetzt Jakob
+Faller als fachlichen Ansprechpartner auf der <a href="index.html">Startseite</a>; Jakob Faller
+leitet das Modul nicht mehr</li>
+  <li><strong>Sprache</strong> — der Leitfaden erscheint wieder standardmäßig auf Englisch,
+Deutsch ist die Übersetzung unter <code class="language-plaintext highlighter-rouge">/de/</code>, wie bis <code class="language-plaintext highlighter-rouge">2027.0.0-ballot.2</code>; nur
+<code class="language-plaintext highlighter-rouge">2027.0.0-rc.1</code> erschien standardmäßig auf Deutsch. Browser in einer
+anderen Sprache als Deutsch oder Englisch landen auf der englischen Fassung;
+<code class="language-plaintext highlighter-rouge">ImplementationGuide.language</code> ist <code class="language-plaintext highlighter-rouge">en</code>, die Seitentitel in der
+ImplementationGuide-Ressource sind englisch
+(<a href="https://github.com/medizininformatik-initiative/kerndatensatz-dokument/pull/131">#131</a>)</li>
+  <li><strong>Englische Texte der Artefakte</strong> — die englischen Texte des Logischen
+Modells, des ExampleScenario sowie von CodeSystem und Extension zum
+NLP-Verarbeitungsstatus stehen als Übersetzungs-Extensions im FSH statt in
+Übersetzungskatalogen; die Texte sind unverändert. Die Mapping-Tabelle der
+englischen Seite Logical Models zeigt die englischen Definitionen weiterhin,
+jetzt aus den Übersetzungs-Extensions (<a href="https://github.com/medizininformatik-initiative/kerndatensatz-dokument/pull/131">#131</a>)</li>
+  <li><strong>Profilübersicht</strong> — die Seite <a href="profiles.html">Profile</a> listet unter
+Differential und Snapshot die sieben Invarianten, die
+<code class="language-plaintext highlighter-rouge">MII_PR_Dokument_Dokument</code> selbst festlegt (<code class="language-plaintext highlighter-rouge">mii-iv-dokument-dokument-type</code>,
+<code class="language-plaintext highlighter-rouge">mii-iv-dokument-dokument-category</code>, <code class="language-plaintext highlighter-rouge">mii-iv-dokument-nlp-1</code> bis <code class="language-plaintext highlighter-rouge">-nlp-5</code>);
+für die geerbten Regeln verweist sie auf die Artefaktseite
+(<a href="https://github.com/medizininformatik-initiative/kerndatensatz-dokument/pull/124">#124</a>)</li>
+  <li><strong>Abhängigkeit</strong> — <code class="language-plaintext highlighter-rouge">ihe.formatcode.fhir</code> 1.4.0 → 1.6.0; CodeSystem und
+ValueSet <code class="language-plaintext highlighter-rouge">formatcode</code> sind in beiden Versionen gleich
+(<a href="https://github.com/medizininformatik-initiative/kerndatensatz-dokument/pull/127">#127</a>)</li>
+  <li><strong>Seite des ImplementationGuides</strong> — zeigt die Expansionsparameter des
+Leitfadens; die Beschreibung des CapabilityStatements beginnt nicht mehr mit
+Leerzeichen (<a href="https://github.com/medizininformatik-initiative/kerndatensatz-dokument/pull/127">#127</a>)</li>
+  <li><strong>QA</strong> — die verbleibenden Warnungen sind in <code class="language-plaintext highlighter-rouge">input/ignoreWarnings.txt</code>
+begründet unterdrückt (<a href="https://github.com/medizininformatik-initiative/kerndatensatz-dokument/pull/127">#127</a>)</li>
+  <li><strong>Versionsvergleich</strong> — <code class="language-plaintext highlighter-rouge">version-comparison: "2026.0.1"</code> ist gesetzt
+(<a href="https://github.com/medizininformatik-initiative/kerndatensatz-dokument/pull/128">#128</a>)</li>
+</ul>
+
+<h4 id="bekannte-probleme">Bekannte Probleme</h4>
+
+<ul>
+  <li><strong>eventCodeList</strong> — unverändert gegenüber 2027.0.0-rc.1
+(<a href="https://github.com/medizininformatik-initiative/kerndatensatz-dokument/issues/33">#33</a>)</li>
+  <li><strong>Format-Code</strong> — betrifft auch 2027.0.0-rc.1: das ValueSet
+<code class="language-plaintext highlighter-rouge">MII_VS_Dokument_Format_Code</code> lässt sich nicht expandieren: <code class="language-plaintext highlighter-rouge">IHEXDSformatCodeINTL</code> aus <code class="language-plaintext highlighter-rouge">de.ihe-d.terminology</code> 3.0.1 enthält
+einen Code aus <code class="language-plaintext highlighter-rouge">urn:dicom:uid</code>, den weder SU-TermServ noch tx.fhir.org
+kennen. Die Seite des ValueSets zeigt daher keine Expansion; die Ablösung
+durch <code class="language-plaintext highlighter-rouge">ihe-de.iti.xds-vs</code> steht aus, wie beim eventCodeList-Problem
+(<a href="https://github.com/medizininformatik-initiative/kerndatensatz-dokument/issues/33">#33</a>)</li>
+  <li><strong>Annotationen im NLP-Beispiel</strong> — unverändert gegenüber 2027.0.0-rc.1
+(<a href="https://github.com/medizininformatik-initiative/kerndatensatz-dokument/issues/103">#103</a>)</li>
+</ul>
+
+<hr />
+
 <h3 id="version-202700-rc1">Version 2027.0.0-rc.1</h3>
 
 <p><strong>Datum</strong> 2026-12-17 · <strong>Status</strong> Release-Kandidat 1 (Release 2027)</p>
@@ -468,7 +536,7 @@ zusätzlich angeben
 (<a href="https://github.com/medizininformatik-initiative/kerndatensatz-dokument/pull/90">#90</a>)</li>
 </ul>
 
-<h4 id="geändert">Geändert</h4>
+<h4 id="geändert-1">Geändert</h4>
 
 <ul>
   <li><strong>BREAKING: NLP-Verarbeitungsstatus wiederholbar</strong> — die Extension
@@ -611,7 +679,7 @@ dort die deutschen Texte</li>
 Standardsprache; Standardsprache war in diesen Versionen Englisch</li>
 </ul>
 
-<h4 id="bekannte-probleme">Bekannte Probleme</h4>
+<h4 id="bekannte-probleme-1">Bekannte Probleme</h4>
 
 <ul>
   <li><strong>Herkunftsprojekt</strong> — das Attribut ist beim NSG eingereicht, der
@@ -738,7 +806,7 @@ Abhängigkeiten <code class="language-plaintext highlighter-rouge">de.basisprofi
 ergänzt, Quality-Control-Regeln aktualisiert</li>
 </ul>
 
-<h4 id="geändert-1">Geändert</h4>
+<h4 id="geändert-2">Geändert</h4>
 
 <ul>
   <li><strong>NLP-Pipeline-Beispiele überarbeitet</strong> (die Extension
@@ -783,7 +851,7 @@ siehe
 
 <p><strong>Datum</strong> 11.03.2026</p>
 
-<h4 id="geändert-2">Geändert</h4>
+<h4 id="geändert-3">Geändert</h4>
 
 <ul>
   <li>Ändert Abhängigkeiten von MII KDS Fall/Person zu MII KDS Basis</li>
@@ -834,9 +902,9 @@ siehe
 
 
           IG © 2026+ <a style="color:var(--footer-hyperlink-text-color)" href="https://www.netzwerk-universitaetsmedizin.de">NUM-DIZ</a>.  
-          Package de.medizininformatikinitiative.kerndatensatz.dokument#2027.0.0-rc.1 basiert auf <a style="color: var(--footer-hyperlink-text-color)" href="http://hl7.org/fhir/R4/">FHIR 4.0.1</a>.
+          Package de.medizininformatikinitiative.kerndatensatz.dokument#2027.0.0 basiert auf <a style="color: var(--footer-hyperlink-text-color)" href="http://hl7.org/fhir/R4/">FHIR 4.0.1</a>.
           Erstellt 
-  <span title="2026-12-17 18:57:00 +0000">
+  <span title="2026-12-17 21:34:00 +0000">
     2026-12-17
   </span>
 
