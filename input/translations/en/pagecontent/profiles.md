@@ -31,3 +31,12 @@ The module defines one profile: [MII PR Dokument Dokument](StructureDefinition-m
   </div>
 </div>
 
+#### Profile constraints
+
+Invariants the profile defines itself. The rules inherited from the base resource
+are listed on the [artifact page](StructureDefinition-mii-pr-dokument-dokument.html#constraints).
+
+{% capture mii_invs %}{% include StructureDefinition-mii-pr-dokument-dokument-inv-diff-en.xhtml %}{% endcapture %}
+<div class="mii-invs">
+{{ mii_invs | replace: "<h4>Constraints</h4>", "" }}
+</div>

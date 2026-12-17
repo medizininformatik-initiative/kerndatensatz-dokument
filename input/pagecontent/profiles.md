@@ -29,3 +29,12 @@ Das Modul definiert ein Profil: [MII PR Dokument Dokument](StructureDefinition-m
   </div>
 </div>
 
+#### Constraints des Profils
+
+Invarianten, die das Profil selbst festlegt. Die geerbten Regeln der Basisressource
+stehen auf der [Artefaktseite](StructureDefinition-mii-pr-dokument-dokument.html#constraints).
+
+{% capture mii_invs %}{% include StructureDefinition-mii-pr-dokument-dokument-inv-diff-de.xhtml %}{% endcapture %}
+<div class="mii-invs">
+{{ mii_invs | replace: "<h4>Constraints</h4>", "" }}
+</div>
