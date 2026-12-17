@@ -88,7 +88,8 @@ only once the MII website serves the publication history at the canonical URL
 
 #### Changed
 
-* **Status** — the guide has the status `active` instead of `draft`
+* **Status** — the guide has the status `active` instead of `draft`; so has
+  the example scenario of the NLP pipeline
 * **Contacts** — Marcel Susky (MIRACUM/DigiHub MiHUB) replaces Jakob Faller
   as domain contact on the [home page](index.html); Jakob Faller no longer leads
   the module

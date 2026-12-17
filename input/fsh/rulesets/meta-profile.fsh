@@ -1,6 +1,6 @@
 // ─────────────────────────────────────────────────────────────────────────────
 // Ported from kerndatensatz-basis (main): input/fsh/rulesets/meta-profile.fsh
-// basis literal 2026.0.1 → 2027.0.0-ballot.rc1.
+// basis literal 2026.0.1 → this module's version (2027.0.0).
 //
 // Pins an example's `meta.profile` to the VERSIONED canonical of the profile it
 // claims, e.g.

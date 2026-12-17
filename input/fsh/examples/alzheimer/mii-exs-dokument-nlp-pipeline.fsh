@@ -10,7 +10,7 @@ Description: "Beispielszenario: Verarbeitung eines synthetischen ärztlichen Ver
 Usage: #definition
 * insert Version
 * insert SP_Publisher
-* status = #draft
+* status = #active
 * name = "NlpPipelineAmandaAlzheimer"
 * purpose = "Zeigt, wie das Dokument-Profil und die Extension MII_EX_Dokument_NLP_Processing_Status die Ergebnisdokumente einer NLP-Verarbeitungskette und ihre Beziehungen (relatesTo: transforms, appends) abbilden."
 // actors — the repository stores results only; the pipeline and the human reviewers do the work
