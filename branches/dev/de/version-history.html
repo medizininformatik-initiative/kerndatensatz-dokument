@@ -413,13 +413,17 @@ offiziellen IG-Publisher-Parameter aus der
 <a href="https://hl7.org/fhir/tools/en/CodeSystem-ig-parameters.html">ig-parameters-Registry</a>,
 durchgereicht über die <code class="language-plaintext highlighter-rouge">sushi-config.yaml</code>. Zwei Voraussetzungen müssen dafür
 erfüllt sein: eine Publikationshistorie an der kanonischen URL und ein ladbares
-Vorversions-Paket. Dieses Modul setzt den Parameter derzeit nicht — damit gilt
-der Publisher-Standard <code class="language-plaintext highlighter-rouge">{last}</code>; der Wert <code class="language-plaintext highlighter-rouge">n/a</code> ist der dokumentierte Weg, den
-Vergleich abzuschalten.</p>
+Vorversions-Paket. Dieses Modul setzt <code class="language-plaintext highlighter-rouge">version-comparison: "2026.0.1"</code>, den
+letzten finalen Release; das Paket lädt der Publisher aus der FHIR-Registry.
+Die Publikationshistorie an der kanonischen URL liefert die MII-Website derzeit
+nicht aus. Solange das so ist, entsteht kein Vergleichsbericht, und die
+QA-Seite vermerkt den Vergleich als nicht möglich. Der Wert <code class="language-plaintext highlighter-rouge">n/a</code> ist der
+dokumentierte Weg, den Vergleich abzuschalten.</p>
 
 <p><strong>Abschalten.</strong> Die Repository-Variable <code class="language-plaintext highlighter-rouge">ENABLE_VERSION_COMPARISON=false</code>
-schaltet den Vergleich des Publishers in allen Build-Workflows dieses Moduls ab;
-solange der Parameter nicht gesetzt ist, bleibt sie ohne Wirkung.</p>
+schaltet den Vergleich des Publishers in allen Build-Workflows dieses Moduls ab:
+Der Build setzt dann <code class="language-plaintext highlighter-rouge">version-comparison: n/a</code>, auch wenn der Parameter in der
+<code class="language-plaintext highlighter-rouge">sushi-config.yaml</code> fehlt.</p>
 
 
 
@@ -449,7 +453,7 @@ solange der Parameter nicht gesetzt ist, bleibt sie ohne Wirkung.</p>
           IG © 2026+ <a style="color:var(--footer-hyperlink-text-color)" href="https://www.netzwerk-universitaetsmedizin.de">NUM-DIZ</a>.  
           Package de.medizininformatikinitiative.kerndatensatz.dokument#2027.0.0-rc.1 basiert auf <a style="color: var(--footer-hyperlink-text-color)" href="http://hl7.org/fhir/R4/">FHIR 4.0.1</a>.
           Erstellt 
-  <span title="2026-12-17 15:45:00 +0000">
+  <span title="2026-12-17 16:17:00 +0000">
     2026-12-17
   </span>
 

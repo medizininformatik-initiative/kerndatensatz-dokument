@@ -408,14 +408,18 @@ extra deployment step. It is enabled by the <code class="language-plaintext high
 Publisher parameter from the
 <a href="https://hl7.org/fhir/tools/en/CodeSystem-ig-parameters.html">ig-parameters registry</a>,
 passed through <code class="language-plaintext highlighter-rouge">sushi-config.yaml</code>. It has two prerequisites: a publication
-history at the canonical URL, and a loadable previous package. This module does not
-currently set the parameter — so the publisher default <code class="language-plaintext highlighter-rouge">{last}</code> applies; the
-value <code class="language-plaintext highlighter-rouge">n/a</code> is the documented way to switch the comparison off.</p>
+history at the canonical URL, and a loadable previous package. This module sets
+<code class="language-plaintext highlighter-rouge">version-comparison: "2026.0.1"</code>, the last final release; the publisher loads
+that package from the FHIR registry. The MII website does not serve the
+publication history at the canonical URL yet. Until it does, no comparison
+report is produced, and the QA page notes that the comparison was not possible.
+The value <code class="language-plaintext highlighter-rouge">n/a</code> is the documented way to switch the comparison off.</p>
 
 <p><strong>Switching it off.</strong> The repository variable
 <code class="language-plaintext highlighter-rouge">ENABLE_VERSION_COMPARISON=false</code> switches the publisher's comparison off in
-every build workflow of this module; while the parameter is unset it has no
-effect.</p>
+every build workflow of this module: the build then sets
+<code class="language-plaintext highlighter-rouge">version-comparison: n/a</code>, even when the parameter is missing from
+<code class="language-plaintext highlighter-rouge">sushi-config.yaml</code>.</p>
 
 
 
@@ -445,7 +449,7 @@ effect.</p>
           IG © 2026+ <a style="color:var(--footer-hyperlink-text-color)" href="https://www.netzwerk-universitaetsmedizin.de">NUM-DIZ</a>.  
           Package de.medizininformatikinitiative.kerndatensatz.dokument#2027.0.0-rc.1 based on <a style="color: var(--footer-hyperlink-text-color)" href="http://hl7.org/fhir/R4/">FHIR 4.0.1</a>.
           Generated 
-  <span title="2026-12-17 15:45:00 +0000">
+  <span title="2026-12-17 16:17:00 +0000">
     2026-12-17
   </span>
 
