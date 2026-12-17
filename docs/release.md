@@ -64,17 +64,16 @@ through the release workflow again. For this module it means:
   (steps 5a and 8). Its exported `ig-registry.patch` is not submitted for this
   release: only the Base and Soziodemographische Daten modules release
   directly into the FHIR IG registry.
-- **A release candidate comes first.** The next release is `2027.0.0-rc.1`
-  (tag `v2027.0.0-rc.1`; `module-release.yml` marks it as a prerelease because
-  the version contains `-`). The final `2027.0.0` follows on the date the TF
-  KDS sets.
+- **A release candidate came first.** `2027.0.0-rc.1` was tagged on
+  2026-12-17 (tag `v2027.0.0-rc.1`; `module-release.yml` drafted it as a
+  prerelease because the version contains `-`). The final `2027.0.0` follows
+  on the date the TF KDS sets.
 - **Version comparison against `2026.0.1` is configured** but takes effect
   only once the canonical serves `package-list.json` at build time (see the
   note in step 2); `2027.0.0-rc.1` was built without it.
-- **Nothing is built or published from `main` before the release merge.**
-  Until the `dev` → `main` merge of this release, `main` still carries the old
-  toolchain pins (IG Publisher 2.3.2), and `go-publish.yml` takes its pins
-  from the branch it is started from.
+- **`go-publish.yml` takes its pins from the branch it is started from.**
+  Start it from `main` after the release merge, so the publication uses the
+  same toolchain as the release build.
 
 ---
 
@@ -167,8 +166,11 @@ repository is:
 
 - **`sushi-config.yaml`**
   - `version:` — the module version (e.g. `version: "2026.0.1"`).
-  - `status:` and `releaseLabel:` — the guide's status and release label
-    (today `draft` and `ballot`); decide both for each release.
+  - `status:` and `releaseLabel:` — the guide's status and release label.
+    `2027.0.0-rc.1` shipped `draft` and `Release`; the final `2027.0.0` takes
+    `active` (as Base and Meta 2027.0.0) and keeps `Release` (as Base
+    2027.0.0).
+    Decide both for each release.
   - the `package-source` extension's `version` sub-extension (`valueString`) —
     keep it equal to `version`.
   - the sequence `start:` year — the `YYYY` part (e.g. `2026`).
@@ -188,7 +190,9 @@ repository is:
 - **`publication-request.json`**
   - `version` — the CalVer version.
   - `path` — ends in the version (`.../<version>`); update it too.
-  - `status` — the publication status of this release (today `ballot`).
+  - `status` — the publication status of this release: `ballot` for
+    `2027.0.0-rc.1`, `release` for the final `2027.0.0` (as Base and Meta
+    2027.0.0).
   - `mode` — keep `milestone` (as today): the staged-publication check in
     `go-publish.yml` expects the new version to become the current one
     (`current` in `package-list.json`, `milestone` in `package-registry.json`),
