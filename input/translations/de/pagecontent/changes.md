@@ -98,8 +98,8 @@ kanonischen URL ausliefert (siehe [Versionierung](version-history.html)).
 #### Geändert
 
 * **Status** — der Leitfaden hat den Status `active` statt `draft`
-* **Ansprechpartner** — Marcel Susky (MIRACUM/DigiHub) ersetzt Jakob Faller als
-  fachlichen Ansprechpartner auf der [Startseite](index.html); Jakob Faller
+* **Ansprechpartner** — Marcel Susky (MIRACUM/DigiHub MiHUB) ersetzt Jakob
+  Faller als fachlichen Ansprechpartner auf der [Startseite](index.html); Jakob Faller
   leitet das Modul nicht mehr
 * **Sprache** — der Leitfaden erscheint wieder standardmäßig auf Englisch,
   Deutsch ist die Übersetzung unter `/de/`, wie bis `2027.0.0-ballot.2`; nur
