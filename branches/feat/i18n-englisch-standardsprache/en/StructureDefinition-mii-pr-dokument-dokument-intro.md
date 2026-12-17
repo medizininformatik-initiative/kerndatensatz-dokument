@@ -8,7 +8,7 @@ recommendations for using the profile can be found in the
      StructureDefinition-mii-pr-dokument-dokument.html. The source page's "Uebersicht",
      "Metadaten" and "Inhalt" sections are gone, because the artifact page renders the header
      data (canonical, status, version, base) and the structure, XML and JSON views itself.
-     English default page: input/intro-notes/StructureDefinition-mii-pr-dokument-dokument-intro.md -->
+     German translation: input/translations/de/intro-notes/StructureDefinition-mii-pr-dokument-dokument-intro.md -->
 
 ### Mapping of the dataset to FHIR
 
