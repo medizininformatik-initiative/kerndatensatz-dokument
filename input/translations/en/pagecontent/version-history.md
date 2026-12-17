@@ -66,11 +66,15 @@ extra deployment step. It is enabled by the `version-comparison` parameter — a
 Publisher parameter from the
 [ig-parameters registry](https://hl7.org/fhir/tools/en/CodeSystem-ig-parameters.html),
 passed through `sushi-config.yaml`. It has two prerequisites: a publication
-history at the canonical URL, and a loadable previous package. This module does not
-currently set the parameter — so the publisher default `{last}` applies; the
-value `n/a` is the documented way to switch the comparison off.
+history at the canonical URL, and a loadable previous package. This module sets
+`version-comparison: "2026.0.1"`, the last final release; the publisher loads
+that package from the FHIR registry. The MII website does not serve the
+publication history at the canonical URL yet. Until it does, no comparison
+report is produced, and the QA page notes that the comparison was not possible.
+The value `n/a` is the documented way to switch the comparison off.
 
 **Switching it off.** The repository variable
 `ENABLE_VERSION_COMPARISON=false` switches the publisher's comparison off in
-every build workflow of this module; while the parameter is unset it has no
-effect.
+every build workflow of this module: the build then sets
+`version-comparison: n/a`, even when the parameter is missing from
+`sushi-config.yaml`.

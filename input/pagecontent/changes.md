@@ -67,10 +67,9 @@ Instanz valide bleibt).</p>
 <p><b>Die Versionsnummer warnt niemanden.</b> Das KDS-Kalender-Versionsschema
 (<code>JJJJ.n.n</code>) trägt kein Major-Signal wie SemVer — dieser
 Changelog-Abschnitt ist die <i>einzige</i> Warnung, die Lesende bekommen.</p>
-<p><b>Verlinken Sie das technische Delta.</b> Ab der zweiten formalen
-Publikation aktivieren Sie den Versionsvergleich des IG Publishers
-(<code>version-comparison</code>, in <code>sushi-config.yaml</code> zu
-ergänzen — siehe die Seite <a href="version-history.html">Versionierung</a>
+<p><b>Verlinken Sie das technische Delta.</b> Der Versionsvergleich des IG
+Publishers (<code>version-comparison</code> in <code>sushi-config.yaml</code>,
+derzeit auf 2026.0.1 gesetzt — siehe die Seite <a href="version-history.html">Versionierung</a>
 zur Einrichtung und ihren Voraussetzungen); er veröffentlicht einen maschinell erzeugten
 Vergleich unter <code>comparison-v&lt;Vorversion&gt;/index.html</code>.
 Verlinken Sie ihn aus dem Versionsabschnitt, damit die Erläuterung und der

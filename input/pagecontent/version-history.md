@@ -74,10 +74,14 @@ offiziellen IG-Publisher-Parameter aus der
 [ig-parameters-Registry](https://hl7.org/fhir/tools/en/CodeSystem-ig-parameters.html),
 durchgereicht über die `sushi-config.yaml`. Zwei Voraussetzungen müssen dafür
 erfüllt sein: eine Publikationshistorie an der kanonischen URL und ein ladbares
-Vorversions-Paket. Dieses Modul setzt den Parameter derzeit nicht — damit gilt
-der Publisher-Standard `{last}`; der Wert `n/a` ist der dokumentierte Weg, den
-Vergleich abzuschalten.
+Vorversions-Paket. Dieses Modul setzt `version-comparison: "2026.0.1"`, den
+letzten finalen Release; das Paket lädt der Publisher aus der FHIR-Registry.
+Die Publikationshistorie an der kanonischen URL liefert die MII-Website derzeit
+nicht aus. Solange das so ist, entsteht kein Vergleichsbericht, und die
+QA-Seite vermerkt den Vergleich als nicht möglich. Der Wert `n/a` ist der
+dokumentierte Weg, den Vergleich abzuschalten.
 
 **Abschalten.** Die Repository-Variable `ENABLE_VERSION_COMPARISON=false`
-schaltet den Vergleich des Publishers in allen Build-Workflows dieses Moduls ab;
-solange der Parameter nicht gesetzt ist, bleibt sie ohne Wirkung.
+schaltet den Vergleich des Publishers in allen Build-Workflows dieses Moduls ab:
+Der Build setzt dann `version-comparison: n/a`, auch wenn der Parameter in der
+`sushi-config.yaml` fehlt.

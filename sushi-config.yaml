@@ -248,6 +248,14 @@ parameters:
   excludejson: false
   excludettl: true
   excludemap: false
+  # Version comparison against the last final release, 2026.0.1 (it loads
+  # from packages.fhir.org). Effective only once
+  # <canonical>/package-list.json is reachable; the MII website answers 404
+  # there (docs/release.md § 2). Until then the QA page reports that the
+  # comparison was not possible and the build is unaffected. Keep a single
+  # scalar value: the ENABLE_VERSION_COMPARISON toggle and
+  # scripts/seed-comparison-cache.sh only handle the one-line form.
+  version-comparison: "2026.0.1"
   logging:
     - init
     - progress
