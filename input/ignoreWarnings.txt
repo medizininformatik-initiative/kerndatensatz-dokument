@@ -81,6 +81,13 @@ A definition could not be found for Canonical URL 'http://fhir.org/packages/de.g
 A definition could not be found for Canonical URL 'http://fhir.org/packages/dvmd.kdl.r4/ImplementationGuide/dvmd.kdl.r4'
 The canonical URL for an Implementation Guide must point directly to the implementation guide resource, not to the Implementation Guide as a whole
 
+# The CodeSystems and ValueSets are authored in German and declare language de (RuleSet CS_VS_Meta in
+# input/fsh/common/Meta.fsh). With English as the default language the publisher generates their
+# narrative in English, so the narrative lang (en) differs from the resource language; the German
+# rendering is on /de/. Nine resources (two CodeSystems, seven ValueSets) at 2027.0.0.
+# Resource language de is correct; the generated narrative follows the IG's default language (en).
+Resource has a language (de), and the XHTML has a lang (en), but they differ
+
 # The IG id follows the MII naming convention (mii-ig-dokument) and is part of the published ImplementationGuide canonical, so it cannot change; Labor and Mikrobiologie suppress the same.
 The Implementation Guide Resource id should be de.medizininformatikinitiative.kerndatensatz.dokument
 
