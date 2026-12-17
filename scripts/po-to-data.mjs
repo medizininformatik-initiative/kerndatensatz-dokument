@@ -6,8 +6,9 @@
 //
 //   {{ site.data.translations_de['StructureDefinition-<id>'][row.Definition] | default: row.Definition }}
 //
-// Why: package.db, which the sql directives query, holds every resource in its
-// source language; the publisher applies the .po files only when it renders the
+// Why: package.db, which the sql directives query, holds every resource as
+// authored (its own text plus FSH translation extensions); the publisher applies
+// the .po files only when it renders the
 // artifact pages and fragments. This file closes that gap without a second
 // translation source — the .po stays the single source, the JSON is derived.
 //

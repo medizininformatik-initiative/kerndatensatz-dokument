@@ -20,7 +20,8 @@ Description: "Status der NLP-Verarbeitung des referenzierten Dokuments"
 * valueCodeableConcept.coding from MII_VS_Dokument_NLP_Processing_Status
 
 // English translations: root element definition.
-// Up to 2027.0.0-rc.1 they came from the English .po catalogue
+// In 2027.0.0-rc.1 they came from the English .po catalogue
 // StructureDefinition-mii-ex-dokument-nlp-processing-status.po; with English as the default
-// language they have to be translation extensions in the FSH. Keep them in step with the German texts above.
+// language they have to be translation extensions in the FSH.
+// Keep them in step with the German texts above.
 * insert Translation(. ^definition, en, Status of the NLP processing of the referenced document)

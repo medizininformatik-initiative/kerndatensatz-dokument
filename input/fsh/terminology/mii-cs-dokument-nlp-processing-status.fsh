@@ -38,9 +38,10 @@ Description: "Status der NLP-Verarbeitung des referenzierten Dokuments"
 
 // English translations: description and concept definitions (the English displays are
 // the designations above).
-// Up to 2027.0.0-rc.1 they came from the English .po catalogue
+// In 2027.0.0-rc.1 they came from the English .po catalogue
 // CodeSystem-mii-cs-dokument-nlp-processing-status.po; with English as the default
-// language they have to be translation extensions in the FSH. Keep them in step with the German texts above.
+// language they have to be translation extensions in the FSH.
+// Keep them in step with the German texts above.
 * insert Translation(^description, en, Status of the NLP processing of the referenced document)
 * insert Translation(#unprocessed ^definition, en, Document in its original form)
 * insert Translation(#preprocessed ^definition, en, Preparation and editing of textual information for further processing)

@@ -50,10 +50,13 @@ survived the probe build:
   `{% sql select … %}` form auto-types columns and turns package ids and type
   codes into links that the link checker then reports as broken. Column
   headers come from `"title"`; `"name"` is ignored.
-- **Translations:** `package.db` holds the source language. For a translated
-  column use `{% sqlToData %}` plus a Liquid lookup into
-  `site.data.translations_<lang>` — see `input/translations/README.md` and
-  `scripts/po-to-data.mjs`.
+- **Translations:** `package.db` holds each resource as authored: its own text
+  plus the translation extensions written in the FSH; `.po` supplements are not
+  applied to it. Select an FSH translation directly in SQL (as
+  `input/pagecontent/logical-models.md` does for the English definitions of the
+  logical model); for a `.po` translation use `{% sqlToData %}` plus a Liquid
+  lookup into `site.data.translations_<lang>` — see
+  `input/translations/README.md` and `scripts/po-to-data.mjs`.
 - **Duplicates:** the module's own ValueSets appear twice in `ValueSetList`
   (`ViewType = 1`); use `select distinct`.
 - Generated tables carry `class="grid"` (publisher style); Liquid-built tables

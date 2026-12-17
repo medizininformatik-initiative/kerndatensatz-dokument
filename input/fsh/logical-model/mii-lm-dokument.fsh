@@ -39,9 +39,10 @@ Description: "MII Logical Model KDS-Modul Dokument"
 * Dokument.Anhang obeys mii-iv-dokument-anhang
 
 // English translations: element short/definition.
-// Up to 2027.0.0-rc.1 they came from the English .po catalogue
+// In 2027.0.0-rc.1 they came from the English .po catalogue
 // StructureDefinition-mii-lm-dokument.po; with English as the default
-// language they have to be translation extensions in the FSH. Keep them in step with the German texts above.
+// language they have to be translation extensions in the FSH.
+// Keep them in step with the German texts above.
 // The comment of the mapping MII_MAP_Dokument stays German: a caret rule on ^mapping
 // cannot reach the entry the Mapping definition adds, and the artifact page does not
 // render it (its Mappings tab stays empty, see input/pagecontent/logical-models.md).

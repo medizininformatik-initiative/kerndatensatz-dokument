@@ -163,9 +163,10 @@ Usage: #definition
     * request.resourceId = "AmandaAlzheimerAnnotiertesDokument"
 
 // English translations: names, descriptions and process texts.
-// Up to 2027.0.0-rc.1 they came from the English .po catalogue
+// In 2027.0.0-rc.1 they came from the English .po catalogue
 // ExampleScenario-NlpPipelineAmandaAlzheimer.po; with English as the default
-// language they have to be translation extensions in the FSH. Keep them in step with the German texts above.
+// language they have to be translation extensions in the FSH.
+// Keep them in step with the German texts above.
 * insert Translation(purpose, en, Shows how the Dokument profile and the MII_EX_Dokument_NLP_Processing_Status extension represent the result documents of an NLP processing chain and their relationships (relatesTo: transforms\, appends\).)
 * insert Translation(actor[0].name, en, Document source)
 * insert Translation(actor[0].description, en, System or collection from which the documents to be processed originate — in this example the synthetic corpus GraSCCo (Graz Synthetic Clinical text Corpus\, DOI 10.5281/zenodo.6539130\)\, the source of the transfer report `Amanda_Alzheimer.docx`; in practice a document archive or document management system\, a hospital information system\, a research database or a file store.)

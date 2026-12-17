@@ -1,6 +1,6 @@
 Output File                                                      Name                                      Type        FSH File                                                                    Lines
 CapabilityStatement-mii-cps-dokument-capabilitystatement.json    mii-cps-dokument-capabilitystatement      Instance    definitions/mii-cps-dokument-capabilitystatement.fsh                        1 - 62
-CodeSystem-mii-cs-dokument-nlp-processing-status.json            MII_CS_Dokument_NLP_Processing_Status     CodeSystem  terminology/mii-cs-dokument-nlp-processing-status.fsh                       1 - 53
+CodeSystem-mii-cs-dokument-nlp-processing-status.json            MII_CS_Dokument_NLP_Processing_Status     CodeSystem  terminology/mii-cs-dokument-nlp-processing-status.fsh                       1 - 54
 CodeSystem-mii-cs-meta-herkunftsprojekt.json                     MII_CS_Meta_Herkunftsprojekt              CodeSystem  terminology/mii-cs-meta-herkunftsprojekt.fsh                                19 - 226
 DocumentReference-AmandaAlzheimerAnnotiertesDokument.json        AmandaAlzheimerAnnotiertesDokument        Instance    examples/alzheimer/mii-exa-dokument-document-nlp-annotiert.fsh              1 - 33
 DocumentReference-AmandaAlzheimerDeIdentifiziertesDokument.json  AmandaAlzheimerDeIdentifiziertesDokument  Instance    examples/alzheimer/mii-exa-dokument-document-nlp-de-identifiziert.fsh       1 - 27
@@ -9,10 +9,10 @@ DocumentReference-AmandaAlzheimerOriginalDokument.json           AmandaAlzheimer
 Encounter-AmandaAlzheimerAbteilungskontakt.json                  AmandaAlzheimerAbteilungskontakt          Instance    examples/alzheimer/mii-exa-dokument-encounter-abteilungskontakt.fsh         1 - 16
 Encounter-AmandaAlzheimerEinrichtungskontakt.json                AmandaAlzheimerEinrichtungskontakt        Instance    examples/alzheimer/mii-exa-dokument-encounter-einrichtungskontakt.fsh       1 - 14
 Encounter-AmandaAlzheimerVersorgungsstellenKontakt.json          AmandaAlzheimerVersorgungsstellenKontakt  Instance    examples/alzheimer/mii-exa-dokument-encounter-versorgungstellenkontakt.fsh  1 - 15
-ExampleScenario-NlpPipelineAmandaAlzheimer.json                  NlpPipelineAmandaAlzheimer                Instance    examples/alzheimer/mii-exs-dokument-nlp-pipeline.fsh                        6 - 213
+ExampleScenario-NlpPipelineAmandaAlzheimer.json                  NlpPipelineAmandaAlzheimer                Instance    examples/alzheimer/mii-exs-dokument-nlp-pipeline.fsh                        6 - 214
 Patient-AmandaAlzheimer.json                                     AmandaAlzheimer                           Instance    examples/alzheimer/mii-exa-dokument-patient-alzheimer.fsh                   1 - 13
-StructureDefinition-mii-ex-dokument-nlp-processing-status.json   MII_EX_Dokument_NLP_Processing_Status     Extension   extensions/mii-ex-dokument-nlp-processing-status.fsh                        1 - 26
-StructureDefinition-mii-lm-dokument.json                         MII_LM_Dokument                           Logical     logical-model/mii-lm-dokument.fsh                                           1 - 105
+StructureDefinition-mii-ex-dokument-nlp-processing-status.json   MII_EX_Dokument_NLP_Processing_Status     Extension   extensions/mii-ex-dokument-nlp-processing-status.fsh                        1 - 27
+StructureDefinition-mii-lm-dokument.json                         MII_LM_Dokument                           Logical     logical-model/mii-lm-dokument.fsh                                           1 - 106
 StructureDefinition-mii-pr-dokument-dokument.json                MII_PR_Dokument_Dokument                  Profile     profiles/mii-pr-dokument-dokument.fsh                                       5 - 286
 ValueSet-mii-vs-dokument-einrichtungsart.json                    MII_VS_Dokument_Einrichtungsart           ValueSet    terminology/mii-vs-dokument-einrichtungsart.fsh                             1 - 10
 ValueSet-mii-vs-dokument-fachgebiet.json                         MII_VS_Dokument_Fachgebiet                ValueSet    terminology/mii-vs-dokument-fachgebiet.fsh                                  1 - 8

@@ -90,7 +90,7 @@ package, and two shapes break it:
 
 ## Translations in generated tables
 
-The publisher applies the `.po` files when it renders artifact pages and fragments, but not to `package.db`, which the `{% sql %}` / `{% sqlToData %}` directives query — a generated table would show the resources' own text on the translated page. `scripts/po-to-data.mjs` therefore derives `input/data/translations_<lang>.json` (one map `msgid → msgstr` per resource) from the `.po` files; Jekyll exposes it as `site.data.translations_<lang>`, and a page looks a string up like this:
+The publisher applies the `.po` files when it renders artifact pages and fragments, but not to `package.db`, which the `{% sql %}` / `{% sqlToData %}` directives query — a generated table would show the resources' own text on the translated page. Translation extensions written in the FSH (the `Translation` and `DescriptionIntl` RuleSets) are part of the resource and therefore in `package.db`; a `{% sql %}` query can select them directly, as `input/pagecontent/logical-models.md` does for the English definitions of the logical model. For `.po` translations, `scripts/po-to-data.mjs` therefore derives `input/data/translations_<lang>.json` (one map `msgid → msgstr` per resource) from the `.po` files; Jekyll exposes it as `site.data.translations_<lang>`, and a page looks a string up like this:
 
 ```liquid
 {{ site.data.translations_de['StructureDefinition-<id>'][row.Definition] | default: row.Definition }}
