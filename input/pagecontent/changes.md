@@ -76,7 +76,7 @@ section, so the prose explanation and the technical diff sit side by side.</p>
 
 ### Version 2027.0.0
 
-**Date** 2026-12-17 · **Status** release (release 2027)
+**Date** 2026-12-18 · **Status** release (release 2027)
 
 Final version of release 2027, built against the released Meta 2027.0.0 and
 Base 2027.0.0 modules. It contains the release candidate
@@ -122,15 +122,10 @@ only once the MII website serves the publication history at the canonical URL
 
 #### Known issues
 
-* **Origin project** — unchanged from 2027.0.0-rc.1: the attribute is
-  submitted to the NSG, the decision is pending. If the NSG decides otherwise,
-  a later release changes or withdraws the slice `meta.tag:herkunftsprojekt`;
-  that would be a breaking change
-  ([#75](https://github.com/medizininformatik-initiative/kerndatensatz-dokument/issues/75))
 * **eventCodeList** — unchanged from 2027.0.0-rc.1
   ([#33](https://github.com/medizininformatik-initiative/kerndatensatz-dokument/issues/33))
-* **Format code** — also affects 2027.0.0-rc.1: the ValueSet `MII_VS_Dokument_Format_Code` cannot be
-  expanded: `IHEXDSformatCodeINTL` from `de.ihe-d.terminology` 3.0.1 includes
+* **Format code** — also affects 2027.0.0-rc.1: the ValueSet
+  `MII_VS_Dokument_Format_Code` cannot be expanded: `IHEXDSformatCodeINTL` from `de.ihe-d.terminology` 3.0.1 includes
   a code from `urn:dicom:uid`, which neither SU-TermServ nor tx.fhir.org
   knows. The value set's page therefore shows no expansion; the replacement by
   `ihe-de.iti.xds-vs` is pending, as for the eventCodeList issue

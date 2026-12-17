@@ -71,10 +71,7 @@ stated: the project in which the resource was created or prepared (for
 example the method platform GeMTeX), whichever initiative funds the project.
 It is carried as a tag (`meta.tag`) with a code from the CodeSystem
 [MII CS Meta Herkunftsprojekt](CodeSystem-mii-cs-meta-herkunftsprojekt.html)
-(see [Origin project](implementer-guidance.html#origin-project)). The
-attribute *Herkunftsprojekt* is a proposed addition to the information model.
-It has been submitted to the MII National Steering Committee (NSG); the
-decision is pending.
+(see [Origin project](implementer-guidance.html#origin-project)).
 
 ### Target audience
 

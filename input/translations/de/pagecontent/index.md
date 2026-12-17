@@ -78,9 +78,6 @@ die das Projekt fördert. Es wird als Tag (`meta.tag`) mit einem Code aus dem
 CodeSystem
 [MII CS Meta Herkunftsprojekt](CodeSystem-mii-cs-meta-herkunftsprojekt.html)
 angegeben (siehe [Herkunftsprojekt](implementer-guidance.html#herkunftsprojekt)).
-Das Attribut *Herkunftsprojekt* ist eine vorgeschlagene Ergänzung des
-Informationsmodells. Es ist beim Nationalen Steuerungsgremium (NSG) der MII
-eingereicht; der Beschluss steht aus.
 
 ### Zielgruppe
 
