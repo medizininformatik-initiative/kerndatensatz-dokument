@@ -118,9 +118,9 @@ validation and the release build. For a local build, see
 [recipes/first-build-in-devcontainer.md](recipes/first-build-in-devcontainer.md#common-errors--fixes).
 
 **Accepted exception in the validation path:** the template's reusable
-validation workflows at v1.0.0 (pinned in `validation.yml`) run
-`Gefyra/fhir-pkg-tool` after the ZTS step with its Actions cache on (its
-default), so they save `~/.fhir/packages` — the ZTS packages included — to this
+validation workflows at v1.0.2 (pinned in `validation.yml`; unchanged since
+v1.0.0) run `Gefyra/fhir-pkg-tool` after the ZTS step with its Actions cache
+on (its default), so they save `~/.fhir/packages` — the ZTS packages included — to this
 repository's Actions cache. By maintainer decision (2026-12-16) this module
 accepts that, as Base and Meta do. When a template release changes the
 behaviour, re-pin `validation.yml` to it and drop this paragraph.

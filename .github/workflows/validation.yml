@@ -54,7 +54,7 @@
 #            SUSHI and the validators run, and an empty value is a no-op.
 #            This module needs them transitively through Base 2027.0.0
 #            (docs/workflows.md § FHIR packages from the BfArM ZTS).
-#            Accepted exception: at the pinned v1.0.0 both reusable
+#            Accepted exception: at the pinned v1.0.2 both reusable
 #            workflows run Gefyra/fhir-pkg-tool after the ZTS step with its
 #            Actions cache on (default), so they save ~/.fhir/packages, ZTS
 #            packages included, to this repository's Actions cache. By
@@ -83,7 +83,7 @@ jobs:
     if: ${{ vars.ENABLE_VALIDATION != 'false' }} # toggle: ON by default
     permissions:
       contents: write
-    uses: medizininformatik-initiative/mii-kds-module-template/.github/workflows/ci_dotnet_validation.yml@0b9d3e449fff140d23f2c1facc2540e799d4f507 # v1.0.0
+    uses: medizininformatik-initiative/mii-kds-module-template/.github/workflows/ci_dotnet_validation.yml@44cdb1bf6b48ce7d4098f6077091411a55a24700 # v1.0.2
     with:
       ref: ${{ github.event.pull_request.head.ref || github.ref }}
       SUSHI_VERSION: ${{ vars.SUSHI_VERSION || '3.21.1' }}
@@ -106,7 +106,7 @@ jobs:
     if: ${{ vars.ENABLE_VALIDATION != 'false' }} # toggle: ON by default
     permissions:
       contents: read
-    uses: medizininformatik-initiative/mii-kds-module-template/.github/workflows/ci_java_validation.yml@0b9d3e449fff140d23f2c1facc2540e799d4f507 # v1.0.0
+    uses: medizininformatik-initiative/mii-kds-module-template/.github/workflows/ci_java_validation.yml@44cdb1bf6b48ce7d4098f6077091411a55a24700 # v1.0.2
     with:
       ref: ${{ github.event.pull_request.head.ref || github.ref }}
       PATH_TO_CONFORMANCE_RESOURCES: fsh-generated/resources

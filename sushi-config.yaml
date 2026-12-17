@@ -146,13 +146,13 @@ dependencies:
   de.basisprofil.r4: 1.6.0
   de.gematik.isik: 6.0.0
   de.ihe-d.terminology: 3.0.1
-  # Base and Meta: deliberate deviation from the template cycle (template
-  # ADR 0017). The pinned template release v1.0.0 still names the 2026
-  # cycle; by maintainer decision, release 2027 builds on the released Base
-  # 2027.0.0 and Meta 2027.0.0. Base 2027.0.0 depends on two packages that
-  # exist only on the BfArM ZTS (kbv.all.terminology.allergyintolerance
-  # 1.0.0, bfarm.terminologien.icdo3 2019.0.0); CI installs them through the
-  # repository variable ZTS_PACKAGES (docs/workflows.md).
+  # Base and Meta: the KDS cycle 2027.0.0. Meta 2027.0.0 is what the
+  # template scaffold pins since v1.0.1; Base 2027.0.0 is this module's own
+  # choice (maintainer decision for release 2027). Base 2027.0.0 depends on
+  # two packages that exist only on the BfArM ZTS
+  # (kbv.all.terminology.allergyintolerance 1.0.0, bfarm.terminologien.icdo3
+  # 2019.0.0); CI installs them through the repository variable ZTS_PACKAGES
+  # (docs/workflows.md).
   de.medizininformatikinitiative.kerndatensatz.base: 2027.0.0
   de.medizininformatikinitiative.kerndatensatz.meta: 2027.0.0
   dvmd.kdl.r4: 2026.0.0
