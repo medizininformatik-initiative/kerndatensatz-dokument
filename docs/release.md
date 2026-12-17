@@ -36,7 +36,7 @@ which are **human-gated**.
 ### CalVer format
 
 `YYYY.n.n` — for example `2027.0.0`, then `2027.0.1` for a patch in the same
-sequence, then `2027.0.0` for the next annual sequence. A pre-release adds a
+sequence, then `2028.0.0` for the next annual sequence. A pre-release adds a
 suffix: `2027.0.0-rc.1`, `2027.0.0-draft.1` (valid SemVer prerelease
 identifiers; the module-release workflow marks any tag containing `-` as a
 prerelease, and the preview build labels itself `2027.0.0-draft.1` this way).
@@ -57,7 +57,8 @@ through the release workflow again. For this module it means:
 
 - **The TF KDS (MII Taskforce Kerndatensatz) publishes the package.** It
   uploads the module packages to Simplifier centrally with the Simplifier CLI;
-  the Simplifier package release page (wiki step 6) is not used.
+  the Simplifier package release page (wiki step 6) is not used. The maintainer
+  uploaded `2027.0.0-rc.1` as a test with Firely Terminal (see step 6).
   `module-release.yml` attaches the `package.tgz` the IG Publisher built from
   the tag to the GitHub Release.
 - **The IG website is still published here**, with the gated `go-publish.yml`
@@ -170,7 +171,10 @@ repository is:
     `2027.0.0-rc.1` shipped `draft` and `Release`; the final `2027.0.0` takes
     `active` (as Base and Meta 2027.0.0) and keeps `Release` (as Base
     2027.0.0).
-    Decide both for each release.
+    Decide both for each release. The artifacts take the status from
+    `input/fsh/common/Status.fsh`; the example scenario
+    `input/fsh/examples/alzheimer/mii-exs-dokument-nlp-pipeline.fsh` sets its
+    own `status` literal.
   - the `package-source` extension's `version` sub-extension (`valueString`) —
     keep it equal to `version`.
   - the sequence `start:` year — the `YYYY` part (e.g. `2026`).
@@ -208,7 +212,8 @@ repository is:
   artifacts pointing at the previous release:
   - `input/fsh/common/Version.fsh` — the `Version` / `PR_CS_VS_Version`
     rule sets (`version` / `^version`).
-  - `input/fsh/rulesets/meta-profile.fsh` — `meta.profile[+] = "{canonical}|<version>"`.
+  - `input/fsh/rulesets/meta-profile.fsh` — `meta.profile[+] = "{canonical}|<version>"`
+    (not inserted in this module yet; keep it in step).
   See [`input/fsh/rulesets/README.md`](../input/fsh/rulesets/README.md) for the
   rule-set overview.
 - **`qc/custom.rules.yaml`** — the `version-filled` rule accepts exactly one
@@ -217,14 +222,15 @@ repository is:
   version, the *Resource Approval Date* row prints the approval date; keep it
   equal to the `resource-approvalDate` extension.
 - **Repository texts** — the current version in `README.md`, in `AGENTS.md`
-  (*What this repository is*) and in the placeholder table of
+  (*What this repository is*) and in the *Module literals* table of
   `input/fsh/rulesets/README.md`, and the `release_ref` default of
   `.github/workflows/go-publish.yml` (the tag its run form proposes).
 - **`fsh-generated/`** — committed on purpose (see `.gitignore`): run
   `sushi .` after the bump and commit the result.
 - **Approval-date call sites** — every `insert CRMIApprovalDate(<date>)` in
-  `input/fsh/`. `crmi.fsh` takes the date at the call site, so bumping the rule
-  set is not enough.
+  `input/fsh/` (none in this module yet: the approval date comes from the
+  `resource-approvalDate` extension in `sushi-config.yaml`). `crmi.fsh` takes
+  the date at the call site, so bumping the rule set is not enough.
 - **The narrative pages** — `index.md`, `changes.md`, `metadata.md` and
   `version-history.md`, and their English mirrors under
   `input/translations/de/pagecontent/`, print the version in prose.
@@ -329,10 +335,21 @@ git tag v2026.0.1 && git push origin v2026.0.1
 The wiki's Simplifier "bake pipeline" step has no counterpart here: the IG
 Publisher builds the package. For Release 2027 the TF KDS uploads it to
 Simplifier centrally with the Simplifier CLI
-([the transition rule](#release-2027-the-transition-rule)); the maintainer does
-not upload it, and the Simplifier package release page is not used.
-`go-publish.yml` (step 8) publishes the IG website, not the package on
-Simplifier.
+([the transition rule](#release-2027-the-transition-rule)), and the Simplifier
+package release page is not used. `go-publish.yml` (step 8) publishes the IG
+website, not the package on Simplifier.
+
+`2027.0.0-rc.1` is the exception: the maintainer uploaded the `package.tgz` of
+its GitHub Release as a test. Agree with the TF KDS who uploads a version
+before anyone does, because a package version on Simplifier cannot be removed
+afterwards, only unlisted. The upload with
+[Firely Terminal](https://docs.fire.ly/projects/Firely-Terminal/) (needs a
+Simplifier account with a licence and rights on the package):
+
+```bash
+fhir login                         # asks for the Simplifier e-mail and password
+fhir publish-package package.tgz   # no --team: the package id already exists
+```
 
 ### 7. Finalize and publish the GitHub Release — *human*
 

@@ -97,7 +97,8 @@ kanonischen URL ausliefert (siehe [Versionierung](version-history.html)).
 
 #### Geändert
 
-* **Status** — der Leitfaden hat den Status `active` statt `draft`
+* **Status** — der Leitfaden hat den Status `active` statt `draft`, ebenso
+  das Beispielszenario der NLP-Pipeline
 * **Ansprechpartner** — Marcel Susky (MIRACUM/DigiHub MiHUB) ersetzt Jakob
   Faller als fachlichen Ansprechpartner auf der [Startseite](index.html); Jakob Faller
   leitet das Modul nicht mehr
