@@ -14,7 +14,8 @@ for the step-by-step mapping to the MII wiki's Module Release Workflow.
    The IG Publisher reads the version history from there, and the MII website
    answers 404 for it (only the `github.io` publication site serves it).
    `sushi-config.yaml` sets `version-comparison: "2026.0.1"`; move it to the
-   previous final release when one is published. Link the delta at
+   previous final release when one is published, except for a release that only
+   corrects a package (`2027.0.1` keeps `2026.0.1`). Link the delta at
    `comparison-v<previous>/index.html` from the new version's changelog
    section only if the build output contains it; both prerequisites are in
    [release.md § 2](../release.md#2-update-the-version--human).
@@ -40,8 +41,8 @@ for the step-by-step mapping to the MII wiki's Module Release Workflow.
 4. **Tag** the release on `main`: `git tag v2027.0.0 && git push origin v2027.0.0`
    (the tag pattern the `module-release.yml` workflow listens for).
 5. `module-release.yml` then **builds** and creates a **draft GitHub
-   Release** with `package.tgz` attached (a version containing `-`, such as a
-   release candidate, as a prerelease).
+   Release** (a version containing `-`, such as a release candidate, as a
+   prerelease). It attaches no package.
 6. **Dry-run the publication on the tag before you publish the draft:** run
    `go-publish.yml` from `main` with `release_ref` = the tag and
    `publish:false` — plus `publication_date` when the merge, the tag and the
@@ -53,15 +54,21 @@ for the step-by-step mapping to the MII wiki's Module Release Workflow.
 7. **Production publication is a separate, human step:** run `go-publish.yml`
    from `main` again, now with `publish:true`. The `publication` environment
    holds the run until the maintainer approves it and accepts runs from
-   `main` only. For Release 2027 the TF KDS uploads the package to Simplifier
-   centrally and the exported `ig-registry.patch` is not submitted
-   ([release.md](../release.md#release-2027-the-transition-rule)).
+   `main` only. For Release 2027 the exported `ig-registry.patch` is not
+   submitted ([release.md](../release.md#release-2027-the-transition-rule)).
+8. **Distribute the package that run published:** download `package.tgz` from
+   the IG website, check it with `scripts/check-publication-package.mjs`, attach
+   it to the GitHub Release and have this file uploaded to Simplifier (Release
+   2027: by the TF KDS) —
+   [release.md § 9](../release.md#9-distribute-the-package--human-simplifier-tf-kds-release-2027).
+   Never distribute the package from the `module-release.yml` build.
 
 ## Expected result
 
-A `v2027.0.0` tag, a published GitHub Release with `package.tgz` attached — the
-Zulip announcement (if the key is set) fired on publishing — and, after the
-approved `publish:true` run, the IG website at its versioned path. **No SemVer
+A `v2027.0.0` tag, a published GitHub Release — the Zulip announcement (if the
+key is set) fired on publishing — and, after the approved `publish:true` run,
+the IG website at its versioned path and its `package.tgz` on the release and
+on Simplifier. **No SemVer
 tag.**
 
 ## Common errors & fixes
@@ -77,6 +84,7 @@ tag.**
 | `go-publish` dry run fails on the tag | Something the build or publication mode rejects (rows below) | Do not publish the draft. Fix it on a branch → `dev` → `main`; then `gh release delete <tag> --cleanup-tag --yes`, `git tag -d <tag>`, tag the new `main` commit and push the tag again |
 | `go-publish`: *Publication date … does not match sushi-config.yaml date …* | Without `publication_date` the run takes the commit date of the tagged commit | Pass `publication_date` (the `date:` of `sushi-config.yaml`), the same in both runs |
 | `go-publish`: *The page doesn't start with the content security policy* | The IG template in use carries a base template older than `fhir2.base.template` 1.1.x | IG template `ig-template-mii-kds` 1.4.2 or later together with IG Publisher 3.0.10 or later |
+| `check-publication-package.mjs`: *url is "file://…"* or *notForPublication is set* | The file comes from the `module-release.yml` build | Download the package from the IG website (release.md § 9) |
 | `publish:true` run waits or is rejected at *Authorize production publication* | The `publication` environment needs the maintainer's approval and accepts runs from `main` only | Approve the run; start it from `main` |
 | Zulip not posted | `ZULIP_API_KEY` absent | Expected — the job skips with a notice; add the secret to enable |
 

@@ -63,7 +63,7 @@ artifact only once the RuleSet is inserted; keep them in step anyway):
 
 | Literal | Where |
 |---|---|
-| `2027.0.0` | `../common/Version.fsh`, `meta-profile.fsh` (and `sushi-config.yaml`, `qc/custom.rules.yaml`) |
+| `2027.0.1` | `../common/Version.fsh`, `meta-profile.fsh` (and `sushi-config.yaml`, `qc/custom.rules.yaml`) |
 | `2026` | `crmi.fsh` (`artifact-copyrightLabel`) |
 | `office@medizininformatik-initiative.de` | `crmi.fsh` (`artifact-author`) |
 | approval date | `sushi-config.yaml` (`resource-approvalDate`); `CRMIApprovalDate(<date>)` is not inserted in this module |

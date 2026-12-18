@@ -14,7 +14,7 @@ migrated from Simplifier onto the
 scaffold (v0.13.1) and is built with the HL7 IG Publisher; the migration record
 is [`migration-log/migration-report.md`](migration-log/migration-report.md).
 
-It releases with **CalVer `YYYY.n.n`** (currently `2027.0.0`) via
+It releases with **CalVer `YYYY.n.n`** (currently `2027.0.1`) via
 `.github/workflows/module-release.yml` — **never SemVer, never Release Please**.
 
 The **look** of the IG comes from the MII IG template
@@ -59,9 +59,11 @@ Author identity is the configured human committer.
 ## Guardrails
 
 - **One release mechanism: CalVer.** This module releases only with CalVer
-  `YYYY.n.n` via `module-release.yml` (the GitHub release, with `package.tgz`
-  attached) and the gated `go-publish.yml` (the IG website). For Release 2027
-  the TF KDS uploads the package to Simplifier centrally (the Meta wiki's
+  `YYYY.n.n` via `module-release.yml` (the GitHub release) and the gated
+  `go-publish.yml` (the IG website). Only the `package.tgz` that `go-publish.yml`
+  put on the website may be distributed; check it with
+  `scripts/check-publication-package.mjs`. For Release 2027 the TF KDS uploads
+  it to Simplifier centrally (the Meta wiki's
   transition rule, see [`docs/release.md`](docs/release.md)). Never wire
   SemVer tooling (Release Please or similar) into this repository — two release
   systems on one repo corrupt the version history.

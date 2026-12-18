@@ -15,6 +15,7 @@ The sync leaves these files alone:
 | --- | --- | --- |
 | `module-check.mjs` | The checks this module adds to `convention-check.mjs`: `package.json` matches `sushi-config.yaml` (M12), no review marker reaches a release (M13), the translation data matches the `.po` files (M14) | `convention-check.yml` |
 | `module-language-check.sh` | Guards the language model: the language settings in `sushi-config.yaml`, no tracked English translation folder, the header of every German twin, and prose that contradicts the model. **Replaces the synced `language-model-check.sh`**, which checks prose only and has no room for this module's reviewed exceptions; no workflow runs that one here | `convention-check.yml` |
+| `check-publication-package.mjs` | Rejects a `package.tgz` that is not the one `go-publish.yml` published (`file://` url, `notForPublication`, wrong id, version or canonical) | `publish-simplifier.yml`; a maintainer before attaching or uploading a package |
 | `po-to-data.mjs` | Derives `input/data/translations_<lang>.json` from `input/translations/<lang>/*.po`, so pages that build tables with the publisher's `sql`/`sqlToData` directives can look up translated text in Liquid (`--check` = compare only) | local, before committing translation changes |
 | `intro-notes.test.mjs` | Fails when a file in `input/intro-notes/` or its translation starts with `<`: IG Publisher 3.x stops the `-go-publish` run on such a file (`FILE_MAY_BE_HTML`) | `convention-check.yml`, with all `*.test.mjs` |
 

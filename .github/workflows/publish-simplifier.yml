@@ -1,0 +1,131 @@
+# =============================================================================
+# publish-simplifier.yml — upload the published package to Simplifier
+#
+# Purpose:   Downloads the package.tgz that go-publish.yml (publish: true) put
+#            on the IG website, checks that it is the publication package
+#            (scripts/check-publication-package.mjs) and uploads exactly that
+#            file to packages.simplifier.net. Never the package of
+#            module-release.yml: that plain build carries a file:// url and
+#            notForPublication: true.
+#
+# Origin:    mii-kds-module-template v1.0.2. Differences: the package check,
+#            the `publication` environment, and no placeholder guard.
+#
+# Triggers:  workflow_dispatch ONLY. A package version on Simplifier cannot be
+#            replaced or removed. The `publication` environment needs the
+#            maintainer's approval and accepts runs from `main` only.
+#
+# Release 2027: the TF KDS uploads the packages centrally (docs/release.md);
+#            agree on who uploads before running this.
+#
+# Secrets:   SIMPLIFIER_USERNAME / SIMPLIFIER_PASSWORD (docs/secrets.md). The
+#            account also needs publish rights in the Simplifier project that
+#            owns the package; otherwise the upload fails with "Unauthorized"
+#            although the login succeeds.
+# =============================================================================
+name: Publish package to Simplifier
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Version published on the IG website (blank: the version in publication-request.json)"
+        required: false
+        default: ""
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: publish-simplifier
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    name: Publish go-publish package.tgz to Simplifier
+    runs-on: ubuntu-latest
+    environment: publication
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Download and check the published package
+        id: pkg
+        shell: bash
+        env:
+          REQUESTED_VERSION: ${{ inputs.version }}
+        run: |
+          set -euo pipefail
+          package_id="$(jq -er '."package-id"' publication-request.json)"
+          version="${REQUESTED_VERSION:-$(jq -er '.version' publication-request.json)}"
+          if [[ ! "${version}" =~ ^[0-9]+\.[0-9]+\.[0-9]+([-.][0-9A-Za-z.-]+)?$ ]]; then
+            echo "::error::Invalid version: ${version}"
+            exit 1
+          fi
+          publication_path="$(jq -er '.path' publication-request.json)"
+          url="${publication_path%/*}/${version}/package.tgz"
+          tarball="${package_id}-${version}.tgz"
+
+          echo "Package: ${package_id}#${version}"
+          echo "Source : ${url}"
+          curl -fsSL -o "${tarball}" "${url}" || {
+            echo "::error::${url} is not available. Has go-publish.yml run with publish = true for ${version}?"
+            exit 1
+          }
+          node scripts/check-publication-package.mjs "${tarball}" "${version}"
+
+          # Fail closed: an unreachable registry must not count as "not published".
+          registry="$(curl -fsSL "https://packages.simplifier.net/${package_id}")"
+          if jq -e --arg v "${version}" '.versions | has($v)' <<< "${registry}" >/dev/null; then
+            echo "::error::${package_id}#${version} is already on Simplifier and cannot be replaced."
+            exit 1
+          fi
+
+          {
+            echo "tarball=${tarball}"
+            echo "package_id=${package_id}"
+            echo "version=${version}"
+          } >> "${GITHUB_OUTPUT}"
+
+      - name: Install Firely Terminal
+        run: dotnet tool install --global Firely.Terminal --version 3.5.0
+
+      - name: Publish to Simplifier
+        shell: bash
+        env:
+          SIMPLIFIER_USERNAME: ${{ secrets.SIMPLIFIER_USERNAME }}
+          SIMPLIFIER_PASSWORD: ${{ secrets.SIMPLIFIER_PASSWORD }}
+          TARBALL: ${{ steps.pkg.outputs.tarball }}
+        run: |
+          set -euo pipefail
+          if [[ -z "${SIMPLIFIER_USERNAME}" || -z "${SIMPLIFIER_PASSWORD}" ]]; then
+            echo "::error::SIMPLIFIER_USERNAME / SIMPLIFIER_PASSWORD are not configured (docs/secrets.md)."
+            exit 1
+          fi
+          fhir login email="${SIMPLIFIER_USERNAME}" password="${SIMPLIFIER_PASSWORD}"
+          fhir publish-package "${TARBALL}" || {
+            echo "::error::Upload failed. If the login succeeded, the account probably lacks publish rights in the Simplifier project."
+            exit 1
+          }
+
+      - name: Verify the registry
+        shell: bash
+        env:
+          PACKAGE_ID: ${{ steps.pkg.outputs.package_id }}
+          VERSION: ${{ steps.pkg.outputs.version }}
+        run: |
+          set -euo pipefail
+          for _ in {1..12}; do
+            if curl -fsSL -o registry.tgz "https://packages.simplifier.net/${PACKAGE_ID}/${VERSION}"; then
+              node scripts/check-publication-package.mjs registry.tgz "${VERSION}"
+              echo "\`${PACKAGE_ID}#${VERSION}\` is on Simplifier." >> "${GITHUB_STEP_SUMMARY}"
+              exit 0
+            fi
+            sleep 10
+          done
+          echo "::error::${PACKAGE_ID}#${VERSION} was not found on Simplifier after the upload."
+          exit 1
