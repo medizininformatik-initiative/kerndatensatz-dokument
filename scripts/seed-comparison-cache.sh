@@ -14,7 +14,7 @@
 # formal releases (2026.0.0, 2026.0.1, the 2027 ballots) are on
 # packages.fhir.org; the script is needed only for a version that is on no
 # registry. It seeds the cache from the GitHub Release assets — the maintainer
-# attaches the published package.tgz to every release (docs/release.md step 9);
+# attaches the published package.tgz to the release (docs/release.md step 9);
 # only published releases are visible, not drafts.
 #
 # Behaviour:

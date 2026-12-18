@@ -94,8 +94,8 @@ Datum unverändert; Daten, die zu 2027.0.0 konform sind, sind es daher auch zu
 
 #### Behoben
 
-* **Paket auf Simplifier** — das Paket `2027.0.0` auf Simplifier und
-  packages.fhir.org ist ein Build-Paket: Seine `package.json` nennt eine
+* **Paket** — das Paket `2027.0.0` auf Simplifier, auf packages.fhir.org und
+  im GitHub-Release ist ein Build-Paket: Seine `package.json` nennt eine
   `file://`-Adresse statt der Adresse dieses Leitfadens und ist als
   `notForPublication` markiert. Links, die andere Leitfäden daraus erzeugen,
   können ins Leere führen. Statt `2027.0.0` ist `2027.0.1` zu verwenden. Das

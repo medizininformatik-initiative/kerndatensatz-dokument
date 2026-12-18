@@ -14,7 +14,8 @@ for the step-by-step mapping to the MII wiki's Module Release Workflow.
    The IG Publisher reads the version history from there, and the MII website
    answers 404 for it (only the `github.io` publication site serves it).
    `sushi-config.yaml` sets `version-comparison: "2026.0.1"`; move it to the
-   previous final release when one is published. Link the delta at
+   previous final release when one is published, except for a release that only
+   corrects a package (`2027.0.1` keeps `2026.0.1`). Link the delta at
    `comparison-v<previous>/index.html` from the new version's changelog
    section only if the build output contains it; both prerequisites are in
    [release.md § 2](../release.md#2-update-the-version--human).

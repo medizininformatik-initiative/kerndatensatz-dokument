@@ -400,11 +400,12 @@ jobs:
             ### Next: formal FHIR publication (human-gated)
 
             <!-- DELETE START -->
-            After publishing this release, run the gated **go-publish.yml**
-            (Actions → "Publish release with IG Publisher" → Run workflow):
-            first with `publish: false` (a complete dry run), then — only after
-            review — with `publish: true`. This workflow never triggers
-            go-publish itself. See `docs/release.md`.
+            Before publishing this release, run the gated **go-publish.yml**
+            (Actions → "Publish release with IG Publisher" → Run workflow) with
+            `publish: false`, a complete dry run. After publishing it, run it
+            again with `publish: true`, then check, attach and distribute the
+            package from the IG website. This workflow never triggers
+            go-publish itself. See `docs/release.md` steps 5a and 7 to 9.
             <!-- DELETE END -->
 
             See the auto-generated release notes below.
@@ -415,9 +416,10 @@ jobs:
           {
             echo "### Release drafted — next steps (human-gated)"
             echo
-            echo "1. Finalize and **publish** the draft Release \`${{ steps.prep.outputs.version }}\` (fires the MII Zulip announcement)."
-            echo "2. Run the gated **go-publish.yml** dry run: Actions → \"Publish release with IG Publisher\" → \`release_ref = ${{ steps.prep.outputs.version }}\`, \`publish = false\`."
-            echo "3. After review, re-run go-publish with \`publish = true\`."
+            echo "1. Run the gated **go-publish.yml** dry run: Actions → \"Publish release with IG Publisher\" → \`release_ref = ${{ steps.prep.outputs.version }}\`, \`publish = false\`."
+            echo "2. After review, finalize and **publish** the draft Release \`${{ steps.prep.outputs.version }}\` (fires the MII Zulip announcement)."
+            echo "3. Re-run go-publish with \`publish = true\`."
+            echo "4. Check the \`package.tgz\` on the IG website, attach it to the Release and have it uploaded to Simplifier (docs/release.md step 9)."
             echo
             echo "The two paths never mix: modules release with CalVer via this workflow; the template repos release with SemVer via Release Please. See docs/release.md."
           } >> "${GITHUB_STEP_SUMMARY}"

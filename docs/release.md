@@ -30,8 +30,8 @@ which are **human-gated**.
 > **Why the hard boundary:** two release systems on one repo corrupt the version
 > history — SemVer automation here would auto-cut tags that fight the MII CalVer
 > process. One repo, one release mechanism. This repository therefore carries
-> only `module-release.yml`, `go-publish.yml` and the preview workflow; the
-> template's own release automation was removed by the first-run bootstrap.
+> only `module-release.yml`, `go-publish.yml`, `publish-simplifier.yml` and the
+> preview workflow; the template's own release automation was removed by the first-run bootstrap.
 
 ### CalVer format
 
@@ -211,6 +211,7 @@ repository is:
 - **`package.json`** (the root FHIR package manifest the MII reusable Java
   validation reads) — `version` and the `dependencies` map must match
   `sushi-config.yaml`; the convention check asserts it (M12).
+- **`.github/ISSUE_TEMPLATE/bug-report.yml`** — the version placeholder.
 - **The version literals in FSH**, so an unbumped literal does not ship
   artifacts pointing at the previous release:
   - `input/fsh/common/Version.fsh` — the `Version` / `PR_CS_VS_Version`
