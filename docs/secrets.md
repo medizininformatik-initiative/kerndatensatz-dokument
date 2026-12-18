@@ -149,7 +149,7 @@ the HL7 Java validator job **fails** (its upstream workflow has no fallback;
 `ENABLE_VALIDATION=false` switches the validation off). Note the expiry date: an expired
 certificate fails the handshake, so rotate before `notAfter`.
 
-## Simplifier login (the .NET validation job)
+## Simplifier login
 
 `validation.yml` calls the MII reusable `ci_dotnet_validation.yml` with
 `secrets: inherit`; its Simplifier Quality-Control step signs in to
@@ -164,6 +164,10 @@ gh secret set SIMPLIFIER_PASSWORD --repo "$R"
 They have no local equivalent, so they are inherited rather than mapped. Note
 that the .NET validator is configured to always pass — if the sign-in fails,
 the job is still green and only its **log** says so.
+
+The same secrets drive `publish-simplifier.yml`. There the account also needs
+publish rights in the Simplifier project that owns the package, and a failed
+sign-in fails the run.
 
 ## Zulip release announcement (optional)
 

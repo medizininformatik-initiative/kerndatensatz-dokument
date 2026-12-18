@@ -15,7 +15,7 @@
 # MII" — prefixes PR, EX, LM, VS, CS, CM, SM, NS, SP, CPS, OD, IG, QST, OBSDEF,
 # MSR, EXA, PARAM.
 #
-# MODULE LITERALS: dokument, Dokument and the version 2027.0.0 (rule
+# MODULE LITERALS: dokument, Dokument and the version 2027.0.1 (rule
 # version-filled) were template placeholders; bump the version with every
 # release, together with sushi-config.yaml.
 
@@ -68,7 +68,7 @@
 - name: version-filled
   status: "Checking that every conformance resource carries the release version"
   filter: (StructureDefinition or ValueSet or CodeSystem or ConceptMap or StructureMap or SearchParameter or CapabilityStatement or OperationDefinition or ImplementationGuide).exists()
-  predicate: version.exists() and (version in ('2027.0.0'))
+  predicate: version.exists() and (version in ('2027.0.1'))
   error-message: "version missing, or not equal to the module's CalVer version"
   files:
     - /**/*.xml
