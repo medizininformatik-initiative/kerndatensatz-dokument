@@ -144,10 +144,11 @@ git checkout -b release/v2026.0.1   # release/** arms the strict convention chec
 > script handle only that form), so the comparison appears in the first build
 > after the canonical serves the file — for example through a redirect to the
 > `github.io` copy, which only the operator of the MII website can set up.
-> 2026.0.1 and the ballot packages load from the FHIR package registry. Only a
-> version that is on no registry needs `scripts/seed-comparison-cache.sh`,
-> which fetches the asset named exactly `package.tgz` of a *published* GitHub
-> Release (draft releases are not visible to it). Link the report from the
+> `scripts/seed-comparison-cache.sh` places the previous package in the cache
+> from the *published* GitHub Release (asset `<package-id>-<version>.tgz`, or
+> `package.tgz`; draft releases are not visible to it). Without such an asset,
+> the publisher loads the version from the FHIR package registry, where 2026.0.1
+> and the ballot packages are. Link the report from the
 > changelog only after checking that the build output contains
 > `comparison-v2026.0.1/`. The build then publishes a machine-generated delta at
 > `comparison-v<previous>/index.html` and annotates changed elements on the
@@ -406,8 +407,7 @@ different packages for a release:
    ```
 
 2. Attach it to the GitHub Release under exactly this name. The version
-   comparison of later releases fetches it from there if the version is on no
-   package registry:
+   comparison of later releases fetches it from there:
 
    ```bash
    gh release upload v2026.0.1 package.tgz

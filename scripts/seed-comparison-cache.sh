@@ -5,17 +5,15 @@
 #
 # NOTE: this covers ONE of the two prerequisites — the package cache. The
 # comparator ALSO requires <canonical>/package-list.json to be fetchable
-# (it takes the package id from it, even for explicit versions); the MII
-# website does not serve it yet (docs/release.md § 2). See sushi-config.yaml.
+# (it takes the package id from it, even for explicit versions); MII modules
+# get that with their first formal publication. See sushi-config.yaml.
 #
 # WHY THIS EXISTS: the publisher resolves an explicit comparison version via
-# the local package cache (~/.fhir/packages/<packageId>#<version>) and loads
-# it from the FHIR package registry when it is not cached. This module's
-# formal releases (2026.0.0, 2026.0.1, the 2027 ballots) are on
-# packages.fhir.org; the script is needed only for a version that is on no
-# registry. It seeds the cache from the GitHub Release assets — the maintainer
-# attaches the published package.tgz to the release (docs/release.md step 9);
-# only published releases are visible, not drafts.
+# the local package cache (~/.fhir/packages/<packageId>#<version>). This
+# module's packages are not on packages.fhir.org, so the cache must be seeded
+# from somewhere this repository controls: the GitHub Release assets —
+# module-release.yml attaches package.tgz to every release for exactly this
+# purpose.
 #
 # Behaviour:
 #   - No active `version-comparison:` parameter  -> exit 0 silently (the
@@ -51,7 +49,7 @@ for raw in open(sys.argv[1], encoding="utf-8"):
         in_params = False
     if in_params:
         m = re.match(r"^\s+version-comparison:\s*[\"']?([^\"'#\s]+)[\"']?\s*$", line)
-        if m and not line.lstrip().startswith("#") and m.group(1) not in ("n/a", "{last}", "{current}"):
+        if m and not line.lstrip().startswith("#"):
             vers.append(m.group(1))
 print(pkg, " ".join(vers))
 PY
@@ -82,21 +80,19 @@ for v in ${versions}; do
     echo "seed-comparison-cache: ${pkg_id}#${v} already cached."
     continue
   fi
-  if curl -fsS -o /dev/null "https://packages.fhir.org/${pkg_id}/${v}" 2>/dev/null; then
-    echo "seed-comparison-cache: ${pkg_id}#${v} is on packages.fhir.org — the publisher loads it from the registry."
-    continue
-  fi
-  echo "seed-comparison-cache: fetching package.tgz of release v${v} from ${repo} ..."
+  echo "seed-comparison-cache: fetching the package asset of release v${v} from ${repo} ..."
   release_json="$(curl -fsSL ${auth[@]+"${auth[@]}"} \
       "https://api.github.com/repos/${repo}/releases/tags/v${v}" 2>/dev/null || true)"
   asset_url=""
   if [ -n "${release_json}" ]; then
+    # Asset name: <package-id>-<version>.tgz (module-release.yml names it after the
+    # manifest); releases before that convention carry a plain package.tgz.
     asset_url="$(printf '%s' "${release_json}" \
-      | python3 -c "import json,sys; d=json.load(sys.stdin); print(next((a['url'] for a in d.get('assets',[]) if a['name']=='package.tgz'), ''))" \
+      | python3 -c "import json,sys; d=json.load(sys.stdin); a=d.get('assets',[]); want=['${pkg_id}-${v}.tgz','package.tgz']; print(next((x['url'] for n in want for x in a if x['name']==n), ''))" \
       2>/dev/null || true)"
   fi
   if [ -z "${asset_url}" ]; then
-    echo "::warning::seed-comparison-cache: release v${v} has no package.tgz asset — the comparison page will report the version as unavailable. Attach the published package.tgz to the release (docs/release.md step 9)."
+    echo "::warning::seed-comparison-cache: release v${v} has no package asset (${pkg_id}-${v}.tgz or package.tgz) — the comparison page will report the version as unavailable. Attach the package (<package-id>-<version>.tgz) to that release."
     continue
   fi
   tmp="$(mktemp -d)"

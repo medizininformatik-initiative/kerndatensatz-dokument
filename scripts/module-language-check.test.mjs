@@ -1,9 +1,9 @@
-// Tests for scripts/language-model-check.sh: the structural checks (language
+// Tests for scripts/module-language-check.sh: the structural checks (language
 // settings in sushi-config.yaml, no tracked English translation folder, the
 // header of every German twin) and one prose pattern. Each case copies a
 // minimal fixture into a temporary git repository and runs the guard there.
 //
-// Run with:  node --test scripts/language-model-check.test.mjs
+// Run with:  node --test scripts/module-language-check.test.mjs
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { execFileSync, spawnSync } from "node:child_process";
@@ -12,7 +12,7 @@ import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
-const guard = fileURLToPath(new URL("./language-model-check.sh", import.meta.url));
+const guard = fileURLToPath(new URL("./module-language-check.sh", import.meta.url));
 
 const CONFIG = `id: x
 parameters:
@@ -44,7 +44,7 @@ function fixture(files) {
     writeFileSync(join(root, path), content);
   }
   mkdirSync(join(root, "scripts"));
-  copyFileSync(guard, join(root, "scripts/language-model-check.sh"));
+  copyFileSync(guard, join(root, "scripts/module-language-check.sh"));
   execFileSync("git", ["init", "-q"], { cwd: root });
   execFileSync("git", ["add", "-A"], { cwd: root });
   return root;
@@ -53,7 +53,7 @@ function fixture(files) {
 function run(files = {}) {
   const root = fixture(files);
   try {
-    const r = spawnSync("bash", ["scripts/language-model-check.sh"], { cwd: root, encoding: "utf8" });
+    const r = spawnSync("bash", ["scripts/module-language-check.sh"], { cwd: root, encoding: "utf8" });
     return { status: r.status, out: r.stdout + r.stderr };
   } finally {
     rmSync(root, { recursive: true, force: true });

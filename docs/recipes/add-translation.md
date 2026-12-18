@@ -33,7 +33,7 @@ sources under `input/translations/de`). The module was DE-first for
 switched back to EN-first on 2026-12-17. Everything below works the same for a
 further language — replace `de` with that language code, add it to
 `i18n-lang` **and** `translation-sources`, and extend the structural checks in
-`scripts/language-model-check.sh`, which accept only `de`.
+`scripts/module-language-check.sh`, which accept only `de`.
 
 > **Why translation is *additive*:** you never edit the English source to
 > translate it. Each language gets its own file beside the source, and a part
@@ -78,7 +78,7 @@ source, `input/translations/de/intro-notes/<file>` its German twin.
 - Keep structure, headings and links 1:1 with the English source page, and
   change the German twin in the same commit as its source.
 - Keep the comment header the existing twins carry, which names the English
-  source file; `scripts/language-model-check.sh` fails on a twin without it.
+  source file; `scripts/module-language-check.sh` fails on a twin without it.
   In an intro note the comment must not be on the first line:
   IG Publisher 3.x stops the `-go-publish` run on an intro note that starts
   with `<` (`FILE_MAY_BE_HTML`).
@@ -221,8 +221,8 @@ the ToC.
 
 `input/data/translations_de.json` is derived from this catalogue by
 `scripts/po-to-data.mjs`. After every change to the `.po`, run
-`node scripts/po-to-data.mjs` and commit both files; convention check M14 fails
-on a stale data file.
+`node scripts/po-to-data.mjs` and commit both files; `scripts/module-check.mjs` (M14)
+fails on a stale data file.
 
 #### ⚠️ Rename the shipped catalogue — a file name that carries a placeholder
 
@@ -333,7 +333,7 @@ moves between them.
 | A resource text is German on `/en/` | The element has no English translation extension | Add `DescriptionIntl` / `CommentedDescriptionIntl` / `Translation` in the FSH (§4) — not a `.po` |
 | **Page content is German but the title, breadcrumb and ToC entry stay English** | The IG-level catalogue does not match the IG id (never renamed from `ImplementationGuide-mii-ig-{{MODULE_SLUG}}.po`), so the publisher never matched it to the resource | Rename it to `ImplementationGuide-<your-ig-id>.po` (§5) |
 | One page title is German, another is not | That page's title is missing from the catalogue, or its `msgid` does not match the English `pages:` title character for character | Add/correct the `msgid` (§5) |
-| Convention check M14 fails | `input/data/translations_de.json` is out of step with the `.po` | Run `node scripts/po-to-data.mjs` and commit `input/data/` (§5) |
+| `scripts/module-check.mjs` (M14) fails | `input/data/translations_de.json` is out of step with the `.po` | Run `node scripts/po-to-data.mjs` and commit `input/data/` (§5) |
 | A whole language folder is ignored | The folder is not listed under the `translation-sources` parameter | Add it (Prerequisites) |
 
 ---
@@ -342,7 +342,7 @@ moves between them.
 
 1. Add the code to `i18n-lang` **and** a matching entry to `translation-sources`
    in `sushi-config.yaml`, and extend the structural checks in
-   `scripts/language-model-check.sh` (and its tests) to accept them, in the
+   `scripts/module-language-check.sh` (and its tests) to accept them, in the
    same commit.
 2. Create `input/translations/<lang>/` with `pagecontent/`, `intro-notes/` and
    `includes/menu.xml`.

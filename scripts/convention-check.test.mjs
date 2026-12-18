@@ -2,7 +2,7 @@
 import { test } from "node:test";
 import { readFileSync } from "node:fs";
 import assert from "node:assert/strict";
-import { evaluate, readTopLevel, readDependencies, readIgIniTemplate, readTranslationLangs, scanOptionalPages } from "./convention-check.mjs";
+import { evaluate, readTopLevel, readDependencies, readIgIniTemplate, scanOptionalPages } from "./convention-check.mjs";
 
 // A parameterized scaffold sushi-config, as this repo ships it.
 const SCAFFOLD = `id: mii-ig-{{MODULE_SLUG}}
@@ -131,7 +131,7 @@ test("malformed concrete values fail", () => {
   assert.ok(failed.includes("M6 version"));
 });
 
-test("a CalVer prerelease suffix passes M6 (the module bootstrap and go-publish.yml both sanction it)", () => {
+test("a CalVer prerelease suffix passes M6 (create-a-new-module.md and go-publish.yml both sanction it)", () => {
   const rc = CONCRETE.replace('version: "2026.0.1"', 'version: "2027.0.0-ballot.rc1"');
   const { findings } = evaluate({ sushiConfig: rc, igIni: CONCRETE_IGINI, release: false });
   assert.ok(!ids(findings, "fail").includes("M6 version"));
@@ -145,6 +145,33 @@ test("a floating dependency pin fails M7 on every branch", () => {
   const { ok, findings } = evaluate({ sushiConfig: floating, igIni: CONCRETE_IGINI, release: false });
   assert.equal(ok, false);
   assert.ok(ids(findings, "fail").includes("M7 no floating pins"));
+});
+
+// #95: a long-form entry (version + uri) is one dependency under its own name.
+// Before, its `version:` and `uri:` lines were read as two more dependencies,
+// so M7 named "version" instead of the floating dependency.
+const IHE_LONG = `  de.ihe-d.terminology:
+    version: 3.0.1
+    uri: http://fhir.de/packages/de.ihe-d.terminology/ImplementationGuide/de.ihe-d.terminology
+`;
+
+test("readDependencies reads SUSHI's long form as one dependency (#95)", () => {
+  assert.deepEqual(readDependencies(CONCRETE + IHE_LONG), [
+    { name: "de.basisprofil.r4", version: "1.5.4" },
+    { name: "de.ihe-d.terminology", version: "3.0.1" },
+  ]);
+  const { ok, findings } = evaluate({ sushiConfig: CONCRETE + IHE_LONG, igIni: CONCRETE_IGINI, release: true });
+  assert.equal(ok, true);
+  assert.ok(ids(findings, "pass").includes("M7 no floating pins"));
+});
+
+test("a floating long-form version fails M7 under the dependency's own name (#95)", () => {
+  const floating = CONCRETE + IHE_LONG.replace("version: 3.0.1", "version: current");
+  const { ok, findings } = evaluate({ sushiConfig: floating, igIni: CONCRETE_IGINI, release: false });
+  assert.equal(ok, false);
+  const m7 = findings.find((f) => f.id === "M7 no floating pins");
+  assert.equal(m7.status, "fail");
+  assert.equal(m7.observed, "dependency de.ihe-d.terminology: current");
 });
 
 test("a floating ig.ini template fails M7", () => {
@@ -208,10 +235,10 @@ test("M8 — the demonstration page blocks a release, but not development", () =
   const msg = rel.findings.find((f) => f.id === "M8").message;
   for (const f of [
     "input/pagecontent/rendering-artifacts.md",
-    "input/translations/<lang>/pagecontent/rendering-artifacts.md",
+    "input/translations/de/pagecontent/rendering-artifacts.md",
     "sushi-config.yaml",
     "input/includes/menu.xml",
-    "input/translations/<lang>/includes/menu.xml",
+    "input/translations/de/includes/menu.xml",
   ]) {
     assert.ok(msg.includes(f), `the failure message should name ${f}`);
   }
@@ -236,7 +263,7 @@ test("M9 — undecided optional pages block a release, but not development", () 
   // The failure message must teach both exits: keep (delete banner in both
   // languages) and remove (the documented per-entry procedure).
   const msg = rel.findings.find((f) => f.id === "M9 optional pages").message;
-  for (const s of ["docs/optional-pages.md", "input/translations/<lang>/pagecontent", "menu.xml", ".po"]) {
+  for (const s of ["docs/optional-pages.md", "input/translations/de/pagecontent", "menu.xml", ".po"]) {
     assert.ok(msg.includes(s), `the failure message should mention ${s}`);
   }
 });
@@ -286,7 +313,7 @@ test("M11 — scaffold illustrative examples block a release, but not developmen
   // The failure message must teach the exit: delete the box + marker in both
   // languages, then write own content or adopt the default text.
   const msg = rel.findings.find((f) => f.id === "M11 illustrative examples").message;
-  for (const s of ["input/pagecontent", "input/translations/<lang>/pagecontent", "default text"]) {
+  for (const s of ["input/pagecontent", "input/translations/de/pagecontent", "default text"]) {
     assert.ok(msg.includes(s), `the failure message should mention ${s}`);
   }
 });
@@ -349,40 +376,4 @@ test("scanOptionalPages pairs the languages of this repository's scaffold", () =
       assert.ok(names.includes(p), `${p} should be scanned as optional`);
     }
   }
-});
-
-test("M12: a root package.json drifting from sushi-config.yaml fails", () => {
-  const drift = { version: "2026.0.1", dependencies: { "de.basisprofil.r4": "1.5.3" } };
-  const { ok, findings } = evaluate({ sushiConfig: CONCRETE, igIni: CONCRETE_IGINI, modulePackageJson: drift, release: false });
-  assert.equal(ok, false);
-  assert.ok(ids(findings, "fail").includes("M12 package.json parity"));
-});
-
-test("M12: a root package.json in parity passes", () => {
-  const deps = Object.fromEntries(readDependencies(CONCRETE).map((d) => [d.name, d.version]));
-  const same = { version: readTopLevel(CONCRETE, "version"), dependencies: deps };
-  const { findings } = evaluate({ sushiConfig: CONCRETE, igIni: CONCRETE_IGINI, modulePackageJson: same, release: false });
-  assert.ok(!ids(findings, "fail").includes("M12 package.json parity"));
-});
-
-test("readTranslationLangs reads i18n-lang (an EN-first module translates into de)", () => {
-  const enFirst = "parameters:\n  i18n-default-lang: en\n  i18n-lang:\n    - de\n  translation-sources:\n    - input/translations/de\n";
-  assert.deepEqual(readTranslationLangs(enFirst), ["de"]);
-  assert.deepEqual(readTranslationLangs("parameters:\n  excludexml: false\n"), []);
-});
-
-test("M13: review markers block a release, but not development", () => {
-  const dev = evaluate({ sushiConfig: CONCRETE, igIni: CONCRETE_IGINI, reviewMarkers: ["input/pagecontent/index.md:3"], release: false });
-  assert.ok(!ids(dev.findings, "fail").includes("M13 review markers"));
-  const rel = evaluate({ sushiConfig: CONCRETE, igIni: CONCRETE_IGINI, reviewMarkers: ["input/pagecontent/index.md:3"], release: true });
-  assert.ok(ids(rel.findings, "fail").includes("M13 review markers"));
-  const clean = evaluate({ sushiConfig: CONCRETE, igIni: CONCRETE_IGINI, reviewMarkers: [], release: true });
-  assert.ok(!ids(clean.findings, "fail").includes("M13 review markers"));
-});
-
-test("M14: derived translation data must match the .po sources", () => {
-  const ok = evaluate({ sushiConfig: CONCRETE, igIni: CONCRETE_IGINI, translationData: [{ lang: "en", expected: "{}\n", actual: "{}\n" }] });
-  assert.ok(!ids(ok.findings, "fail").includes("M14 translation data"));
-  const stale = evaluate({ sushiConfig: CONCRETE, igIni: CONCRETE_IGINI, translationData: [{ lang: "en", expected: "{\"a\":1}\n", actual: null }] });
-  assert.ok(ids(stale.findings, "fail").includes("M14 translation data"));
 });
