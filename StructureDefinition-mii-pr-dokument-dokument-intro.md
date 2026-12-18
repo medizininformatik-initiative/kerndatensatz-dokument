@@ -1,15 +1,14 @@
-<!-- markdownlint-disable MD041 -->
+This profile describes the metadata of a clinical document. A detailed description and
+recommendations for using the profile can be found in the
+[module description](index.html).
+
 <!-- Migrated from the Simplifier guide mii-ig-dokument-de, page
      MIIIGModulDokument/TechnischeImplementierung/FHIRProfile/Dokument-DocumentReference.page.md.
      This file is an intro note: the IG Publisher renders it above the generated artifact page
      StructureDefinition-mii-pr-dokument-dokument.html. The source page's "Uebersicht",
      "Metadaten" and "Inhalt" sections are gone, because the artifact page renders the header
      data (canonical, status, version, base) and the structure, XML and JSON views itself.
-     English default page: input/intro-notes/StructureDefinition-mii-pr-dokument-dokument-intro.md -->
-
-This profile describes the metadata of a clinical document. A detailed description and
-recommendations for using the profile can be found in the
-[module description](index.html).
+     German translation: input/translations/de/intro-notes/StructureDefinition-mii-pr-dokument-dokument-intro.md -->
 
 ### Mapping of the dataset to FHIR
 

@@ -3,10 +3,11 @@
 <!DOCTYPE HTML>
 
 
+
 <html xml:lang="de" xmlns="http://www.w3.org/1999/xhtml" lang="de" dir="ltr">
-  <head>
+  <head><meta http-equiv="Content-Security-Policy" content="script-src &#39;self&#39; https://*.googletagmanager.com https://hl7.org/fhir/history-cm.js https://hl7.org/fhir/assets-hist/js/jquery.js https://hl7.org/fhir/plain-lang.js; object-src &#39;none&#39;; base-uri &#39;none&#39;"/>
     <meta content="text/html;charset=utf-8" http-equiv="Content-Type"/>
-    <title>Kompatibilität zu anderen Spezifikationen - MII IG Dokument v2027.0.0-ballot.2</title>
+    <title>Kompatibilität zu anderen Spezifikationen - MII IG Dokument v2027.0.0</title>
 
     <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
     <meta name="author" content="http://hl7.org/fhir"/>
@@ -20,23 +21,26 @@
     <link href="assets/css/pygments-manni.css" rel="stylesheet"/>
     <link href="assets/css/jquery-ui.css" rel="stylesheet"/>
   	<link href="assets/css/prism.css" rel="stylesheet" />
+    <link href="assets/css/liquid.css" rel="stylesheet" />
     <link href="assets/css/project.css" rel="stylesheet"/>
-  	<link href="assets/css/cqf.css" rel="stylesheet" />
-    <!-- MODULE OVERRIDE of the template's includes/fragment-css.html (ig-template-mii-kds 1.3.4).
+  	<!-- MODULE OVERRIDE of the template's includes/fragment-css.html (ig-template-mii-kds 1.4.2).
      The template occupies the base's CSS extension point, so a module that needs
      one more rule has to carry the template's include verbatim and append to it.
-     Everything above the <style> block is the template's file, unchanged.
-     Module rules (2026-09-07, review on migration/2027.0.0-ballot.2):
-       1. narrative Markdown tables and this module's sql tables (class "grid sql-table",
-          set through the directive's "class" property — the publisher's own grid
-          tables stay untouched, template styleguide §5)
-          use the full width of the content column instead of shrink-to-fit;
-       2. the publisher adds Prism's class="language-json" to SOME of its own
-          JSON renderings (one of the four DocumentReference examples), which
-          re-colours that block green; inside pre.json the Prism tokens now
-          inherit the publisher's own colouring, so all JSON blocks look alike.
-     REMOVAL: delete this file the day the template ships both rules
-     (ig-template-mii-kds PR "fix(css): full-width narrative tables, uniform JSON blocks"). -->
+     Everything between this comment and the <style> block is the template's
+     includes/fragment-css.html, byte for byte (git blob 77a37c2f7a803b809407c97ed763e8f0f84c37a2,
+     unchanged from 1.3.4 to 1.4.2); compare it with the template's file on every
+     template release.
+     Module rule (2026-09-07, review on migration/2027.0.0-ballot.2): narrative
+     Markdown tables and this module's sql tables (class "grid sql-table", set
+     through the sql directive's "class" property or a kramdown {: .grid .sql-table};
+     the publisher's own grid tables stay untouched, template styleguide §5) use
+     the full width of the content column instead of shrink-to-fit. The template
+     keeps narrative tables shrink-to-fit on purpose and leaves full width to the
+     module (styleguide §5). The JSON-block and diagram rules this file used to
+     carry ship in template-base.css since template release 1.4.0
+     (ig-template-mii-kds PR 24).
+     REMOVAL: delete this file when the module gives up full-width tables or the
+     template ships the rule. -->
 <!-- Branding override for the fhir2.base.template CSS placeholder
      (base ships includes/fragment-css.html as a single comment; it is included
      in <head> AFTER all base stylesheets, so the linked files win the
@@ -60,24 +64,14 @@
 <link href="assets/css/num-diz.css" rel="stylesheet"/>
 
 <style>
-  /* 1. tables use the content width (same selector chain as template-base.css, see its comment) */
+  /* tables use the content width (same selector chain as template-base.css, see its comment) */
   table:not([class]):not([style]):not([border]):not([data-fhir]),
   table.sql-table { width: 100%; }
-  /* 2. publisher JSON blocks: neutralise Prism's re-colouring where the publisher added its class */
-  /*    Prism.js also copies its language class onto the parent <pre> at load time, which
-        swaps fhir.css's pre.json look (green #EFFFEF, 11px, 5px padding) for Prism's grey theme;
-        the pre-level rule puts the publisher's values back. */
-  pre.json[class*="language-"] { background: #EFFFEF; padding: 5px; margin: 0 0 10px; font-size: 11px; text-shadow: none; }
-  pre.json code[class*="language-"] { color: inherit; text-shadow: none; }
-  pre.json code[class*="language-"] .token { color: inherit; background: transparent; text-shadow: none; font-weight: inherit; }
-  /* 3. publisher-generated PlantUML diagrams (ExampleScenario, class/sequence): the SVG carries a fixed
-        pixel width and height inline; cap it at the content width and let the height follow the viewBox
-        so a wide diagram scales instead of overflowing the column (same guard template-base.css has for img) */
-  #segment-content svg[data-diagram-type] { max-width: 100%; height: auto !important; }
 </style>
 
 
     <script type="text/javascript" src="fhir-table-scripts.js"> </script>
+    <script type="text/javascript" src="fhir-publisher-scripts.js"> </script>
     <script type="text/javascript" src="assets/js/direction-management.js"> </script>
 
     <!-- HTML5 shim and Respond.js IE8 support of HTML5 elements and media queries -->
@@ -93,10 +87,11 @@
     <link rel="fhir-logo" href="assets/ico/icon-fhir-57.png"/>
     <link rel="shortcut icon" href="assets/ico/favicon.png"/>
   </head>
-  <body onload="document.body.style.opacity='1'">
+  <body>
 
-	  <script src="assets/js/prism.js"></script>
-    <script type="text/javascript" src="assets/js/mermaid.js"></script>
+	  <script type="text/javascript" src="assets/js/prism.js"></script>
+	  <script type="text/javascript" src="assets/js/prism-fhirpath.js"></script>
+	  <script type="text/javascript" src="assets/js/prism-cql.js"></script>
     <script type="text/javascript" src="assets/js/mermaid-init.js"></script>
     <style type="text/css">h2{--heading-prefix:"2.1.1"}
     h3,h4,h5,h6{--heading-prefix:"2.1.1"}</style>
@@ -169,14 +164,14 @@
 <script src="assets/js/back-to-top.js" defer></script>
 
 
-        <div id="ig-status">
+        <div id="ig-status" data-fhir="generated">
           <p><span style="font-size:12pt;font-weight:bold">MII IG Dokument</span>
             <br/>
-            <span style="display:inline-block;">2027.0.0-ballot.2 - 
+            <span style="display:inline-block;">2027.0.0 - Release
 
 
 
-  <img alt="Germany Flagge" src="assets/images/deu.svg" height="16" title="Germany"/>
+  <img alt="Germany Flagge" src="../assets/images/deu.svg" height="16" title="Germany"/>
 
 
             </span>
@@ -185,7 +180,7 @@
       </div> <!-- /container -->
     </div>  <!-- /segment-header -->
 
-    <div id="segment-navbar" class="segment">  <!-- segment-navbar -->
+    <div id="segment-navbar" class="segment" data-fhir="generated">  <!-- segment-navbar -->
       <div id="stripe"> </div>
       <div class="container">  <!-- container -->
         <!-- HEADER CONTENT -->
@@ -211,7 +206,7 @@
       <li><a href="guidance.html">Anleitung</a></li>
       <li><a href="implementer-guidance.html">Anleitung für Implementierende</a></li>
       <li><a href="kompatibilitaet.html">Kompatibilität zu anderen Spezifikationen</a></li>
-      <!-- Nur-Link-Eintrag: die Seite "Logische Modelle" (Begründung im Quell-Menü) -->
+      <!-- Nur-Link-Eintrag: die Seite "Logische Modelle" (Begründung in docs/page-structure.md) -->
       <li><a href="logical-models.html">Datensätze und Beschreibungen</a></li>
       <li><a href="uml-diagrams.html">UML-Diagramme</a></li>
     </ul>
@@ -219,7 +214,7 @@
   <li class="dropdown">
     <!-- Eltern-Eintrag und die ersten vier Einträge verlinken die KDS-weiten
          Konformitätsregeln des Meta-Moduls (INTERIM: Meta-Wiki; siehe
-         Quell-Menü). -->
+         docs/page-structure.md). -->
     <a data-toggle="dropdown" href="https://github.com/medizininformatik-initiative/kerndatensatz-meta/wiki/Conformance" class="dropdown-toggle">Konformität<b class="caret"> </b></a>
     <ul class="dropdown-menu">
       <li><a href="https://github.com/medizininformatik-initiative/kerndatensatz-meta/wiki/Conformance">Konformität</a></li>
@@ -263,18 +258,20 @@
 
 
 
+
 <div style="float: var(--ig-right);padding: 8px 0px;" id="language">
   <div id="select_flg" class="flaglist" style="background-image: url(assets/images/icon_arrow_down.png);background-position: 133px 3px;">
-    <div><img class="flag" alt="flag en" src="assets/images/lang-de.png"/>Deutsch</div>
+    <div><img class="flag" alt="Flagge English" src="assets/images/lang-de.png"/>Deutsch</div>
   </div>
   <div style="float: var(--ig-right); margin: 2px 0px; padding: 1px 0;color: var(--btn-text-color);font-size:12px">Sprache:</div>
  	<div id="flaglist" class="flaglist" style="display: none;position: absolute;right: 0;z-index: 100;background-image: url(assets/images/icon_arrow_up.png);background-position: 133px 3px;">
-    <div><img class="flag" alt="flag de" src="assets/images/lang-de.png"/>Deutsch</div>
+    <div><img class="flag" alt="Flagge de" src="assets/images/lang-de.png"/>Deutsch</div>
 
-    <div><a href="../en/kompatibilitaet.html"><img class="flag" src="assets/images/lang-en.png" alt="flag en"/>English</a></div>
+    <div><a href="../en/kompatibilitaet.html"><img class="flag" src="assets/images/lang-en.png" alt="Flagge en"/>English</a></div>
 
   </div>
 </div>
+
 
 
 
@@ -285,7 +282,7 @@
     </div>  <!-- /segment-navbar -->
     <!--status-bar-->
 
-    <div id="segment-breadcrumb" class="segment">  <!-- segment-breadcrumb -->
+    <div id="segment-breadcrumb" class="segment" data-fhir="generated">  <!-- segment-breadcrumb -->
       <div class="container">  <!-- container -->
         <ul class="breadcrumb">
           <li><a href='toc.html'><b>Table of Contents</b></a></li><li><a href='guidance.html'><b>Anleitung</b></a></li><li><a href='implementer-guidance.html'><b>Anleitung für Implementierende</b></a></li><li><b>Kompatibilität zu anderen Spezifikationen</b></li>
@@ -308,11 +305,19 @@ h5:before{color:silver;counter-increment:detail;content:var(--heading-prefix) ".
 h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefix) "." counter(sub-section) "." counter(composite) "." counter(detail) "." counter(more-detail)" ";}
 </style>
 <div class="col-12">
-  <!--ReleaseHeader--><p id="publish-box">This page is part of the MII IG Dokument (v2027.0.0-ballot.2: 2027 Ballot 3) based on <a data-no-external="true" href="http://hl7.org/fhir/R4">FHIR (HL7® FHIR® Standard) R4</a>. This is the current published version.  For a full list of available versions, see the <a data-no-external="true" href="https://medizininformatik-initiative.github.io/kerndatensatz-dokument/history.html">Directory of published versions</a></p><!--EndReleaseHeader-->
+  <!--ReleaseHeader--><p id="publish-box">This page is part of the MII IG Dokument (v2027.0.0: Release) based on <a data-no-external="true" href="http://hl7.org/fhir/R4">FHIR (HL7® FHIR® Standard) R4</a>. This is the current published version.  For a full list of available versions, see the <a data-no-external="true" href="https://medizininformatik-initiative.github.io/kerndatensatz-dokument/history.html">Directory of published versions</a></p><!--EndReleaseHeader-->
   <h2>Kompatibilität zu anderen Spezifikationen</h2>
   
 
 
+
+
+<div class="ig-highlight ig-highlight-grey">
+
+<p>Diese Seite enthält Übersetzungen aus der Originalsprache, in der der Leitfaden verfasst wurde.  Informationen zu diesen Übersetzungen und Anweisungen zum Abgeben von Feedback zu den Übersetzungen finden Sie <a href="translationinfo.html">hier</a>.</p>
+
+
+</div>
 
 
 
@@ -426,8 +431,8 @@ sie führt jedes Paket mit der Version, gegen die dieser Build erstellt wurde.</
     </tr>
     <tr>
       <td><code class="language-plaintext highlighter-rouge">securityLabel</code></td>
-      <td>1..<em>, required (<code class="language-plaintext highlighter-rouge">ISiKConfidentialityCodes</code>: N | 0..</em>, Must Support, extensible (<code class="language-plaintext highlighter-rouge">security-labels</code>)</td>
-      <td>R | V)</td>
+      <td>1..*, required (<code class="language-plaintext highlighter-rouge">ISiKConfidentialityCodes</code>: N | R | V)</td>
+      <td>0..*, Must Support, extensible (<code class="language-plaintext highlighter-rouge">security-labels</code>)</td>
       <td>⚠️ MII KDS Dokument macht Sicherheitslabels optional</td>
     </tr>
     <tr>
@@ -513,6 +518,7 @@ sie führt jedes Paket mit der Version, gegen die dieser Build erstellt wurde.</
   <li><strong>Sicherheitslabels:</strong> Im MII KDS Dokument optional, in ISiK verpflichtend. Bei Transformation von MII nach ISiK müssen ggf. Sicherheitslabels ergänzt werden.</li>
   <li><strong>Kontext:</strong> ISiK verlangt Kontextinformationen, MII KDS Dokument lässt diese optional. Für ISiK-Kompatibilität müssen Kontextdaten ergänzt werden.</li>
   <li><strong>Kategorie:</strong> ISiK begrenzt <code class="language-plaintext highlighter-rouge">category</code> auf höchstens eine Angabe (0..1), das MII KDS Dokument-Profil erlaubt mehrere (0..*). Bei einer Transformation nach ISiK ist auf eine Kategorie zu reduzieren; die ISiK-spezifische Ableitung der Kategorie aus dem KDL-Code ist dabei zu beachten.</li>
+  <li><strong>KDL-Version:</strong> Das MII KDS Dokument-Profil baut auf KDL 2026 auf (<code class="language-plaintext highlighter-rouge">dvmd.kdl.r4</code> 2026.0.0), ISiK 6.0.0 auf KDL 2025 (<code class="language-plaintext highlighter-rouge">dvmd.kdl.r4</code> 2025.0.1). MII → ISiK: Die in KDL 2026 neuen Codes (<code class="language-plaintext highlighter-rouge">AM160114</code>, <code class="language-plaintext highlighter-rouge">DG020116</code>, <code class="language-plaintext highlighter-rouge">VL010109</code>) gibt es in KDL 2025 nicht; sie sind durch einen KDL-2025-Code zu ersetzen. ISiK → MII: Alle KDL-2025-Codes bleiben gültig, die Anzeigenamen von <code class="language-plaintext highlighter-rouge">AM010103</code> und <code class="language-plaintext highlighter-rouge">UB140102</code> haben sich in KDL 2026 jedoch geändert und sind anzupassen.</li>
 </ul>
 
 <blockquote class="ig-highlight ig-highlight-blue">
@@ -559,15 +565,15 @@ sie führt jedes Paket mit der Version, gegen die dieser Build erstellt wurde.</
     </tr>
     <tr>
       <td><code class="language-plaintext highlighter-rouge">subject</code></td>
-      <td>MII Patient | 0..1, Must Support, nur Reference(Patient | MII PatientPseudonymisiert)</td>
       <td>0..1, Reference(Patient | Practitioner | Group | Device | KBV_PR_Base_*)</td>
+      <td>0..1, Must Support, nur Reference(Patient | MII Patient | MII PatientPseudonymisiert)</td>
       <td>⚠️ Gleiche Kardinalität, aber MII schränkt die zulässigen Referenzziele ein</td>
     </tr>
     <tr>
       <td><code class="language-plaintext highlighter-rouge">content</code></td>
       <td>1..*</td>
       <td>1..*, Must Support</td>
-      <td>✓ Vollständig kompatibel</td>
+      <td>⚠️ Gleiche Kardinalität; MII fordert jedoch je Eintrag genau eines von <code class="language-plaintext highlighter-rouge">attachment.data</code> und <code class="language-plaintext highlighter-rouge">attachment.url</code></td>
     </tr>
     <tr>
       <td><code class="language-plaintext highlighter-rouge">author</code></td>
@@ -613,8 +619,8 @@ sie führt jedes Paket mit der Version, gegen die dieser Build erstellt wurde.</
     </tr>
     <tr>
       <td><code class="language-plaintext highlighter-rouge">context.encounter</code></td>
-      <td>MII KontaktGesundheitseinrichtung)</td>
-      <td>0..<em>, Must Support, Reference(Encounter | 0..</em>, Reference(Encounter | EpisodeOfCare)</td>
+      <td>0..*, Reference(Encounter | EpisodeOfCare)</td>
+      <td>0..*, Must Support, Reference(Encounter | MII KontaktGesundheitseinrichtung)</td>
       <td>⚠️ MII lässt <code class="language-plaintext highlighter-rouge">EpisodeOfCare</code> nicht zu</td>
     </tr>
   </tbody>
@@ -630,7 +636,7 @@ sie führt jedes Paket mit der Version, gegen die dieser Build erstellt wurde.</
 <h5 id="einschränkungen-1">Einschränkungen</h5>
 
 <ul>
-  <li><strong>Subject:</strong> <code class="language-plaintext highlighter-rouge">subject</code> ist in beiden Profilen 0..1; eine Referenz muss also nicht ergänzt werden. MII schränkt jedoch die zulässigen Referenzziele auf <code class="language-plaintext highlighter-rouge">Patient</code> (bzw. die MII-Profile <code class="language-plaintext highlighter-rouge">Patient</code> und <code class="language-plaintext highlighter-rouge">PatientPseudonymisiert</code>) ein, während KBV MIO Basis auch <code class="language-plaintext highlighter-rouge">Practitioner</code>, <code class="language-plaintext highlighter-rouge">Group</code> und <code class="language-plaintext highlighter-rouge">Device</code> sowie die Profile <code class="language-plaintext highlighter-rouge">KBV_PR_Base_Patient|1.7.0</code>, <code class="language-plaintext highlighter-rouge">KBV_PR_Base_Practitioner|1.7.0</code> und <code class="language-plaintext highlighter-rouge">KBV_PR_Base_Device|1.7.0</code> erlaubt. Instanzen mit einem nicht-patientenbezogenen <code class="language-plaintext highlighter-rouge">subject</code> sind gegen das MII-Profil nicht valide.</li>
+  <li><strong>Subject:</strong> <code class="language-plaintext highlighter-rouge">subject</code> ist in beiden Profilen 0..1, die Kardinalität erzwingt also keine Referenz. Laut Elementbeschreibung des MII KDS Dokument-Profils ist die Angabe jedoch verpflichtend [MUST], sofern das Dokument einen Patientenbezug hat. Außerdem schränkt MII die zulässigen Referenzziele auf <code class="language-plaintext highlighter-rouge">Patient</code> (bzw. die MII-Profile <code class="language-plaintext highlighter-rouge">Patient</code> und <code class="language-plaintext highlighter-rouge">PatientPseudonymisiert</code>) ein, während KBV MIO Basis auch <code class="language-plaintext highlighter-rouge">Practitioner</code>, <code class="language-plaintext highlighter-rouge">Group</code> und <code class="language-plaintext highlighter-rouge">Device</code> sowie die Profile <code class="language-plaintext highlighter-rouge">KBV_PR_Base_Patient|1.7.0</code>, <code class="language-plaintext highlighter-rouge">KBV_PR_Base_Practitioner|1.7.0</code> und <code class="language-plaintext highlighter-rouge">KBV_PR_Base_Device|1.7.0</code> erlaubt. Instanzen mit einem nicht-patientenbezogenen <code class="language-plaintext highlighter-rouge">subject</code> sind gegen das MII-Profil nicht valide.</li>
   <li><strong>Must Support:</strong> KBV MIO Basis 1.7.0 kennzeichnet in <code class="language-plaintext highlighter-rouge">DocumentReference</code> kein einziges Element als Must Support. Das MII KDS Dokument-Profil setzt Must Support auf 22 gemeinsame Elemente sowie auf vier weitere, die KBV nicht einschränkt (<code class="language-plaintext highlighter-rouge">meta.profile</code>, <code class="language-plaintext highlighter-rouge">content.attachment.contentType</code>, <code class="language-plaintext highlighter-rouge">content.attachment.language</code>, <code class="language-plaintext highlighter-rouge">content.attachment.creation</code>).</li>
   <li><strong>Terminologie-Bindungen:</strong> MII verschärft drei Bindungen von <code class="language-plaintext highlighter-rouge">example</code> auf <code class="language-plaintext highlighter-rouge">required</code>: <code class="language-plaintext highlighter-rouge">context.event</code> (<code class="language-plaintext highlighter-rouge">IHEXDSeventCodeList</code>), <code class="language-plaintext highlighter-rouge">context.facilityType</code> (<code class="language-plaintext highlighter-rouge">mii-vs-dokument-einrichtungsart</code>) und <code class="language-plaintext highlighter-rouge">context.practiceSetting</code> (<code class="language-plaintext highlighter-rouge">mii-vs-dokument-fachgebiet</code>). Beim Fachgebiet meldet der Validator-Vergleich 117 Codes des KBV-seitigen Beispiel-ValueSets (<code class="language-plaintext highlighter-rouge">c80-practice-codes</code>), die im MII-ValueSet nicht enthalten sind. Vorhandene Kontext-Codes aus KBV-Instanzen können daher nicht ungeprüft übernommen werden.</li>
   <li><strong>Referenzziele:</strong> <code class="language-plaintext highlighter-rouge">context.encounter</code> lässt in MII <code class="language-plaintext highlighter-rouge">EpisodeOfCare</code> nicht mehr zu.</li>
@@ -665,8 +671,8 @@ sie führt jedes Paket mit der Version, gegen die dieser Build erstellt wurde.</
     </tr>
     <tr>
       <td><code class="language-plaintext highlighter-rouge">status</code></td>
-      <td>superseded | 1..1, Must Support, required (<code class="language-plaintext highlighter-rouge">document-reference-status</code>: current | entered-in-error)</td>
       <td>1..1, required (<code class="language-plaintext highlighter-rouge">DocumentReferenceStats</code>: nur current | superseded)</td>
+      <td>1..1, Must Support, required (<code class="language-plaintext highlighter-rouge">document-reference-status</code>: current | superseded | entered-in-error)</td>
       <td>⚠️ <code class="language-plaintext highlighter-rouge">entered-in-error</code> ist in IHE MHD nicht zulässig</td>
     </tr>
     <tr>
@@ -689,8 +695,8 @@ sie führt jedes Paket mit der Version, gegen die dieser Build erstellt wurde.</
     </tr>
     <tr>
       <td><code class="language-plaintext highlighter-rouge">subject</code></td>
-      <td>MII Patient | 0..1, Must Support, Reference(Patient | MII PatientPseudonymisiert)</td>
       <td>1..1, Reference(Patient)</td>
+      <td>0..1, Must Support, Reference(Patient | MII Patient | MII PatientPseudonymisiert)</td>
       <td>⚠️ IHE MHD fordert die Patientenreferenz</td>
     </tr>
     <tr>
@@ -830,11 +836,11 @@ sie führt jedes Paket mit der Version, gegen die dieser Build erstellt wurde.</
 
 <p>Ein weiterer wichtiger Unterschied betrifft die Handhabung von Kontextfeldern wie <code class="language-plaintext highlighter-rouge">context.facilityType</code> und <code class="language-plaintext highlighter-rouge">context.practiceSetting</code>. Im MII KDS Dokument-Profil sind diese Felder optional, im ISiK Dokumentenaustausch-Profil hingegen verpflichtend. Für die Transformation von ISiK Dokumentenaustausch nach MII KDS Dokument ist dies unproblematisch, da alle Informationen vorhanden sind. In IHE MHD sind <code class="language-plaintext highlighter-rouge">context.facilityType</code> und <code class="language-plaintext highlighter-rouge">context.practiceSetting</code> dagegen mit 1..1 verpflichtend, liegen also stets vor. Bei der Übernahme nach MII KDS Dokument ist nicht die Kardinalität, sondern die <strong>Terminologie</strong> die Hürde: das MII-Profil bindet beide Felder required an <code class="language-plaintext highlighter-rouge">mii-vs-dokument-einrichtungsart</code> bzw. <code class="language-plaintext highlighter-rouge">mii-vs-dokument-fachgebiet</code>, während IHE MHD nur example-Bindungen (<code class="language-plaintext highlighter-rouge">c80-facilitycodes</code>, <code class="language-plaintext highlighter-rouge">c80-practice-codes</code>) vorgibt. Codes außerhalb der MII-Wertemengen müssen gemappt werden. Bei der Transformation von KBV MIO Basis nach MII KDS Dokument können diese Felder dagegen fehlen, was aufgrund der Flexibilität des Zielprofils zulässig ist; vorhandene Werte müssen jedoch ebenfalls auf die im MII-Profil required gebundenen Wertemengen abgebildet werden.</p>
 
-<p>Bei den Metadatenfeldern für den Dokumentenzugriff (<code class="language-plaintext highlighter-rouge">content.attachment.data</code> und <code class="language-plaintext highlighter-rouge">content.attachment.url</code>) sind die Kardinalitäten in ISiK Dokumentenaustausch, KBV MIO Basis und MII KDS Dokument identisch (jeweils 0..1); Unterschiede bestehen dort ausschließlich in der Must-Support-Kennzeichnung: ISiK kennzeichnet beide Elemente als Must Support, das MII KDS Dokument-Profil nicht. Die Unterscheidung zwischen eingebettetem Dokument und Verweis erfolgt sowohl im MII KDS Dokument- als auch im KBV MIO Basis-Profil über Slices von <code class="language-plaintext highlighter-rouge">content</code> (Diskriminator <code class="language-plaintext highlighter-rouge">exists:attachment.url</code>). Das MII KDS Dokument-Profil erlaubt beide Varianten (<code class="language-plaintext highlighter-rouge">data</code> 0..1, <code class="language-plaintext highlighter-rouge">url</code> 0..1) und ist damit kompatibel zu den unterschiedlichen Ansätzen dieser Quellprofile. IHE MHD (UnContained Comprehensive) lässt dagegen ausschließlich den URL-Verweis zu: <code class="language-plaintext highlighter-rouge">content.attachment.url</code> ist 1..1, <code class="language-plaintext highlighter-rouge">content.attachment.data</code> ist 0..0. In Richtung MII → IHE MHD ist ein rein eingebettetes Dokument daher nicht abbildbar; für ISiK und KBV MIO Basis gilt diese Einschränkung nicht. Hinweis: Der Profilvergleich des Validators vergleicht keine benannten Slices; Aussagen auf Slice-Ebene sind daher nicht maschinell belegt.</p>
+<p>Bei den Metadatenfeldern für den Dokumentenzugriff (<code class="language-plaintext highlighter-rouge">content.attachment.data</code> und <code class="language-plaintext highlighter-rouge">content.attachment.url</code>) sind die Kardinalitäten der Elemente in ISiK Dokumentenaustausch, KBV MIO Basis und MII KDS Dokument identisch (jeweils 0..1); ISiK kennzeichnet beide Elemente als Must Support, das MII KDS Dokument-Profil nicht. Die Unterscheidung zwischen eingebettetem Dokument und Verweis erfolgt sowohl im MII KDS Dokument- als auch im KBV MIO Basis-Profil über Slices von <code class="language-plaintext highlighter-rouge">content</code> (Diskriminator <code class="language-plaintext highlighter-rouge">exists:attachment.url</code>). Im MII KDS Dokument-Profil trägt jeder <code class="language-plaintext highlighter-rouge">content</code>-Eintrag genau eines von beiden: <code class="language-plaintext highlighter-rouge">data</code> (Slice <code class="language-plaintext highlighter-rouge">Binaerdaten</code>) oder <code class="language-plaintext highlighter-rouge">url</code> (Slice <code class="language-plaintext highlighter-rouge">Verweis</code>). Ein Eintrag aus ISiK oder KBV MIO Basis, der beides trägt, ist in zwei <code class="language-plaintext highlighter-rouge">content</code>-Einträge aufzuteilen oder auf eines zu beschränken; ein Eintrag ohne beides ist nicht gültig. IHE MHD (UnContained Comprehensive) lässt dagegen ausschließlich den URL-Verweis zu: <code class="language-plaintext highlighter-rouge">content.attachment.url</code> ist 1..1, <code class="language-plaintext highlighter-rouge">content.attachment.data</code> ist 0..0. In Richtung MII → IHE MHD ist ein rein eingebettetes Dokument daher nicht abbildbar; für ISiK und KBV MIO Basis gilt diese Einschränkung nicht. Hinweis: Der Profilvergleich des Validators vergleicht keine benannten Slices; Aussagen auf Slice-Ebene sind daher nicht maschinell belegt.</p>
 
 <h3 id="fazit-und-zusammenfassung">Fazit und Zusammenfassung</h3>
 
-<p>Das MII KDS Dokument-Profil ist so gestaltet, dass es eine hohe Kompatibilität zu den gängigen deutschen und internationalen FHIR-Profilen für Dokumentenmetadaten bietet. Die wichtigsten Metadatenfelder sind optional und unterstützen verschiedene Codesysteme, darunter KDL, XDS, LOINC und SNOMED CT. Für die Transformation von ISiK Dokumentenaustausch nach MII KDS Dokument ist keine Anpassung der Terminologien erforderlich, weil die vom MII KDS Dokument-Profil gebundenen ValueSets die ISiK-seitig gebundenen ValueSets einschließen — und nicht deshalb, weil die MII-Bindungen durchgängig schwächer wären: <code class="language-plaintext highlighter-rouge">context.facilityType</code> und <code class="language-plaintext highlighter-rouge">context.practiceSetting</code> sind auch im MII KDS Dokument-Profil <code class="language-plaintext highlighter-rouge">required</code> gebunden (<code class="language-plaintext highlighter-rouge">content.format</code> ist im MII-Profil dagegen nur <code class="language-plaintext highlighter-rouge">preferred</code> gebunden). Bei der Transformation von KBV MIO Basis oder IHE MHD nach MII KDS Dokument können die vorhandenen Codes übernommen werden, sofern sie aus unterstützten Codesystemen stammen. Fehlende Felder sind im Zielprofil in der Regel kein Problem, da diese dort optional sind. Vorhandene Werte in <code class="language-plaintext highlighter-rouge">context.event</code>, <code class="language-plaintext highlighter-rouge">context.facilityType</code> und <code class="language-plaintext highlighter-rouge">context.practiceSetting</code> müssen dagegen auf die dort required gebundenen ValueSets abgebildet werden, und <code class="language-plaintext highlighter-rouge">type</code>/<code class="language-plaintext highlighter-rouge">category</code> benötigen mindestens ein <code class="language-plaintext highlighter-rouge">coding</code>.</p>
+<p>Das MII KDS Dokument-Profil ist so gestaltet, dass es eine hohe Kompatibilität zu den gängigen deutschen und internationalen FHIR-Profilen für Dokumentenmetadaten bietet. Die wichtigsten Metadatenfelder sind optional und unterstützen verschiedene Codesysteme, darunter KDL, XDS, LOINC und SNOMED CT. Für die Transformation von ISiK Dokumentenaustausch nach MII KDS Dokument ist keine Anpassung der Terminologien erforderlich (abgesehen von der Aktualisierung der KDL-Anzeigenamen von <code class="language-plaintext highlighter-rouge">AM010103</code> und <code class="language-plaintext highlighter-rouge">UB140102</code>, siehe „KDL-Version“ unter den ISiK-Einschränkungen), weil die vom MII KDS Dokument-Profil gebundenen ValueSets die ISiK-seitig gebundenen ValueSets einschließen — und nicht deshalb, weil die MII-Bindungen durchgängig schwächer wären: <code class="language-plaintext highlighter-rouge">context.facilityType</code> und <code class="language-plaintext highlighter-rouge">context.practiceSetting</code> sind auch im MII KDS Dokument-Profil <code class="language-plaintext highlighter-rouge">required</code> gebunden (<code class="language-plaintext highlighter-rouge">content.format</code> ist im MII-Profil dagegen nur <code class="language-plaintext highlighter-rouge">preferred</code> gebunden). Bei der Transformation von KBV MIO Basis oder IHE MHD nach MII KDS Dokument können die vorhandenen Codes übernommen werden, sofern sie aus unterstützten Codesystemen stammen. Fehlende Felder sind im Zielprofil in der Regel kein Problem, da diese dort optional sind. Vorhandene Werte in <code class="language-plaintext highlighter-rouge">context.event</code>, <code class="language-plaintext highlighter-rouge">context.facilityType</code> und <code class="language-plaintext highlighter-rouge">context.practiceSetting</code> müssen dagegen auf die dort required gebundenen ValueSets abgebildet werden, und <code class="language-plaintext highlighter-rouge">type</code>/<code class="language-plaintext highlighter-rouge">category</code> benötigen mindestens ein <code class="language-plaintext highlighter-rouge">coding</code>.</p>
 
 <p>Für die Praxis bedeutet dies, dass eine automatisierte Extract-Transform-Load (ETL)-Strecke von ISiK Dokumentenaustausch, KBV MIO Basis oder IHE MHD nach MII KDS Dokument technisch gut umsetzbar ist. Die größte Herausforderung besteht darin, bei Bedarf die Terminologien zu harmonisieren und sicherzustellen, dass alle für die jeweilige Anwendung relevanten Metadaten vorhanden sind. Die Flexibilität des MII KDS Dokument-Profils erleichtert die Integration und fördert die Interoperabilität im deutschen und internationalen Kontext.</p>
 
@@ -856,7 +862,7 @@ sie führt jedes Paket mit der Version, gegen die dieser Build erstellt wurde.</
     <tr>
       <td>ISiK Dokumentenaustausch</td>
       <td>Sehr hoch</td>
-      <td>Sicherheitslabel, Kontext, Pflichtfelder (MII→ISiK)</td>
+      <td>Sicherheitslabel, Kontext, Pflichtfelder (MII→ISiK), KDL-Version (2026 vs. 2025)</td>
     </tr>
     <tr>
       <td>KBV MIO Basis</td>
@@ -894,9 +900,11 @@ die Liste der berücksichtigten externen Standards führt die Seite
   <script type="text/javascript" src="assets/js/flags.js"> </script>
 
   <script type="text/javascript" src="assets/js/window-hash.js"> </script>
+  <script type="text/javascript" src="assets/js/togglechanges.js"> </script>
+  <script type="text/javascript" src="assets/js/requirements-table.js"> </script>
   <a name="bottom"> </a>
   <div id="segment-footer" igtool="footer" class="segment">  <!-- segment-footer -->
-    <div class="container">  <!-- container -->
+    <div class="container" data-fhir="generated">  <!-- container -->
 
       <div class="inner-wrapper">
         <p>
@@ -904,8 +912,12 @@ die Liste der berücksichtigten externen Standards führt die Seite
 
 
           IG © 2026+ <a style="color:var(--footer-hyperlink-text-color)" href="https://www.netzwerk-universitaetsmedizin.de">NUM-DIZ</a>.  
-          Package de.medizininformatikinitiative.kerndatensatz.dokument#2027.0.0-ballot.2 basiert auf <a style="color: var(--footer-hyperlink-text-color)" href="http://hl7.org/fhir/R4/">FHIR 4.0.1</a>.
-          Erstellt <span title="Mon, Sep 14, 2026 07:45+0000">2026-09-14</span>
+          Package de.medizininformatikinitiative.kerndatensatz.dokument#2027.0.0 basiert auf <a style="color: var(--footer-hyperlink-text-color)" href="http://hl7.org/fhir/R4/">FHIR 4.0.1</a>.
+          Erstellt 
+  <span title="2026-12-18 04:42:00 +0000">
+    2026-12-18
+  </span>
+
           <br/>
           <span style="color: var(--footer-highlight-text-color)">
             <!-- Branding override for the fhir2.base.template footer fragment.
@@ -915,9 +927,8 @@ die Liste der berücksichtigten externen Standards führt die Seite
      reason this override supplies its own is the Imprint label: the base ships no
      stringsBase key for it and a child template cannot add one (docs/styleguide.md
      section 6), and the same include.lang branch then has to carry the other
-     labels too. (The blank-label problem that first motivated this is separately
-     mitigated: this repo vendors the base's own German catalogs into
-     translations/ — see translations/README.md.) The override preserves the base
+     labels too. (The blank-label problem that first motivated this is gone: the
+     base ships German catalogs since 1.0.0.) The override preserves the base
      links (TOC, QA, feedback dashboards) and appends the project information links.
      NUM-DIZ takes over IG development and maintenance when MII funding ends
      (end-2026), so the NUM-DIZ website link renders BEFORE the MII website link —
@@ -928,10 +939,25 @@ die Liste der berücksichtigten externen Standards führt die Seite
      Imprint: points at the NUM-DIZ website's legal pages since 2026-08-14
      (TF-KDS: NUM-DIZ takes over from MII in 2027, so legal-aspect links use
      the NUM-DIZ counterpart where one exists) - German /impressum and English
-     /en/legal-notice (both verified HTTP 200 on 2026-08-14). -->
+     /en/legal-notice (both verified HTTP 200 on 2026-08-14).
+     Instance validation (NUM-DIZ request, 2026-08-31): the utility link
+     "Validate an instance" / "Instanz validieren" points at the
+     template-contributed page content/validate.html (docs/concepts.md
+     section 7). Like the TOC link it is folder-relative (the assets
+     prefix): the publisher copies template content into every language
+     folder, so a reader lands on the copy in the language they are reading
+     (and on the root copy in a single-language build).
+     The QA link is root-relative and carries the rootpath prefix: '../'
+     from a language-folder page, '' on a root page such as the root copy of
+     validate.html - a '../' from the site root would escape the output
+     folder and the publisher's HTML check aborts the build.
+     Base 1.1.1: values from the IG are escaped and feedback-dashboard links are
+     limited to http, https, mailto or relative, as in the base fragment. -->
+
 
           Links: <a style="color: var(--footer-hyperlink-text-color)" href="toc.html">Inhaltsverzeichnis</a> |
-                 <a style="color: var(--footer-hyperlink-text-color)" href="../qa.html">QA-Bericht</a>
+                 <a style="color: var(--footer-hyperlink-text-color)" href="../qa.html">QA-Bericht</a> |
+                 <a style="color: var(--footer-hyperlink-text-color)" href="validate.html">Instanz validieren</a>
                  
                  | <a style="color: var(--footer-hyperlink-text-color)" target="_blank" href="https://www.netzwerk-universitaetsmedizin.de/">netzwerk-universitaetsmedizin.de</a>
                  | <a style="color: var(--footer-hyperlink-text-color)" target="_blank" href="https://www.medizininformatik-initiative.de/">medizininformatik-initiative.de</a>

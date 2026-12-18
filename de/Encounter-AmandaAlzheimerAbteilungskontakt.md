@@ -1,8 +1,4 @@
-# Abteilungskontakt - MII IG Dokument v2027.0.0-ballot.2
-
-* [**Table of Contents**](toc.md)
-* [**Artefaktübersicht**](artifacts.md)
-* **Abteilungskontakt**
+# Abteilungskontakt - MII IG Dokument v2027.0.0
 
 ## Beispiel Encounter: Abteilungskontakt
 
@@ -12,23 +8,23 @@
 
 -------
 
-Profile: [MII PR Fall Kontakt mit einer Gesundheitseinrichtung](https://medizininformatik-initiative.github.io/kerndatensatz-basis/2027.0.0-ballot/StructureDefinition-mii-pr-fall-kontakt-gesundheitseinrichtung.html)
+Profil: [MII PR Fall Kontakt mit einer Gesundheitseinrichtung](https://medizininformatik-initiative.github.io/kerndatensatz-basis/2027.0.0/StructureDefinition-mii-pr-fall-kontakt-gesundheitseinrichtung.html)
 
 **identifier**: Fallnummer/123456
 
 **status**: Finished
 
-**class**: [ActCode: IMP](http://terminology.hl7.org/7.2.0/CodeSystem-v3-ActCode.html#v3-ActCode-IMP) (inpatient encounter)
+**class**: [ActCode: IMP](http://terminology.hl7.org/7.5.0/CodeSystem-v3-ActCode.html#v3-ActCode-IMP) (inpatient encounter)
 
 **type**: Abteilungskontakt
 
-**serviceType**: Rheumatologie
+**serviceType**: Intensivmedizin
 
-**subject**: [Alzheimer Amanda (official) Female, DoB Unknown ( Krankenaktennummer (use: usual, ))](Patient-AmandaAlzheimer.md)
+**subject**: [Amanda Alzheimer (official) Female, DoB Unknown ( Krankenaktennummer: 123456 (use: usual))](Patient-AmandaAlzheimer.md)
 
 **period**: 2028-01-24 00:00:00+0100 --> 2028-02-06 00:00:00+0100
 
-**partOf**: [Encounter: identifier = Fallnummer; status = finished; class = inpatient encounter (ActCode#IMP); type = Einrichtungskontakt; period = 2028-01-24 00:00:00+0100 --> 2028-02-06 00:00:00+0100](Encounter-AmandaAlzheimerEinrichtungskontakt.md)
+**partOf**: [Encounter: identifier = Fallnummer: 123456; status = finished; class = inpatient encounter (ActCode#IMP); type = Einrichtungskontakt; period = 2028-01-24 00:00:00+0100 --> 2028-02-06 00:00:00+0100](Encounter-AmandaAlzheimerEinrichtungskontakt.md)
 
 
 
@@ -67,8 +63,8 @@ Profile: [MII PR Fall Kontakt mit einer Gesundheitseinrichtung](https://medizini
   "serviceType" : {
     "coding" : [{
       "system" : "http://fhir.de/CodeSystem/dkgev/Fachabteilungsschluessel",
-      "code" : "0900",
-      "display" : "Rheumatologie"
+      "code" : "3600",
+      "display" : "Intensivmedizin"
     }]
   },
   "subject" : {

@@ -1,6 +1,6 @@
 {
   "package": "de.medizininformatikinitiative.kerndatensatz.dokument",
-  "version": "2027.0.0-ballot.2",
+  "version": "2027.0.0",
   "fhirVersion": "4.0.1",
   "jurisdiction": "DE",
   "extensions": [
@@ -75,6 +75,7 @@
       "ImplementationGuide"
     ],
     "http://hl7.org/fhir/StructureDefinition/elementdefinition-bestpractice": [
+      "StructureDefinition.differential.element.constraint",
       "StructureDefinition.snapshot.element.constraint"
     ],
     "http://hl7.org/fhir/StructureDefinition/elementdefinition-bestpractice-explanation": [
@@ -102,14 +103,32 @@
       "StructureDefinition.snapshot.element.type"
     ],
     "http://hl7.org/fhir/StructureDefinition/translation": [
+      "CodeSystem.concept.concept.definition",
+      "CodeSystem.concept.definition",
+      "CodeSystem.description",
+      "ExampleScenario.actor.description",
+      "ExampleScenario.actor.name",
+      "ExampleScenario.instance.description",
+      "ExampleScenario.instance.name",
+      "ExampleScenario.process.description",
+      "ExampleScenario.process.postConditions",
+      "ExampleScenario.process.preConditions",
+      "ExampleScenario.process.step.operation.description",
+      "ExampleScenario.process.step.operation.name",
+      "ExampleScenario.process.title",
+      "ExampleScenario.purpose",
       "ImplementationGuide.definition.page.page.page.page.title",
       "ImplementationGuide.definition.page.page.page.title",
       "ImplementationGuide.definition.page.page.title",
       "ImplementationGuide.definition.page.title",
       "StructureDefinition.differential.element.comment",
+      "StructureDefinition.differential.element.constraint.human",
+      "StructureDefinition.differential.element.constraint.requirements",
       "StructureDefinition.differential.element.definition",
       "StructureDefinition.differential.element.short",
       "StructureDefinition.snapshot.element.comment",
+      "StructureDefinition.snapshot.element.constraint.human",
+      "StructureDefinition.snapshot.element.constraint.requirements",
       "StructureDefinition.snapshot.element.definition",
       "StructureDefinition.snapshot.element.short"
     ],
@@ -118,12 +137,6 @@
     ],
     "http://hl7.org/fhir/tools/StructureDefinition/ig-internal-dependency": [
       "ImplementationGuide.definition"
-    ],
-    "http://hl7.org/fhir/tools/StructureDefinition/ig-page-name": [
-      "ImplementationGuide.definition.page",
-      "ImplementationGuide.definition.page.page",
-      "ImplementationGuide.definition.page.page.page",
-      "ImplementationGuide.definition.page.page.page.page"
     ],
     "http://hl7.org/fhir/tools/StructureDefinition/ig-parameter": [
       "ImplementationGuide.definition"

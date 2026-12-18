@@ -1,15 +1,14 @@
-# Versionierung - MII IG Dokument v2027.0.0-ballot.2
-
-* [**Table of Contents**](toc.md)
-* **Versionierung**
+# Versionierung - MII IG Dokument v2027.0.0
 
 ## Versionierung
+
+Diese Seite enthält Übersetzungen aus der Originalsprache, in der der Leitfaden verfasst wurde. Informationen zu diesen Übersetzungen und Anweisungen zum Abgeben von Feedback zu den Übersetzungen finden Sie [hier](translationinfo.md).
 
 ### Versionsschema
 
 Das Modul **Dokument** folgt dem KDS-Schema der Kalender-Versionierung (CalVer) in einer SemVer-kompatiblen numerischen Form:
 
-* Format **`JJJJ.MINOR.PATCH[-label]`** — die aktuelle Version ist `2027.0.0-ballot.2`;
+* Format **`JJJJ.MINOR.PATCH[-label]`** — die aktuelle Version ist `2027.0.0`;
 * **`JJJJ`** — das Jahr, in dem der Leitfaden gilt und genutzt werden soll; es tritt an die Stelle der Major-Version;
 * **`MINOR`** — wird für nicht brechende Ergänzungen und Präzisierungen erhöht;
 * **`PATCH`** — wird für Korrekturen und Fehlerbehebungen erhöht;
@@ -29,11 +28,11 @@ Releases folgen dem [Module Release Workflow](https://github.com/medizininformat
 
 ### Versionsvergleich
 
-Ab der zweiten **formalen Publikation** veröffentlicht dieser Leitfaden zusätzlich einen **maschinell erzeugten Versionsvergleich**. Er ergänzt die Änderungshistorie: Die Änderungshistorie erklärt **warum** und **was zu tun ist**, der Vergleich zeigt, **was sich genau geändert hat**.
+Der IG Publisher kann dem veröffentlichten Leitfaden einen **maschinell erzeugten Versionsvergleich** beifügen. Er ergänzt die Änderungshistorie: Die Änderungshistorie erklärt **warum** und **was zu tun ist**, der Vergleich zeigt, **was sich genau geändert hat**. Dieser Leitfaden enthält bislang keinen: Der Vergleich setzt die Publikationshistorie des Leitfadens (`package-list.json`) unter seiner kanonischen URL voraus, und die MII-Website stellt diese Datei dort nicht bereit; das tut nur die Publikationsseite des Leitfadens auf GitHub Pages.
 
 **Wo er liegt.** Der Bericht ist Teil der veröffentlichten Website selbst: `comparison-v<Vorversion>/index.html` neben den Seiten des Leitfadens, verlinkt aus dem QA-Bericht. Der Index listet die verglichenen Artefakt-Paare; jedes Paar verlinkt eine Detailseite mit drei Ansichten — der **Differenz**-Analyse (was sich Element für Element geändert hat), der **Vereinigung** (alles, was eine der beiden Versionen erlaubt) und dem **Schnitt** (nur was beide Versionen erlauben).
 
-**Wie er erzeugt wird.** Der Vorversions-Vergleicher des IG Publishers lädt das Paket des vorherigen Releases, ordnet jedes Profil, ValueSet und CodeSystem über die kanonische URL seinem Gegenstück zu, vergleicht die Paare und rendert den Bericht in die Build-Ausgabe — er wird also mit der Website veröffentlicht, ohne zusätzlichen Deployment-Schritt. Aktiviert wird er über den Parameter `version-comparison` — einen offiziellen IG-Publisher-Parameter aus der [ig-parameters-Registry](https://hl7.org/fhir/tools/en/CodeSystem-ig-parameters.html), durchgereicht über die `sushi-config.yaml`. Zwei Voraussetzungen müssen dafür erfüllt sein: eine Publikationshistorie an der kanonischen URL und ein ladbares Vorversions-Paket. Dieses Modul setzt den Parameter derzeit nicht — damit gilt der Publisher-Standard `{last}`; der Wert `n/a` ist der dokumentierte Weg, den Vergleich abzuschalten.
+**Wie er erzeugt wird.** Der Vorversions-Vergleicher des IG Publishers lädt das Paket des vorherigen Releases, ordnet jedes Profil, ValueSet und CodeSystem über die kanonische URL seinem Gegenstück zu, vergleicht die Paare und rendert den Bericht in die Build-Ausgabe — er wird also mit der Website veröffentlicht, ohne zusätzlichen Deployment-Schritt. Aktiviert wird er über den Parameter `version-comparison` — einen offiziellen IG-Publisher-Parameter aus der [ig-parameters-Registry](https://hl7.org/fhir/tools/en/CodeSystem-ig-parameters.html), durchgereicht über die `sushi-config.yaml`. Zwei Voraussetzungen müssen dafür erfüllt sein: eine Publikationshistorie an der kanonischen URL und ein ladbares Vorversions-Paket. Dieses Modul setzt `version-comparison: "2026.0.1"`, den letzten finalen Release; das Paket lädt der Publisher aus der FHIR-Registry. Die Publikationshistorie an der kanonischen URL liefert die MII-Website derzeit nicht aus. Solange das so ist, entsteht kein Vergleichsbericht, und die QA-Seite vermerkt den Vergleich als nicht möglich. Der Wert `n/a` ist der dokumentierte Weg, den Vergleich abzuschalten.
 
-**Abschalten.** Die Repository-Variable `ENABLE_VERSION_COMPARISON=false` schaltet den Vergleich des Publishers in allen Build-Workflows dieses Moduls ab; solange der Parameter nicht gesetzt ist, bleibt sie ohne Wirkung.
+**Abschalten.** Die Repository-Variable `ENABLE_VERSION_COMPARISON=false` schaltet den Vergleich des Publishers in allen Build-Workflows dieses Moduls ab: Der Build setzt dann `version-comparison: n/a`, auch wenn der Parameter in der `sushi-config.yaml` fehlt.
 

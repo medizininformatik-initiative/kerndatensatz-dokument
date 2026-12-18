@@ -1,9 +1,8 @@
-# Downloads - MII IG Dokument v2027.0.0-ballot.2
-
-* [**Table of Contents**](toc.md)
-* **Downloads**
+# Downloads - MII IG Dokument v2027.0.0
 
 ## Downloads
+
+Diese Seite enthält Übersetzungen aus der Originalsprache, in der der Leitfaden verfasst wurde. Informationen zu diesen Übersetzungen und Anweisungen zum Abgeben von Feedback zu den Übersetzungen finden Sie [hier](translationinfo.md).
 
 Diese Seite verlinkt die herunterladbaren Artefakte des Moduls **Dokument**.
 
@@ -12,6 +11,8 @@ Diese Seite verlinkt die herunterladbaren Artefakte des Moduls **Dokument**.
 Die Paketdatei ist ein FHIR-Paket im NPM-Format, wie es die meisten FHIR-Werkzeuge verwenden. Sie enthält alle ValueSets, Profile, Extensions sowie die Liste der Seiten und URLs dieses Leitfadens in dieser Version. Sie SOLLTE die erste Wahl sein, wann immer Implementierungsartefakte erzeugt werden, denn sie trägt alle Regeln, die die Profile gültig machen. Implementierende müssen darüber hinaus den Inhalt der Spezifikation und die einschlägigen Profile kennen, um eine konforme Umsetzung zu bauen — siehe die FHIR-Dokumentation zur [Validierung von Profilen und Ressourcen](http://hl7.org/fhir/R4/validation.html).
 
 * [Paket (komprimierter Ordner)](../package.tgz)
+
+Wer dieses Paket mit seinen Abhängigkeiten lädt (etwa in einem Validator), braucht zusätzlich `kbv.all.terminology.allergyintolerance` 1.0.0 und `bfarm.terminologien.icdo3` 2019.0.0. Sie kommen über das Basismodul (`de.medizininformatikinitiative.kerndatensatz.base` 2027.0.0) hinzu und sind nur über den Zentralen Terminologieserver des BfArM ([terminologien.bfarm.de](https://terminologien.bfarm.de)) erhältlich, nach Annahme seiner Downloadbedingungen; Paket-Registries und Simplifier führen sie nicht. Die Downloadbedingungen erlauben keine Weitergabe der Pakete.
 
 ### Herunterladbare Kopie dieses Leitfadens
 

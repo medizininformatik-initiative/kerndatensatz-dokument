@@ -1,19 +1,6 @@
-# MII VS Dokument Einrichtungsart - MII IG Dokument v2027.0.0-ballot.2
-
-* [**Table of Contents**](toc.md)
-* [**Artifacts Summary**](artifacts.md)
-* **MII VS Dokument Einrichtungsart**
+# MII VS Dokument Einrichtungsart - MII IG Dokument v2027.0.0
 
 ## ValueSet: MII VS Dokument Einrichtungsart 
-
-| | |
-| :--- | :--- |
-| *Official URL*:https://www.medizininformatik-initiative.de/fhir/ext/modul-dokument/ValueSet/mii-vs-dokument-einrichtungsart | *Version*:2027.0.0-ballot.2 |
-| Active as of 2026-09-14 | *Computable Name*:MII_VS_Dokument_Einrichtungsart |
-| **Copyright/Legal**: This material includes SNOMED Clinical Terms® (SNOMED CT®) which is used by permission of SNOMED International. All rights reserved. SNOMED CT®, was originally created by The College of American Pathologists. SNOMED and SNOMED CT are registered trademarks of SNOMED International. Implementers of these artefacts must have the appropriate SNOMED CT Affiliate license. | |
-
- 
-ValueSet zur Art der erzeugenden Einrichtung eines Dokuments 
 
  **References** 
 
@@ -42,12 +29,12 @@ ValueSet zur Art der erzeugenden Einrichtung eines Dokuments
   },
   "language" : "de",
   "url" : "https://www.medizininformatik-initiative.de/fhir/ext/modul-dokument/ValueSet/mii-vs-dokument-einrichtungsart",
-  "version" : "2027.0.0-ballot.2",
+  "version" : "2027.0.0",
   "name" : "MII_VS_Dokument_Einrichtungsart",
   "title" : "MII VS Dokument Einrichtungsart",
   "status" : "active",
   "experimental" : false,
-  "date" : "2026-09-14T07:45:33+00:00",
+  "date" : "2026-12-18T04:42:19+00:00",
   "publisher" : "NUM-DIZ",
   "contact" : [{
     "name" : "NUM-DIZ",
@@ -68,7 +55,7 @@ ValueSet zur Art der erzeugenden Einrichtung eines Dokuments
   "compose" : {
     "include" : [{
       "system" : "http://snomed.info/sct",
-      "version" : "http://snomed.info/sct/900000000000207008/version/20260701",
+      "version" : "http://snomed.info/sct/11000274103/version/20261115",
       "filter" : [{
         "property" : "concept",
         "op" : "descendent-of",
@@ -77,7 +64,7 @@ ValueSet zur Art der erzeugenden Einrichtung eines Dokuments
     },
     {
       "system" : "http://snomed.info/sct",
-      "version" : "http://snomed.info/sct/900000000000207008/version/20260701",
+      "version" : "http://snomed.info/sct/11000274103/version/20261115",
       "filter" : [{
         "property" : "concept",
         "op" : "descendent-of",
@@ -86,7 +73,7 @@ ValueSet zur Art der erzeugenden Einrichtung eines Dokuments
     },
     {
       "system" : "http://snomed.info/sct",
-      "version" : "http://snomed.info/sct/900000000000207008/version/20260701",
+      "version" : "http://snomed.info/sct/11000274103/version/20261115",
       "filter" : [{
         "property" : "concept",
         "op" : "descendent-of",

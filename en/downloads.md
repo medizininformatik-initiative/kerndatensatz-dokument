@@ -1,7 +1,4 @@
-# Downloads - MII IG Dokument v2027.0.0-ballot.2
-
-* [**Table of Contents**](toc.md)
-* **Downloads**
+# Downloads - MII IG Dokument v2027.0.0
 
 ## Downloads
 
@@ -12,6 +9,8 @@ This page links the downloadable artifacts of the **Dokument** module.
 The package file is an NPM-format FHIR package used by most FHIR tooling. It contains all value sets, profiles, extensions and the list of pages and URLs of this guide, as defined by this version. It **SHOULD** be the first choice whenever implementation artifacts are generated, because it carries all rules that make the profiles valid. Implementers still need to know the specification content and the applicable profiles to build a conformant implementation — see the FHIR documentation on [validating profiles and resources](http://hl7.org/fhir/R4/validation.html).
 
 * [Package (compressed folder)](../package.tgz)
+
+Loading this package together with its dependencies (for example in a validator) also needs `kbv.all.terminology.allergyintolerance` 1.0.0 and `bfarm.terminologien.icdo3` 2019.0.0. They come in through the base module (`de.medizininformatikinitiative.kerndatensatz.base` 2027.0.0) and are available only from the BfArM central terminology server ([terminologien.bfarm.de](https://terminologien.bfarm.de)), after accepting its download conditions; package registries and Simplifier do not carry them. The download conditions do not allow passing the packages on.
 
 ### Downloadable copy of this guide
 

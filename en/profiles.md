@@ -1,7 +1,4 @@
-# Profiles - MII IG Dokument v2027.0.0-ballot.2
-
-* [**Table of Contents**](toc.md)
-* **Profiles**
+# Profiles - MII IG Dokument v2027.0.0
 
 ## Profiles
 
@@ -12,4 +9,8 @@ The module defines one profile: [MII PR Dokument Dokument](StructureDefinition-m
 ### Profile MII PR Dokument Dokument
 
 The module defines one profile: [MII PR Dokument Dokument](StructureDefinition-mii-pr-dokument-dokument.md) on `DocumentReference` — "clinical document with its metadata". The domain notes, the mapping to the logical dataset and the examples are on the artifact page; the structure is rendered here directly (the profile's XML and JSON are embedded only on the artifact page because of their size).
+
+#### Profile constraints
+
+Invariants the profile defines itself. The rules inherited from the base resource are listed on the [artifact page](StructureDefinition-mii-pr-dokument-dokument.md#constraints).
 

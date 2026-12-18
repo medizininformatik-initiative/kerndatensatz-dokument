@@ -1,13 +1,10 @@
-# Translation Information - MII IG Dokument v2027.0.0-ballot.2
-
-* [**Table of Contents**](toc.md)
-* **Translation Information**
+# Translation Information - MII IG Dokument v2027.0.0
 
 ## Translation Information
 
-This guide is **English-language** (default language); **German** is the translation. German is therefore both the base rendering of the guide and the `/de/` rendering; use the language switcher at the top right to change between `/de/` and `/en/`.
+This guide is **English-language** (default language); **German** is the translation. Addresses without a language folder redirect to `/en/` or `/de/` by browser language; browsers in any other language land on `/en/`. Use the language switcher at the top right to change between `/en/` and `/de/`.
 
-Translated pages live under `input/translations/de/pagecontent/` (same file name as the German page); resource translations are `.po` files under `input/translations/de/`. Details: [`docs/recipes/add-translation.md`](https://github.com/medizininformatik-initiative/kerndatensatz-dokument/blob/master/docs/recipes/add-translation.md) in this repository.
+Translated pages live under `input/translations/de/pagecontent/` (same file name as the English page); the German page titles are in the `.po` catalogue under `input/translations/de/`. Details: [`docs/recipes/add-translation.md`](https://github.com/medizininformatik-initiative/kerndatensatz-dokument/blob/main/docs/recipes/add-translation.md) in this repository.
 
-The German pages carry over the text of the previous Simplifier guide verbatim wherever the source had a corresponding page; the remaining pages (Downloads, Metadata, Versioning, Changelog, Examples) come from the KDS module template. The English pages are machine translations of the German version and are reviewed bilingually before publication. The FHIR artifacts themselves carry German designations with translation extensions for the English rendering.
+The German pages carry over the text of the previous Simplifier guide verbatim wherever the source had a corresponding page; the remaining pages (Downloads, Metadata, Versioning, Changelog, Examples) come from the KDS module template. The English pages were translated from the German version and are reviewed bilingually before publication. The FHIR artifacts carry German texts; English texts come from translation extensions in the FSH. Not every artifact and text is translated yet.
 

@@ -1,11 +1,8 @@
-# Kompatibilität zu anderen Spezifikationen - MII IG Dokument v2027.0.0-ballot.2
-
-* [**Table of Contents**](toc.md)
-* [**Anleitung**](guidance.md)
-* [**Anleitung für Implementierende**](implementer-guidance.md)
-* **Kompatibilität zu anderen Spezifikationen**
+# Kompatibilität zu anderen Spezifikationen - MII IG Dokument v2027.0.0
 
 ## Kompatibilität zu anderen Spezifikationen
+
+Diese Seite enthält Übersetzungen aus der Originalsprache, in der der Leitfaden verfasst wurde. Informationen zu diesen Übersetzungen und Anweisungen zum Abgeben von Feedback zu den Übersetzungen finden Sie [hier](translationinfo.md).
 
 Diese Seite vergleicht die FHIR-DocumentReference-Profile aus gematik ISiK Dokumentenaustausch (`ISiKDokumentenMetadaten`), KBV MIO Basis (`KBV_PR_Base_DocumentReference`) und IHE MHD (`IHE.MHD.UnContained.Comprehensive.DocumentReference`) mit dem Profil dieses Moduls.
 
@@ -40,7 +37,7 @@ Das MII KDS Dokument Profil ist als Superset des ISiK Profils konzipiert und dec
 | `category` | 0..1, Must Support, aus KDL abgeleitet | 0..*, Must Support | ✓ MII KDS Dokument erlaubt mehrere Kategorien |
 | `subject` | 1..1, Must Support | 0..1, Must Support | ⚠️ ISiK fordert Patientenbezug verpflichtend |
 | `content` | 1..1, Must Support | 1..*, Must Support | ✓ MII KDS Dokument erlaubt mehrere Inhalte |
-| `securityLabel` | 1..**, required (`ISiKConfidentialityCodes`: N | 0..**, Must Support, extensible (`security-labels`) | R | V) | ⚠️ MII KDS Dokument macht Sicherheitslabels optional |
+| `securityLabel` | 1..*, required (`ISiKConfidentialityCodes`: N | R | V) | 0..*, Must Support, extensible (`security-labels`) | ⚠️ MII KDS Dokument macht Sicherheitslabels optional |
 | `context` | 1..1, Must Support | 0..1, Must Support | ⚠️ MII KDS Dokument macht Kontext optional |
 | `masterIdentifier` | 1..1, Must Support | 0..1, Must Support | ⚠️ ISiK fordert Master Identifier |
 | `content.attachment.contentType` | 1..1, Must Support | 0..1, Must Support | ⚠️ ISiK fordert MIME-Typ |
@@ -64,6 +61,7 @@ Anmerkungen:
 * **Sicherheitslabels:** Im MII KDS Dokument optional, in ISiK verpflichtend. Bei Transformation von MII nach ISiK müssen ggf. Sicherheitslabels ergänzt werden.
 * **Kontext:** ISiK verlangt Kontextinformationen, MII KDS Dokument lässt diese optional. Für ISiK-Kompatibilität müssen Kontextdaten ergänzt werden.
 * **Kategorie:** ISiK begrenzt `category` auf höchstens eine Angabe (0..1), das MII KDS Dokument-Profil erlaubt mehrere (0..*). Bei einer Transformation nach ISiK ist auf eine Kategorie zu reduzieren; die ISiK-spezifische Ableitung der Kategorie aus dem KDL-Code ist dabei zu beachten.
+* **KDL-Version:** Das MII KDS Dokument-Profil baut auf KDL 2026 auf (`dvmd.kdl.r4` 2026.0.0), ISiK 6.0.0 auf KDL 2025 (`dvmd.kdl.r4` 2025.0.1). MII → ISiK: Die in KDL 2026 neuen Codes (`AM160114`, `DG020116`, `VL010109`) gibt es in KDL 2025 nicht; sie sind durch einen KDL-2025-Code zu ersetzen. ISiK → MII: Alle KDL-2025-Codes bleiben gültig, die Anzeigenamen von `AM010103` und `UB140102` haben sich in KDL 2026 jedoch geändert und sind anzupassen.
 
 > **Hinweis zur Auswertung von Validator-Vergleichsberichten:** Die ValueSet-Vergleiche des FHIR Validators arbeiten auf der `compose`-Definition, nicht auf der Expansion. Für die vier verglichenen ValueSets (`securityLabel`, `content.format`, `context.facilityType`, `context.practiceSetting`) meldet der Bericht deshalb jeweils eine **leere** Schnittmenge, obwohl sich die Codemengen inhaltlich überlappen: ISiK zählt die Codes bzw. Teil-ValueSets direkt auf, während das MII KDS Dokument-Profil das jeweilige ihe-d-ValueSet per Referenz einbindet. Eine leere Schnittmenge in diesen Berichten ist daher kein Beleg für Terminologie-Inkompatibilität.
 
@@ -82,8 +80,8 @@ Beide Profile sind auf Flexibilität und Interoperabilität ausgelegt:
 | `status` | 1..1 | 1..1, Must Support | ✓ Vollständig kompatibel |
 | `type` | 0..1, preferred (`c80-doc-typecodes`) | 0..1, Must Support, preferred (identische Bindung wie KBV),`type.coding`1..*, Invariante`mii-iv-dokument-dokument-type`(warning) | ⚠️ Bindung identisch; MII fordert jedoch mindestens ein`coding`mit`system`und`code` |
 | `category` | 0..*, example (`document-classcodes`) | 0..**, Must Support, example (identische Bindung wie KBV), `category.coding` 1..**, Invariante`mii-iv-dokument-dokument-category`(warning) | ⚠️ Bindung identisch; MII fordert jedoch mindestens ein`coding`mit`system`und`code` |
-| `subject` | MII Patient | 0..1, Must Support, nur Reference(Patient | MII PatientPseudonymisiert) | 0..1, Reference(Patient | Practitioner | Group | Device | KBV_PR_Base_*) | ⚠️ Gleiche Kardinalität, aber MII schränkt die zulässigen Referenzziele ein |
-| `content` | 1..* | 1..*, Must Support | ✓ Vollständig kompatibel |
+| `subject` | 0..1, Reference(Patient | Practitioner | Group | Device | KBV_PR_Base_*) | 0..1, Must Support, nur Reference(Patient | MII Patient | MII PatientPseudonymisiert) | ⚠️ Gleiche Kardinalität, aber MII schränkt die zulässigen Referenzziele ein |
+| `content` | 1..* | 1..*, Must Support | ⚠️ Gleiche Kardinalität; MII fordert jedoch je Eintrag genau eines von`attachment.data`und`attachment.url` |
 | `author` | 0..**, auf KBV_PR_Base_**-Profile eingeschränkt | 0..* (kein Must Support) | ✓ Vollständig kompatibel (MII ist hier weiter) |
 | `custodian` | 0..1 | 0..1 | ✓ Vollständig kompatibel |
 | `securityLabel` | 0..*, extensible | 0..*, Must Support, extensible | ✓ Vollständig kompatibel |
@@ -91,7 +89,7 @@ Beide Profile sind auf Flexibilität und Interoperabilität ausgelegt:
 | `context.event` | 0..*, example (`v3-ActCode`) | 0..**, Must Support, required (`IHEXDSeventCodeList`), `coding` 1..** | ⚠️ Bindungsstärke von example auf required verschärft |
 | `context.facilityType` | 0..1, example (`c80-facilitycodes`) | 0..1, Must Support, required (`mii-vs-dokument-einrichtungsart`),`coding`1..* | ⚠️ Bindungsstärke von example auf required verschärft |
 | `context.practiceSetting` | 0..1, example (`c80-practice-codes`) | 0..1, Must Support, required (`mii-vs-dokument-fachgebiet`),`coding`1..* | ⚠️ example → required; 117 Codes des KBV-Beispiel-ValueSets sind im MII-ValueSet nicht enthalten |
-| `context.encounter` | MII KontaktGesundheitseinrichtung) | 0..**, Must Support, Reference(Encounter | 0..**, Reference(Encounter | EpisodeOfCare) | ⚠️ MII lässt`EpisodeOfCare`nicht zu |
+| `context.encounter` | 0..*, Reference(Encounter | EpisodeOfCare) | 0..*, Must Support, Reference(Encounter | MII KontaktGesundheitseinrichtung) | ⚠️ MII lässt`EpisodeOfCare`nicht zu |
 
 Anmerkungen:
 
@@ -100,7 +98,7 @@ Anmerkungen:
 
 ##### Einschränkungen
 
-* **Subject:** `subject` ist in beiden Profilen 0..1; eine Referenz muss also nicht ergänzt werden. MII schränkt jedoch die zulässigen Referenzziele auf `Patient` (bzw. die MII-Profile `Patient` und `PatientPseudonymisiert`) ein, während KBV MIO Basis auch `Practitioner`, `Group` und `Device` sowie die Profile `KBV_PR_Base_Patient|1.7.0`, `KBV_PR_Base_Practitioner|1.7.0` und `KBV_PR_Base_Device|1.7.0` erlaubt. Instanzen mit einem nicht-patientenbezogenen `subject` sind gegen das MII-Profil nicht valide.
+* **Subject:** `subject` ist in beiden Profilen 0..1, die Kardinalität erzwingt also keine Referenz. Laut Elementbeschreibung des MII KDS Dokument-Profils ist die Angabe jedoch verpflichtend [MUST], sofern das Dokument einen Patientenbezug hat. Außerdem schränkt MII die zulässigen Referenzziele auf `Patient` (bzw. die MII-Profile `Patient` und `PatientPseudonymisiert`) ein, während KBV MIO Basis auch `Practitioner`, `Group` und `Device` sowie die Profile `KBV_PR_Base_Patient|1.7.0`, `KBV_PR_Base_Practitioner|1.7.0` und `KBV_PR_Base_Device|1.7.0` erlaubt. Instanzen mit einem nicht-patientenbezogenen `subject` sind gegen das MII-Profil nicht valide.
 * **Must Support:** KBV MIO Basis 1.7.0 kennzeichnet in `DocumentReference` kein einziges Element als Must Support. Das MII KDS Dokument-Profil setzt Must Support auf 22 gemeinsame Elemente sowie auf vier weitere, die KBV nicht einschränkt (`meta.profile`, `content.attachment.contentType`, `content.attachment.language`, `content.attachment.creation`).
 * **Terminologie-Bindungen:** MII verschärft drei Bindungen von `example` auf `required`: `context.event` (`IHEXDSeventCodeList`), `context.facilityType` (`mii-vs-dokument-einrichtungsart`) und `context.practiceSetting` (`mii-vs-dokument-fachgebiet`). Beim Fachgebiet meldet der Validator-Vergleich 117 Codes des KBV-seitigen Beispiel-ValueSets (`c80-practice-codes`), die im MII-ValueSet nicht enthalten sind. Vorhandene Kontext-Codes aus KBV-Instanzen können daher nicht ungeprüft übernommen werden.
 * **Referenzziele:** `context.encounter` lässt in MII `EpisodeOfCare` nicht mehr zu.
@@ -119,11 +117,11 @@ Der nachfolgende Vergleich bezieht sich auf das Profil `IHE.MHD.UnContained.Comp
 | | | | |
 | :--- | :--- | :--- | :--- |
 | `masterIdentifier` | 1..1 | 0..1 | ⚠️ IHE MHD fordert Master Identifier |
-| `status` | superseded | 1..1, Must Support, required (`document-reference-status`: current | entered-in-error) | 1..1, required (`DocumentReferenceStats`: nur current | superseded) | ⚠️`entered-in-error`ist in IHE MHD nicht zulässig |
+| `status` | 1..1, required (`DocumentReferenceStats`: nur current | superseded) | 1..1, Must Support, required (`document-reference-status`: current | superseded | entered-in-error) | ⚠️`entered-in-error`ist in IHE MHD nicht zulässig |
 | `docStatus` | **0..0 (verboten)** | 0..1, Must Support | ❌`docStatus`muss für IHE MHD entfallen (Informationsverlust) |
 | `type` | 1..1, preferred (`c80-doc-typecodes`) | 0..1, Must Support, preferred (`c80-doc-typecodes`), Constraint`mii-iv-dokument-dokument-type` | ⚠️ IHE MHD fordert Dokumenttyp; Terminologie-Bindung identisch |
 | `category` | 1..1, example (`document-classcodes`) | 0..*, Must Support, example (`document-classcodes`), Constraint`mii-iv-dokument-dokument-category` | ⚠️ IHE MHD fordert genau**eine**Kategorie; mehrfache`category`sind MHD-invalide |
-| `subject` | MII Patient | 0..1, Must Support, Reference(Patient | MII PatientPseudonymisiert) | 1..1, Reference(Patient) | ⚠️ IHE MHD fordert die Patientenreferenz |
+| `subject` | 1..1, Reference(Patient) | 0..1, Must Support, Reference(Patient | MII Patient | MII PatientPseudonymisiert) | ⚠️ IHE MHD fordert die Patientenreferenz |
 | `securityLabel` | 1..*, Must Support, extensible (`security-labels`) | 0..*, Must Support, extensible (`security-labels`) | ⚠️ IHE MHD fordert mindestens ein Sicherheitslabel |
 | `content` | 1..1 | 1..*, Must Support, Slicing nach`exists:attachment.url` | ⚠️ Mehrere`content`-Einträge sind MHD-invalide |
 | `content.attachment` | 1..1 | 1..1, Must Support | ✓ Kardinalität identisch (MS nur im MII-Profil) |
@@ -179,11 +177,11 @@ Im KBV MIO Basis- und IHE MHD-Profil können verschiedene Codesysteme verwendet 
 
 Ein weiterer wichtiger Unterschied betrifft die Handhabung von Kontextfeldern wie `context.facilityType` und `context.practiceSetting`. Im MII KDS Dokument-Profil sind diese Felder optional, im ISiK Dokumentenaustausch-Profil hingegen verpflichtend. Für die Transformation von ISiK Dokumentenaustausch nach MII KDS Dokument ist dies unproblematisch, da alle Informationen vorhanden sind. In IHE MHD sind `context.facilityType` und `context.practiceSetting` dagegen mit 1..1 verpflichtend, liegen also stets vor. Bei der Übernahme nach MII KDS Dokument ist nicht die Kardinalität, sondern die **Terminologie** die Hürde: das MII-Profil bindet beide Felder required an `mii-vs-dokument-einrichtungsart` bzw. `mii-vs-dokument-fachgebiet`, während IHE MHD nur example-Bindungen (`c80-facilitycodes`, `c80-practice-codes`) vorgibt. Codes außerhalb der MII-Wertemengen müssen gemappt werden. Bei der Transformation von KBV MIO Basis nach MII KDS Dokument können diese Felder dagegen fehlen, was aufgrund der Flexibilität des Zielprofils zulässig ist; vorhandene Werte müssen jedoch ebenfalls auf die im MII-Profil required gebundenen Wertemengen abgebildet werden.
 
-Bei den Metadatenfeldern für den Dokumentenzugriff (`content.attachment.data` und `content.attachment.url`) sind die Kardinalitäten in ISiK Dokumentenaustausch, KBV MIO Basis und MII KDS Dokument identisch (jeweils 0..1); Unterschiede bestehen dort ausschließlich in der Must-Support-Kennzeichnung: ISiK kennzeichnet beide Elemente als Must Support, das MII KDS Dokument-Profil nicht. Die Unterscheidung zwischen eingebettetem Dokument und Verweis erfolgt sowohl im MII KDS Dokument- als auch im KBV MIO Basis-Profil über Slices von `content` (Diskriminator `exists:attachment.url`). Das MII KDS Dokument-Profil erlaubt beide Varianten (`data` 0..1, `url` 0..1) und ist damit kompatibel zu den unterschiedlichen Ansätzen dieser Quellprofile. IHE MHD (UnContained Comprehensive) lässt dagegen ausschließlich den URL-Verweis zu: `content.attachment.url` ist 1..1, `content.attachment.data` ist 0..0. In Richtung MII → IHE MHD ist ein rein eingebettetes Dokument daher nicht abbildbar; für ISiK und KBV MIO Basis gilt diese Einschränkung nicht. Hinweis: Der Profilvergleich des Validators vergleicht keine benannten Slices; Aussagen auf Slice-Ebene sind daher nicht maschinell belegt.
+Bei den Metadatenfeldern für den Dokumentenzugriff (`content.attachment.data` und `content.attachment.url`) sind die Kardinalitäten der Elemente in ISiK Dokumentenaustausch, KBV MIO Basis und MII KDS Dokument identisch (jeweils 0..1); ISiK kennzeichnet beide Elemente als Must Support, das MII KDS Dokument-Profil nicht. Die Unterscheidung zwischen eingebettetem Dokument und Verweis erfolgt sowohl im MII KDS Dokument- als auch im KBV MIO Basis-Profil über Slices von `content` (Diskriminator `exists:attachment.url`). Im MII KDS Dokument-Profil trägt jeder `content`-Eintrag genau eines von beiden: `data` (Slice `Binaerdaten`) oder `url` (Slice `Verweis`). Ein Eintrag aus ISiK oder KBV MIO Basis, der beides trägt, ist in zwei `content`-Einträge aufzuteilen oder auf eines zu beschränken; ein Eintrag ohne beides ist nicht gültig. IHE MHD (UnContained Comprehensive) lässt dagegen ausschließlich den URL-Verweis zu: `content.attachment.url` ist 1..1, `content.attachment.data` ist 0..0. In Richtung MII → IHE MHD ist ein rein eingebettetes Dokument daher nicht abbildbar; für ISiK und KBV MIO Basis gilt diese Einschränkung nicht. Hinweis: Der Profilvergleich des Validators vergleicht keine benannten Slices; Aussagen auf Slice-Ebene sind daher nicht maschinell belegt.
 
 ### Fazit und Zusammenfassung
 
-Das MII KDS Dokument-Profil ist so gestaltet, dass es eine hohe Kompatibilität zu den gängigen deutschen und internationalen FHIR-Profilen für Dokumentenmetadaten bietet. Die wichtigsten Metadatenfelder sind optional und unterstützen verschiedene Codesysteme, darunter KDL, XDS, LOINC und SNOMED CT. Für die Transformation von ISiK Dokumentenaustausch nach MII KDS Dokument ist keine Anpassung der Terminologien erforderlich, weil die vom MII KDS Dokument-Profil gebundenen ValueSets die ISiK-seitig gebundenen ValueSets einschließen — und nicht deshalb, weil die MII-Bindungen durchgängig schwächer wären: `context.facilityType` und `context.practiceSetting` sind auch im MII KDS Dokument-Profil `required` gebunden (`content.format` ist im MII-Profil dagegen nur `preferred` gebunden). Bei der Transformation von KBV MIO Basis oder IHE MHD nach MII KDS Dokument können die vorhandenen Codes übernommen werden, sofern sie aus unterstützten Codesystemen stammen. Fehlende Felder sind im Zielprofil in der Regel kein Problem, da diese dort optional sind. Vorhandene Werte in `context.event`, `context.facilityType` und `context.practiceSetting` müssen dagegen auf die dort required gebundenen ValueSets abgebildet werden, und `type`/`category` benötigen mindestens ein `coding`.
+Das MII KDS Dokument-Profil ist so gestaltet, dass es eine hohe Kompatibilität zu den gängigen deutschen und internationalen FHIR-Profilen für Dokumentenmetadaten bietet. Die wichtigsten Metadatenfelder sind optional und unterstützen verschiedene Codesysteme, darunter KDL, XDS, LOINC und SNOMED CT. Für die Transformation von ISiK Dokumentenaustausch nach MII KDS Dokument ist keine Anpassung der Terminologien erforderlich (abgesehen von der Aktualisierung der KDL-Anzeigenamen von `AM010103` und `UB140102`, siehe „KDL-Version“ unter den ISiK-Einschränkungen), weil die vom MII KDS Dokument-Profil gebundenen ValueSets die ISiK-seitig gebundenen ValueSets einschließen — und nicht deshalb, weil die MII-Bindungen durchgängig schwächer wären: `context.facilityType` und `context.practiceSetting` sind auch im MII KDS Dokument-Profil `required` gebunden (`content.format` ist im MII-Profil dagegen nur `preferred` gebunden). Bei der Transformation von KBV MIO Basis oder IHE MHD nach MII KDS Dokument können die vorhandenen Codes übernommen werden, sofern sie aus unterstützten Codesystemen stammen. Fehlende Felder sind im Zielprofil in der Regel kein Problem, da diese dort optional sind. Vorhandene Werte in `context.event`, `context.facilityType` und `context.practiceSetting` müssen dagegen auf die dort required gebundenen ValueSets abgebildet werden, und `type`/`category` benötigen mindestens ein `coding`.
 
 Für die Praxis bedeutet dies, dass eine automatisierte Extract-Transform-Load (ETL)-Strecke von ISiK Dokumentenaustausch, KBV MIO Basis oder IHE MHD nach MII KDS Dokument technisch gut umsetzbar ist. Die größte Herausforderung besteht darin, bei Bedarf die Terminologien zu harmonisieren und sicherzustellen, dass alle für die jeweilige Anwendung relevanten Metadaten vorhanden sind. Die Flexibilität des MII KDS Dokument-Profils erleichtert die Integration und fördert die Interoperabilität im deutschen und internationalen Kontext.
 
@@ -195,7 +193,7 @@ Das MII KDS Dokument-Profil ist als flexibles Superset konzipiert und ermöglich
 
 | | | |
 | :--- | :--- | :--- |
-| ISiK Dokumentenaustausch | Sehr hoch | Sicherheitslabel, Kontext, Pflichtfelder (MII→ISiK) |
+| ISiK Dokumentenaustausch | Sehr hoch | Sicherheitslabel, Kontext, Pflichtfelder (MII→ISiK), KDL-Version (2026 vs. 2025) |
 | KBV MIO Basis | Hoch | Referenzziele (`subject`,`context.encounter`), required-Bindungen im`context`,`coding`1..* bei`type`/`category`, Must-Support-Unterschiede |
 | IHE MHD (UnContained Comprehensive) | Mittel, mit Anpassungen in beide Richtungen | 14 Pflichtfelder (u. a. masterIdentifier, subject, Kontext, attachment.url); in MHD verbotene Elemente (docStatus, attachment.data, mehrfaches content); status ohne`entered-in-error`; required MII-Bindungen bei facilityType/practiceSetting/event; masterIdentifier fordert auch ISiK |
 

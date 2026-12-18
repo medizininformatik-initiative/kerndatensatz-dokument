@@ -1,25 +1,6 @@
-# MII CPS Dokument CapabilityStatement - MII IG Dokument v2027.0.0-ballot.2
-
-* [**Table of Contents**](toc.md)
-* [**Artifacts Summary**](artifacts.md)
-* **MII CPS Dokument CapabilityStatement**
+# MII CPS Dokument CapabilityStatement - MII IG Dokument v2027.0.0
 
 ## CapabilityStatement: MII CPS Dokument CapabilityStatement 
-
-| | |
-| :--- | :--- |
-| *Official URL*:https://www.medizininformatik-initiative.de/fhir/ext/modul-dokument/CapabilityStatement/mii-cps-dokument-capabilitystatement | *Version*:2027.0.0-ballot.2 |
-| Active as of 2025-06-23 | *Computable Name*:MII_CPS_Dokument_CapabilityStatement |
-
- 
-
-```
-Das vorliegende CapabilityStatement beschreibt alle verpflichtenden Interaktionen die ein konformes System unterstützen muss,
-um das Modul Dokument der Medizininformatik Initiative zu implementieren.
-
-```
-
- 
 
  [Raw OpenAPI-Swagger Definition file](../mii-cps-dokument-capabilitystatement.openapi.json) | [Download](../mii-cps-dokument-capabilitystatement.openapi.json) 
 
@@ -32,7 +13,7 @@ um das Modul Dokument der Medizininformatik Initiative zu implementieren.
   "resourceType" : "CapabilityStatement",
   "id" : "mii-cps-dokument-capabilitystatement",
   "url" : "https://www.medizininformatik-initiative.de/fhir/ext/modul-dokument/CapabilityStatement/mii-cps-dokument-capabilitystatement",
-  "version" : "2027.0.0-ballot.2",
+  "version" : "2027.0.0",
   "name" : "MII_CPS_Dokument_CapabilityStatement",
   "title" : "MII CPS Dokument CapabilityStatement",
   "status" : "active",
@@ -46,7 +27,7 @@ um das Modul Dokument der Medizininformatik Initiative zu implementieren.
       "value" : "https://www.netzwerk-universitaetsmedizin.de"
     }]
   }],
-  "description" : "\n    Das vorliegende CapabilityStatement beschreibt alle verpflichtenden Interaktionen die ein konformes System unterstützen muss,\n    um das Modul Dokument der Medizininformatik Initiative zu implementieren.",
+  "description" : "Das vorliegende CapabilityStatement beschreibt alle verpflichtenden Interaktionen, die ein konformes System unterstützen muss, um das Modul Dokument der Medizininformatik Initiative zu implementieren.",
   "jurisdiction" : [{
     "coding" : [{
       "system" : "urn:iso:std:iso:3166",

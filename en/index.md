@@ -1,14 +1,6 @@
-# Home - MII IG Dokument v2027.0.0-ballot.2
-
-* [**Table of Contents**](toc.md)
-* **Home**
+# Home - MII IG Dokument v2027.0.0
 
 ## Home
-
-| | |
-| :--- | :--- |
-| *Official URL*:https://www.medizininformatik-initiative.de/fhir/ext/modul-dokument/ImplementationGuide/mii-ig-dokument | *Version*:2027.0.0-ballot.2 |
-| Draft as of 2026-09-14 | *Computable Name*:MII_IG_Dokument |
 
 ### Introduction
 
@@ -21,7 +13,7 @@ The Core Dataset of the Medical Informatics Initiative (MII) enables the standar
 | | | |
 | :--- | :--- | :--- |
 | Version | Date | Status |
-| 2027.0.0-ballot.2 | 2026-09-14 | draft |
+| 2027.0.0 | 2026-12-18 | active |
 
 Realm: DE (jurisdiction Germany). Versioning follows CalVer `YYYY.n.n`.
 
@@ -38,6 +30,8 @@ With regard to document processing workflows, e.g. format conversions, anonymiza
 The information model separates information about the reference itself from the metadata of the referenced documents (`content`). The document body is referenced via a locally interpreted URL (`content.attachment.url`). In principle, the document body of the referenced document can also be embedded directly within the reference (`content.attachment.data`). The module does not prescribe the semantics of this resolution.
 
 The document body can contain a wide range of identifying data and/or metadata (e.g. names, patient ID). The data holder can express that such data has been de-identified via an appropriate `securityLabel` and/or codes of the NLP Processing Status extension ([MII EX Dokument NLP Processing Status](StructureDefinition-mii-ex-dokument-nlp-processing-status.md)).
+
+The origin project (**Herkunftsprojekt**) of a document resource can also be stated: the project in which the resource was created or prepared (for example the method platform GeMTeX), whichever initiative funds the project. It is carried as a tag (`meta.tag`) with a code from the CodeSystem [MII CS Meta Herkunftsprojekt](CodeSystem-mii-cs-meta-herkunftsprojekt.md) (see [Origin project](implementer-guidance.md#origin-project)).
 
 ### Target audience
 
@@ -73,13 +67,13 @@ Formal dependencies of this module (see `dependencies` in `sushi-config.yaml`): 
 | de.basisprofil.r4 | 1.6.0 |
 | de.gematik.isik | 6.0.0 |
 | de.ihe-d.terminology | 3.0.1 |
-| de.medizininformatikinitiative.kerndatensatz.base | 2027.0.0-ballot |
-| de.medizininformatikinitiative.kerndatensatz.meta | 2027.0.0-ballot |
-| dvmd.kdl.r4 | 2025.0.1 |
-| hl7.fhir.uv.extensions.r4 | 5.2.0 |
-| hl7.terminology.r4 | 7.1.0 |
-| ihe.formatcode.fhir | 1.4.0 |
-| hl7.fhir.uv.crmi | 2.0.0 |
+| de.medizininformatikinitiative.kerndatensatz.base | 2027.0.0 |
+| de.medizininformatikinitiative.kerndatensatz.meta | 2027.0.0 |
+| dvmd.kdl.r4 | 2026.0.0 |
+| hl7.fhir.uv.extensions.r4 | 5.4.1 |
+| hl7.terminology.r4 | 7.5.0 |
+| ihe.formatcode.fhir | 1.6.0 |
+| hl7.fhir.uv.crmi | 3.0.0-ballot |
 | hl7.fhir.uv.xver-r5.r4 | 0.1.0 |
 
 More FHIR implementation guides can be found in the official **[FHIR IG Registry](https://fhir.org/guides/registry/)** (source: [`FHIR/ig-registry`](https://github.com/FHIR/ig-registry)).
@@ -97,7 +91,7 @@ Comments and criticism are always gladly received in the form of 'Issues' in the
 Domain contacts for this module:
 
 * Frank Meineke, SMITH
-* Jakob Faller, MIRACUM
+* Marcel Susky, MIRACUM/DigiHub MiHUB
 
 ### Authors (in alphabetical order)
 

@@ -1,11 +1,11 @@
 {
   "codeSystems" : [{
     "url" : "http://dvmd.de/fhir/ValueSet/kdl",
-    "version" : "2025",
+    "version" : "2026.0.0",
     "status" : "active",
-    "name" : "ValueSetKDL",
-    "title" : "ValueSet Klinische Dokumentenklassen-Liste (Version 2025)",
-    "description" : "ValueSets sind Listen von Codes, die in einem bestimmten Kontext verwendet werden. Durch sog. &quot;Terminology-Binding&quot; können Attribute von FHIR-Ressourcen an ValueSets gebunden werden, um die Menge der zulässigen Werte für dieses Attribut einzuschränken.  Dieses ValueSet enthält sämtliche Codes aus dem CodeSystem &quot;KDL&quot; und ist für Bindings an Attribute geeignet, an denen alle Werte aus dem CodeSystem &quot;KDL&quot; erlaubt werden sollen.  Beispiel: DocumentReference.type",
+    "name" : "ValueSetKDLEbene3",
+    "title" : "Dokumenten(typ)klassen Klinische Dokumentenklassen-Liste 2026",
+    "description" : "ValueSets sind Listen von Codes, die in einem bestimmten Kontext verwendet werden. Durch sog. &quot;Terminology-Binding&quot; können Attribute von FHIR-Ressourcen an ValueSets gebunden werden, um die Menge der zulässigen Werte für dieses Attribut einzuschränken. Dieses ValueSet enthält nur Codes der Ebene 3 (Dokumenten(typ)klassen) aus dem CodeSystem &quot;KDL&quot; und ist für Bindings an Attribute geeignet, an denen ausschließlich Dokumentenklassen erlaubt werden sollen. Beispiel: DocumentReference.type",
     "systems" : ["http://dvmd.de/fhir/CodeSystem/kdl"],
     "oids" : ["1.2.276.0.76.11.469"],
     "sources" : ["1.2.276.0.76.11.469"],
@@ -140,7 +140,7 @@
   },
   {
     "url" : "http://ihe.net/fhir/ihe.formatcode.fhir/ValueSet/formatcode",
-    "version" : "1.4.0",
+    "version" : "1.6.0",
     "status" : "active",
     "name" : "IHE_FormatCode_vs",
     "title" : "IHE ValueSet of Format Codes for use with Document Sharing",
@@ -157,7 +157,7 @@
   },
   {
     "url" : "https://www.medizininformatik-initiative.de/fhir/ext/modul-dokument/ValueSet/mii-vs-dokument-einrichtungsart",
-    "version" : "2027.0.0-ballot.2",
+    "version" : "2027.0.0",
     "status" : "active",
     "name" : "MII_VS_Dokument_Einrichtungsart",
     "title" : "MII VS Dokument Einrichtungsart",
@@ -171,7 +171,7 @@
   },
   {
     "url" : "https://www.medizininformatik-initiative.de/fhir/ext/modul-dokument/ValueSet/mii-vs-dokument-fachgebiet",
-    "version" : "2027.0.0-ballot.2",
+    "version" : "2027.0.0",
     "status" : "active",
     "name" : "MII_VS_Dokument_Fachgebiet",
     "title" : "MII VS Dokument Fachgebiet",
@@ -185,7 +185,7 @@
   },
   {
     "url" : "https://www.medizininformatik-initiative.de/fhir/ext/modul-dokument/ValueSet/mii-vs-dokument-format-code",
-    "version" : "2027.0.0-ballot.2",
+    "version" : "2027.0.0",
     "status" : "active",
     "name" : "MII_VS_Dokument_Format_Code",
     "title" : "MII VS Dokument Format Code",
@@ -201,8 +201,20 @@
     "StructureDefinition-mii-pr-dokument-dokument.html" : "MII PR Dokument Dokument"
   },
   {
+    "url" : "https://www.medizininformatik-initiative.de/fhir/ext/modul-dokument/ValueSet/mii-vs-dokument-herkunftsprojekt",
+    "version" : "2027.0.0",
+    "status" : "active",
+    "name" : "MII_VS_Dokument_Herkunftsprojekt",
+    "title" : "MII VS Dokument Herkunftsprojekt",
+    "description" : "Projekte, die als Herkunftsprojekt einer Dokumentenressource angegeben werden können",
+    "systems" : ["https://www.medizininformatik-initiative.de/fhir/modul-meta/CodeSystem/mii-cs-meta-herkunftsprojekt"],
+    "uses" : {
+    },
+    "StructureDefinition-mii-pr-dokument-dokument.html" : "MII PR Dokument Dokument"
+  },
+  {
     "url" : "https://www.medizininformatik-initiative.de/fhir/ext/modul-dokument/ValueSet/mii-vs-dokument-nlp-processing-status",
-    "version" : "2027.0.0-ballot.2",
+    "version" : "2027.0.0",
     "status" : "active",
     "name" : "MII_VS_Dokument_NLP_Processing_Status",
     "title" : "MII VS Dokument NLP Processing Status",
@@ -214,7 +226,7 @@
   },
   {
     "url" : "https://www.medizininformatik-initiative.de/fhir/ext/modul-dokument/ValueSet/mii-vs-dokument-sct-dokument-kategorie",
-    "version" : "2027.0.0-ballot.2",
+    "version" : "2027.0.0",
     "status" : "active",
     "name" : "MII_VS_Dokument_SCT_Dokument_Kategorie",
     "title" : "MII VS Dokument SCT Dokument Kategorie",
@@ -226,7 +238,7 @@
   },
   {
     "url" : "https://www.medizininformatik-initiative.de/fhir/ext/modul-dokument/ValueSet/mii-vs-dokument-sct-dokument-typ",
-    "version" : "2027.0.0-ballot.2",
+    "version" : "2027.0.0",
     "status" : "active",
     "name" : "MII_VS_Dokument_SCT_Dokument_Typ",
     "title" : "MII VS Dokument SCT Dokument Typ",

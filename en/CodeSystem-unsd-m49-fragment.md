@@ -1,18 +1,6 @@
-# UN M49 (Build-Fragment) - MII IG Dokument v2027.0.0-ballot.2
-
-* [**Table of Contents**](toc.md)
-* [**Artifacts Summary**](artifacts.md)
-* **UN M49 (Build-Fragment)**
+# UN M49 (Build-Fragment) - MII IG Dokument v2027.0.0
 
 ## CodeSystem: UN M49 (Build-Fragment) (Experimental) 
-
-| | |
-| :--- | :--- |
-| *Official URL*:http://unstats.un.org/unsd/methods/m49/m49.htm | *Version*:2027.0.0-ballot.2 |
-| Active as of 2026-09-08 | *Computable Name*:UNSDM49Fragment |
-
- 
-Build-Terminologie: Fragment des Codesystems, das dieser Leitfaden mitliefert, damit der IG Publisher die Jurisdiktion `urn:iso:std:iso:3166#DE` auf jedem Terminologieserver validieren kann (SU-TermServ und Ontoserver führen ISO 3166 nur als Stub ohne Inhalt). Kein Bestandteil der fachlichen Festlegungen des Moduls; die normativen Codes stehen beim jeweiligen Herausgeber. 
 
 This Code system is referenced in the definition of the following value sets:
 
@@ -31,7 +19,7 @@ This Code system is referenced in the definition of the following value sets:
   "resourceType" : "CodeSystem",
   "id" : "unsd-m49-fragment",
   "url" : "http://unstats.un.org/unsd/methods/m49/m49.htm",
-  "version" : "2027.0.0-ballot.2",
+  "version" : "2027.0.0",
   "name" : "UNSDM49Fragment",
   "title" : "UN M49 Regionen (Fragment: Welt, Europa)",
   "status" : "active",
@@ -45,7 +33,7 @@ This Code system is referenced in the definition of the following value sets:
       "value" : "https://www.netzwerk-universitaetsmedizin.de"
     }]
   }],
-  "description" : "Build-Terminologie: Fragment des Codesystems, das dieser Leitfaden mitliefert, damit der IG Publisher die Jurisdiktion `urn:iso:std:iso:3166#DE` auf jedem Terminologieserver validieren kann (SU-TermServ und Ontoserver führen ISO 3166 nur als Stub ohne Inhalt). Kein Bestandteil der fachlichen Festlegungen des Moduls; die normativen Codes stehen beim jeweiligen Herausgeber.",
+  "description" : "Build-Terminologie: Fragment des Codesystems, das dieser Leitfaden mitliefert, damit der IG Publisher die Jurisdiktion `urn:iso:std:iso:3166#DE` gegen das FHIR-Jurisdiktions-ValueSet validieren kann. Dieses ValueSet umfasst neben ISO 3166-1 auch ISO 3166-2 (`urn:iso:std:iso:3166:-2`) und UN M49, die SU-TermServ (Stand November 2026) nicht führt. Kein Bestandteil der fachlichen Festlegungen des Moduls; die normativen Codes stehen beim jeweiligen Herausgeber.",
   "jurisdiction" : [{
     "coding" : [{
       "system" : "urn:iso:std:iso:3166",

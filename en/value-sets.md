@@ -1,15 +1,14 @@
-# Value Sets - MII IG Dokument v2027.0.0-ballot.2
-
-* [**Table of Contents**](toc.md)
-* **Value Sets**
+# Value Sets - MII IG Dokument v2027.0.0
 
 ## Value Sets
 
 This page describes the ValueSets of the **Dokument** module. For general guidance on using codes, see [FHIR Terminology](http://hl7.org/fhir/R4/terminologies.html); the code systems the sets draw from are described on the [Code Systems](code-systems.md) page.
 
-> **Expansions:** ValueSet expansions in this guide are produced by a FHIR terminology server — SU-TermServ if the client certificate is configured, otherwise the public HL7 server `tx.fhir.org` (in which case some KDS-specific ValueSets may not expand completely).
+> **Expansions:** ValueSet expansions in this guide are produced by a FHIR terminology server — SU-TermServ if the client certificate is configured, otherwise the public server of HL7 Deutschland, `tx.fhir.de` (in which case some KDS-specific ValueSets may not expand completely).
 
-SNOMED CT content of this module uses the **International Edition, version 20260701** (`http://snomed.info/sct/900000000000207008/version/20260701`) per the MII Terminology Version Policy; the pin is anchored in the expansion manifest (`Parameters/mii-param-dokument-manifest`) and in the ValueSet definitions themselves.
+SNOMED CT content of this module uses the **German Edition, version 20261115** (`http://snomed.info/sct/11000274103/version/20261115`), the national edition of SNOMED CT for Germany published by BfArM; it contains the content of the International Edition. The version is fixed, as the MII Terminology Version Policy requires for a release; the pin is anchored in the expansion manifest (`Parameters/mii-param-dokument-manifest`) and in the ValueSet definitions themselves.
+
+The [policy](https://github.com/medizininformatik-initiative/kerndatensatz-meta/wiki/Terminology-Version-Policy) names the German Edition 20261115 for the 2027 releases; this module follows it.
 
 -------
 
@@ -23,6 +22,7 @@ Overview of the module's own ValueSets, read from the package at build time (des
 | [MII_VS_Dokument_Einrichtungsart](ValueSet-mii-vs-dokument-einrichtungsart.md) | active | ValueSet zur Art der erzeugenden Einrichtung eines Dokuments |
 | [MII_VS_Dokument_Fachgebiet](ValueSet-mii-vs-dokument-fachgebiet.md) | active | ValueSet zum erzeugenden Fachgebiet eines Dokuments |
 | [MII_VS_Dokument_Format_Code](ValueSet-mii-vs-dokument-format-code.md) | active | ValueSet zum (komplexen) Format Code eines Dokuments |
+| [MII_VS_Dokument_Herkunftsprojekt](ValueSet-mii-vs-dokument-herkunftsprojekt.md) | active | Projekte, die als Herkunftsprojekt einer Dokumentenressource angegeben werden können |
 | [MII_VS_Dokument_NLP_Processing_Status](ValueSet-mii-vs-dokument-nlp-processing-status.md) | active | ValueSet zum Status der NLP-Verarbeitung des referenzierten Dokuments |
 | [MII_VS_Dokument_SCT_Dokument_Kategorie](ValueSet-mii-vs-dokument-sct-dokument-kategorie.md) | active | SNOMED CT ValueSet zur Kategorie (oder Klasse) eines Dokuments |
 | [MII_VS_Dokument_SCT_Dokument_Typ](ValueSet-mii-vs-dokument-sct-dokument-typ.md) | active | SNOMED CT ValueSet zum Typ eines Dokuments |
@@ -87,6 +87,12 @@ See [MII VS Dokument Fachgebiet](ValueSet-mii-vs-dokument-fachgebiet.md).
 #### NLP processing status
 
 The ValueSet [MII VS Dokument NLP Processing Status](ValueSet-mii-vs-dokument-nlp-processing-status.md) collects the concepts of the module's own CodeSystem [MII CS Dokument NLP Processing Status](CodeSystem-mii-cs-dokument-nlp-processing-status.md); it is bound by the extension [NLP Processing Status](StructureDefinition-mii-ex-dokument-nlp-processing-status.md).
+
+### Logical Definition (CLD)
+
+#### Origin project
+
+The ValueSet [MII VS Dokument Herkunftsprojekt](ValueSet-mii-vs-dokument-herkunftsprojekt.md) includes all codes of the CodeSystem [MII CS Meta Herkunftsprojekt](CodeSystem-mii-cs-meta-herkunftsprojekt.md). The profile binds it (required) to the optional slice `meta.tag:herkunftsprojekt` (see [Origin project](implementer-guidance.md#origin-project)).
 
 ### Logical Definition (CLD)
 
