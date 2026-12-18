@@ -45,7 +45,7 @@ Corrects the package of [2027.0.0](#version-202700). Profiles, extensions, value
 
 #### Fixed
 
-* **Package on Simplifier** — the package `2027.0.0` on Simplifier and packages.fhir.org is a build package: its `package.json` gives a `file://` address instead of the address of this guide and is marked `notForPublication`. Links that other guides generate from it can be broken. Use `2027.0.1` instead of `2027.0.0`. The package `2027.0.0-rc.1` has the same defect; the packages offered on this website do not
+* **Package** — the package `2027.0.0` on Simplifier, on packages.fhir.org and in the GitHub Release is a build package: its `package.json` gives a `file://` address instead of the address of this guide and is marked `notForPublication`. Links that other guides generate from it can be broken. Use `2027.0.1` instead of `2027.0.0`. The package `2027.0.0-rc.1` has the same defect; the packages offered on this website do not
 
 #### Known issues
 
