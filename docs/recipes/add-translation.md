@@ -221,8 +221,8 @@ the ToC.
 
 `input/data/translations_de.json` is derived from this catalogue by
 `scripts/po-to-data.mjs`. After every change to the `.po`, run
-`node scripts/po-to-data.mjs` and commit both files; convention check M14 fails
-on a stale data file.
+`node scripts/po-to-data.mjs` and commit both files; `scripts/module-check.mjs` (M14)
+fails on a stale data file.
 
 #### ⚠️ Rename the shipped catalogue — a file name that carries a placeholder
 
@@ -333,7 +333,7 @@ moves between them.
 | A resource text is German on `/en/` | The element has no English translation extension | Add `DescriptionIntl` / `CommentedDescriptionIntl` / `Translation` in the FSH (§4) — not a `.po` |
 | **Page content is German but the title, breadcrumb and ToC entry stay English** | The IG-level catalogue does not match the IG id (never renamed from `ImplementationGuide-mii-ig-{{MODULE_SLUG}}.po`), so the publisher never matched it to the resource | Rename it to `ImplementationGuide-<your-ig-id>.po` (§5) |
 | One page title is German, another is not | That page's title is missing from the catalogue, or its `msgid` does not match the English `pages:` title character for character | Add/correct the `msgid` (§5) |
-| Convention check M14 fails | `input/data/translations_de.json` is out of step with the `.po` | Run `node scripts/po-to-data.mjs` and commit `input/data/` (§5) |
+| `scripts/module-check.mjs` (M14) fails | `input/data/translations_de.json` is out of step with the `.po` | Run `node scripts/po-to-data.mjs` and commit `input/data/` (§5) |
 | A whole language folder is ignored | The folder is not listed under the `translation-sources` parameter | Add it (Prerequisites) |
 
 ---

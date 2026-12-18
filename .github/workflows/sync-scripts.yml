@@ -33,8 +33,10 @@ permissions:
   contents: write
   pull-requests: write
 
+# One group per pull request: GitHub keeps only one waiting run per group, so
+# a shared group could cancel another pull request's check or the weekly sync.
 concurrency:
-  group: sync-scripts
+  group: sync-scripts-${{ github.event.pull_request.number || 'sync' }}
   cancel-in-progress: false
 
 jobs:

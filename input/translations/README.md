@@ -99,4 +99,4 @@ The publisher applies the `.po` files when it renders artifact pages and fragmen
 This module has only the IG-level catalogue, so `translations_de.json` holds
 page titles only.
 
-Run `node scripts/po-to-data.mjs` after every change to a `.po` file and commit the data file; convention-check M14 fails when the two drift. The `.po` stays the single source.
+Run `node scripts/po-to-data.mjs` after every change to a `.po` file and commit the data file; `scripts/module-check.mjs` (M14) fails when the two drift. The `.po` stays the single source.

@@ -45,7 +45,7 @@ in sync:
 | ZTS-only packages needed transitively (`kbv.all.terminology.allergyintolerance`, `bfarm.terminologien.icdo3`, through Base) | the repository variable `ZTS_PACKAGES` (`name#version`, comma-separated) — **outside the repository and not watched by the checker**. On a Base bump, compare Base's ZTS-only dependencies with the variable and update it together with the pin ([workflows.md](workflows.md#fhir-packages-from-the-bfarm-zts)) |
 | Publication support repos (`HL7/fhir-ig-history-template`, `HL7/fhir-web-templates`) | commit-SHA `ref:` pins in `go-publish.yml` **only** (the two checkout steps). **Not watched by the checker** — re-resolve by hand when preparing a release; the comment at each pin records the last resolution date |
 | SU-TermServ proxy: the `medizininformatik-initiative/kerndatensatz-meta` `nginx.conf` ref **and** the nginx proxy image digest | commit-SHA / digest pins in `module-release.yml` and `go-publish.yml`. Keep the two identical, for the same reason as the toolchain pins above; nothing cross-checks these. **Not watched by the checker** — re-resolve both by hand when preparing a release. The preview build's proxy configuration and image pin sit in the template's `ci_build.yml` |
-| Template reusable workflows and action (`mii-kds-module-template`: `ci_build.yml`, `ci_dotnet_validation.yml`, `ci_java_validation.yml`, `zts-packages`) | `uses: …@<commit-SHA> # vX.Y.Z` in `ig-publisher.yml` (`ci_build.yml`), `validation.yml` (both validation workflows), `module-release.yml` and `go-publish.yml` (`zts-packages`). Bumped together by the Dependabot group `mii-kds-module-template`; keep all five pins on the same template release |
+| Template reusable workflows and action (`mii-kds-module-template`: `ci_build.yml`, `ci_dotnet_validation.yml`, `ci_java_validation.yml`, `ci_sync_scripts.yml`, `zts-packages`) | `uses: …@<commit-SHA> # vX.Y.Z` in `ig-publisher.yml` (`ci_build.yml`), `validation.yml` (both validation workflows), `sync-scripts.yml` (`ci_sync_scripts.yml`), `module-release.yml` and `go-publish.yml` (`zts-packages`). Bumped together by the Dependabot group `mii-kds-module-template`; keep all six pins on the same template release |
 | Dev container (base-image digest, feature versions, SUSHI/Jekyll installs) | `.devcontainer/devcontainer.json` — a synced file: new pins arrive with a template release ([below](#files-synced-from-the-module-template)), never by editing it here. **Meant to be pin-for-pin identical (same image digest and tool pins; the `name` field and comments differ) to the dev container in [`ig-template-mii-kds`](https://github.com/medizininformatik-initiative/ig-template-mii-kds)** — the template package and the modules built from it must agree on the toolchain; nothing cross-checks them, and drifted pins mean a module builds in one environment and fails in the other |
 
 Until a pin's file lands, the tracking issue shows a `pin not found` row — a
@@ -110,6 +110,10 @@ its `target-branch`) and `.devcontainer/`; the decision is ADR 0016 in
   pull request is merged.
 
 Run it locally with `bash scripts/sync-scripts.sh` (`--check` only compares).
+Dependabot reads its configuration from `main`. Until this version of
+`dependabot.yml` is there, it can still propose dev container features; close
+such a pull request, the sync check fails on it.
+
 Never edit a synced file here. Fix it in the template, or put what only this
 module needs into a file of its own and list it in `scripts/MODULE.md`.
 
