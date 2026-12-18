@@ -24,7 +24,7 @@ Das Szenario beschreibt die NLP-Verarbeitungskette des Beispiels „Amanda Alzhe
   "version" : "2027.0.0",
   "name" : "NlpPipelineAmandaAlzheimer",
   "status" : "active",
-  "date" : "2026-12-18T09:02:02+00:00",
+  "date" : "2026-12-18T09:08:06+00:00",
   "publisher" : "NUM-DIZ",
   "contact" : [{
     "name" : "NUM-DIZ",
