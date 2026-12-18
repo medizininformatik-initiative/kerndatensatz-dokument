@@ -80,13 +80,19 @@ Author identity is the configured human committer.
   and rebuild.
 - **The single convention checker** is `wiki-consistency-check` +
   `scripts/convention-check.mjs` (placeholder-aware). Do not add a second
-  metadata linter. `convention-check.yml` also runs `scripts/language-model-check.sh`
+  metadata linter. `convention-check.yml` also runs `scripts/module-check.mjs`
+  (this module's own checks, M12 to M14) and `scripts/module-language-check.sh`
   — a separate concern (see below), not a second metadata linter.
+- **Synced files are not edited here.** `sync-scripts.yml` overwrites
+  `scripts/` (except the files in [`scripts/MODULE.md`](scripts/MODULE.md)),
+  `.github/dependabot.yml` (except its `target-branch`) and `.devcontainer/`
+  from the latest release of `mii-kds-module-template`, and fails a pull request
+  that changes them. Fix them in the template, or add a file of this module.
 - **This module is EN-first** (`sushi-config.yaml`: `i18n-default-lang: en`):
   the source pages are `input/pagecontent/**`, `input/intro-notes/**` and
   `input/includes/menu.xml`, the translation lives under `input/translations/de/**`. Every change to a source
   page has to be carried into its German twin in the same commit.
-  `scripts/language-model-check.sh` guards this model: it checks the three
+  `scripts/module-language-check.sh` guards this model: it checks the three
   language settings in `sushi-config.yaml`, that git tracks no English
   translation folder and that every German twin has an English source and the
   header naming it, and it fails on prose that calls German the default

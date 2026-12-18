@@ -19,6 +19,12 @@ const WORKFLOWS = [
   ".github/workflows/go-publish.yml",
   ".github/workflows/ig-publisher.yml",
   ".github/workflows/module-release.yml",
+  // Template-repo only — the first-run bootstrap removes it from a created
+  // module, which readIfPresent below tolerates. It matters here because the
+  // release demo is the artifact the Pages root index calls "the release": a
+  // demo rendered by a different IG Publisher than the previews it is compared
+  // against would be a silent difference in exactly that artifact.
+  ".github/workflows/release-demo.yml",
 ];
 
 const KEYS = ["PUBLISHER_VERSION", "PUBLISHER_SHA256", "SUSHI_VERSION", "JEKYLL_VERSION"];
@@ -63,8 +69,8 @@ for (const key of KEYS) {
 }
 
 // validation.yml carries further SUSHI pins in a different shape: a
-// reusable-workflow input with a repository-variable override, in each job
-// that passes one. parseWorkflowEnvPin would return the literal `${{`, so read
+// reusable-workflow input with a repository-variable override, once per job
+// (.NET and Java). parseWorkflowEnvPin would return the literal `${{`, so read
 // every fallback literal directly.
 test("validation.yml's SUSHI fallbacks match the build workflows", () => {
   const text = readIfPresent(".github/workflows/validation.yml");

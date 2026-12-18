@@ -15,7 +15,7 @@
 //   node scripts/po-to-data.mjs            # (re)write input/data/translations_<lang>.json
 //   node scripts/po-to-data.mjs --check    # exit 1 when a committed file is stale
 //
-// convention-check M14 runs the --check semantics on every build.
+// module-check.mjs (M14) runs the --check semantics on every build.
 import { readdirSync, readFileSync, writeFileSync, mkdirSync, existsSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";

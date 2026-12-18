@@ -33,7 +33,7 @@ sources under `input/translations/de`). The module was DE-first for
 switched back to EN-first on 2026-12-17. Everything below works the same for a
 further language — replace `de` with that language code, add it to
 `i18n-lang` **and** `translation-sources`, and extend the structural checks in
-`scripts/language-model-check.sh`, which accept only `de`.
+`scripts/module-language-check.sh`, which accept only `de`.
 
 > **Why translation is *additive*:** you never edit the English source to
 > translate it. Each language gets its own file beside the source, and a part
@@ -78,7 +78,7 @@ source, `input/translations/de/intro-notes/<file>` its German twin.
 - Keep structure, headings and links 1:1 with the English source page, and
   change the German twin in the same commit as its source.
 - Keep the comment header the existing twins carry, which names the English
-  source file; `scripts/language-model-check.sh` fails on a twin without it.
+  source file; `scripts/module-language-check.sh` fails on a twin without it.
   In an intro note the comment must not be on the first line:
   IG Publisher 3.x stops the `-go-publish` run on an intro note that starts
   with `<` (`FILE_MAY_BE_HTML`).
@@ -342,7 +342,7 @@ moves between them.
 
 1. Add the code to `i18n-lang` **and** a matching entry to `translation-sources`
    in `sushi-config.yaml`, and extend the structural checks in
-   `scripts/language-model-check.sh` (and its tests) to accept them, in the
+   `scripts/module-language-check.sh` (and its tests) to accept them, in the
    same commit.
 2. Create `input/translations/<lang>/` with `pagecontent/`, `intro-notes/` and
    `includes/menu.xml`.

@@ -6,7 +6,8 @@ reader could predict, so there is only this one.
 
 The name matters: `go-publish.yml` checks this repository out into `automation/`
 and calls `automation/scripts/...`, so the path is a contract with the
-publication workflow.
+publication workflow. The same helper lives at the same path in
+`ig-template-mii-kds`.
 
 ## Publication automation
 
@@ -18,25 +19,33 @@ list — not a glob, because this directory now holds unrelated helpers too.
 
 | Script | What it does |
 | --- | --- |
-| `copy-localized-table-backgrounds.sh` | Copies the per-language table background assets into the release build and the staged site |
+| `copy-localized-table-backgrounds.sh` | Copies the per-language table background assets into the staged site |
 | `fix-cloud-redirects.mjs` | Rewrites cloud redirects in the staged publication webroot |
 | `fix-ig-registry-entry.mjs` | Produces the reviewable FHIR IG Registry patch |
 | `fix-publication-history-links.mjs` | Repairs history links across published versions |
-| `install-history-template.mjs` | Installs the HL7 history template into a webroot. Helper for importing an existing publication history; no workflow step runs it, only its unit tests run |
-| `merge-publication-webroot.mjs` | Replaces the site content with a published webroot and keeps the branch previews. Helper for the same import; no workflow step runs it, only its unit tests run |
+| `install-history-template.mjs` | Installs the HL7 history template into the webroot |
+| `merge-publication-webroot.mjs` | Merges the new version into the existing publication webroot |
 | `verify-preview-preservation.mjs` | Asserts no branch preview was destroyed by a publication |
 
-## Other helpers
+## This template's own helpers
 
 | Script | What it does | Run by |
 | --- | --- | --- |
+| `first-run-bootstrap.sh` | One-time setup of a created module: branches, protection, removal of template-only files. **Not synced:** it runs once, from the copy a new module starts with | a module author, once |
 | `convention-check.mjs` | Asserts the MII metadata contract (id/canonical/name/packageId, pinned versions) and that OPTIONAL (0..1) menu pages are decided before a release (M9, `docs/optional-pages.md`) | `convention-check.yml` |
-| `po-to-data.mjs` | Derives `input/data/translations_<lang>.json` from `input/translations/<lang>/*.po` so pages that generate tables with the publisher's `sql`/`sqlToData` directives can look up translated resource text in Liquid (`--check` = parity only; convention-check M14) | local, before committing translation changes |
-| `language-model-check.sh` | Fails the build when the language settings in `sushi-config.yaml`, a tracked file in an English translation folder, a German twin without its header, or prose contradict the English-default / German-translation language model | `convention-check.yml` |
+| `language-model-check.sh` | Fails the build when prose contradicts the English-default / German-translation language model | `convention-check.yml` |
 | `check-updates.mjs` | Reports drift between the pinned toolchain and what upstream released | `dependency-check.yml` |
-| `meta-pin-drift.mjs` | Warns when the module's direct pins of HL7 Terminology and the HL7 Extensions Pack differ from the versions the pinned Meta package ships | `dependency-check.yml` |
-| `set-su-termserv-secrets.sh` | Validates an SU-TermServ client certificate and uploads it as repository secrets | a maintainer, once per certificate |
-| `seed-comparison-cache.sh` | Places the previous release's `package.tgz` (a GitHub Release asset) into `~/.fhir/packages` so the publisher's `version-comparison` can load it; skips versions on packages.fhir.org and is a no-op without an active parameter | the template's `ci_build.yml` (through `ig-publisher.yml`), `module-release.yml`, `go-publish.yml` (before the publisher) |
+| `sushi-dependencies.mjs` | The one reader of `sushi-config.yaml`'s `dependencies:` block, in every form SUSHI accepts (short, long with `version` + `uri`, inline map). Not run on its own | imported by `convention-check.mjs`, `check-updates.mjs` and, through it, `meta-pin-drift.mjs` |
+| `sync-ig-template.sh` | Re-vendors `ig-template/`, or fails on drift (`--check`) | `sync-ig-template.yml` |
+| `resolve-ig-template-source.sh` | Resolves which template repository the sync reads from, and whether it is reachable | `sync-ig-template.yml` (both jobs, before the sync step) |
+| `sync-scripts.sh` | Keeps a module's synced files (ADR 0016) in step with this template: refreshes `scripts/`, `.github/dependabot.yml` (with the module's target branch) and `.devcontainer/` from the latest release tag, or fails on drift (`--check`); template-only tooling is excluded, module-local files are left alone, the source release is recorded in `scripts/.template-sync`; a file the template retired is removed when the module's copy is unchanged (`retired-files.txt`). No-op in this repository | `sync-scripts.yml` |
+| `retired-files.txt` | Files the template removed from `scripts/`, with the git blob SHA of every version it shipped; `sync-scripts.sh` removes unchanged copies in modules. Kept complete by `retired-files.template-test.mjs` | `sync-scripts.yml` |
+| `gen-rendering-demo.py` | Regenerates the demonstration page in both languages from `demo-en.md` / `demo-de.md` + `rendering-demo-codes.json` — run `python3 scripts/gen-rendering-demo.py .` after editing either source; never hand-edit the generated pages | a maintainer, after editing the demo sources |
+| `build-local.sh` | Builds the IG locally with exactly the toolchain CI pins: reads `PUBLISHER_VERSION` / `PUBLISHER_SHA256` / `SUSHI_VERSION` from the module's `ig-publisher.yml`, from the reusable `ci_build.yml` at the ref that file calls, or from the local `ci_build.yml`; verifies the publisher's checksum; `--sushi-only`, `--tx <url>`, `--print-pins` | a module author, locally |
+| `set-su-termserv-secrets.sh` | Validates an SU-TermServ client certificate and uploads it as repository secrets | a maintainer, once |
+| `seed-comparison-cache.sh` | Places the previous release's package (the GitHub Release asset `<package-id>-<version>.tgz`, or the legacy `package.tgz`) into `~/.fhir/packages` so the publisher's `version-comparison` can load it; no-op while the parameter is commented out | `ig-publisher.yml`, `module-release.yml`, `go-publish.yml`, `release-demo.yml` (before the publisher) |
+| `self-check-substitute.sh` | **Template repo only.** The single source of truth for the self-check placeholder values; substitutes them into workspace copies of `sushi-config.yaml`, `ig.ini` and `input/**` — contents *and* file names. With `SELF_CHECK_RELEASE_TAG=vX.Y.Z` the demo IG's CalVer is derived from the tag instead of the fixed draft value, and the value it wrote is reported as `demo_version` | `ig-publisher.yml` (preview), `release-demo.yml` (released demo) |
+| `gen-pages-index.mjs` | **Template repo only.** Generates the `gh-pages` ROOT `index.html` — a plain autoindex-style listing of `branches/dev/` and the latest `demo/<tag>/` (only what exists in the checkout; older demos and other previews stay deployed but deliberately unlisted). Replaced `update-demo-links.mjs`, the conservative repointer of the retired hand-authored landing page | `release-demo.yml`, `ig-publisher.yml` (template repo only), and manually |
 
 ## Moved out of this directory
 
@@ -53,15 +62,13 @@ needed. See [`../skills/README.md`](../skills/README.md) and
 
 ```bash
 node --test scripts/*.test.mjs            # every unit test (what CI runs on a PR)
+node --test scripts/*.template-test.mjs   # scaffold contract — template repo only
 ```
 
 Two of these test the repository rather than a script:
-`toolchain-pins.test.mjs` fails when the `env:` pin blocks of `go-publish.yml`
-and `module-release.yml` stop agreeing (they must be copies — a workflow
-cannot read another workflow's `env:`) or when `validation.yml`'s SUSHI
-fallback differs from their `SUSHI_VERSION`. It skips `ig-publisher.yml`,
-which calls the template's reusable `ci_build.yml`, so the preview pins are
-not compared. `intro-notes.test.mjs` fails when a file in
-`input/intro-notes/` or `input/translations/<lang>/intro-notes/` starts with
-`<`, such as a leading HTML comment: IG Publisher 3.x copies these files into
-the output and stops the `-go-publish` run on them (`FILE_MAY_BE_HTML`).
+`toolchain-pins.test.mjs` fails when the `env:` pin blocks of the four build
+workflows stop agreeing (they must be copies — a workflow cannot read another
+workflow's `env:`; `release-demo.yml` is tolerated as absent because the
+bootstrap removes it from a module), and
+`publication-url-consistency.template-test.mjs` asserts the placeholder metadata
+contract.
