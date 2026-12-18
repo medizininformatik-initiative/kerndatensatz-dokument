@@ -163,13 +163,13 @@ jobs:
           path: kerndatensatz-meta
 
       - name: Set up Java (temurin 17)
-        uses: actions/setup-java@b843ebf9b913146b38da2eaa7aeddf76074ae1ad # v6.1.0
+        uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
         with:
           distribution: temurin
           java-version: "17"
 
       - name: Set up Node.js
-        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: "22"
 
@@ -179,7 +179,7 @@ jobs:
       # JEKYLL_VERSION pin above on Ruby 3.3, as the template's ci_build.yml
       # does for the previews.
       - name: Set up Ruby (for Jekyll)
-        uses: ruby/setup-ruby@7f797815d8adceb1c412e7abefdd1ab4abc47a5f # v1.335.0
+        uses: ruby/setup-ruby@d04e0ade5751d863a3a446549819cebffb0a6973 # v1.349.0
         with:
           ruby-version: "3.3"
 
@@ -349,7 +349,7 @@ jobs:
   # with auto-generated notes (for example, the RELEASE job of kerndatensatz-basis
   # `main.yml` does the same). A human finalizes
   # and PUBLISHES it (wiki step 7), which fires `notify_zulip`. Draft, so the
-  # human can attach the package and edit notes before it goes out.
+  # human can edit the notes before it goes out.
   # ---------------------------------------------------------------------------
   release:
     needs: [guard, build]
@@ -370,20 +370,13 @@ jobs:
           version="${GITHUB_REF#refs/tags/}"
           echo "version=${version}" >> "${GITHUB_OUTPUT}"
 
-      - name: Download the build (package.tgz for the release assets)
-        # Attaching the package to every release is what makes the version
-        # comparison of FUTURE releases work: seed-comparison-cache.sh fetches
-        # the previous version's package.tgz from exactly this asset.
-        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
-        with:
-          name: module-release-build
-          path: release-assets
-
+      # The package of this build is NOT attached: a plain build marks it with a
+      # file:// url and notForPublication. The publication package of
+      # go-publish.yml is attached after the publication (docs/release.md step 9).
       - name: Create the draft GitHub Release
-        uses: softprops/action-gh-release@efb35369e0ad2afab669f228072c1b0d510eae64 # v3.0.3
+        uses: softprops/action-gh-release@76df9a0d4636bcedaa4271df5a97749b18adabf5 # v3.0.6
         with:
           name: "${{ steps.prep.outputs.version }}"
-          files: release-assets/package.tgz
           draft: true
           prerelease: ${{ contains(steps.prep.outputs.version, '-') }}
           generate_release_notes: true
@@ -391,11 +384,11 @@ jobs:
             ## MII KDS module release ${{ steps.prep.outputs.version }}
 
             <!-- DELETE START -->
-            This is a **draft** created automatically from the CalVer tag. The
-            module's FHIR package (`package.tgz`) is already attached — future
-            releases' version comparison fetches the previous package from this
-            asset, so leave it in place. Before publishing (wiki step 7): edit
-            these notes and remove the DELETE blocks.
+            This is a **draft** created automatically from the CalVer tag. Before
+            publishing (wiki step 7): edit these notes and remove the DELETE
+            blocks. No package is attached yet: attach the `package.tgz` that
+            go-publish.yml published on the IG website (docs/release.md step 9),
+            never the one from this workflow's build artifact.
             <!-- DELETE END -->
 
             ### Changes
@@ -407,11 +400,12 @@ jobs:
             ### Next: formal FHIR publication (human-gated)
 
             <!-- DELETE START -->
-            After publishing this release, run the gated **go-publish.yml**
-            (Actions → "Publish release with IG Publisher" → Run workflow):
-            first with `publish: false` (a complete dry run), then — only after
-            review — with `publish: true`. This workflow never triggers
-            go-publish itself. See `docs/release.md`.
+            Before publishing this release, run the gated **go-publish.yml**
+            (Actions → "Publish release with IG Publisher" → Run workflow) with
+            `publish: false`, a complete dry run. After publishing it, run it
+            again with `publish: true`, then check, attach and distribute the
+            package from the IG website. This workflow never triggers
+            go-publish itself. See `docs/release.md` steps 5a and 7 to 9.
             <!-- DELETE END -->
 
             See the auto-generated release notes below.
@@ -422,9 +416,10 @@ jobs:
           {
             echo "### Release drafted — next steps (human-gated)"
             echo
-            echo "1. Finalize and **publish** the draft Release \`${{ steps.prep.outputs.version }}\` (fires the MII Zulip announcement)."
-            echo "2. Run the gated **go-publish.yml** dry run: Actions → \"Publish release with IG Publisher\" → \`release_ref = ${{ steps.prep.outputs.version }}\`, \`publish = false\`."
-            echo "3. After review, re-run go-publish with \`publish = true\`."
+            echo "1. Run the gated **go-publish.yml** dry run: Actions → \"Publish release with IG Publisher\" → \`release_ref = ${{ steps.prep.outputs.version }}\`, \`publish = false\`."
+            echo "2. After review, finalize and **publish** the draft Release \`${{ steps.prep.outputs.version }}\` (fires the MII Zulip announcement)."
+            echo "3. Re-run go-publish with \`publish = true\`."
+            echo "4. Check the \`package.tgz\` on the IG website, attach it to the Release and have it uploaded to Simplifier (docs/release.md step 9)."
             echo
             echo "The two paths never mix: modules release with CalVer via this workflow; the template repos release with SemVer via Release Please. See docs/release.md."
           } >> "${GITHUB_STEP_SUMMARY}"

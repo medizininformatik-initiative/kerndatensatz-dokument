@@ -1,6 +1,6 @@
 # Recipe: first build in the dev container
 
-**Goal.** Go from "I want to author an MII KDS module" to a first local IG build — with
+**Goal.** Go from a fresh clone of this repository to a first local IG build — with
 a working, fully equipped FHIR toolchain (Java 17, Node 22, SUSHI,
 Ruby/Jekyll, Graphviz) — without installing any of those tools on your own
 machine. Everything runs inside a container that VS Code builds for you.
@@ -23,22 +23,16 @@ access (the first build downloads the base image and tools):
 
 ## Steps
 
-1. Create your module repository from this template: on
-   [the template's GitHub page](https://github.com/medizininformatik-initiative/mii-kds-module-template)
-   click **"Use this template" → "Create a new repository"**.
-   Mind the warning in the `README.md`: tick **"Include all branches"** (or
-   run the first-run bootstrap afterwards) so your repository gets the `dev`
-   branch.
-
-   *(You can also run this recipe directly on a clone of the template repo —
-   for example to try the toolchain or to contribute to the template
-   itself.)*
-
-2. Clone **your new module repository** and switch to the `dev` branch:
+1. Clone this repository:
 
    ```sh
-   git clone https://github.com/<your-org>/<your-module-repo>.git
-   cd <your-module-repo>
+   git clone https://github.com/medizininformatik-initiative/kerndatensatz-dokument.git
+   cd kerndatensatz-dokument
+   ```
+
+2. Switch to the `dev` branch:
+
+   ```sh
    git checkout dev
    ```
 
@@ -80,15 +74,7 @@ access (the first build downloads the base image and tools):
 
    Each command must print the version shown in the comment.
 
-7. **Replace the `{{PLACEHOLDER}}` values first — SUSHI cannot compile
-   them.** In a new module, work through the placeholder list in the
-   `sushi-config.yaml` header (`id: mii-ig-{{MODULE_SLUG}}` is not a valid id
-   until you do). On a clone of the template repo itself there is nothing to
-   replace permanently: substitute throwaway values locally and do not commit
-   them — CI does the same for its self-check build
-   (`.github/workflows/ig-publisher.yml`, workspace-only substitution).
-
-   Then run SUSHI to compile the module's FSH sources into FHIR resources:
+7. Run SUSHI to compile the module's FSH sources into FHIR resources:
 
    ```sh
    sushi .
@@ -110,9 +96,9 @@ access (the first build downloads the base image and tools):
    which lists the MII IG template under `trustedTemplates`. Without it,
    IG Publisher 3.0.5 and later stop before the build, because the template
    runs scripts and is not trusted by default. `-tx` sends terminology
-   requests to the server CI falls back to without the SU-TermServ
-   certificate; without it the publisher starts from `tx.fhir.org`, and the
-   local QA can differ from CI's.
+   requests to the server `module-release.yml` and `go-publish.yml` fall back
+   to without the SU-TermServ certificate; without it the publisher starts from
+   `tx.fhir.org`, and the local QA can differ from theirs.
 
    The rendered IG appears in `output/` — open `output/index.html` in a
    browser and read `output/qa.html` (the QA report).
@@ -128,24 +114,25 @@ access (the first build downloads the base image and tools):
    > `Unable to resolve package id` under *Common errors & fixes*.
 
    > **Why the IG Publisher is not pre-installed in the container:** the
-   > publisher version is governed by the repository's CI pin and dependency
+   > publisher version is governed by the workflow pins and the dependency
    > checker, not by the container image. Baking it in would mean rebuilding
    > and re-pinning the container for every publisher bump. Version
-   > `3.0.11` + its SHA-256 above matched the CI pin when this block
-   > was last swept (2026-12-14). **The CI pins are the source of truth** (see
+   > `3.0.11` + its SHA-256 above matched the pins in `go-publish.yml` and
+   > `module-release.yml` when this block was last swept (2026-12-18).
+   > **Those pins are the source of truth** (see
    > [`docs/maintenance.md`](../maintenance.md#where-each-pin-lives-single-source-of-truth))
-   > — if they ever differ from the command above, CI wins.
+   > — if they ever differ from the command above, the workflows win.
 
    > **Terminology note (expected, not an error):** without an SU-TermServ
    > client certificate the publisher resolves terminology against the
    > server of HL7 Deutschland at `https://tx.fhir.de/fhir`. Some
    > MII-specific value sets may not fully expand there — that surfaces as
-   > QA *notes*, not a hard failure. CI behaves the same way: it uses the
-   > MII central terminology server (SU-TermServ,
-   > `https://ontoserver.mii-termserv.de/fhir`) only when the repository
-   > secret with the client certificate is configured, and otherwise falls
-   > back to `tx.fhir.de` with a notice. The build must still succeed in
-   > fallback mode.
+   > QA *notes*, not a hard failure. CI uses the MII central terminology
+   > server (SU-TermServ, `https://ontoserver.mii-termserv.de/fhir`) only when
+   > the secrets with the client certificate are configured, and otherwise
+   > falls back with a notice: `module-release.yml` and `go-publish.yml` to
+   > `tx.fhir.de`, the branch preview to `tx.fhir.org`. The build must still
+   > succeed in fallback mode.
 
 ## Expected result
 
@@ -155,7 +142,7 @@ access (the first build downloads the base image and tools):
 - `sushi .` reports `0 Errors` and the publisher produces
   `output/index.html` plus a QA report.
 - **Green CI build:** pushing your branch gives you the same build in CI
-  (SUSHI + IG Publisher, QA gate) plus a Pages preview under
+  (SUSHI + IG Publisher) plus a Pages preview under
   `branches/<branch>/`.
 
 ## Common errors & fixes
@@ -169,7 +156,7 @@ access (the first build downloads the base image and tools):
 | Publisher or validator stops with `Unable to resolve package id kbv.all.terminology.allergyintolerance#1.0.0` (or `bfarm.terminologien.icdo3#2019.0.0`) | Base 2027.0.0 depends on these two packages, and they exist only on the BfArM ZTS, not on any package registry. | Download both on <https://terminologien.bfarm.de> after accepting the BfArM download conditions there, and unpack each tarball so that `~/.fhir/packages/<name>#<version>/package/package.json` exists (on the **host** when you work in the container — it mounts `~/.fhir`). The conditions forbid redistribution: never commit, upload or share the packages. |
 | Publisher dies with `java.lang.OutOfMemoryError: Java heap space` | The IG Publisher needs more heap than the JVM default; KDS builds with many dependencies are memory-hungry. | Run it with an explicit heap limit: `java -Xmx6g -jar publisher.jar -ig ig.ini -tx https://tx.fhir.de/fhir -fhir-settings .github/fhir-settings.json` (raise to `-Xmx8g` if your machine has the RAM; also raise Docker Desktop's memory limit if the container itself is capped). |
 | Publisher hangs or fails while "Fetching" / "Loading" packages; or errors mention a corrupt package | The FHIR package cache (`~/.fhir/packages`) has a truncated download from an interrupted run. | Delete the offending package directory from `~/.fhir/packages` on the host (or the whole `packages` folder in the worst case) and rebuild — the cache repopulates. |
-| QA report notes that value sets could not be expanded; in CI the log also shows a fallback notice about `tx.fhir.de` | The build used the public server of HL7 Deutschland (locally through `-tx`, in CI because no SU-TermServ client certificate is configured), which does not carry every MII-specific value set. | Expected fallback behavior, not a failure — see the terminology note in step 8. For full expansion a maintainer configures the SU-TermServ client-certificate secret (Germany-only access). |
+| QA report notes that value sets could not be expanded; in CI the log also shows a fallback notice about `tx.fhir.de` or `tx.fhir.org` | The build used a public server (locally `tx.fhir.de` through `-tx`, in CI because no SU-TermServ client certificate is configured), which does not carry every MII-specific value set. | Expected fallback behavior, not a failure — see the terminology note in step 8. For full expansion a maintainer configures the SU-TermServ client-certificate secret (Germany-only access). |
 | `npm install -g` or `gem install` fails with `EACCES` / "permission denied" during post-create | A stale container image from an older configuration. | Run `F1` → **Dev Containers: Rebuild Container Without Cache**. |
 | Downloads fail with TLS/certificate errors | A corporate proxy intercepts TLS. | Configure Docker and VS Code for your proxy (ask your IT for the CA certificate), or build outside the proxied network once. |
 | You edited `.devcontainer/devcontainer.json` but nothing changed | The old container is still running. | `F1` → **Dev Containers: Rebuild Container**. |

@@ -1,8 +1,8 @@
-# Issue form: questions about USING this template repository.
+# Issue form: questions about the MII KDS module "Dokument".
 # General FHIR/profiling questions are redirected to the community channels
 # (see config.yml contact links) — they reach more experts there.
 name: Question
-description: A question about using this template repository (not general FHIR/profiling help).
+description: A question about the module Dokument (not general FHIR/profiling help).
 title: "question: "
 labels: ["question"]
 body:
@@ -13,19 +13,20 @@ body:
         better and faster answers on [chat.fhir.org](https://chat.fhir.org)
         (stream `german/mi-initiative`) or the MII Zulip
         ([mii.zulipchat.com](https://mii.zulipchat.com/), stream
-        `MII-Kerndatensatz`). Use this form for questions specific to **this
-        template repository**.
+        `MII-Kerndatensatz`). Use this form for questions specific to **the
+        module Dokument**.
   - type: textarea
     id: question
     attributes:
       label: Your question
+      description: Name the artifact, page and module version it refers to, if any. Do not include real patient data.
     validations:
       required: true
   - type: textarea
     id: context
     attributes:
       label: Context
-      description: What are you trying to achieve, and what have you tried or read already (README, docs/, recipes)?
+      description: What are you trying to achieve, and what have you tried or read already (Implementation Guide, README)?
     validations:
       required: false
   - type: checkboxes
@@ -33,5 +34,5 @@ body:
     attributes:
       label: Before submitting
       options:
-        - label: I checked the README and searched existing issues.
+        - label: I checked the Implementation Guide and searched existing issues.
           required: true

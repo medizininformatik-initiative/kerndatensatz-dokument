@@ -69,9 +69,6 @@ Alias: $lnc-doc-class-code-vs = http://hl7.org/fhir/ValueSet/document-classcodes
 
 // SNOMED CT
 Alias: $SCT = http://snomed.info/sct
-// --- appended from mii-kds-module-template v0.13.1 aliases.fsh (per-definition merge; module definitions win) ---
-Alias: $sct = http://snomed.info/sct|http://snomed.info/sct/11000274103/version/20261115
-Alias: $loinc = http://loinc.org
 
 // ExampleScenario (R4): R5 cross-version extensions that link scenario instances to real example resources
 Alias: $exs-instance-content = http://hl7.org/fhir/5.0/StructureDefinition/extension-ExampleScenario.instance.content

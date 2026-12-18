@@ -74,6 +74,30 @@ section, so the prose explanation and the technical diff sit side by side.</p>
 
 ---
 
+### Version 2027.0.1
+
+**Date** 2026-12-18 · **Status** release (release 2027)
+
+Corrects the package of [2027.0.0](#version-202700). Profiles, extensions,
+value sets, code systems, examples and dependencies are unchanged apart from
+version and date, so data that conforms to 2027.0.0 also conforms to 2027.0.1.
+Adjust a `meta.profile` that is pinned to `|2027.0.0`.
+
+#### Fixed
+
+* **Package** — the package `2027.0.0` on Simplifier, on packages.fhir.org and
+  in the GitHub Release is a build package: its `package.json` gives a `file://`
+  address instead of the address of this guide and is marked
+  `notForPublication`. Links that other guides generate from it can be broken.
+  Use `2027.0.1` instead of `2027.0.0`. The package `2027.0.0-rc.1` has the
+  same defect; the packages offered on this website do not
+
+#### Known issues
+
+* Unchanged from [2027.0.0](#version-202700)
+
+---
+
 ### Version 2027.0.0
 
 **Date** 2026-12-18 · **Status** release (release 2027)

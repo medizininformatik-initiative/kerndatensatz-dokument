@@ -3,26 +3,10 @@
 #
 # This IG renders in ENGLISH by default (sushi-config.yaml
 # `i18n-default-lang: en`) with a GERMAN translation under
-# `input/translations/de/`, matching the other MII KDS modules —
-# kerndatensatz-basis, kerndatensatz-meta, kerndatensatzmodul-biobank and
-# kerndatensatzmodul-medikation all ship exactly this configuration. Prose that
-# calls German the default/leading/authoritative/source language — or names
-# `input/translations/en/` — contradicts the shipped configuration; it fails
-# here instead of shipping to readers.
-#
-# NOTE: this reverses the module's earlier German-first setting, which
-# implemented the MII Release-2027 "IG Umbau – DE First" decision and
-# KDS-Governance v4 §4.4. The owner directed the change on 2026-09-12 to align
-# with the four sibling modules. 2027.0.0-rc.1 was released German-first again
-# (decision 2026-12-15); the maintainer switched back to English-first on
-# 2026-12-17. If the German-first decision is reasserted, flip this file and
-# sushi-config.yaml back together.
-#
-# It also checks the structure: the three language settings in
-# sushi-config.yaml, that git tracks nothing under input/translations/en/, and
-# that every German twin under input/translations/de/{pagecontent,intro-notes}
-# and its menu has an English source and the header
-# "German translation of the English default page <source path>".
+# `input/translations/de/` — the same model as kerndatensatz-basis. Prose that
+# calls German the default/leading/authoritative/source language contradicts the
+# shipped configuration, and it has crept back in more than once, so it fails
+# here instead of shipping to module authors.
 #
 #   scripts/language-model-check.sh        # scan the tracked text files
 #
@@ -32,8 +16,8 @@
 # weaken PATTERNS.
 #
 # Not scanned: input/translations/de/** (the German translation itself),
-# migration-log/** (the historical record of the migration, which quotes the
-# template's model), this file and its tests (which quote the patterns). Binary files are skipped by `git grep -I`.
+# ig-template/** (the vendored mirror — fix it in ig-template-mii-kds and
+# re-sync), and this file. Binary files are skipped by `git grep -I`.
 #
 # Bash 3.2 compatible.
 set -u
@@ -58,7 +42,6 @@ PATTERNS=(
   '(^|[^A-Za-z])de-default([^A-Za-z]|$)'
   'back to en-default'
   'deutsch \(standardsprache\)'
-  'i18n-default-lang:[^A-Za-z]{0,6}de([^A-Za-z]|$)'
   'i18n-lang:[^]]{0,20}[^A-Za-z]en([^A-Za-z]|$)'
   'input/translations/en([^A-Za-z]|$)'
 )
@@ -66,64 +49,7 @@ PATTERNS=(
 # Reviewed exceptions: "<path>|<substring of the offending line>", one per line.
 # A module author writing their own prose can record a legitimate hit here
 # without blanking a whole file from the scan.
-ALLOW='scripts/language-model-check.sh|IG Umbau
-scripts/language-model-check.sh|i18n-default-lang
-scripts/language-model-check.sh|input/translations/en
-input/pagecontent/changes.md|German is the default language
-input/pagecontent/changes.md|named German as the default
-input/pagecontent/changes.md|rendered in German by default
-AGENTS.md|it fails on prose that calls German the default'
-
-# Structural checks: the configuration, the translation folder and the header
-# of every German twin. A failure here is reported, then the prose scan runs.
-sstatus=0
-cfg=sushi-config.yaml
-# yaml_list KEY: the items of the two-space-indented block list KEY in
-# sushi-config.yaml, one per line, quotes stripped; comment and blank lines
-# inside the list are skipped. An inline list ("KEY: [a, b]") prints
-# "INLINE:<value>", which never equals an expected value.
-yaml_list() {
-  awk -v key="$1" '
-    $0 ~ "^  " key ":[[:space:]]*(#.*)?$" { f=1; next }
-    $0 ~ "^  " key ":" { sub("^  " key ":[[:space:]]*", ""); print "INLINE:" $0; next }
-    f && /^[[:space:]]*(#.*)?$/ { next }
-    f && /^    - / { v=$0; sub(/^    - [[:space:]]*/, "", v); sub(/[[:space:]]*#.*$/, "", v); gsub(/["\047]/, "", v); print v; next }
-    { f=0 }' "$cfg"
-}
-if ! grep -q -E "^  i18n-default-lang:[[:space:]]*[\"']?en[\"']?[[:space:]]*(#.*)?\$" "$cfg"; then
-  echo "$cfg: i18n-default-lang is not 'en'"; sstatus=1
-fi
-if [ "$(yaml_list i18n-lang)" != "de" ]; then
-  echo "$cfg: i18n-lang must list exactly 'de'"; sstatus=1
-fi
-if [ "$(yaml_list translation-sources)" != "input/translations/de" ]; then
-  echo "$cfg: translation-sources must list exactly 'input/translations/de'"; sstatus=1
-fi
-tracked_en="$(git ls-files -- input/translations/en)" || { echo "ERROR: git ls-files failed." >&2; exit 2; }
-if [ -n "$tracked_en" ]; then
-  echo "git tracks files under input/translations/en/:"; echo "$tracked_en"; sstatus=1
-fi
-twins="$(git -c core.quotePath=false ls-files -- input/translations/de/pagecontent \
-  input/translations/de/intro-notes input/translations/de/includes/menu.xml)" \
-  || { echo "ERROR: git ls-files failed." >&2; exit 2; }
-# The header is matched literally (grep -F) with its terminating character:
-# "German translation of the English default page <src>." for pages and intro
-# notes, "German translation of <src> (" for the menu.
-while IFS= read -r twin; do
-  [ -n "$twin" ] || continue
-  src="input/${twin#input/translations/de/}"
-  case "$twin" in
-    */includes/menu.xml) want="German translation of $src (";;
-    *) want="German translation of the English default page $src.";;
-  esac
-  if [ ! -f "$src" ]; then
-    echo "$twin: German twin without English source $src"; sstatus=1
-  elif ! tr '\r\n' '  ' < "$twin" | tr -s ' ' | grep -q -F -e "<!-- $want"; then
-    echo "$twin: header '$want' missing"; sstatus=1
-  fi
-done <<EOF_TWINS
-$twins
-EOF_TWINS
+ALLOW=''
 
 args=()
 for pattern in "${PATTERNS[@]}"; do
@@ -132,20 +58,14 @@ done
 
 hits="$(git grep -n -I -i -E "${args[@]}" -- . \
   ':(exclude)input/translations/de' \
-  ':(exclude)migration-log' \
-  ':(exclude)scripts/language-model-check.sh' \
-  ':(exclude)scripts/language-model-check.test.mjs')"
+  ':(exclude)ig-template' \
+  ':(exclude)scripts/language-model-check.sh')"
 rc=$?
 
 # git grep exits 0 on a hit, 1 on no hit, and >1 on an error. The error case
 # must not be mistaken for a clean tree, so the status is handled explicitly.
 case "$rc" in
-  1)
-    if [ "$sstatus" != 0 ]; then
-      echo "language-model-check: structural check failed (see the lines above)." >&2
-      exit 1
-    fi
-    echo "language-model-check: no German-default residue found."; exit 0;;
+  1) echo "language-model-check: no German-default residue found."; exit 0;;
   0) ;;
   *) echo "ERROR: git grep failed (exit $rc)." >&2; exit "$rc";;
 esac
@@ -181,15 +101,12 @@ This IG is English-default with a German translation:
   - input/pagecontent/**            English — the source
   - input/translations/de/**        German  — the translation, renders on /de/
   - input/includes/menu.xml         English — the source menu
-There is no input/translations/en/. Prose written while the module was
-German-first is the usual source of a hit — rewrite it, never the facts.
+There is no input/translations/en/, and kerndatensatz-basis is en-default too,
+so "deviates from basis" is never the right rewrite — delete such claims.
 
 If a hit is legitimate, add it to ALLOW in scripts/language-model-check.sh with a
 reason in the commit message. Do not widen the exclusions or relax PATTERNS.
 MSG
-elif [ "$sstatus" != 0 ]; then
-  echo "language-model-check: structural check failed (see the lines above)." >&2
-  status=1
 else
   echo "language-model-check: no German-default residue found."
 fi

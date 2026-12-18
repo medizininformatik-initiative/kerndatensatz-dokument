@@ -30,8 +30,8 @@ which are **human-gated**.
 > **Why the hard boundary:** two release systems on one repo corrupt the version
 > history — SemVer automation here would auto-cut tags that fight the MII CalVer
 > process. One repo, one release mechanism. This repository therefore carries
-> only `module-release.yml`, `go-publish.yml` and the preview workflow; the
-> template's own release automation was removed by the first-run bootstrap.
+> only `module-release.yml`, `go-publish.yml`, `publish-simplifier.yml` and the
+> preview workflow; the template's own release automation was removed by the first-run bootstrap.
 
 ### CalVer format
 
@@ -57,18 +57,21 @@ through the release workflow again. For this module it means:
 
 - **The TF KDS (MII Taskforce Kerndatensatz) publishes the package.** It
   uploads the module packages to Simplifier centrally with the Simplifier CLI;
-  the Simplifier package release page (wiki step 6) is not used. The maintainer
-  uploaded `2027.0.0-rc.1` as a test with Firely Terminal (see step 6).
-  `module-release.yml` attaches the `package.tgz` the IG Publisher built from
-  the tag to the GitHub Release.
+  the Simplifier package release page (wiki step 6) is not used. The file to
+  upload is the one `go-publish.yml` published on the IG website (step 9).
 - **The IG website is still published here**, with the gated `go-publish.yml`
   (steps 5a and 8). Its exported `ig-registry.patch` is not submitted for this
   release: only the Base and Soziodemographische Daten modules release
   directly into the FHIR IG registry.
 - **A release candidate came first.** `2027.0.0-rc.1` was tagged on
   2026-12-17 (tag `v2027.0.0-rc.1`; `module-release.yml` drafted it as a
-  prerelease because the version contains `-`). The final `2027.0.0` follows
-  on the date the TF KDS sets.
+  prerelease because the version contains `-`). The final `2027.0.0`
+  followed on 2026-12-18.
+- **`2027.0.1` replaces the package of `2027.0.0`.** The maintainer had uploaded
+  the packages of `2027.0.0-rc.1` and `2027.0.0` from the GitHub Release. Those
+  came from the plain build of `module-release.yml`, which the IG Publisher
+  marks with a `file://` url and `notForPublication: true`. Since `2027.0.1`
+  that workflow attaches no package, and step 9 checks the file.
 - **Version comparison against `2026.0.1` is configured** but takes effect
   only once the canonical serves `package-list.json` at build time (see the
   note in step 2); `2027.0.0-rc.1` was built without it.
@@ -86,16 +89,16 @@ through the release workflow again. For this module it means:
 | Reusable FHIR validation on the release PR (error gate) | Automated | `validation.yml` |
 | Push the CalVer tag | **Human** | `git push origin v2026.0.1` |
 | Build the IG from the tagged commit (buildability gate) | Automated | `module-release.yml` → `build` |
-| Create the **draft** GitHub Release with generated notes and `package.tgz` attached | Automated | `module-release.yml` → `release` |
+| Create the **draft** GitHub Release with generated notes | Automated | `module-release.yml` → `release` |
 | Dry run of the formal publication on the tag (`publish = false`) | **Human** | `go-publish.yml` (manual) |
-| Edit notes, check the attached package, **publish** the draft | **Human** | GitHub Releases |
+| Edit notes, **publish** the draft | **Human** | GitHub Releases |
 | Announce the published release on the MII Zulip (topic `Releases`) | Automated | `module-release.yml` → `notify_zulip` |
 | Formal FHIR publication of the IG website (`publish = true`, started from `main`) | **Human**, approved by the maintainer in the `publication` environment | `go-publish.yml` (manual) |
-| Release 2027: upload the package to Simplifier | **TF KDS** | Simplifier CLI |
+| Check the published `package.tgz` and attach it to the GitHub Release | **Human** | your machine |
+| Release 2027: upload that package to Simplifier | **TF KDS** | Simplifier CLI |
 
 > **Why a *draft* release, not a published one:** the automation cuts a draft so
-> a human always reviews the notes, checks the attached package and dry-runs the
-> formal publication before anything goes public. Publishing is the deliberate
+> a human always reviews the notes and dry-runs the formal publication before anything goes public. Publishing is the deliberate
 > human act that fires the announcement.
 
 > **Why the build gate:** a tag that does not build never becomes a release, and
@@ -141,10 +144,11 @@ git checkout -b release/v2026.0.1   # release/** arms the strict convention chec
 > script handle only that form), so the comparison appears in the first build
 > after the canonical serves the file — for example through a redirect to the
 > `github.io` copy, which only the operator of the MII website can set up.
-> 2026.0.1 and the ballot packages load from the FHIR package registry. Only a
-> version that is on no registry needs `scripts/seed-comparison-cache.sh`,
-> which fetches the asset named exactly `package.tgz` of a *published* GitHub
-> Release (draft releases are not visible to it). Link the report from the
+> `scripts/seed-comparison-cache.sh` places the previous package in the cache
+> from the *published* GitHub Release (asset `<package-id>-<version>.tgz`, or
+> `package.tgz`; draft releases are not visible to it). Without such an asset,
+> the publisher loads the version from the FHIR package registry, where 2026.0.1
+> and the ballot packages are. Link the report from the
 > changelog only after checking that the build output contains
 > `comparison-v2026.0.1/`. The build then publishes a machine-generated delta at
 > `comparison-v<previous>/index.html` and annotates changed elements on the
@@ -208,6 +212,7 @@ repository is:
 - **`package.json`** (the root FHIR package manifest the MII reusable Java
   validation reads) — `version` and the `dependencies` map must match
   `sushi-config.yaml`; the convention check asserts it (M12).
+- **`.github/ISSUE_TEMPLATE/bug-report.yml`** — the version placeholder.
 - **The version literals in FSH**, so an unbumped literal does not ship
   artifacts pointing at the previous release:
   - `input/fsh/common/Version.fsh` — the `Version` / `PR_CS_VS_Version`
@@ -232,7 +237,7 @@ repository is:
   `resource-approvalDate` extension in `sushi-config.yaml`). `crmi.fsh` takes
   the date at the call site, so bumping the rule set is not enough.
 - **The narrative pages** — `index.md`, `changes.md`, `metadata.md` and
-  `version-history.md`, and their English mirrors under
+  `version-history.md`, and their German mirrors under
   `input/translations/de/pagecontent/`, print the version in prose.
 
 > **Why keep the three `sushi-config.yaml` spots in sync:** the metadata
@@ -282,9 +287,9 @@ Pushing the tag triggers **`module-release.yml`** (automated):
   auto-selected) and uploads `package.tgz` + the QA report as the
   `module-release-build` artifact;
 - the **`release`** job then creates a **draft** GitHub Release named for the tag,
-  with GitHub's auto-generated notes plus a body template to fill in, and
-  attaches `package.tgz` to it (a version containing `-` becomes a
-  prerelease).
+  with GitHub's auto-generated notes plus a body template to fill in (a version
+  containing `-` becomes a prerelease). It attaches no package: the one from
+  this build is not meant for publication (step 9).
 
 > **The `guard` job:** it detects unreplaced `{{…}}` placeholders and skips every
 > downstream job with a `::notice`. In this module the placeholders are filled,
@@ -330,26 +335,12 @@ git tag v2026.0.1 && git push origin v2026.0.1
 > **Why before publishing:** publishing the draft announces the release on the
 > MII Zulip, and a tag that has been announced should not move any more.
 
-### 6. Package publishing — *TF KDS (Release 2027)*
+### 6. Package publishing — *after step 8*
 
 The wiki's Simplifier "bake pipeline" step has no counterpart here: the IG
-Publisher builds the package. For Release 2027 the TF KDS uploads it to
-Simplifier centrally with the Simplifier CLI
-([the transition rule](#release-2027-the-transition-rule)), and the Simplifier
-package release page is not used. `go-publish.yml` (step 8) publishes the IG
-website, not the package on Simplifier.
-
-`2027.0.0-rc.1` is the exception: the maintainer uploaded the `package.tgz` of
-its GitHub Release as a test. Agree with the TF KDS who uploads a version
-before anyone does, because a package version on Simplifier cannot be removed
-afterwards, only unlisted. The upload with
-[Firely Terminal](https://docs.fire.ly/projects/Firely-Terminal/) (needs a
-Simplifier account with a licence and rights on the package):
-
-```bash
-fhir login                         # asks for the Simplifier e-mail and password
-fhir publish-package package.tgz   # no --team: the package id already exists
-```
+Publisher builds the package. The package that may be distributed exists only
+once `go-publish.yml` has published the IG website (step 8), so this happens in
+[step 9](#9-distribute-the-package--human-simplifier-tf-kds-release-2027).
 
 ### 7. Finalize and publish the GitHub Release — *human*
 
@@ -357,10 +348,7 @@ Only once the dry run (step 5a) has passed:
 
 1. Open the **draft** release the automation created.
 2. Edit the notes; remove the `<!-- DELETE START/END -->` blocks.
-3. Check that `package.tgz` is attached — the `release` job attaches it. Leave
-   it in place: the version comparison of later releases fetches it from there
-   if the version is on no package registry.
-4. Change the release from **draft** to **published**.
+3. Change the release from **draft** to **published**.
 
 Publishing fires the **`notify_zulip`** job (automated): it posts to the MII
 Zulip organisation, stream `MII-Kerndatensatz`, **topic `Releases`**.
@@ -399,13 +387,59 @@ workflow of the dry run in step 5a, now for real:
 > only *points at* go-publish (in the release notes and the job summary) — it
 > never dispatches it. The maintainer owns the decision to publish, every time.
 
+### 9. Distribute the package — *human; Simplifier: TF KDS (Release 2027)*
+
+Only after the publication run of step 8. The IG Publisher produces two
+different packages for a release:
+
+| Package | `url` in `package.json` | `notForPublication` | Use |
+| --- | --- | --- | --- |
+| `<IG website>/<version>/package.tgz` from `go-publish.yml` | the version's address | not set | **everywhere** |
+| `module-release-build` artifact from `module-release.yml` | `file://…` | `true` | never distribute |
+
+1. Download the published package and check it. The script compares id, version,
+   canonical and `url` with `publication-request.json` and `sushi-config.yaml`
+   and rejects a build package:
+
+   ```bash
+   curl -fsSLO https://medizininformatik-initiative.github.io/kerndatensatz-dokument/2026.0.1/package.tgz
+   node scripts/check-publication-package.mjs package.tgz   # must exit with 0
+   ```
+
+2. Attach it to the GitHub Release under exactly this name. The version
+   comparison of later releases fetches it from there:
+
+   ```bash
+   gh release upload v2026.0.1 package.tgz
+   ```
+
+3. Upload **this file** to Simplifier. For Release 2027 the TF KDS does that;
+   give them the website address of the package and agree on who uploads,
+   because a version on Simplifier cannot be replaced or removed afterwards,
+   only unlisted. If the upload is yours, there are two ways:
+   - Actions → **"Publish package to Simplifier"**
+     ([`publish-simplifier.yml`](../.github/workflows/publish-simplifier.yml))
+     → **Run workflow** from `main`. It downloads and checks the published
+     package itself and waits for the approval in the `publication`
+     environment. It needs the Simplifier secrets
+     ([secrets.md](secrets.md#simplifier-login)).
+   - [Firely Terminal](https://docs.fire.ly/projects/Firely-Terminal/) with a
+     Simplifier account that has a licence and rights on the package:
+
+     ```bash
+     fhir login                         # asks for the Simplifier e-mail and password
+     fhir publish-package package.tgz   # no --team: the package id already exists
+     ```
+
 ### Post-release checklist (from the wiki)
 
 - [ ] Verify the release is visible on GitHub.
 - [ ] Run `go-publish` with `publish = true` (the dry run ran before step 7).
 - [ ] Submit the IG-registry PR from `ig-registry.patch` — not for Release 2027.
-- [ ] Release 2027: once the TF KDS has uploaded the package, check that
-      Simplifier lists the version.
+- [ ] Attach the checked package to the GitHub Release (step 9).
+- [ ] Once the package is on Simplifier, download it from there
+      (`https://packages.simplifier.net/<package id>/<version>`) and run
+      `scripts/check-publication-package.mjs` on it.
 - [ ] Announce to any other relevant stakeholders.
 - [ ] Update the MII
       [CDS Modules version overview](https://github.com/medizininformatik-initiative/kerndatensatz-meta/wiki/%C3%9Cbersicht-%C3%BCber-Versionen-der-Kerndatensatz%E2%80%90Module).

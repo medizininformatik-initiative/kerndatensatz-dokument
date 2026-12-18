@@ -14,14 +14,6 @@ single job from start to a checkable result.
 | [first build in the dev container](first-build-in-devcontainer.md) | You need a working toolchain without installing anything |
 | [decide an optional page](remove-an-optional-page.md) | You are keeping or removing one of the optional (0..1) menu entries |
 
-## Inherited from the module template
-
-These two describe the one-time setup that produced this repository. They have
-already run here; they are kept as the record of what was done.
-
-| Recipe | What it records |
-| --- | --- |
-
 ## Authoring content
 
 | Recipe | Use it when |

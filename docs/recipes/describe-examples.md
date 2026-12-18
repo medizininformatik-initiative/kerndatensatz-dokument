@@ -12,33 +12,37 @@ and that validate.
   protection, not from this repository. Use obviously artificial names, e.g.
   `Max Mustermann-Testpatient`.
 - **Recommended — tag examples as test data.** kerndatensatz-basis marks its
-  examples with the test-data label `v3-ActReason#HTEST`, and this scaffold
-  copies that via `input/fsh/rulesets/test-data-label.fsh`; it marks the
-  instance as test health data wherever it travels.
+  examples with the test-data label `v3-ActReason#HTEST`; the RuleSet
+  `TestDataLabel` in `input/fsh/rulesets/test-data-label.fsh` does the same. It
+  marks the instance as test health data wherever it travels. The existing
+  examples do not insert it yet.
 - **Recommended — do not declare `meta.profile`** unless implementers are
   genuinely expected to populate it in production (HL7's IG best-practice
-  guidance). The publisher validates the example against the profile anyway (via
-  `Usage: #example` and the `profile-test-cases` harness).
+  guidance). The publisher validates the example against the profile anyway:
+  SUSHI records it as `exampleCanonical` in the ImplementationGuide resource. The
+  existing `DocumentReference` examples do declare `meta.profile`; with this
+  module's configuration, SUSHI also adds it to examples that do not.
 
 ## Steps
 
-1. Create the instance under `input/fsh/instances/`, named after what it shows:
+1. Create the instance under `input/fsh/examples/`, named after what it shows:
 
    ```fsh
-   Instance: ExamplePatientMinimal
-   InstanceOf: MII_PR_{{MODULE_NAME}}_Patient
+   Instance: ExampleDokumentMinimal
+   InstanceOf: MII_PR_Dokument_Dokument
    Usage: #example
-   Title: "Example: minimal conformant patient"
+   Title: "Beispiel: minimales konformes Dokument"
    Description: "Kleinstes konformes Beispiel …"
    * insert TestDataLabel
-   * name.family = "Mustermann-Testpatient"
+   * status = #current
+   // … the other mandatory elements of the profile
    ```
 
 2. Give it a `Title:` that says what the example *demonstrates*, not just what it
    is — the title is what readers see in the artifact list.
 3. Cover the interesting cases, not just the happy path: at minimum one example
    per profile, and ideally one that exercises **every** Must Support element and
-   every extension your module defines.
+   every extension the module defines.
 4. Explain the example where it needs explaining — either in its `Description:`
    or in the profile's notes file (see [render profiles](render-profiles.md)).
 5. Build and open the profile page: your example is listed under **Examples**.

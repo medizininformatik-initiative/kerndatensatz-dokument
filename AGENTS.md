@@ -14,7 +14,7 @@ migrated from Simplifier onto the
 scaffold (v0.13.1) and is built with the HL7 IG Publisher; the migration record
 is [`migration-log/migration-report.md`](migration-log/migration-report.md).
 
-It releases with **CalVer `YYYY.n.n`** (currently `2027.0.0`) via
+It releases with **CalVer `YYYY.n.n`** (currently `2027.0.1`) via
 `.github/workflows/module-release.yml` — **never SemVer, never Release Please**.
 
 The **look** of the IG comes from the MII IG template
@@ -59,9 +59,11 @@ Author identity is the configured human committer.
 ## Guardrails
 
 - **One release mechanism: CalVer.** This module releases only with CalVer
-  `YYYY.n.n` via `module-release.yml` (the GitHub release, with `package.tgz`
-  attached) and the gated `go-publish.yml` (the IG website). For Release 2027
-  the TF KDS uploads the package to Simplifier centrally (the Meta wiki's
+  `YYYY.n.n` via `module-release.yml` (the GitHub release) and the gated
+  `go-publish.yml` (the IG website). Only the `package.tgz` that `go-publish.yml`
+  put on the website may be distributed; check it with
+  `scripts/check-publication-package.mjs`. For Release 2027 the TF KDS uploads
+  it to Simplifier centrally (the Meta wiki's
   transition rule, see [`docs/release.md`](docs/release.md)). Never wire
   SemVer tooling (Release Please or similar) into this repository — two release
   systems on one repo corrupt the version history.
@@ -80,13 +82,19 @@ Author identity is the configured human committer.
   and rebuild.
 - **The single convention checker** is `wiki-consistency-check` +
   `scripts/convention-check.mjs` (placeholder-aware). Do not add a second
-  metadata linter. `convention-check.yml` also runs `scripts/language-model-check.sh`
+  metadata linter. `convention-check.yml` also runs `scripts/module-check.mjs`
+  (this module's own checks, M12 to M14) and `scripts/module-language-check.sh`
   — a separate concern (see below), not a second metadata linter.
+- **Synced files are not edited here.** `sync-scripts.yml` overwrites
+  `scripts/` (except the files in [`scripts/MODULE.md`](scripts/MODULE.md)),
+  `.github/dependabot.yml` (except its `target-branch`) and `.devcontainer/`
+  from the latest release of `mii-kds-module-template`, and fails a pull request
+  that changes them. Fix them in the template, or add a file of this module.
 - **This module is EN-first** (`sushi-config.yaml`: `i18n-default-lang: en`):
   the source pages are `input/pagecontent/**`, `input/intro-notes/**` and
   `input/includes/menu.xml`, the translation lives under `input/translations/de/**`. Every change to a source
   page has to be carried into its German twin in the same commit.
-  `scripts/language-model-check.sh` guards this model: it checks the three
+  `scripts/module-language-check.sh` guards this model: it checks the three
   language settings in `sushi-config.yaml`, that git tracks no English
   translation folder and that every German twin has an English source and the
   header naming it, and it fails on prose that calls German the default
@@ -180,11 +188,6 @@ hand-copy the content into the runtime directories.
 
 ## Where the module-lifecycle recipes come from
 
-`docs/` was inherited from `mii-kds-module-template` and kept as this module's
-own documentation. The one-time first-run bootstrap
-(the (completed) first-run setup) has
-already run here; the recipe and
-[`scripts/first-run-bootstrap.sh`](scripts/first-run-bootstrap.sh) stay as the
-record of what it did. Pages that describe creating a *new* module carry an
-"inherited from the template" note — read them as reference, not as work to do
-in this repository.
+`docs/` was inherited from `mii-kds-module-template` and is kept as this
+module's own documentation. The template's one-time first-run setup has already
+run here; its recipe and script are no longer part of this repository.
