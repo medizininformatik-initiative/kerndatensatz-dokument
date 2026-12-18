@@ -1,8 +1,6 @@
-# Extensions - MII IG Dokument v2027.0.0-rc.1
+# Extensions - MII IG Dokument v2027.0.0
 
 ## Extensions
-
-This page includes translations from the original source language in which the guide was authored. Information on these translations and instructions on how to provide feedback on the translations can be found [here](translationinfo.md).
 
 This page lists the FHIR extensions defined by the **Dokument** module Extensions carry information the base resources and profiles cannot express; the profiles that use them are on the [Profiles](profiles.md) page.
 

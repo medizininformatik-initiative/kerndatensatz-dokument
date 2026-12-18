@@ -1,4 +1,4 @@
-# MII EX Dokument NLP Processing Status - MII IG Dokument v2027.0.0-rc.1
+# MII EX Dokument NLP Processing Status - MII IG Dokument v2027.0.0
 
 ## Extension: MII EX Dokument NLP Processing Status 
 
@@ -120,37 +120,11 @@ Weitere Repräsentationen des Profils: [CSV](../StructureDefinition-mii-ex-dokum
   "resourceType" : "StructureDefinition",
   "id" : "mii-ex-dokument-nlp-processing-status",
   "url" : "https://www.medizininformatik-initiative.de/fhir/ext/modul-dokument/StructureDefinition/mii-ex-dokument-nlp-processing-status",
-  "version" : "2027.0.0-rc.1",
+  "version" : "2027.0.0",
   "name" : "MII_EX_Dokument_NLP_Processing_Status",
-  "_name" : {
-    "extension" : [{
-      "extension" : [{
-        "url" : "lang",
-        "valueCode" : "en"
-      },
-      {
-        "url" : "content",
-        "valueString" : "MII_EX_Dokument_NLP_Processing_Status"
-      }],
-      "url" : "http://hl7.org/fhir/StructureDefinition/translation"
-    }]
-  },
   "title" : "MII EX Dokument NLP Processing Status",
-  "_title" : {
-    "extension" : [{
-      "extension" : [{
-        "url" : "lang",
-        "valueCode" : "en"
-      },
-      {
-        "url" : "content",
-        "valueString" : "MII EX Dokument NLP Processing Status"
-      }],
-      "url" : "http://hl7.org/fhir/StructureDefinition/translation"
-    }]
-  },
   "status" : "active",
-  "date" : "2026-12-17T09:58:24+00:00",
+  "date" : "2026-12-18T05:03:14+00:00",
   "publisher" : "NUM-DIZ",
   "contact" : [{
     "name" : "NUM-DIZ",
@@ -182,19 +156,6 @@ Weitere Repräsentationen des Profils: [CSV](../StructureDefinition-mii-ex-dokum
       "id" : "Extension",
       "path" : "Extension",
       "short" : "MII EX Dokument NLP Processing Status",
-      "_short" : {
-        "extension" : [{
-          "extension" : [{
-            "url" : "lang",
-            "valueCode" : "en"
-          },
-          {
-            "url" : "content",
-            "valueString" : "MII EX Dokument NLP Processing Status"
-          }],
-          "url" : "http://hl7.org/fhir/StructureDefinition/translation"
-        }]
-      },
       "definition" : "Status der NLP-Verarbeitung des referenzierten Dokuments",
       "_definition" : {
         "extension" : [{

@@ -1,4 +1,4 @@
-# MII VS Dokument Fachgebiet - MII IG Dokument v2027.0.0-rc.1
+# MII VS Dokument Fachgebiet - MII IG Dokument v2027.0.0
 
 ## ValueSet: MII VS Dokument Fachgebiet 
 
@@ -31,12 +31,12 @@ No Expansion for this valueset (Unsupported Code System Version)
   },
   "language" : "de",
   "url" : "https://www.medizininformatik-initiative.de/fhir/ext/modul-dokument/ValueSet/mii-vs-dokument-fachgebiet",
-  "version" : "2027.0.0-rc.1",
+  "version" : "2027.0.0",
   "name" : "MII_VS_Dokument_Fachgebiet",
   "title" : "MII VS Dokument Fachgebiet",
   "status" : "active",
   "experimental" : false,
-  "date" : "2026-12-17T09:58:24+00:00",
+  "date" : "2026-12-18T05:03:14+00:00",
   "publisher" : "NUM-DIZ",
   "contact" : [{
     "name" : "NUM-DIZ",

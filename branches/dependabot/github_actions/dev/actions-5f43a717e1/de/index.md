@@ -1,6 +1,8 @@
-# Startseite - MII IG Dokument v2027.0.0-rc.1
+# Startseite - MII IG Dokument v2027.0.0
 
 ## Startseite
+
+Diese Seite enthält Übersetzungen aus der Originalsprache, in der der Leitfaden verfasst wurde. Informationen zu diesen Übersetzungen und Anweisungen zum Abgeben von Feedback zu den Übersetzungen finden Sie [hier](translationinfo.md).
 
 ### Einleitung
 
@@ -13,7 +15,7 @@ Der Kerndatensatz der Medizininformatik-Initiative (MII) dient der standardisier
 | | | |
 | :--- | :--- | :--- |
 | Version | Datum | Status |
-| 2027.0.0-rc.1 | 2026-12-17 | draft |
+| 2027.0.0 | 2026-12-18 | active |
 
 Realm: DE (Jurisdiktion Deutschland). Versionierung nach CalVer `JJJJ.n.n`.
 
@@ -31,7 +33,7 @@ Das Informationsmodell trennt Angaben zur Referenz selbst und den Metadaten der 
 
 Der Textkörper kann vielfältige identifizierende Daten und/oder Metadaten (z.B. Namen, Patienten-ID) enthalten. Der Datenhalter kann eine erfolgte De-Identifizierung dieser Daten durch geeignete `securityLabel` und/oder Codes der Erweiterung NLP-Processing Status ([MII EX Dokument NLP Processing Status](StructureDefinition-mii-ex-dokument-nlp-processing-status.md)) ausdrücken.
 
-Außerdem lässt sich das Herkunftsprojekt einer Dokumentenressource angeben: das Projekt, in dessen Rahmen die Ressource erzeugt oder aufbereitet wurde (zum Beispiel die Methodenplattform GeMTeX), unabhängig von der Initiative, die das Projekt fördert. Es wird als Tag (`meta.tag`) mit einem Code aus dem CodeSystem [MII CS Meta Herkunftsprojekt](CodeSystem-mii-cs-meta-herkunftsprojekt.md) angegeben (siehe [Herkunftsprojekt](implementer-guidance.md#herkunftsprojekt)). Das Attribut **Herkunftsprojekt** ist eine vorgeschlagene Ergänzung des Informationsmodells. Es ist beim Nationalen Steuerungsgremium (NSG) der MII eingereicht; der Beschluss steht aus.
+Außerdem lässt sich das Herkunftsprojekt einer Dokumentenressource angeben: das Projekt, in dessen Rahmen die Ressource erzeugt oder aufbereitet wurde (zum Beispiel die Methodenplattform GeMTeX), unabhängig von der Initiative, die das Projekt fördert. Es wird als Tag (`meta.tag`) mit einem Code aus dem CodeSystem [MII CS Meta Herkunftsprojekt](CodeSystem-mii-cs-meta-herkunftsprojekt.md) angegeben (siehe [Herkunftsprojekt](implementer-guidance.md#herkunftsprojekt)).
 
 ### Zielgruppe
 
@@ -72,7 +74,7 @@ Formale Abhängigkeiten dieses Moduls (siehe `dependencies` in `sushi-config.yam
 | dvmd.kdl.r4 | 2026.0.0 |
 | hl7.fhir.uv.extensions.r4 | 5.4.1 |
 | hl7.terminology.r4 | 7.5.0 |
-| ihe.formatcode.fhir | 1.4.0 |
+| ihe.formatcode.fhir | 1.6.0 |
 | hl7.fhir.uv.crmi | 3.0.0-ballot |
 | hl7.fhir.uv.xver-r5.r4 | 0.1.0 |
 
@@ -91,7 +93,7 @@ Anmerkungen und Kritik wird in Form von 'Issues' im [GitHub Projekt](https://git
 Fachliche Ansprechpartner:innen dieses Moduls:
 
 * Frank Meineke, SMITH
-* Jakob Faller, MIRACUM
+* Marcel Susky, MIRACUM/DigiHub MiHUB
 
 ### Autor:innen (in alphabetischer Reihenfolge)
 

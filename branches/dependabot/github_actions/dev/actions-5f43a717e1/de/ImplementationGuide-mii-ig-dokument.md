@@ -1,6 +1,8 @@
-# MII-ImplementationGuide-Ressource - MII IG Dokument v2027.0.0-rc.1
+# MII-ImplementationGuide-Ressource - MII IG Dokument v2027.0.0
 
 ## MII-ImplementationGuide-Ressource
+
+Diese Seite enthält Übersetzungen aus der Originalsprache, in der der Leitfaden verfasst wurde. Informationen zu diesen Übersetzungen und Anweisungen zum Abgeben von Feedback zu den Übersetzungen finden Sie [hier](translationinfo.md).
 
 Diese ImplementationGuide-Ressource definiert die technischen Details dieser Publikation, einschließlich Abhängigkeiten und Veröffentlichungsparametern.
 
@@ -77,7 +79,7 @@ This publication includes IP covered under the following statements.
 
 * Some content from IHE® Copyright © 2015 [IHE International, Inc](http://www.ihe.net/Governance/#Intellectual_Property) .
 
-* [IHE Format Code set for use with Document Sharing](https://profiles.ihe.net/fhir/ihe.formatcode.fhir/1.4.0/CodeSystem-formatcode.html): [DocumentReference/AmandaAlzheimerAnnotiertesDokument](DocumentReference-AmandaAlzheimerAnnotiertesDokument.md), [DocumentReference/AmandaAlzheimerDeIdentifiziertesDokument](DocumentReference-AmandaAlzheimerDeIdentifiziertesDokument.md), [DocumentReference/AmandaAlzheimerKlartextDokument](DocumentReference-AmandaAlzheimerKlartextDokument.md), [DocumentReference/AmandaAlzheimerOriginalDokument](DocumentReference-AmandaAlzheimerOriginalDokument.md) and [MII_PR_Dokument_Dokument](StructureDefinition-mii-pr-dokument-dokument.md)
+* [IHE Format Code set for use with Document Sharing](https://profiles.ihe.net/fhir/ihe.formatcode.fhir/1.6.0/CodeSystem-formatcode.html): [DocumentReference/AmandaAlzheimerAnnotiertesDokument](DocumentReference-AmandaAlzheimerAnnotiertesDokument.md), [DocumentReference/AmandaAlzheimerDeIdentifiziertesDokument](DocumentReference-AmandaAlzheimerDeIdentifiziertesDokument.md), [DocumentReference/AmandaAlzheimerKlartextDokument](DocumentReference-AmandaAlzheimerKlartextDokument.md), [DocumentReference/AmandaAlzheimerOriginalDokument](DocumentReference-AmandaAlzheimerOriginalDokument.md) and [MII_PR_Dokument_Dokument](StructureDefinition-mii-pr-dokument-dokument.md)
 
 
 * This material contains content from [LOINC](http://loinc.org). LOINC is copyright © 1995-2020, Regenstrief Institute, Inc. and the Logical Observation Identifiers Names and Codes (LOINC) Committee and is available at no cost under the [license](http://loinc.org/license). LOINC® is a registered United States trademark of Regenstrief Institute, Inc.
@@ -101,6 +103,83 @@ This publication includes IP covered under the following statements.
 
 Expansionsparameter sind Query-Parameter, die an eine `ValueSet`- `$expand`-Operation übergeben werden können, um zu steuern, wie das ValueSet expandiert wird — also wie die vollständige Liste der Codes aus der ValueSet-Definition erzeugt wird. Die für diesen IG verwendeten [IG-Parameter](https://hl7.org/fhir/tools/en/CodeSystem-ig-parameters.html) sind in [`sushi-config.yaml`](https://github.com/medizininformatik-initiative/kerndatensatz-dokument/blob/main/sushi-config.yaml) (`parameters:`) deklariert. Dieser Leitfaden pinnt seine Expansionsparameter zusätzlich über ein CRMI-Manifest: die Ressource [`Parameters/mii-param-dokument-manifest`](Parameters-mii-param-dokument-manifest.md) (SNOMED CT German Edition `20261115`), verlinkt über `cqf-expansionParameters` und dem Publisher über `path-expansion-params` / `pin-manifest` bekannt gemacht. Einzelheiten beschreibt die Seite [Metadaten-Übersicht](metadata.md).
 
+* Parameter: system-version
+  * Value: SNOMED CT[DE rel. null 0274]
+* Parameter: system-version
+  * Value: [Artifact Version Policy Codes v3.0.0](http://terminology.hl7.org/7.5.0/CodeSystem-artifact-version-policy-codes.html)
+* Parameter: default-canonical-version
+  * Value: [Shareable CodeSystem](http://hl7.org/fhir/uv/crmi/3.0.0-202701-ballot/StructureDefinition-shareablecodesystem.html)
+* Parameter: default-canonical-version
+  * Value: [Shareable ValueSet](http://hl7.org/fhir/uv/crmi/3.0.0-202701-ballot/StructureDefinition-shareablevalueset.html)
+* Parameter: default-valueset-version
+  * Value: [IHE XDS healthcareFacilityTypeCode v2021-07-06T21:23:52](https://simplifier.net/resolve?scope=de.gematik.isik@6.0.0&canonical=http://ihe-d.de/ValueSets/IHEXDShealthcareFacilityTypeCode)
+* Parameter: default-valueset-version
+  * Value: [IHE XDS practiceSettingCode v2019-05-17T13:46:31](https://simplifier.net/resolve?scope=de.gematik.isik@6.0.0&canonical=http://ihe-d.de/ValueSets/IHEXDSpracticeSettingCode)
+* Parameter: default-valueset-version
+  * Value: [IHE ValueSet of Format Codes for use with Document Sharing v1.6.0](https://profiles.ihe.net/fhir/ihe.formatcode.fhir/1.6.0/ValueSet-formatcode.html)
+* Parameter: default-valueset-version
+  * Value: [IHE XDS formatCode v2018-12-14T17:07:12](https://simplifier.net/resolve?scope=de.gematik.isik@6.0.0&canonical=http://ihe-d.de/ValueSets/IHEXDSformatCodeDE)
+* Parameter: system-version
+  * Value: [MII CS Meta Herkunftsprojekt v2027.0.0](CodeSystem-mii-cs-meta-herkunftsprojekt.md)
+* Parameter: system-version
+  * Value: [MII CS Dokument NLP Processing Status v2027.0.0](CodeSystem-mii-cs-dokument-nlp-processing-status.md)
+* Parameter: default-canonical-version
+  * Value: [MII PR Dokument Dokument](StructureDefinition-mii-pr-dokument-dokument.md)
+* Parameter: default-canonical-version
+  * Value: [http://hl7.org/fhir/SearchParameter/Resource-id|4.0.1](http://hl7.org/fhir/SearchParameter/Resource-id|4.0.1)
+* Parameter: default-canonical-version
+  * Value: [http://hl7.org/fhir/SearchParameter/Resource-profile|4.0.1](http://hl7.org/fhir/SearchParameter/Resource-profile|4.0.1)
+* Parameter: default-canonical-version
+  * Value: [http://hl7.org/fhir/SearchParameter/clinical-identifier|4.0.1](http://hl7.org/fhir/SearchParameter/clinical-identifier|4.0.1)
+* Parameter: default-canonical-version
+  * Value: [http://hl7.org/fhir/SearchParameter/DocumentReference-status|4.0.1](http://hl7.org/fhir/SearchParameter/DocumentReference-status|4.0.1)
+* Parameter: default-canonical-version
+  * Value: [MII_SP_Meta_DocumentReference_Document_Status](https://medizininformatik-initiative.github.io/kerndatensatz-meta/2027.0.0/SearchParameter-mii-sp-meta-dokument-documentreference-doc-status.html)
+* Parameter: default-canonical-version
+  * Value: [http://hl7.org/fhir/SearchParameter/clinical-type|4.0.1](http://hl7.org/fhir/SearchParameter/clinical-type|4.0.1)
+* Parameter: default-canonical-version
+  * Value: [http://hl7.org/fhir/SearchParameter/DocumentReference-category|4.0.1](http://hl7.org/fhir/SearchParameter/DocumentReference-category|4.0.1)
+* Parameter: default-canonical-version
+  * Value: [http://hl7.org/fhir/SearchParameter/clinical-patient|4.0.1](http://hl7.org/fhir/SearchParameter/clinical-patient|4.0.1)
+* Parameter: default-canonical-version
+  * Value: [http://hl7.org/fhir/SearchParameter/DocumentReference-relation|4.0.1](http://hl7.org/fhir/SearchParameter/DocumentReference-relation|4.0.1)
+* Parameter: default-canonical-version
+  * Value: [http://hl7.org/fhir/SearchParameter/DocumentReference-relatesto|4.0.1](http://hl7.org/fhir/SearchParameter/DocumentReference-relatesto|4.0.1)
+* Parameter: default-canonical-version
+  * Value: [http://hl7.org/fhir/SearchParameter/DocumentReference-relationship|4.0.1](http://hl7.org/fhir/SearchParameter/DocumentReference-relationship|4.0.1)
+* Parameter: default-canonical-version
+  * Value: [http://hl7.org/fhir/SearchParameter/DocumentReference-description|4.0.1](http://hl7.org/fhir/SearchParameter/DocumentReference-description|4.0.1)
+* Parameter: default-canonical-version
+  * Value: [http://hl7.org/fhir/SearchParameter/DocumentReference-security-label|4.0.1](http://hl7.org/fhir/SearchParameter/DocumentReference-security-label|4.0.1)
+* Parameter: default-canonical-version
+  * Value: [http://hl7.org/fhir/SearchParameter/DocumentReference-contenttype|4.0.1](http://hl7.org/fhir/SearchParameter/DocumentReference-contenttype|4.0.1)
+* Parameter: default-canonical-version
+  * Value: [http://hl7.org/fhir/SearchParameter/DocumentReference-language|4.0.1](http://hl7.org/fhir/SearchParameter/DocumentReference-language|4.0.1)
+* Parameter: default-canonical-version
+  * Value: [http://hl7.org/fhir/SearchParameter/DocumentReference-location|4.0.1](http://hl7.org/fhir/SearchParameter/DocumentReference-location|4.0.1)
+* Parameter: default-canonical-version
+  * Value: [MII_SP_Meta_DocumentReference_Attachment_Creation](https://medizininformatik-initiative.github.io/kerndatensatz-meta/2027.0.0/SearchParameter-mii-sp-meta-dokument-documentreference-attachment-creation.html)
+* Parameter: default-canonical-version
+  * Value: [http://hl7.org/fhir/SearchParameter/DocumentReference-format|4.0.1](http://hl7.org/fhir/SearchParameter/DocumentReference-format|4.0.1)
+* Parameter: default-canonical-version
+  * Value: [http://hl7.org/fhir/SearchParameter/clinical-encounter|4.0.1](http://hl7.org/fhir/SearchParameter/clinical-encounter|4.0.1)
+* Parameter: default-canonical-version
+  * Value: [http://hl7.org/fhir/SearchParameter/DocumentReference-event|4.0.1](http://hl7.org/fhir/SearchParameter/DocumentReference-event|4.0.1)
+* Parameter: default-canonical-version
+  * Value: [http://hl7.org/fhir/SearchParameter/DocumentReference-period|4.0.1](http://hl7.org/fhir/SearchParameter/DocumentReference-period|4.0.1)
+* Parameter: default-canonical-version
+  * Value: [http://hl7.org/fhir/SearchParameter/DocumentReference-facility|4.0.1](http://hl7.org/fhir/SearchParameter/DocumentReference-facility|4.0.1)
+* Parameter: default-canonical-version
+  * Value: [http://hl7.org/fhir/SearchParameter/DocumentReference-setting|4.0.1](http://hl7.org/fhir/SearchParameter/DocumentReference-setting|4.0.1)
+* Parameter: default-canonical-version
+  * Value: [MII_SP_Meta_DocumentReference_NLP_Processing_Status](https://medizininformatik-initiative.github.io/kerndatensatz-meta/2027.0.0/SearchParameter-mii-sp-meta-dokument-documentreference-nlp-processing-status.html)
+* Parameter: default-canonical-version
+  * Value: [CRMI Shareable ImplementationGuide](http://hl7.org/fhir/uv/crmi/3.0.0-202701-ballot/StructureDefinition-crmi-shareableimplementationguide.html)
+* Parameter: default-canonical-version
+  * Value: [CRMI Publishable ImplementationGuide](http://hl7.org/fhir/uv/crmi/3.0.0-202701-ballot/StructureDefinition-crmi-publishableimplementationguide.html)
+* Parameter: default-canonical-version
+  * Value: [CRMI ImplementationGuide](http://hl7.org/fhir/uv/crmi/3.0.0-202701-ballot/StructureDefinition-crmi-implementationguide.html)
+
 
 
 ## Resource Content
@@ -114,10 +193,10 @@ Expansionsparameter sind Query-Parameter, die an eine `ValueSet`- `$expand`-Oper
     "http://hl7.org/fhir/uv/crmi/StructureDefinition/crmi-publishableimplementationguide",
     "http://hl7.org/fhir/uv/crmi/StructureDefinition/crmi-implementationguide"]
   },
-  "language" : "de",
+  "language" : "en",
   "extension" : [{
     "url" : "http://hl7.org/fhir/StructureDefinition/resource-approvalDate",
-    "valueDate" : "2026-12-17"
+    "valueDate" : "2026-12-18"
   },
   {
     "url" : "http://hl7.org/fhir/StructureDefinition/cqf-knowledgeCapability",
@@ -145,7 +224,7 @@ Expansionsparameter sind Query-Parameter, die an eine `ValueSet`- `$expand`-Oper
     },
     {
       "url" : "version",
-      "valueString" : "2027.0.0-rc.1"
+      "valueString" : "2027.0.0"
     },
     {
       "url" : "uri",
@@ -245,12 +324,12 @@ Expansionsparameter sind Query-Parameter, die an eine `ValueSet`- `$expand`-Oper
     }
   }],
   "url" : "https://www.medizininformatik-initiative.de/fhir/ext/modul-dokument/ImplementationGuide/mii-ig-dokument",
-  "version" : "2027.0.0-rc.1",
+  "version" : "2027.0.0",
   "name" : "MII_IG_Dokument",
   "title" : "MII IG Dokument",
-  "status" : "draft",
+  "status" : "active",
   "experimental" : false,
-  "date" : "2026-12-17",
+  "date" : "2026-12-18",
   "publisher" : "NUM-DIZ",
   "contact" : [{
     "name" : "NUM-DIZ",
@@ -322,7 +401,7 @@ Expansionsparameter sind Query-Parameter, die an eine `ValueSet`- `$expand`-Oper
     "id" : "ihe_formatcode_fhir",
     "uri" : "https://profiles.ihe.net/fhir/ihe.formatcode.fhir/ImplementationGuide/ihe.formatcode.fhir",
     "packageId" : "ihe.formatcode.fhir",
-    "version" : "1.4.0"
+    "version" : "1.6.0"
   },
   {
     "id" : "hl7_fhir_uv_crmi",
@@ -409,7 +488,7 @@ Expansionsparameter sind Query-Parameter, die an eine `ValueSet`- `$expand`-Oper
       },
       {
         "url" : "value",
-        "valueString" : "de"
+        "valueString" : "en"
       }],
       "url" : "http://hl7.org/fhir/tools/StructureDefinition/ig-parameter"
     },
@@ -420,7 +499,7 @@ Expansionsparameter sind Query-Parameter, die an eine `ValueSet`- `$expand`-Oper
       },
       {
         "url" : "value",
-        "valueString" : "en"
+        "valueString" : "de"
       }],
       "url" : "http://hl7.org/fhir/tools/StructureDefinition/ig-parameter"
     },
@@ -431,7 +510,7 @@ Expansionsparameter sind Query-Parameter, die an eine `ValueSet`- `$expand`-Oper
       },
       {
         "url" : "value",
-        "valueString" : "input/translations/en"
+        "valueString" : "input/translations/de"
       }],
       "url" : "http://hl7.org/fhir/tools/StructureDefinition/ig-parameter"
     },
@@ -476,6 +555,17 @@ Expansionsparameter sind Query-Parameter, die an eine `ValueSet`- `$expand`-Oper
       {
         "url" : "value",
         "valueString" : "false"
+      }],
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/ig-parameter"
+    },
+    {
+      "extension" : [{
+        "url" : "code",
+        "valueCode" : "version-comparison"
+      },
+      {
+        "url" : "value",
+        "valueString" : "2026.0.1"
       }],
       "url" : "http://hl7.org/fhir/tools/StructureDefinition/ig-parameter"
     },
@@ -1011,7 +1101,7 @@ Expansionsparameter sind Query-Parameter, die an eine `ValueSet`- `$expand`-Oper
         "reference" : "CapabilityStatement/mii-cps-dokument-capabilitystatement"
       },
       "name" : "MII CPS Dokument CapabilityStatement",
-      "description" : "\n    Das vorliegende CapabilityStatement beschreibt alle verpflichtenden Interaktionen die ein konformes System unterstützen muss,\n    um das Modul Dokument der Medizininformatik Initiative zu implementieren.",
+      "description" : "Das vorliegende CapabilityStatement beschreibt alle verpflichtenden Interaktionen, die ein konformes System unterstützen muss, um das Modul Dokument der Medizininformatik Initiative zu implementieren.",
       "exampleBoolean" : false
     },
     {
@@ -1293,7 +1383,7 @@ Expansionsparameter sind Query-Parameter, die an eine `ValueSet`- `$expand`-Oper
         "extension" : [{
           "extension" : [{
             "url" : "lang",
-            "valueCode" : "en"
+            "valueCode" : "de"
           },
           {
             "url" : "content",
@@ -1305,16 +1395,16 @@ Expansionsparameter sind Query-Parameter, die an eine `ValueSet`- `$expand`-Oper
       "generation" : "html",
       "page" : [{
         "nameUrl" : "index.html",
-        "title" : "Startseite",
+        "title" : "Home",
         "_title" : {
           "extension" : [{
             "extension" : [{
               "url" : "lang",
-              "valueCode" : "en"
+              "valueCode" : "de"
             },
             {
               "url" : "content",
-              "valueString" : "Home"
+              "valueString" : "Startseite"
             }],
             "url" : "http://hl7.org/fhir/StructureDefinition/translation"
           }]
@@ -1323,16 +1413,16 @@ Expansionsparameter sind Query-Parameter, die an eine `ValueSet`- `$expand`-Oper
       },
       {
         "nameUrl" : "guidance.html",
-        "title" : "Anleitung",
+        "title" : "Guidance",
         "_title" : {
           "extension" : [{
             "extension" : [{
               "url" : "lang",
-              "valueCode" : "en"
+              "valueCode" : "de"
             },
             {
               "url" : "content",
-              "valueString" : "Guidance"
+              "valueString" : "Anleitung"
             }],
             "url" : "http://hl7.org/fhir/StructureDefinition/translation"
           }]
@@ -1340,16 +1430,16 @@ Expansionsparameter sind Query-Parameter, die an eine `ValueSet`- `$expand`-Oper
         "generation" : "markdown",
         "page" : [{
           "nameUrl" : "implementer-guidance.html",
-          "title" : "Anleitung für Implementierende",
+          "title" : "Guidance for Implementers",
           "_title" : {
             "extension" : [{
               "extension" : [{
                 "url" : "lang",
-                "valueCode" : "en"
+                "valueCode" : "de"
               },
               {
                 "url" : "content",
-                "valueString" : "Guidance for Implementers"
+                "valueString" : "Anleitung für Implementierende"
               }],
               "url" : "http://hl7.org/fhir/StructureDefinition/translation"
             }]
@@ -1357,16 +1447,16 @@ Expansionsparameter sind Query-Parameter, die an eine `ValueSet`- `$expand`-Oper
           "generation" : "markdown",
           "page" : [{
             "nameUrl" : "kompatibilitaet.html",
-            "title" : "Kompatibilität zu anderen Spezifikationen",
+            "title" : "Compatibility with Other Specifications",
             "_title" : {
               "extension" : [{
                 "extension" : [{
                   "url" : "lang",
-                  "valueCode" : "en"
+                  "valueCode" : "de"
                 },
                 {
                   "url" : "content",
-                  "valueString" : "Compatibility with Other Specifications"
+                  "valueString" : "Kompatibilität zu anderen Spezifikationen"
                 }],
                 "url" : "http://hl7.org/fhir/StructureDefinition/translation"
               }]
@@ -1376,16 +1466,16 @@ Expansionsparameter sind Query-Parameter, die an eine `ValueSet`- `$expand`-Oper
         },
         {
           "nameUrl" : "uml-diagrams.html",
-          "title" : "UML-Diagramme",
+          "title" : "UML Diagrams",
           "_title" : {
             "extension" : [{
               "extension" : [{
                 "url" : "lang",
-                "valueCode" : "en"
+                "valueCode" : "de"
               },
               {
                 "url" : "content",
-                "valueString" : "UML Diagrams"
+                "valueString" : "UML-Diagramme"
               }],
               "url" : "http://hl7.org/fhir/StructureDefinition/translation"
             }]
@@ -1395,16 +1485,16 @@ Expansionsparameter sind Query-Parameter, die an eine `ValueSet`- `$expand`-Oper
       },
       {
         "nameUrl" : "security-and-privacy.html",
-        "title" : "Sicherheit und Datenschutz",
+        "title" : "Security and Privacy",
         "_title" : {
           "extension" : [{
             "extension" : [{
               "url" : "lang",
-              "valueCode" : "en"
+              "valueCode" : "de"
             },
             {
               "url" : "content",
-              "valueString" : "Security and Privacy"
+              "valueString" : "Sicherheit und Datenschutz"
             }],
             "url" : "http://hl7.org/fhir/StructureDefinition/translation"
           }]
@@ -1413,16 +1503,16 @@ Expansionsparameter sind Query-Parameter, die an eine `ValueSet`- `$expand`-Oper
       },
       {
         "nameUrl" : "profiles.html",
-        "title" : "Profile",
+        "title" : "Profiles",
         "_title" : {
           "extension" : [{
             "extension" : [{
               "url" : "lang",
-              "valueCode" : "en"
+              "valueCode" : "de"
             },
             {
               "url" : "content",
-              "valueString" : "Profiles"
+              "valueString" : "Profile"
             }],
             "url" : "http://hl7.org/fhir/StructureDefinition/translation"
           }]
@@ -1436,7 +1526,7 @@ Expansionsparameter sind Query-Parameter, die an eine `ValueSet`- `$expand`-Oper
           "extension" : [{
             "extension" : [{
               "url" : "lang",
-              "valueCode" : "en"
+              "valueCode" : "de"
             },
             {
               "url" : "content",
@@ -1449,16 +1539,16 @@ Expansionsparameter sind Query-Parameter, die an eine `ValueSet`- `$expand`-Oper
       },
       {
         "nameUrl" : "capability-statements.html",
-        "title" : "CapabilityStatements",
+        "title" : "Capability Statements",
         "_title" : {
           "extension" : [{
             "extension" : [{
               "url" : "lang",
-              "valueCode" : "en"
+              "valueCode" : "de"
             },
             {
               "url" : "content",
-              "valueString" : "Capability Statements"
+              "valueString" : "CapabilityStatements"
             }],
             "url" : "http://hl7.org/fhir/StructureDefinition/translation"
           }]
@@ -1467,16 +1557,16 @@ Expansionsparameter sind Query-Parameter, die an eine `ValueSet`- `$expand`-Oper
       },
       {
         "nameUrl" : "search-parameters.html",
-        "title" : "Suchparameter",
+        "title" : "Search Parameters",
         "_title" : {
           "extension" : [{
             "extension" : [{
               "url" : "lang",
-              "valueCode" : "en"
+              "valueCode" : "de"
             },
             {
               "url" : "content",
-              "valueString" : "Search Parameters"
+              "valueString" : "Suchparameter"
             }],
             "url" : "http://hl7.org/fhir/StructureDefinition/translation"
           }]
@@ -1485,16 +1575,16 @@ Expansionsparameter sind Query-Parameter, die an eine `ValueSet`- `$expand`-Oper
       },
       {
         "nameUrl" : "logical-models.html",
-        "title" : "Logische Modelle",
+        "title" : "Logical Models",
         "_title" : {
           "extension" : [{
             "extension" : [{
               "url" : "lang",
-              "valueCode" : "en"
+              "valueCode" : "de"
             },
             {
               "url" : "content",
-              "valueString" : "Logical Models"
+              "valueString" : "Logische Modelle"
             }],
             "url" : "http://hl7.org/fhir/StructureDefinition/translation"
           }]
@@ -1503,16 +1593,16 @@ Expansionsparameter sind Query-Parameter, die an eine `ValueSet`- `$expand`-Oper
       },
       {
         "nameUrl" : "value-sets.html",
-        "title" : "ValueSets",
+        "title" : "Value Sets",
         "_title" : {
           "extension" : [{
             "extension" : [{
               "url" : "lang",
-              "valueCode" : "en"
+              "valueCode" : "de"
             },
             {
               "url" : "content",
-              "valueString" : "Value Sets"
+              "valueString" : "ValueSets"
             }],
             "url" : "http://hl7.org/fhir/StructureDefinition/translation"
           }]
@@ -1521,16 +1611,16 @@ Expansionsparameter sind Query-Parameter, die an eine `ValueSet`- `$expand`-Oper
       },
       {
         "nameUrl" : "code-systems.html",
-        "title" : "CodeSystems",
+        "title" : "Code Systems",
         "_title" : {
           "extension" : [{
             "extension" : [{
               "url" : "lang",
-              "valueCode" : "en"
+              "valueCode" : "de"
             },
             {
               "url" : "content",
-              "valueString" : "Code Systems"
+              "valueString" : "CodeSystems"
             }],
             "url" : "http://hl7.org/fhir/StructureDefinition/translation"
           }]
@@ -1539,16 +1629,16 @@ Expansionsparameter sind Query-Parameter, die an eine `ValueSet`- `$expand`-Oper
       },
       {
         "nameUrl" : "examples.html",
-        "title" : "Beispiele",
+        "title" : "Examples",
         "_title" : {
           "extension" : [{
             "extension" : [{
               "url" : "lang",
-              "valueCode" : "en"
+              "valueCode" : "de"
             },
             {
               "url" : "content",
-              "valueString" : "Examples"
+              "valueString" : "Beispiele"
             }],
             "url" : "http://hl7.org/fhir/StructureDefinition/translation"
           }]
@@ -1562,7 +1652,7 @@ Expansionsparameter sind Query-Parameter, die an eine `ValueSet`- `$expand`-Oper
           "extension" : [{
             "extension" : [{
               "url" : "lang",
-              "valueCode" : "en"
+              "valueCode" : "de"
             },
             {
               "url" : "content",
@@ -1575,16 +1665,16 @@ Expansionsparameter sind Query-Parameter, die an eine `ValueSet`- `$expand`-Oper
       },
       {
         "nameUrl" : "changes.html",
-        "title" : "Änderungshistorie",
+        "title" : "Changelog",
         "_title" : {
           "extension" : [{
             "extension" : [{
               "url" : "lang",
-              "valueCode" : "en"
+              "valueCode" : "de"
             },
             {
               "url" : "content",
-              "valueString" : "Changelog"
+              "valueString" : "Änderungshistorie"
             }],
             "url" : "http://hl7.org/fhir/StructureDefinition/translation"
           }]
@@ -1593,16 +1683,16 @@ Expansionsparameter sind Query-Parameter, die an eine `ValueSet`- `$expand`-Oper
       },
       {
         "nameUrl" : "metadata.html",
-        "title" : "Metadaten-Übersicht",
+        "title" : "Metadata Overview",
         "_title" : {
           "extension" : [{
             "extension" : [{
               "url" : "lang",
-              "valueCode" : "en"
+              "valueCode" : "de"
             },
             {
               "url" : "content",
-              "valueString" : "Metadata Overview"
+              "valueString" : "Metadaten-Übersicht"
             }],
             "url" : "http://hl7.org/fhir/StructureDefinition/translation"
           }]
@@ -1611,16 +1701,16 @@ Expansionsparameter sind Query-Parameter, die an eine `ValueSet`- `$expand`-Oper
       },
       {
         "nameUrl" : "version-history.html",
-        "title" : "Versionierung",
+        "title" : "Versioning",
         "_title" : {
           "extension" : [{
             "extension" : [{
               "url" : "lang",
-              "valueCode" : "en"
+              "valueCode" : "de"
             },
             {
               "url" : "content",
-              "valueString" : "Versioning"
+              "valueString" : "Versionierung"
             }],
             "url" : "http://hl7.org/fhir/StructureDefinition/translation"
           }]
@@ -1629,16 +1719,16 @@ Expansionsparameter sind Query-Parameter, die an eine `ValueSet`- `$expand`-Oper
       },
       {
         "nameUrl" : "ImplementationGuide-mii-ig-dokument.html",
-        "title" : "MII-ImplementationGuide-Ressource",
+        "title" : "MII ImplementationGuide Resource",
         "_title" : {
           "extension" : [{
             "extension" : [{
               "url" : "lang",
-              "valueCode" : "en"
+              "valueCode" : "de"
             },
             {
               "url" : "content",
-              "valueString" : "MII ImplementationGuide Resource"
+              "valueString" : "MII-ImplementationGuide-Ressource"
             }],
             "url" : "http://hl7.org/fhir/StructureDefinition/translation"
           }]
@@ -1647,16 +1737,16 @@ Expansionsparameter sind Query-Parameter, die an eine `ValueSet`- `$expand`-Oper
       },
       {
         "nameUrl" : "translationinfo.html",
-        "title" : "Übersetzungsinformationen",
+        "title" : "Translation Information",
         "_title" : {
           "extension" : [{
             "extension" : [{
               "url" : "lang",
-              "valueCode" : "en"
+              "valueCode" : "de"
             },
             {
               "url" : "content",
-              "valueString" : "Translation Information"
+              "valueString" : "Übersetzungsinformationen"
             }],
             "url" : "http://hl7.org/fhir/StructureDefinition/translation"
           }]

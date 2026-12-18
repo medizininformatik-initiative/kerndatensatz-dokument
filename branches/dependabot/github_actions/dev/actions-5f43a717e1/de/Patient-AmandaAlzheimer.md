@@ -1,4 +1,4 @@
-# Patientin Amanda Alzheimer - MII IG Dokument v2027.0.0-rc.1
+# Patientin Amanda Alzheimer - MII IG Dokument v2027.0.0
 
 ## Beispiel Patient: Patientin Amanda Alzheimer
 

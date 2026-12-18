@@ -1,6 +1,8 @@
-# Änderungshistorie - MII IG Dokument v2027.0.0-rc.1
+# Änderungshistorie - MII IG Dokument v2027.0.0
 
 ## Änderungshistorie
+
+Diese Seite enthält Übersetzungen aus der Originalsprache, in der der Leitfaden verfasst wurde. Informationen zu diesen Übersetzungen und Anweisungen zum Abgeben von Feedback zu den Übersetzungen finden Sie [hier](translationinfo.md).
 
 Diese Seite enthält einen Changelog mit Beschreibung der Änderungen zwischen Versionen.
 
@@ -31,9 +33,35 @@ Ein Versionsabschnitt mit einer Breaking Change ist erst vollständig, wenn er a
 
 **Die Versionsnummer warnt niemanden.** Das KDS-Kalender-Versionsschema (`JJJJ.n.n`) trägt kein Major-Signal wie SemVer — dieser Changelog-Abschnitt ist die *einzige* Warnung, die Lesende bekommen.
 
-**Verlinken Sie das technische Delta.** Ab der zweiten formalen Publikation aktivieren Sie den Versionsvergleich des IG Publishers (`version-comparison`, in `sushi-config.yaml` zu ergänzen — siehe die Seite [Versionierung](version-history.md) zur Einrichtung und ihren Voraussetzungen); er veröffentlicht einen maschinell erzeugten Vergleich unter `comparison-v<Vorversion>/index.html`. Verlinken Sie ihn aus dem Versionsabschnitt, damit die Erläuterung und der technische Diff nebeneinanderstehen.
+**Verlinken Sie das technische Delta.** Der Versionsvergleich des IG Publishers (`version-comparison` in `sushi-config.yaml`, derzeit auf 2026.0.1 gesetzt — siehe die Seite [Versionierung](version-history.md) zur Einrichtung und ihren Voraussetzungen); er veröffentlicht einen maschinell erzeugten Vergleich unter `comparison-v<Vorversion>/index.html`. Verlinken Sie ihn aus dem Versionsabschnitt, damit die Erläuterung und der technische Diff nebeneinanderstehen.
 
 Kennzeichnen Sie solche Einträge deutlich (zum Beispiel mit dem Präfix **BREAKING:**), damit sie beim Überfliegen des Abschnitts nicht übersehen werden können.
+
+-------
+
+### Version 2027.0.0
+
+**Datum** 2026-12-18 · **Status** Release (Release 2027)
+
+Finale Version des Release 2027, gebaut gegen die veröffentlichten Module Meta 2027.0.0 und Basis 2027.0.0. Sie enthält den Release-Kandidaten [2027.0.0-rc.1](#version-202700-rc1) und die folgenden Änderungen. Die Profile sind unverändert; bei den Abhängigkeiten ändert sich nur `ihe.formatcode.fhir`. Der Versionsvergleich gegen 2026.0.1 ist eingerichtet, erzeugt aber erst dann einen Bericht, wenn die MII-Website die Publikationshistorie unter der kanonischen URL ausliefert (siehe [Versionierung](version-history.md)).
+
+#### Geändert
+
+* **Status** — der Leitfaden hat den Status `active` statt `draft`, ebenso das Beispielszenario der NLP-Pipeline
+* **Ansprechpartner** — Marcel Susky (MIRACUM/DigiHub MiHUB) ersetzt Jakob Faller als fachlichen Ansprechpartner auf der [Startseite](index.md); Jakob Faller leitet das Modul nicht mehr
+* **Sprache** — der Leitfaden erscheint wieder standardmäßig auf Englisch, Deutsch ist die Übersetzung unter `/de/`, wie bis `2027.0.0-ballot.2`; nur `2027.0.0-rc.1` erschien standardmäßig auf Deutsch. Browser in einer anderen Sprache als Deutsch oder Englisch landen auf der englischen Fassung; `ImplementationGuide.language` ist `en`, die Seitentitel in der ImplementationGuide-Ressource sind englisch ([#131](https://github.com/medizininformatik-initiative/kerndatensatz-dokument/pull/131))
+* **Englische Texte der Artefakte** — die englischen Texte des Logischen Modells, des ExampleScenario sowie von CodeSystem und Extension zum NLP-Verarbeitungsstatus stehen als Übersetzungs-Extensions im FSH statt in Übersetzungskatalogen; die Texte sind unverändert. Die Mapping-Tabelle der englischen Seite Logical Models zeigt die englischen Definitionen weiterhin, jetzt aus den Übersetzungs-Extensions ([#131](https://github.com/medizininformatik-initiative/kerndatensatz-dokument/pull/131))
+* **Profilübersicht** — die Seite [Profile](profiles.md) listet unter Differential und Snapshot die sieben Invarianten, die `MII_PR_Dokument_Dokument` selbst festlegt (`mii-iv-dokument-dokument-type`, `mii-iv-dokument-dokument-category`, `mii-iv-dokument-nlp-1` bis `-nlp-5`); für die geerbten Regeln verweist sie auf die Artefaktseite ([#124](https://github.com/medizininformatik-initiative/kerndatensatz-dokument/pull/124))
+* **Abhängigkeit** — `ihe.formatcode.fhir` 1.4.0 → 1.6.0; CodeSystem und ValueSet `formatcode` sind in beiden Versionen gleich ([#127](https://github.com/medizininformatik-initiative/kerndatensatz-dokument/pull/127))
+* **Seite des ImplementationGuides** — zeigt die Expansionsparameter des Leitfadens; die Beschreibung des CapabilityStatements beginnt nicht mehr mit Leerzeichen ([#127](https://github.com/medizininformatik-initiative/kerndatensatz-dokument/pull/127))
+* **QA** — die verbleibenden Warnungen sind in `input/ignoreWarnings.txt` begründet unterdrückt ([#127](https://github.com/medizininformatik-initiative/kerndatensatz-dokument/pull/127))
+* **Versionsvergleich** — `version-comparison: "2026.0.1"` ist gesetzt ([#128](https://github.com/medizininformatik-initiative/kerndatensatz-dokument/pull/128))
+
+#### Bekannte Probleme
+
+* **eventCodeList** — unverändert gegenüber 2027.0.0-rc.1 ([#33](https://github.com/medizininformatik-initiative/kerndatensatz-dokument/issues/33))
+* **Format-Code** — betrifft auch 2027.0.0-rc.1: das ValueSet `MII_VS_Dokument_Format_Code` lässt sich nicht expandieren: `IHEXDSformatCodeINTL` aus `de.ihe-d.terminology` 3.0.1 enthält einen Code aus `urn:dicom:uid`, den weder SU-TermServ noch tx.fhir.org kennen. Die Seite des ValueSets zeigt daher keine Expansion; die Ablösung durch `ihe-de.iti.xds-vs` steht aus, wie beim eventCodeList-Problem ([#33](https://github.com/medizininformatik-initiative/kerndatensatz-dokument/issues/33))
+* **Annotationen im NLP-Beispiel** — unverändert gegenüber 2027.0.0-rc.1 ([#103](https://github.com/medizininformatik-initiative/kerndatensatz-dokument/issues/103))
 
 -------
 

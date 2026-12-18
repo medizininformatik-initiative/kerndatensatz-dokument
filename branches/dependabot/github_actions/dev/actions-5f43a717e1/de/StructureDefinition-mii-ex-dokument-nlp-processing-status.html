@@ -7,7 +7,7 @@
 <html xml:lang="de" xmlns="http://www.w3.org/1999/xhtml" lang="de" dir="ltr">
   <head>
     <meta content="text/html;charset=utf-8" http-equiv="Content-Type"/>
-    <title>MII EX Dokument NLP Processing Status - MII IG Dokument v2027.0.0-rc.1</title>
+    <title>MII EX Dokument NLP Processing Status - MII IG Dokument v2027.0.0</title>
 
     <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
     <meta name="author" content="http://hl7.org/fhir"/>
@@ -167,7 +167,7 @@
         <div id="ig-status" data-fhir="generated">
           <p><span style="font-size:12pt;font-weight:bold">MII IG Dokument</span>
             <br/>
-            <span style="display:inline-block;">2027.0.0-rc.1 - Release
+            <span style="display:inline-block;">2027.0.0 - Release
 
 
 
@@ -196,12 +196,8 @@
             </button>
             <a class="navbar-brand hidden" href="http://hl7.org/fhir/R4/index.html">FHIR</a>
             <div class="nav-collapse collapse navbar-inverse-collapse">
-              <!-- Menu in the IG's DEFAULT language (German); the English translation is
-     input/translations/en/includes/menu.xml.
-     The IG Publisher renders the navigation from this file. To translate it,
-     ship a per-language copy at input/translations/<lang>/includes/menu.xml —
-     the `menu:` property in sushi-config.yaml generates a single menu.xml and
-     cannot be translated. -->
+              <!-- German translation of input/includes/menu.xml (the English default menu).
+     Keep the href targets IDENTICAL to the source menu; translate only labels. -->
 <ul xmlns="http://www.w3.org/1999/xhtml" class="nav navbar-nav">
   <li><a href="index.html">Startseite</a></li>
   <li class="dropdown">
@@ -303,7 +299,7 @@
 
 <!-- layouts\layout-ext -->
 <div class="col-12">
-  <!--ReleaseHeader--><p id="publish-box">MII IG Dokument - Local Development build (v2027.0.0-rc.1) built by the FHIR (HL7® FHIR® Standard) Build Tools. See the <a href='https://www.medizininformatik-initiative.de/fhir/ext/modul-dokument/history.html'>Directory of published versions</a></p><!--EndReleaseHeader-->
+  <!--ReleaseHeader--><p id="publish-box">MII IG Dokument - Local Development build (v2027.0.0) built by the FHIR (HL7® FHIR® Standard) Build Tools. See the <a href='https://www.medizininformatik-initiative.de/fhir/ext/modul-dokument/history.html'>Directory of published versions</a></p><!--EndReleaseHeader-->
   
 
 
@@ -371,7 +367,7 @@
       <td colspan="4"><i>Offizielle URL</i>: <span class="copy-text">https://www.medizininformatik-initiative.de/fhir/ext/modul-dokument/StructureDefinition/mii-ex-dokument-nlp-processing-status<button title="Klicken zum Kopieren der URL" class="btn-copy" data-clipboard-text="https://www.medizininformatik-initiative.de/fhir/ext/modul-dokument/StructureDefinition/mii-ex-dokument-nlp-processing-status"/></span>
       </td>
       <td><i>Version</i>:
-      <span class="copy-text">2027.0.0-rc.1<button title="Klicken zum Kopieren der versionierten URL" class="btn-copy" data-clipboard-text="https://www.medizininformatik-initiative.de/fhir/ext/modul-dokument/StructureDefinition/mii-ex-dokument-nlp-processing-status|2027.0.0-rc.1"/></span>
+      <span class="copy-text">2027.0.0<button title="Klicken zum Kopieren der versionierten URL" class="btn-copy" data-clipboard-text="https://www.medizininformatik-initiative.de/fhir/ext/modul-dokument/StructureDefinition/mii-ex-dokument-nlp-processing-status|2027.0.0"/></span>
       </td>
       <td style="text-align: right;border-left-style: hidden" title="Aktivieren Sie dies, um Änderungen seit der letzten offiziellen Veröffentlichung zu sehen">
         <span id="toggle-change-display"><label style="margin:0;font-weight:normal" for="showChanges">Textänderungen hervorheben?</label>
@@ -396,7 +392,7 @@
           
 
             Stand: 
-2026-12-17
+2026-12-18
 
           
         
@@ -438,11 +434,13 @@
 
 <h3 id="beschreibung">Beschreibung</h3>
 
+<!-- German translation of the English default page input/intro-notes/StructureDefinition-mii-ex-dokument-nlp-processing-status-intro.md.
+     Keep structure, headings and links 1:1 with the source; translate only the text. -->
 <!-- Intro-Note zur Extension MII_EX_Dokument_NLP_Processing_Status. Migriert aus
      MIIIGModulDokument/TechnischeImplementierung/FHIRProfile/NLP-Processing-Status-Extension.page.md
      des Simplifier-Leitfadens mii-ig-dokument-de. Der IG-Publisher rendert diesen
      Text oberhalb der generierten Tabellen der Artefakt-Seite; englische
-     Übersetzung: input/translations/en/intro-notes/ (gleicher Dateiname). -->
+     Ausgangsseite: input/intro-notes/ (gleicher Dateiname). -->
 
 <p>Diese Erweiterung dient der strukturierten Beschreibung des Bearbeitungsstatus eines Dokuments innerhalb eines NLP-Projekts. Die Verarbeitung von Dokumenten mit unstrukturierter Information erfolgt typischerweise in einer Vielzahl aufeinanderfolgender Verarbeitungsschritte. Im Verlauf dieser Prozessketten entstehen unterschiedliche Transformationen des Originaldokuments sowie Relationen zwischen dem Ursprungsdokument und daraus abgeleiteten Zwischenprodukten.</p>
 
@@ -673,7 +671,7 @@ mit seiner zweistufigen Hierarchie; gebunden wird die Extension über das ValueS
       <a href="ValueSet-mii-vs-dokument-nlp-processing-status.html" class="unchangedStyle">MII VS Dokument NLP Processing Status</a>
       <button data-clipboard-text="https://www.medizininformatik-initiative.de/fhir/ext/modul-dokument/ValueSet/mii-vs-dokument-nlp-processing-status" title="Click to copy URL" class="btn-copy" aria-label="copy"></button>
     </td>
-    <td title="Version is not explicitly stated, which means it is fixed to the version provided in this specification">&#x1F4E6;2027.0.0-rc.1</td>
+    <td title="Version is not explicitly stated, which means it is fixed to the version provided in this specification">&#x1F4E6;2027.0.0</td>
     <td>This IG</td>
   </tr>
 </table>
@@ -808,7 +806,7 @@ mit seiner zweistufigen Hierarchie; gebunden wird die Extension über das ValueS
       <a href="ValueSet-mii-vs-dokument-nlp-processing-status.html">MII VS Dokument NLP Processing Status</a>
       <button data-clipboard-text="https://www.medizininformatik-initiative.de/fhir/ext/modul-dokument/ValueSet/mii-vs-dokument-nlp-processing-status" title="Click to copy URL" class="btn-copy" aria-label="copy"></button>
     </td>
-    <td title="Version is not explicitly stated, which means it is fixed to the version provided in this specification">&#x1F4E6;2027.0.0-rc.1</td>
+    <td title="Version is not explicitly stated, which means it is fixed to the version provided in this specification">&#x1F4E6;2027.0.0</td>
     <td>This IG</td>
   </tr>
 </table>
@@ -1005,7 +1003,7 @@ Summary
       <a href="ValueSet-mii-vs-dokument-nlp-processing-status.html" class="unchangedStyle">MII VS Dokument NLP Processing Status</a>
       <button data-clipboard-text="https://www.medizininformatik-initiative.de/fhir/ext/modul-dokument/ValueSet/mii-vs-dokument-nlp-processing-status" title="Click to copy URL" class="btn-copy" aria-label="copy"></button>
     </td>
-    <td title="Version is not explicitly stated, which means it is fixed to the version provided in this specification">&#x1F4E6;2027.0.0-rc.1</td>
+    <td title="Version is not explicitly stated, which means it is fixed to the version provided in this specification">&#x1F4E6;2027.0.0</td>
     <td>This IG</td>
   </tr>
 </table>
@@ -1137,7 +1135,7 @@ Summary
       <a href="ValueSet-mii-vs-dokument-nlp-processing-status.html">MII VS Dokument NLP Processing Status</a>
       <button data-clipboard-text="https://www.medizininformatik-initiative.de/fhir/ext/modul-dokument/ValueSet/mii-vs-dokument-nlp-processing-status" title="Click to copy URL" class="btn-copy" aria-label="copy"></button>
     </td>
-    <td title="Version is not explicitly stated, which means it is fixed to the version provided in this specification">&#x1F4E6;2027.0.0-rc.1</td>
+    <td title="Version is not explicitly stated, which means it is fixed to the version provided in this specification">&#x1F4E6;2027.0.0</td>
     <td>This IG</td>
   </tr>
 </table>
@@ -1285,10 +1283,10 @@ Summary
 
 
           IG © 2026+ <a style="color:var(--footer-hyperlink-text-color)" href="https://www.netzwerk-universitaetsmedizin.de">NUM-DIZ</a>.  
-          Package de.medizininformatikinitiative.kerndatensatz.dokument#2027.0.0-rc.1 basiert auf <a style="color: var(--footer-hyperlink-text-color)" href="http://hl7.org/fhir/R4/">FHIR 4.0.1</a>.
+          Package de.medizininformatikinitiative.kerndatensatz.dokument#2027.0.0 basiert auf <a style="color: var(--footer-hyperlink-text-color)" href="http://hl7.org/fhir/R4/">FHIR 4.0.1</a>.
           Erstellt 
-  <span title="2026-12-17 09:58:00 +0000">
-    2026-12-17
+  <span title="2026-12-18 05:03:00 +0000">
+    2026-12-18
   </span>
 
           <br/>

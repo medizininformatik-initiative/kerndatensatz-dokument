@@ -7,7 +7,7 @@
 <html xml:lang="en" xmlns="http://www.w3.org/1999/xhtml" lang="en" dir="ltr">
   <head>
     <meta content="text/html;charset=utf-8" http-equiv="Content-Type"/>
-    <title>Value Sets - MII IG Dokument v2027.0.0-rc.1</title>
+    <title>Value Sets - MII IG Dokument v2027.0.0</title>
 
     <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
     <meta name="author" content="http://hl7.org/fhir"/>
@@ -167,7 +167,7 @@
         <div id="ig-status" data-fhir="generated">
           <p><span style="font-size:12pt;font-weight:bold">MII IG Dokument</span>
             <br/>
-            <span style="display:inline-block;">2027.0.0-rc.1 - Release
+            <span style="display:inline-block;">2027.0.0 - Release
 
 
 
@@ -196,8 +196,12 @@
             </button>
             <a class="navbar-brand hidden" href="http://hl7.org/fhir/R4/index.html">FHIR</a>
             <div class="nav-collapse collapse navbar-inverse-collapse">
-              <!-- English translation of the German default page input/includes/menu.xml.
-     Keep the href targets IDENTICAL to the source menu; translate only labels. -->
+              <!-- Menu in the IG's DEFAULT language (English); the German translation is
+     input/translations/de/includes/menu.xml.
+     The IG Publisher renders the navigation from this file. To translate it,
+     ship a per-language copy at input/translations/<lang>/includes/menu.xml —
+     the `menu:` property in sushi-config.yaml generates a single menu.xml and
+     cannot be translated. -->
 <ul xmlns="http://www.w3.org/1999/xhtml" class="nav navbar-nav">
   <li><a href="index.html">Home</a></li>
   <li class="dropdown">
@@ -305,19 +309,12 @@ h5:before{color:silver;counter-increment:detail;content:var(--heading-prefix) ".
 h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefix) "." counter(sub-section) "." counter(composite) "." counter(detail) "." counter(more-detail)" ";}
 </style>
 <div class="col-12">
-  <!--ReleaseHeader--><p id="publish-box">MII IG Dokument - Local Development build (v2027.0.0-rc.1) built by the FHIR (HL7® FHIR® Standard) Build Tools. See the <a href='https://www.medizininformatik-initiative.de/fhir/ext/modul-dokument/history.html'>Directory of published versions</a></p><!--EndReleaseHeader-->
+  <!--ReleaseHeader--><p id="publish-box">MII IG Dokument - Local Development build (v2027.0.0) built by the FHIR (HL7® FHIR® Standard) Build Tools. See the <a href='https://www.medizininformatik-initiative.de/fhir/ext/modul-dokument/history.html'>Directory of published versions</a></p><!--EndReleaseHeader-->
   <h2>Value Sets</h2>
   
 
 
 
-
-<div class="ig-highlight ig-highlight-grey">
-
-<p>This page includes translations from the original source language in which the guide was authored.  Information on these translations and instructions on how to provide feedback on the translations can be found <a href="translationinfo.html">here</a>.</p>
-
-
-</div>
 
 
 
@@ -337,8 +334,6 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
 
 </div>
 <!-- markdownlint-disable MD041 -->
-<!-- English translation of the German default page input/pagecontent/value-sets.md.
-     Keep structure, headings and links 1:1 with the source; translate only the text. -->
 <!-- Split from the former terminology.md per the TF-KDS-agreed menu structure (one
      page per artifact type); SNOMED CT version policy from the meta wiki page
      "Terminology Version Policy". The IG Publisher lists the ValueSets on the
@@ -427,7 +422,7 @@ names the German Edition 20261115 for the 2027 releases; this module follows it.
 <h3>Logical Definition (CLD)</h3>
 <div xmlns="http://www.w3.org/1999/xhtml" xml:lang="de" lang="de" data-fhir="generated"><p class="res-header-id"></p><a name="mii-vs-dokument-format-code"> </a><a name="hcmii-vs-dokument-format-code"> </a>
 <div style="display: inline-block; background-color: #fbffeb; padding: 6px; margin: 4px; border: 1px solid #8da1b4; border-radius: 5px; line-height: 60%"><p style="margin-bottom: 0px">Language: de</p><p style="margin-bottom: 0px">Profile: <a href="http://hl7.org/fhir/uv/crmi/3.0.0-202701-ballot/StructureDefinition-shareablevalueset.html">Shareable ValueSet</a></p></div><p>This value set includes codes based on the following rules:</p>
-<ul><li>Import all the codes that are contained in <a href="https://profiles.ihe.net/fhir/ihe.formatcode.fhir/1.4.0/ValueSet-formatcode.html">IHE ValueSet of Format Codes for use with Document Sharing</a></li>
+<ul><li>Import all the codes that are contained in <a href="https://profiles.ihe.net/fhir/ihe.formatcode.fhir/1.6.0/ValueSet-formatcode.html">IHE ValueSet of Format Codes for use with Document Sharing</a></li>
 <li>Import all the codes that are contained in <a href="https://simplifier.net/resolve?scope=de.gematik.isik@6.0.0&amp;canonical=http://ihe-d.de/ValueSets/IHEXDSformatCodeDE">IHE XDS formatCode</a></li></ul></div>
 
 <h4 id="facility-types">Facility types</h4>
@@ -470,7 +465,7 @@ it is bound by the extension
 <h3>Logical Definition (CLD)</h3>
 <div xmlns="http://www.w3.org/1999/xhtml" xml:lang="de" lang="de" data-fhir="generated"><p class="res-header-id"></p><a name="mii-vs-dokument-nlp-processing-status"> </a><a name="hcmii-vs-dokument-nlp-processing-status"> </a>
 <div style="display: inline-block; background-color: #fbffeb; padding: 6px; margin: 4px; border: 1px solid #8da1b4; border-radius: 5px; line-height: 60%"><p style="margin-bottom: 0px">Language: de</p><p style="margin-bottom: 0px">Profile: <a href="http://hl7.org/fhir/uv/crmi/3.0.0-202701-ballot/StructureDefinition-shareablevalueset.html">Shareable ValueSet</a></p></div>
-<ul><li>Include all codes defined in <a href="CodeSystem-mii-cs-dokument-nlp-processing-status.html"><code>https://www.medizininformatik-initiative.de/fhir/ext/modul-dokument/CodeSystem/mii-cs-dokument-nlp-processing-status</code></a><span title="Version is not explicitly stated, which means it is fixed to the version provided in this specification"> version &#x1F4E6;2027.0.0-rc.1</span></li></ul></div>
+<ul><li>Include all codes defined in <a href="CodeSystem-mii-cs-dokument-nlp-processing-status.html"><code>https://www.medizininformatik-initiative.de/fhir/ext/modul-dokument/CodeSystem/mii-cs-dokument-nlp-processing-status</code></a><span title="Version is not explicitly stated, which means it is fixed to the version provided in this specification"> version &#x1F4E6;2027.0.0</span></li></ul></div>
 
 <h4 id="origin-project">Origin project</h4>
 
@@ -484,7 +479,7 @@ includes all codes of the CodeSystem
 <h3>Logical Definition (CLD)</h3>
 <div xmlns="http://www.w3.org/1999/xhtml" xml:lang="de" lang="de" data-fhir="generated"><p class="res-header-id"></p><a name="mii-vs-dokument-herkunftsprojekt"> </a><a name="hcmii-vs-dokument-herkunftsprojekt"> </a>
 <div style="display: inline-block; background-color: #fbffeb; padding: 6px; margin: 4px; border: 1px solid #8da1b4; border-radius: 5px; line-height: 60%"><p style="margin-bottom: 0px">Language: de</p><p style="margin-bottom: 0px">Profile: <a href="http://hl7.org/fhir/uv/crmi/3.0.0-202701-ballot/StructureDefinition-shareablevalueset.html">Shareable ValueSet</a></p></div>
-<ul><li>Include all codes defined in <a href="CodeSystem-mii-cs-meta-herkunftsprojekt.html"><code>https://www.medizininformatik-initiative.de/fhir/modul-meta/CodeSystem/mii-cs-meta-herkunftsprojekt</code></a><span title="Version is not explicitly stated, which means it is fixed to the version provided in this specification"> version &#x1F4E6;2027.0.0-rc.1</span></li></ul></div>
+<ul><li>Include all codes defined in <a href="CodeSystem-mii-cs-meta-herkunftsprojekt.html"><code>https://www.medizininformatik-initiative.de/fhir/modul-meta/CodeSystem/mii-cs-meta-herkunftsprojekt</code></a><span title="Version is not explicitly stated, which means it is fixed to the version provided in this specification"> version &#x1F4E6;2027.0.0</span></li></ul></div>
 
 <hr />
 
@@ -581,10 +576,10 @@ includes all codes of the CodeSystem
 
 
           IG © 2026+ <a style="color:var(--footer-hyperlink-text-color)" href="https://www.netzwerk-universitaetsmedizin.de">NUM-DIZ</a>.  
-          Package de.medizininformatikinitiative.kerndatensatz.dokument#2027.0.0-rc.1 based on <a style="color: var(--footer-hyperlink-text-color)" href="http://hl7.org/fhir/R4/">FHIR 4.0.1</a>.
+          Package de.medizininformatikinitiative.kerndatensatz.dokument#2027.0.0 based on <a style="color: var(--footer-hyperlink-text-color)" href="http://hl7.org/fhir/R4/">FHIR 4.0.1</a>.
           Generated 
-  <span title="2026-12-17 09:58:00 +0000">
-    2026-12-17
+  <span title="2026-12-18 05:03:00 +0000">
+    2026-12-18
   </span>
 
           <br/>

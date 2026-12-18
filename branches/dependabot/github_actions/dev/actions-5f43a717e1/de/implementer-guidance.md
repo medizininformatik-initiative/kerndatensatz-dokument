@@ -1,6 +1,8 @@
-# Anleitung für Implementierende - MII IG Dokument v2027.0.0-rc.1
+# Anleitung für Implementierende - MII IG Dokument v2027.0.0
 
 ## Anleitung für Implementierende
+
+Diese Seite enthält Übersetzungen aus der Originalsprache, in der der Leitfaden verfasst wurde. Informationen zu diesen Übersetzungen und Anweisungen zum Abgeben von Feedback zu den Übersetzungen finden Sie [hier](translationinfo.md).
 
 Fachlicher Kontext des Moduls **Dokument** für DIZ-Implementierende: die Bezüge zu den übrigen MII KDS-Modulen und die externen Standards, zu denen das Modul kompatibel gehalten wird.
 
@@ -70,8 +72,6 @@ Projekte wie die Methodenplattform GeMTeX bauen aus Texten der Patientenversorgu
 * **Grenzen.** Tags sind Metadaten: Sie lassen sich ohne neue Ressourcenversion ändern, und Server oder Übertragungsschritte können sie ändern oder entfernen. Wo die Herkunft nachvollziehbar belegt sein muss, ist eine `Provenance`-Ressource der bessere Ort.
 * **Provenance-Konzept.** Der Tag ist das erste Referenzbeispiel für das Provenance-Konzept der Taskforce Metadaten, das Aussagen über eine Ressource als Tags aus zentral gepflegten Vokabularen festhält.
 * **Beispiele.** Die drei Dokumente, die die NLP-Pipeline aus dem Original ableitet, tragen den Tag: [Klartext-Dokument](DocumentReference-AmandaAlzheimerKlartextDokument.md), [deidentifiziertes Dokument](DocumentReference-AmandaAlzheimerDeIdentifiziertesDokument.md) und [annotiertes Dokument](DocumentReference-AmandaAlzheimerAnnotiertesDokument.md).
-
-Das Attribut **Herkunftsprojekt** ist eine vorgeschlagene Ergänzung des Informationsmodells. Es ist beim NSG eingereicht; der Beschluss steht aus ([Issue 75](https://github.com/medizininformatik-initiative/kerndatensatz-dokument/issues/75)).
 
 -------
 

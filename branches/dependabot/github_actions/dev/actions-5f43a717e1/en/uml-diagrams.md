@@ -1,8 +1,6 @@
-# UML Diagrams - MII IG Dokument v2027.0.0-rc.1
+# UML Diagrams - MII IG Dokument v2027.0.0
 
 ## UML Diagrams
-
-This page includes translations from the original source language in which the guide was authored. Information on these translations and instructions on how to provide feedback on the translations can be found [here](translationinfo.md).
 
 The information model of the module is specified in the following diagram in the Unified Modeling Language (UML). It shows the domain concepts, their relationships and the connection to other MII KDS modules. The information model was decided by the MII National Steering Committee (NSG); the [logical model](logical-models.md) and the FHIR profiles implement it.
 
@@ -10,7 +8,7 @@ A **Dokument** (document) is used to describe the metadata of a clinical documen
 
 Depending on the scenario, a **Dokument** can have a reference to a patient (`subject`) ([MII KDS module Person](https://simplifier.net/packages/de.medizininformatikinitiative.kerndatensatz.base)). The patient reference can be established using identifying attributes, or on a pseudonymous or anonymous basis. Similarly, a clinical **Kontext** (context) can be used to establish the reference to the specific case/encounter (`encounter`) ([MII KDS module Fall](https://simplifier.net/packages/de.medizininformatikinitiative.kerndatensatz.base)).
 
-Since the KDS release 2026, the modules Person and Fall have been folded into the base module (package `de.medizininformatikinitiative.kerndatensatz.base`); the canonical URLs of the referenced profiles are unchanged. The diagram shows the state decided by the NSG, with one exception: the attribute **Herkunftsprojekt** of **Dokument** is a proposed addition that has been submitted to the NSG but not yet decided (see [Origin project](implementer-guidance.md#origin-project)).
+Since the KDS release 2026, the modules Person and Fall have been folded into the base module (package `de.medizininformatikinitiative.kerndatensatz.base`); the canonical URLs of the referenced profiles are unchanged. The attribute **Herkunftsprojekt** of **Dokument** is described under [Origin project](implementer-guidance.md#origin-project).
 
 ![](Informationsmodell.svg)
 

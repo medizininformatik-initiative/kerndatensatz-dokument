@@ -1,4 +1,4 @@
-# MII PR Dokument Dokument - MII IG Dokument v2027.0.0-rc.1
+# MII PR Dokument Dokument - MII IG Dokument v2027.0.0
 
 ## Ressourcenprofil: MII PR Dokument Dokument 
 
@@ -86,37 +86,11 @@ Weitere Repräsentationen des Profils: [CSV](../StructureDefinition-mii-pr-dokum
   "resourceType" : "StructureDefinition",
   "id" : "mii-pr-dokument-dokument",
   "url" : "https://www.medizininformatik-initiative.de/fhir/ext/modul-dokument/StructureDefinition/mii-pr-dokument-dokument",
-  "version" : "2027.0.0-rc.1",
+  "version" : "2027.0.0",
   "name" : "MII_PR_Dokument_Dokument",
-  "_name" : {
-    "extension" : [{
-      "extension" : [{
-        "url" : "lang",
-        "valueCode" : "en"
-      },
-      {
-        "url" : "content",
-        "valueString" : "MII_PR_Dokument_Dokument"
-      }],
-      "url" : "http://hl7.org/fhir/StructureDefinition/translation"
-    }]
-  },
   "title" : "MII PR Dokument Dokument",
-  "_title" : {
-    "extension" : [{
-      "extension" : [{
-        "url" : "lang",
-        "valueCode" : "en"
-      },
-      {
-        "url" : "content",
-        "valueString" : "MII PR Dokument Dokument"
-      }],
-      "url" : "http://hl7.org/fhir/StructureDefinition/translation"
-    }]
-  },
   "status" : "active",
-  "date" : "2026-12-17T09:58:24+00:00",
+  "date" : "2026-12-18T05:03:14+00:00",
   "publisher" : "NUM-DIZ",
   "contact" : [{
     "name" : "NUM-DIZ",

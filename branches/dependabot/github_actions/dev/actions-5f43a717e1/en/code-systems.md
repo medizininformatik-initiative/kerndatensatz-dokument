@@ -1,8 +1,6 @@
-# Code Systems - MII IG Dokument v2027.0.0-rc.1
+# Code Systems - MII IG Dokument v2027.0.0
 
 ## Code Systems
-
-This page includes translations from the original source language in which the guide was authored. Information on these translations and instructions on how to provide feedback on the translations can be found [here](translationinfo.md).
 
 This page describes the CodeSystems of the **Dokument** module. The ValueSets built on them are described on the [Value Sets](value-sets.md) page.
 

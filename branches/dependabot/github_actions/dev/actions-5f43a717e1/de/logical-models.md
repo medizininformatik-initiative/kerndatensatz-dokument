@@ -1,14 +1,14 @@
-# Logische Modelle - MII IG Dokument v2027.0.0-rc.1
+# Logische Modelle - MII IG Dokument v2027.0.0
 
 ## Logische Modelle
+
+Diese Seite enthält Übersetzungen aus der Originalsprache, in der der Leitfaden verfasst wurde. Informationen zu diesen Übersetzungen und Anweisungen zum Abgeben von Feedback zu den Übersetzungen finden Sie [hier](translationinfo.md).
 
 Die logischen Datenmodelle des Moduls **Dokument** beschreiben den fachlichen Datensatz unabhängig von der konkreten FHIR-Repräsentation.
 
 Das vom Nationalen Steuerungsgremium (NSG) der MII beschlossene Informationsmodell steht auf der Seite [UML-Diagramme](uml-diagrams.md); es ist für dieses Modul maßgeblich. Das Logical Model bildet es als FHIR Logical Model ab, das FHIR-Profil setzt es um:
 
 [MII LM Dokument](StructureDefinition-mii-lm-dokument.md)
-
-Das Element **Herkunftsprojekt** ist die Ausnahme: Es ist eine vorgeschlagene Ergänzung, die beim NSG eingereicht, aber noch nicht beschlossen ist; das Diagramm enthält es bereits (siehe [Herkunftsprojekt](implementer-guidance.md#herkunftsprojekt)).
 
 ### Elementverzeichnis
 
@@ -66,6 +66,5 @@ Das FHIR-Profil weicht an folgenden Elementen vom Informationsmodell ab (siehe a
 | **Gesundheitseinrichtungskontakt**verweist auf einen Kontakt des Moduls Fall (Basismodul) | `context.encounter`erlaubt auch jeden`Encounter` | Beabsichtigt: Bestandsdaten, die auf andere`Encounter`-Ressourcen verweisen, bleiben gültig. |
 | **Beziehungsreferenz**verweist auf ein**Dokument** | `relatesTo.target`erlaubt jede`DocumentReference` | Beabsichtigt: Bestandsdaten, die auf andere`DocumentReference`-Ressourcen verweisen, bleiben gültig. |
 | keine Entsprechung;**Dokumentenformat**ist der MIME-Typ | `content.format`ist ein zusätzliches Must-Support-Element | Das Profil behält das Element. Dem NSG soll ein Modellelement für den Formatcode vorgeschlagen werden. |
-| **Herkunftsprojekt**0..*, eine vorgeschlagene Ergänzung | optionaler Slice`meta.tag:herkunftsprojekt`(siehe[Herkunftsprojekt](implementer-guidance.md#herkunftsprojekt)) | Beim NSG eingereicht; der Beschluss steht aus. |
 | **NLP Processing Status**0..*, je ein**Status** | mehrere Status dürfen auch als mehrere Codings einer`nlp-processing-status`-Extension angegeben werden (siehe[Mehrere Status](StructureDefinition-mii-ex-dokument-nlp-processing-status.md#mehrere-status)) | Beide Formen bleiben gültig. |
 

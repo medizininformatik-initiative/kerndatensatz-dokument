@@ -2,6 +2,8 @@ Dieses Profil beschreibt die Metadaten zu einem klinischen Dokument. Eine ausfü
 Beschreibung und Empfehlungen zur Verwendung des Profils befinden sich in der
 [Beschreibung des Moduls](index.html).
 
+<!-- German translation of the English default page input/intro-notes/StructureDefinition-mii-pr-dokument-dokument-intro.md.
+     Keep structure, headings and links 1:1 with the source; translate only the text. -->
 <!-- Migriert aus dem Simplifier-Guide mii-ig-dokument-de, Seite
      MIIIGModulDokument/TechnischeImplementierung/FHIRProfile/Dokument-DocumentReference.page.md.
      Diese Datei ist eine Intro-Note: der IG-Publisher rendert sie oberhalb der generierten
@@ -9,7 +11,7 @@ Beschreibung und Empfehlungen zur Verwendung des Profils befinden sich in der
      "Uebersicht", "Metadaten" und "Inhalt" der Quellseite entfallen, weil die Artefaktseite
      Kopfdaten (Canonical, Status, Version, Basis) sowie Struktur-, XML- und JSON-Ansicht
      selbst rendert.
-     Englische Fassung: input/translations/en/intro-notes/StructureDefinition-mii-pr-dokument-dokument-intro.md -->
+     Englische Fassung: input/intro-notes/StructureDefinition-mii-pr-dokument-dokument-intro.md -->
 
 ### Mapping Datensatz zu FHIR
 

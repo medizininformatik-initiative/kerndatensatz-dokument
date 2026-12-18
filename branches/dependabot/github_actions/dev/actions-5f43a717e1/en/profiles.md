@@ -1,8 +1,6 @@
-# Profiles - MII IG Dokument v2027.0.0-rc.1
+# Profiles - MII IG Dokument v2027.0.0
 
 ## Profiles
-
-This page includes translations from the original source language in which the guide was authored. Information on these translations and instructions on how to provide feedback on the translations can be found [here](translationinfo.md).
 
 This page lists the FHIR profiles of the **Dokument** module. The module's extensions are listed on the [Extensions](extensions.md) page.
 
@@ -11,4 +9,8 @@ The module defines one profile: [MII PR Dokument Dokument](StructureDefinition-m
 ### Profile MII PR Dokument Dokument
 
 The module defines one profile: [MII PR Dokument Dokument](StructureDefinition-mii-pr-dokument-dokument.md) on `DocumentReference` — "clinical document with its metadata". The domain notes, the mapping to the logical dataset and the examples are on the artifact page; the structure is rendered here directly (the profile's XML and JSON are embedded only on the artifact page because of their size).
+
+#### Profile constraints
+
+Invariants the profile defines itself. The rules inherited from the base resource are listed on the [artifact page](StructureDefinition-mii-pr-dokument-dokument.md#constraints).
 

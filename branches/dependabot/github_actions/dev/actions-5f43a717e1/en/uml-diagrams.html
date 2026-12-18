@@ -7,7 +7,7 @@
 <html xml:lang="en" xmlns="http://www.w3.org/1999/xhtml" lang="en" dir="ltr">
   <head>
     <meta content="text/html;charset=utf-8" http-equiv="Content-Type"/>
-    <title>UML Diagrams - MII IG Dokument v2027.0.0-rc.1</title>
+    <title>UML Diagrams - MII IG Dokument v2027.0.0</title>
 
     <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
     <meta name="author" content="http://hl7.org/fhir"/>
@@ -167,7 +167,7 @@
         <div id="ig-status" data-fhir="generated">
           <p><span style="font-size:12pt;font-weight:bold">MII IG Dokument</span>
             <br/>
-            <span style="display:inline-block;">2027.0.0-rc.1 - Release
+            <span style="display:inline-block;">2027.0.0 - Release
 
 
 
@@ -196,8 +196,12 @@
             </button>
             <a class="navbar-brand hidden" href="http://hl7.org/fhir/R4/index.html">FHIR</a>
             <div class="nav-collapse collapse navbar-inverse-collapse">
-              <!-- English translation of the German default page input/includes/menu.xml.
-     Keep the href targets IDENTICAL to the source menu; translate only labels. -->
+              <!-- Menu in the IG's DEFAULT language (English); the German translation is
+     input/translations/de/includes/menu.xml.
+     The IG Publisher renders the navigation from this file. To translate it,
+     ship a per-language copy at input/translations/<lang>/includes/menu.xml —
+     the `menu:` property in sushi-config.yaml generates a single menu.xml and
+     cannot be translated. -->
 <ul xmlns="http://www.w3.org/1999/xhtml" class="nav navbar-nav">
   <li><a href="index.html">Home</a></li>
   <li class="dropdown">
@@ -305,19 +309,12 @@ h5:before{color:silver;counter-increment:detail;content:var(--heading-prefix) ".
 h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefix) "." counter(sub-section) "." counter(composite) "." counter(detail) "." counter(more-detail)" ";}
 </style>
 <div class="col-12">
-  <!--ReleaseHeader--><p id="publish-box">MII IG Dokument - Local Development build (v2027.0.0-rc.1) built by the FHIR (HL7® FHIR® Standard) Build Tools. See the <a href='https://www.medizininformatik-initiative.de/fhir/ext/modul-dokument/history.html'>Directory of published versions</a></p><!--EndReleaseHeader-->
+  <!--ReleaseHeader--><p id="publish-box">MII IG Dokument - Local Development build (v2027.0.0) built by the FHIR (HL7® FHIR® Standard) Build Tools. See the <a href='https://www.medizininformatik-initiative.de/fhir/ext/modul-dokument/history.html'>Directory of published versions</a></p><!--EndReleaseHeader-->
   <h2>UML Diagrams</h2>
   
 
 
 
-
-<div class="ig-highlight ig-highlight-grey">
-
-<p>This page includes translations from the original source language in which the guide was authored.  Information on these translations and instructions on how to provide feedback on the translations can be found <a href="translationinfo.html">here</a>.</p>
-
-
-</div>
 
 
 
@@ -333,8 +330,8 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
 <!-- do not remove - needed to prevent Jekyll from adding a p tag to any non block level element in the markdown.-->
 </div>
 <!-- markdownlint-disable MD041 -->
-<!-- English translation of the German default page input/pagecontent/uml-diagrams.md.
-     Keep structure, headings and links 1:1 with the source; translate only the text. -->
+<!-- Default-language page (English). German translation:
+     input/translations/de/pagecontent/uml-diagrams.md. -->
 
 <p>The information model of the module is specified in the following diagram in the Unified Modeling Language (UML). It shows the domain concepts, their relationships and the connection to other MII KDS modules. The information model was decided by the MII National Steering Committee (NSG); the <a href="logical-models.html">logical model</a> and the FHIR profiles implement it.</p>
 
@@ -344,11 +341,9 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
 
 <p>Since the KDS release 2026, the modules Person and Fall have been folded into
 the base module (package <code class="language-plaintext highlighter-rouge">de.medizininformatikinitiative.kerndatensatz.base</code>);
-the canonical URLs of the referenced profiles are unchanged. The diagram shows
-the state decided by the NSG, with one exception: the attribute
-<em>Herkunftsprojekt</em> of <em>Dokument</em> is a proposed addition that has been submitted
-to the NSG but not yet decided (see
-<a href="implementer-guidance.html#origin-project">Origin project</a>).</p>
+the canonical URLs of the referenced profiles are unchanged. The attribute
+<em>Herkunftsprojekt</em> of <em>Dokument</em> is described under
+<a href="implementer-guidance.html#origin-project">Origin project</a>.</p>
 
 <p><a href="Informationsmodell.svg"><img src="Informationsmodell.svg" alt="UML diagram of the information model for the Dokument module" /></a></p>
 
@@ -378,10 +373,10 @@ to the NSG but not yet decided (see
 
 
           IG © 2026+ <a style="color:var(--footer-hyperlink-text-color)" href="https://www.netzwerk-universitaetsmedizin.de">NUM-DIZ</a>.  
-          Package de.medizininformatikinitiative.kerndatensatz.dokument#2027.0.0-rc.1 based on <a style="color: var(--footer-hyperlink-text-color)" href="http://hl7.org/fhir/R4/">FHIR 4.0.1</a>.
+          Package de.medizininformatikinitiative.kerndatensatz.dokument#2027.0.0 based on <a style="color: var(--footer-hyperlink-text-color)" href="http://hl7.org/fhir/R4/">FHIR 4.0.1</a>.
           Generated 
-  <span title="2026-12-17 09:58:00 +0000">
-    2026-12-17
+  <span title="2026-12-18 05:03:00 +0000">
+    2026-12-18
   </span>
 
           <br/>
