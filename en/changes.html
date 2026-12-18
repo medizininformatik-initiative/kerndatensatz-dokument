@@ -7,7 +7,7 @@
 <html xml:lang="en" xmlns="http://www.w3.org/1999/xhtml" lang="en" dir="ltr">
   <head><meta http-equiv="Content-Security-Policy" content="script-src &#39;self&#39; https://*.googletagmanager.com https://hl7.org/fhir/history-cm.js https://hl7.org/fhir/assets-hist/js/jquery.js https://hl7.org/fhir/plain-lang.js; object-src &#39;none&#39;; base-uri &#39;none&#39;"/>
     <meta content="text/html;charset=utf-8" http-equiv="Content-Type"/>
-    <title>Changelog - MII IG Dokument v2027.0.0</title>
+    <title>Changelog - MII IG Dokument v2027.0.1</title>
 
     <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
     <meta name="author" content="http://hl7.org/fhir"/>
@@ -167,7 +167,7 @@
         <div id="ig-status" data-fhir="generated">
           <p><span style="font-size:12pt;font-weight:bold">MII IG Dokument</span>
             <br/>
-            <span style="display:inline-block;">2027.0.0 - Release
+            <span style="display:inline-block;">2027.0.1 - Release
 
 
 
@@ -210,7 +210,7 @@
       <li><a href="guidance.html">Guidance</a></li>
       <li><a href="implementer-guidance.html">Guidance for Implementers</a></li>
       <li><a href="kompatibilitaet.html">Compatibility with Other Specifications</a></li>
-      <!-- link-only entry: Logical-Models section of the Artifacts Summary (see docs/page-structure.md) -->
+      <!-- link-only entry: the Logical Models page (reason in docs/page-structure.md) -->
       <li><a href="logical-models.html">Datasets and Descriptions</a></li>
       <li><a href="uml-diagrams.html">UML Diagrams</a></li>
     </ul>
@@ -309,7 +309,7 @@ h5:before{color:silver;counter-increment:detail;content:var(--heading-prefix) ".
 h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefix) "." counter(sub-section) "." counter(composite) "." counter(detail) "." counter(more-detail)" ";}
 </style>
 <div class="col-12">
-  <!--ReleaseHeader--><p id="publish-box">This page is part of the MII IG Dokument (v2027.0.0: Release) based on <a data-no-external="true" href="http://hl7.org/fhir/R4">FHIR (HL7® FHIR® Standard) R4</a>. This is the current published version.  For a full list of available versions, see the <a data-no-external="true" href="https://medizininformatik-initiative.github.io/kerndatensatz-dokument/history.html">Directory of published versions</a></p><!--EndReleaseHeader-->
+  <!--ReleaseHeader--><p id="publish-box">This page is part of the MII IG Dokument (v2027.0.1: Release) based on <a data-no-external="true" href="http://hl7.org/fhir/R4">FHIR (HL7® FHIR® Standard) R4</a>. This is the current published version.  For a full list of available versions, see the <a data-no-external="true" href="https://medizininformatik-initiative.github.io/kerndatensatz-dokument/history.html">Directory of published versions</a></p><!--EndReleaseHeader-->
   <h2>Changelog</h2>
   
 
@@ -328,6 +328,7 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
     <p><!-- white space is critical inside of capture --></p>
 <div class="markdown-toc">
 <ul id="markdown-toc">
+  <li><a href="#version-202701" id="markdown-toc-version-202701">Version 2027.0.1</a></li>
   <li><a href="#version-202700" id="markdown-toc-version-202700">Version 2027.0.0</a></li>
   <li><a href="#version-202700-rc1" id="markdown-toc-version-202700-rc1">Version 2027.0.0-rc.1</a></li>
   <li><a href="#version-202700-ballot2" id="markdown-toc-version-202700-ballot2">Version 2027.0.0-ballot.2</a></li>
@@ -417,6 +418,34 @@ section, so the prose explanation and the technical diff sit side by side.</p>
 
 <hr />
 
+<h3 id="version-202701">Version 2027.0.1</h3>
+
+<p><strong>Date</strong> 2026-12-18 · <strong>Status</strong> release (release 2027)</p>
+
+<p>Corrects the package of <a href="#version-202700">2027.0.0</a>. Profiles, extensions,
+value sets, code systems, examples and dependencies are unchanged apart from
+version and date, so data that conforms to 2027.0.0 also conforms to 2027.0.1.
+Adjust a <code class="language-plaintext highlighter-rouge">meta.profile</code> that is pinned to <code class="language-plaintext highlighter-rouge">|2027.0.0</code>.</p>
+
+<h4 id="fixed">Fixed</h4>
+
+<ul>
+  <li><strong>Package</strong> — the package <code class="language-plaintext highlighter-rouge">2027.0.0</code> on Simplifier, on packages.fhir.org and
+in the GitHub Release is a build package: its <code class="language-plaintext highlighter-rouge">package.json</code> gives a <code class="language-plaintext highlighter-rouge">file://</code>
+address instead of the address of this guide and is marked
+<code class="language-plaintext highlighter-rouge">notForPublication</code>. Links that other guides generate from it can be broken.
+Use <code class="language-plaintext highlighter-rouge">2027.0.1</code> instead of <code class="language-plaintext highlighter-rouge">2027.0.0</code>. The package <code class="language-plaintext highlighter-rouge">2027.0.0-rc.1</code> has the
+same defect; the packages offered on this website do not</li>
+</ul>
+
+<h4 id="known-issues">Known issues</h4>
+
+<ul>
+  <li>Unchanged from <a href="#version-202700">2027.0.0</a></li>
+</ul>
+
+<hr />
+
 <h3 id="version-202700">Version 2027.0.0</h3>
 
 <p><strong>Date</strong> 2026-12-18 · <strong>Status</strong> release (release 2027)</p>
@@ -469,7 +498,7 @@ CapabilityStatement's description no longer starts with whitespace
 (<a href="https://github.com/medizininformatik-initiative/kerndatensatz-dokument/pull/128">#128</a>)</li>
 </ul>
 
-<h4 id="known-issues">Known issues</h4>
+<h4 id="known-issues-1">Known issues</h4>
 
 <ul>
   <li><strong>eventCodeList</strong> — unchanged from 2027.0.0-rc.1
@@ -656,7 +685,7 @@ UN M49 fragments stay for now
 (<a href="https://github.com/medizininformatik-initiative/kerndatensatz-dokument/pull/80">#80</a>)</li>
 </ul>
 
-<h4 id="fixed">Fixed</h4>
+<h4 id="fixed-1">Fixed</h4>
 
 <ul>
   <li><strong>English texts of the resources</strong> — the English pages of the logical
@@ -670,7 +699,7 @@ language on the translation information page and in the rc2 section; the
 default language of these versions was English</li>
 </ul>
 
-<h4 id="known-issues-1">Known issues</h4>
+<h4 id="known-issues-2">Known issues</h4>
 
 <ul>
   <li><strong>Origin project</strong> — the attribute is submitted to the NSG, the decision is
@@ -809,7 +838,7 @@ reference the International Edition
 <code class="language-plaintext highlighter-rouge">http://snomed.info/sct/900000000000207008/version/20260701</code></li>
 </ul>
 
-<h4 id="fixed-1">Fixed</h4>
+<h4 id="fixed-2">Fixed</h4>
 
 <ul>
   <li><strong>CodeSystem NLP Processing Status</strong>: definition of the <code class="language-plaintext highlighter-rouge">surrogated</code> concept
@@ -843,7 +872,7 @@ see
   <li>Updates dependencies and descriptions to MII KDS module version 2026</li>
 </ul>
 
-<h4 id="fixed-2">Fixed</h4>
+<h4 id="fixed-3">Fixed</h4>
 
 <ul>
   <li>Corrects incorrect display name on examples for Einrichtungskontakt
@@ -888,9 +917,9 @@ see
 
 
           IG © 2026+ <a style="color:var(--footer-hyperlink-text-color)" href="https://www.netzwerk-universitaetsmedizin.de">NUM-DIZ</a>.  
-          Package de.medizininformatikinitiative.kerndatensatz.dokument#2027.0.0 based on <a style="color: var(--footer-hyperlink-text-color)" href="http://hl7.org/fhir/R4/">FHIR 4.0.1</a>.
+          Package de.medizininformatikinitiative.kerndatensatz.dokument#2027.0.1 based on <a style="color: var(--footer-hyperlink-text-color)" href="http://hl7.org/fhir/R4/">FHIR 4.0.1</a>.
           Generated 
-  <span title="2026-12-18 04:42:00 +0000">
+  <span title="2026-12-18 12:11:00 +0000">
     2026-12-18
   </span>
 

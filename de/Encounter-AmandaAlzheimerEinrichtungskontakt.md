@@ -1,4 +1,4 @@
-# Einrichtungskontakt - MII IG Dokument v2027.0.0
+# Einrichtungskontakt - MII IG Dokument v2027.0.1
 
 ## Beispiel Encounter: Einrichtungskontakt
 

@@ -1,4 +1,4 @@
-# Capability Statements - MII IG Dokument v2027.0.0
+# Capability Statements - MII IG Dokument v2027.0.1
 
 ## Capability Statements
 

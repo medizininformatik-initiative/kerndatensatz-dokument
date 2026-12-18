@@ -1,4 +1,4 @@
-# Kompatibilität zu anderen Spezifikationen - MII IG Dokument v2027.0.0
+# Kompatibilität zu anderen Spezifikationen - MII IG Dokument v2027.0.1
 
 ## Kompatibilität zu anderen Spezifikationen
 
