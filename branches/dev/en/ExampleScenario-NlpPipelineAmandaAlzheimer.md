@@ -24,7 +24,7 @@ The scenario describes the NLP processing chain of the "Amanda Alzheimer" exampl
   "version" : "2027.0.1",
   "name" : "NlpPipelineAmandaAlzheimer",
   "status" : "active",
-  "date" : "2026-12-18T09:56:55+00:00",
+  "date" : "2026-12-18T10:11:16+00:00",
   "publisher" : "NUM-DIZ",
   "contact" : [{
     "name" : "NUM-DIZ",
