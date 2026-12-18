@@ -13,8 +13,8 @@
 # it from the FHIR package registry when it is not cached. This module's
 # formal releases (2026.0.0, 2026.0.1, the 2027 ballots) are on
 # packages.fhir.org; the script is needed only for a version that is on no
-# registry. It seeds the cache from the GitHub Release assets —
-# module-release.yml attaches package.tgz to every release for this purpose;
+# registry. It seeds the cache from the GitHub Release assets — the maintainer
+# attaches the published package.tgz to every release (docs/release.md step 9);
 # only published releases are visible, not drafts.
 #
 # Behaviour:
@@ -96,7 +96,7 @@ for v in ${versions}; do
       2>/dev/null || true)"
   fi
   if [ -z "${asset_url}" ]; then
-    echo "::warning::seed-comparison-cache: release v${v} has no package.tgz asset — the comparison page will report the version as unavailable. Attach package.tgz to the release (module-release.yml does this automatically for new releases)."
+    echo "::warning::seed-comparison-cache: release v${v} has no package.tgz asset — the comparison page will report the version as unavailable. Attach the published package.tgz to the release (docs/release.md step 9)."
     continue
   fi
   tmp="$(mktemp -d)"

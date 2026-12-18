@@ -22,8 +22,9 @@ without going through `dev` has to be back-merged into `dev` before the next
 | `cleanup-gh-pages.yml` | schedule (Sun 00:00 UTC); `workflow_dispatch` (input `dry_run`: list stale previews without deleting) | Prunes previews of deleted branches; keeps root + version paths | pruned `gh-pages` | `ENABLE_PREVIEW` (ON) | no |
 | `validation.yml` | push to `dev`/`main`; any pull request; `workflow_dispatch` | Runs the **MII reusable validation** workflows (`ci_dotnet_validation.yml`, `ci_java_validation.yml`) over `fsh-generated/resources` | validation report | `ENABLE_VALIDATION` (ON) | no |
 | `convention-check.yml` | push/PR to `dev`/`main`/`release/**`; `workflow_dispatch` (input `strict`: force release mode) | The **single** convention checker: metadata-contract patterns (hard on release branches) + the optional-page decision gate (M9, `docs/optional-pages.md`) + the language-model guard (`scripts/language-model-check.sh`) + the offline test suites (`scripts/*.test.mjs`); the advisory repo ↔ MII-wiki drift review is a manual review, not part of this workflow | check result | `ENABLE_CONVENTION_CHECK` (ON) | no |
-| `module-release.yml` | push of a CalVer tag `vYYYY.n.n`; `release: published` (the announcement); `workflow_dispatch` (dry run) | Builds, creates the draft GitHub Release with `package.tgz` attached (a prerelease when the version contains `-`), announces to the MII Zulip (topic *Releases*), hands off to `go-publish` | release | `ENABLE_MODULE_RELEASE` (ON) · `ENABLE_ZULIP_ANNOUNCE` (ON) | production publish is gated |
+| `module-release.yml` | push of a CalVer tag `vYYYY.n.n`; `release: published` (the announcement); `workflow_dispatch` (dry run) | Builds, creates the draft GitHub Release without a package (a prerelease when the version contains `-`), announces to the MII Zulip (topic *Releases*), hands off to `go-publish` | release | `ENABLE_MODULE_RELEASE` (ON) · `ENABLE_ZULIP_ANNOUNCE` (ON) | production publish is gated |
 | `go-publish.yml` | `workflow_dispatch` **only** | Production `-go-publish` of the IG website; `publish:false` = full dry run by default, run on the release tag before the draft release is published; `publish:true` only from `main`, after the maintainer's approval in the `publication` environment | published IG | — | **always human-triggered** |
+| `publish-simplifier.yml` | `workflow_dispatch` **only** (input `version`) | Uploads the `package.tgz` that `go-publish.yml` published on the IG website to Simplifier, after `scripts/check-publication-package.mjs` has accepted it. Needs the Simplifier secrets; for Release 2027 the TF KDS uploads instead (see [release.md § 9](release.md#9-distribute-the-package--human-simplifier-tf-kds-release-2027)) | package on Simplifier | — | **always human-triggered**, from `main`, approved in the `publication` environment |
 | `dependency-check.yml` | schedule (Mon 06:00 UTC); `workflow_dispatch` | Version drift (IG Publisher, SUSHI, Jekyll, the IG template, FHIR deps) → one tracking issue | `dependencies` issue | `ENABLE_DEPENDENCY_CHECK` (ON) | proposals only |
 | `security-scan.yml` | schedule (Mon 07:00 UTC); PR to `dev`; `workflow_dispatch` | OSV + Trivy (fs + dev-container image) | SARIF in Security tab | `ENABLE_SECURITY_SCAN` (ON) | no |
 
@@ -136,9 +137,8 @@ Workflow — see [release.md](release.md) and
 automation in this repository, and none may be added.
 
 For Release 2027 the Meta wiki's transition rule applies: the TF KDS uploads
-the package to Simplifier centrally, `module-release.yml` attaches
-`package.tgz` to the GitHub release, and `go-publish.yml` still publishes the
-IG website; the `ig-registry.patch` it exports is not submitted — see
+the package to Simplifier centrally, and `go-publish.yml` still publishes the
+IG website and with it the only package that may be distributed; the `ig-registry.patch` it exports is not submitted — see
 [release.md](release.md#release-2027-the-transition-rule).
 
 ---

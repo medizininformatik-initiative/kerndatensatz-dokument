@@ -349,7 +349,7 @@ jobs:
   # with auto-generated notes (for example, the RELEASE job of kerndatensatz-basis
   # `main.yml` does the same). A human finalizes
   # and PUBLISHES it (wiki step 7), which fires `notify_zulip`. Draft, so the
-  # human can attach the package and edit notes before it goes out.
+  # human can edit the notes before it goes out.
   # ---------------------------------------------------------------------------
   release:
     needs: [guard, build]
@@ -370,20 +370,13 @@ jobs:
           version="${GITHUB_REF#refs/tags/}"
           echo "version=${version}" >> "${GITHUB_OUTPUT}"
 
-      - name: Download the build (package.tgz for the release assets)
-        # Attaching the package to every release is what makes the version
-        # comparison of FUTURE releases work: seed-comparison-cache.sh fetches
-        # the previous version's package.tgz from exactly this asset.
-        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
-        with:
-          name: module-release-build
-          path: release-assets
-
+      # The package of this build is NOT attached: a plain build marks it with a
+      # file:// url and notForPublication. The publication package of
+      # go-publish.yml is attached after the publication (docs/release.md step 9).
       - name: Create the draft GitHub Release
         uses: softprops/action-gh-release@76df9a0d4636bcedaa4271df5a97749b18adabf5 # v3.0.6
         with:
           name: "${{ steps.prep.outputs.version }}"
-          files: release-assets/package.tgz
           draft: true
           prerelease: ${{ contains(steps.prep.outputs.version, '-') }}
           generate_release_notes: true
@@ -391,11 +384,11 @@ jobs:
             ## MII KDS module release ${{ steps.prep.outputs.version }}
 
             <!-- DELETE START -->
-            This is a **draft** created automatically from the CalVer tag. The
-            module's FHIR package (`package.tgz`) is already attached — future
-            releases' version comparison fetches the previous package from this
-            asset, so leave it in place. Before publishing (wiki step 7): edit
-            these notes and remove the DELETE blocks.
+            This is a **draft** created automatically from the CalVer tag. Before
+            publishing (wiki step 7): edit these notes and remove the DELETE
+            blocks. No package is attached yet: attach the `package.tgz` that
+            go-publish.yml published on the IG website (docs/release.md step 9),
+            never the one from this workflow's build artifact.
             <!-- DELETE END -->
 
             ### Changes

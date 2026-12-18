@@ -36,6 +36,7 @@ list — not a glob, because this directory now holds unrelated helpers too.
 | `check-updates.mjs` | Reports drift between the pinned toolchain and what upstream released | `dependency-check.yml` |
 | `meta-pin-drift.mjs` | Warns when the module's direct pins of HL7 Terminology and the HL7 Extensions Pack differ from the versions the pinned Meta package ships | `dependency-check.yml` |
 | `set-su-termserv-secrets.sh` | Validates an SU-TermServ client certificate and uploads it as repository secrets | a maintainer, once per certificate |
+| `check-publication-package.mjs` | Rejects a `package.tgz` that is not the one `go-publish.yml` published (`file://` url, `notForPublication`, wrong id, version or canonical) | `publish-simplifier.yml`; a maintainer before attaching or uploading a package |
 | `seed-comparison-cache.sh` | Places the previous release's `package.tgz` (a GitHub Release asset) into `~/.fhir/packages` so the publisher's `version-comparison` can load it; skips versions on packages.fhir.org and is a no-op without an active parameter | the template's `ci_build.yml` (through `ig-publisher.yml`), `module-release.yml`, `go-publish.yml` (before the publisher) |
 
 ## Moved out of this directory
