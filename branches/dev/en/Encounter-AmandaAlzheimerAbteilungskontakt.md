@@ -1,4 +1,4 @@
-# Abteilungskontakt - MII IG Dokument v2027.0.0
+# Abteilungskontakt - MII IG Dokument v2027.0.1
 
 ## Example Encounter: Abteilungskontakt
 

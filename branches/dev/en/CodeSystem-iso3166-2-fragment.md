@@ -1,4 +1,4 @@
-# ISO 3166-2 (Build-Fragment) - MII IG Dokument v2027.0.0
+# ISO 3166-2 (Build-Fragment) - MII IG Dokument v2027.0.1
 
 ## CodeSystem: ISO 3166-2 (Build-Fragment) (Experimental) 
 
@@ -19,7 +19,7 @@ This Code system is referenced in the definition of the following value sets:
   "resourceType" : "CodeSystem",
   "id" : "iso3166-2-fragment",
   "url" : "urn:iso:std:iso:3166:-2",
-  "version" : "2027.0.0",
+  "version" : "2027.0.1",
   "name" : "ISO3166Part2Fragment",
   "title" : "ISO 3166-2 Subdivisionscodes (Fragment: Sachsen)",
   "status" : "active",

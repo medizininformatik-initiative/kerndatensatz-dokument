@@ -1,4 +1,4 @@
-# Übersetzungsinformationen - MII IG Dokument v2027.0.0
+# Übersetzungsinformationen - MII IG Dokument v2027.0.1
 
 ## Übersetzungsinformationen
 

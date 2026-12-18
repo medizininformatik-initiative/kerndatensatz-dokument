@@ -1,4 +1,4 @@
-# NLP-Pipeline „Amanda Alzheimer“ - MII IG Dokument v2027.0.0
+# NLP-Pipeline „Amanda Alzheimer“ - MII IG Dokument v2027.0.1
 
 ## ExampleScenario: NLP-Pipeline „Amanda Alzheimer“ 
 
@@ -21,10 +21,10 @@ Das Szenario beschreibt die NLP-Verarbeitungskette des Beispiels „Amanda Alzhe
   "resourceType" : "ExampleScenario",
   "id" : "NlpPipelineAmandaAlzheimer",
   "url" : "https://www.medizininformatik-initiative.de/fhir/ext/modul-dokument/ExampleScenario/NlpPipelineAmandaAlzheimer",
-  "version" : "2027.0.0",
+  "version" : "2027.0.1",
   "name" : "NlpPipelineAmandaAlzheimer",
   "status" : "active",
-  "date" : "2026-12-18T08:28:43+00:00",
+  "date" : "2026-12-18T09:56:55+00:00",
   "publisher" : "NUM-DIZ",
   "contact" : [{
     "name" : "NUM-DIZ",

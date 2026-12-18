@@ -1,4 +1,4 @@
-# MII VS Dokument NLP Processing Status - MII IG Dokument v2027.0.0
+# MII VS Dokument NLP Processing Status - MII IG Dokument v2027.0.1
 
 ## ValueSet: MII VS Dokument NLP Processing Status 
 
@@ -29,12 +29,12 @@
   },
   "language" : "de",
   "url" : "https://www.medizininformatik-initiative.de/fhir/ext/modul-dokument/ValueSet/mii-vs-dokument-nlp-processing-status",
-  "version" : "2027.0.0",
+  "version" : "2027.0.1",
   "name" : "MII_VS_Dokument_NLP_Processing_Status",
   "title" : "MII VS Dokument NLP Processing Status",
   "status" : "active",
   "experimental" : false,
-  "date" : "2026-12-18T08:28:43+00:00",
+  "date" : "2026-12-18T09:56:55+00:00",
   "publisher" : "NUM-DIZ",
   "contact" : [{
     "name" : "NUM-DIZ",

@@ -3,7 +3,7 @@
 <html xml:lang="en" xmlns="http://www.w3.org/1999/xhtml" lang="en" dir="ltr">
   <head>
     <meta http-equiv="Content-Type" content="text/html;charset=utf-8"/>
-    <title> - MII IG Dokument v2027.0.0</title>
+    <title> - MII IG Dokument v2027.0.1</title>
 
     <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
     <meta name="author" content="http://hl7.org/fhir"/>
@@ -163,7 +163,7 @@
         <div id="ig-status" data-fhir="generated">
           <p><span style="font-size:12pt;font-weight:bold">MII IG Dokument</span>
             <br/>
-            <span style="display:inline-block;"><a name="l148">​</a>2027.0.0 - Release
+            <span style="display:inline-block;"><a name="l148">​</a>2027.0.1 - Release
 
 
 
@@ -280,7 +280,7 @@
           <div class="inner-wrapper">
 
 <div class="col-12">
-  <!-- ReleaseHeader --><p id="publish-box">MII IG Dokument - Local Development build (v2027.0.0) built by the FHIR (HL7&reg; FHIR&reg; Standard) Build Tools. See the <a href="https://www.medizininformatik-initiative.de/fhir/ext/modul-dokument/history.html">Directory of published versions</a></p><!-- EndReleaseHeader -->
+  <!-- ReleaseHeader --><p id="publish-box">MII IG Dokument - Local Development build (v2027.0.1) built by the FHIR (HL7&reg; FHIR&reg; Standard) Build Tools. See the <a href="https://www.medizininformatik-initiative.de/fhir/ext/modul-dokument/history.html">Directory of published versions</a></p><!-- EndReleaseHeader -->
 
 <h2 data-page-title="Validate an instance">Validate an instance</h2>
 
@@ -291,7 +291,7 @@ this build - nothing to look up:</p>
 
 <table style="width:auto" class="table table-condensed">
   <tbody>
-    <tr><th scope="row">Package</th><td><code>de.medizininformatikinitiative.kerndatensatz.dokument#2027.0.0</code></td></tr>
+    <tr><th scope="row">Package</th><td><code>de.medizininformatikinitiative.kerndatensatz.dokument#2027.0.1</code></td></tr>
     <tr><th scope="row">Canonical</th><td><code>https://www.medizininformatik-initiative.de/fhir/ext/modul-dokument</code></td></tr>
     <tr><th scope="row">FHIR version</th><td><code>4.0.1</code></td></tr>
     <tr><th scope="row">Terminology server</th><td><code>https://tx.fhir.org</code></td></tr>
@@ -316,8 +316,8 @@ instance to that external service.</p>
   <li>Open <a rel="noopener" href="https://validator.fhir.org/" target="_blank">https://validator.fhir.org/</a>.</li>
   <li>Under <em>FHIR Version</em> keep <code>4.0.1</code>.</li>
   <li>Under <em>Implementation Guides</em> type <code>de.medizininformatikinitiative.kerndatensatz.dokument</code>
-      and pick version <code>2027.0.0</code> - i.e. the entry
-      <code>de.medizininformatikinitiative.kerndatensatz.dokument#2027.0.0</code>. If the version is not listed, the package is not
+      and pick version <code>2027.0.1</code> - i.e. the entry
+      <code>de.medizininformatikinitiative.kerndatensatz.dokument#2027.0.1</code>. If the version is not listed, the package is not
       on the registry the validator reads (a CI build, for example): use route
       B with the package file instead.</li>
   <li>Under <em>Profiles</em> paste the canonical URL of the profile to check
@@ -331,7 +331,7 @@ instance to that external service.</p>
 <p>Download <code>validator_cli.jar</code> from the
 <a rel="noopener" href="https://github.com/hapifhir/org.hl7.fhir.core/releases/latest" target="_blank">HL7 FHIR core releases</a>
 (Java 11 or newer), then:</p>
-<pre><code>java -jar validator_cli.jar -version 4.0.1 -ig de.medizininformatikinitiative.kerndatensatz.dokument#2027.0.0 -tx https://tx.fhir.org instance.json</code></pre>
+<pre><code>java -jar validator_cli.jar -version 4.0.1 -ig de.medizininformatikinitiative.kerndatensatz.dokument#2027.0.1 -tx https://tx.fhir.org instance.json</code></pre>
 <p>Add <code>-profile &lt;canonical&gt;</code> to force a profile, or
 <code>-ig path/to/package.tgz</code> when the version is not on the registry.
 <code>-tx n/a</code> switches terminology checks off entirely.</p>
@@ -364,7 +364,7 @@ server is in place. It is part of the FDPG data-node stack:</p>
 and its
 <a rel="noopener" href="https://medizininformatik-initiative.github.io/dataportal/data-node/mii-fhir-validator.html" target="_blank">page in the data-node documentation</a>.
 Which guides it loads is fixed when the container starts, through
-<code>IG_PARAMS</code> - add <code>-ig de.medizininformatikinitiative.kerndatensatz.dokument#2027.0.0</code>, or point it at a
+<code>IG_PARAMS</code> - add <code>-ig de.medizininformatikinitiative.kerndatensatz.dokument#2027.0.1</code>, or point it at a
 package file for a version that is not on the registry.</p>
 <p><strong>Its interface is not the one route C describes.</strong> It answers
 <code>POST /validateResource</code> with the bare resource as the body, the
@@ -392,7 +392,7 @@ that limitation in mind.</p>
 Nothing is stored on this site. The first run loads the package on the
 validator and can take a minute; later runs reuse that session.</p>
 </div>
-<form data-msg-failed="Validation failed:" data-msg-done="Result:" data-label-message="Message" data-label-errors="errors" data-fhir-version="4.0.1" data-msg-empty="Paste an instance first." data-label-severity="Severity" data-label-information="information" data-locale="en" data-msg-nopackage="The validator could not load this guide's package. A package is resolvable only once it is published to a FHIR package registry; a preview build is not." data-msg-timeout="The validator did not answer within three minutes." data-validator-url="https://validator.fhir.org" data-msg-noprofile="The validator could not resolve that profile canonical - it answered with an empty error. A profile is only resolvable when it is part of a package the validator has loaded. Check the canonical, or validate without a profile." data-label-location="Location" data-label-none="No issues reported - the instance is valid against the checked profiles." data-label-warnings="warnings" data-package-id="de.medizininformatikinitiative.kerndatensatz.dokument" data-msg-busy="Validating - the first run loads the package and can take a minute." data-label-line="Line:Col" class="ig-validate" data-package-version="2027.0.0">
+<form data-msg-failed="Validation failed:" data-msg-done="Result:" data-label-message="Message" data-label-errors="errors" data-fhir-version="4.0.1" data-msg-empty="Paste an instance first." data-label-severity="Severity" data-label-information="information" data-locale="en" data-msg-nopackage="The validator could not load this guide's package. A package is resolvable only once it is published to a FHIR package registry; a preview build is not." data-msg-timeout="The validator did not answer within three minutes." data-validator-url="https://validator.fhir.org" data-msg-noprofile="The validator could not resolve that profile canonical - it answered with an empty error. A profile is only resolvable when it is part of a package the validator has loaded. Check the canonical, or validate without a profile." data-label-location="Location" data-label-none="No issues reported - the instance is valid against the checked profiles." data-label-warnings="warnings" data-package-id="de.medizininformatikinitiative.kerndatensatz.dokument" data-msg-busy="Validating - the first run loads the package and can take a minute." data-label-line="Line:Col" class="ig-validate" data-package-version="2027.0.1">
   <div class="form-group">
     <label for="ig-validate-instance-en">FHIR instance (JSON or XML)</label>
     <textarea spellcheck="false" style="font-family:monospace" id="ig-validate-instance-en" rows="12" class="form-control"></textarea>
@@ -439,9 +439,9 @@ validator and can take a minute; later runs reuse that session.</p>
 
 
           IG &copy; 2026+ <a style="color:var(--footer-hyperlink-text-color)" href="https://www.netzwerk-universitaetsmedizin.de">NUM-DIZ</a>.  
-          Package de.medizininformatikinitiative.kerndatensatz.dokument#2027.0.0 based on <a style="color: var(--footer-hyperlink-text-color)" href="http://hl7.org/fhir/R4/">FHIR 4.0.1</a>.
+          Package de.medizininformatikinitiative.kerndatensatz.dokument#2027.0.1 based on <a style="color: var(--footer-hyperlink-text-color)" href="http://hl7.org/fhir/R4/">FHIR 4.0.1</a>.
           Generated 
-  <span title="2026-12-18 08:28:00 +0000">
+  <span title="2026-12-18 09:56:00 +0000">
     2026-12-18
   </span>
 

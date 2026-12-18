@@ -1,4 +1,4 @@
-# Klartext-Dokument - MII IG Dokument v2027.0.0
+# Klartext-Dokument - MII IG Dokument v2027.0.1
 
 ## Example DocumentReference: Klartext-Dokument
 

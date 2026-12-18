@@ -1,4 +1,4 @@
-# Annotiertes Dokument - MII IG Dokument v2027.0.0
+# Annotiertes Dokument - MII IG Dokument v2027.0.1
 
 ## Example DocumentReference: Annotiertes Dokument
 
