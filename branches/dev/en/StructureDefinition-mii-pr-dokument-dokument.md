@@ -46,7 +46,7 @@ Other representations of profile: [CSV](../StructureDefinition-mii-pr-dokument-d
   "name" : "MII_PR_Dokument_Dokument",
   "title" : "MII PR Dokument Dokument",
   "status" : "active",
-  "date" : "2026-12-18T10:11:16+00:00",
+  "date" : "2026-12-18T12:23:44+00:00",
   "publisher" : "NUM-DIZ",
   "contact" : [{
     "name" : "NUM-DIZ",
