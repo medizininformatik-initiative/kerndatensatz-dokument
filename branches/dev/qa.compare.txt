@@ -34,7 +34,7 @@ Generated $--. FHIR version $-- for de.medizininformatikinitiative.kerndatensatz
 </table>
 
 == n/a ==
-WARNING: ImplementationGuide: The IG's repository has 16 scripts or programs in sub-folders: scripts/check-updates.mjs, scripts/convention-check.mjs, scripts/copy-localized-table-backgrounds.sh, scripts/fix-cloud-redirects.mjs, scripts/fix-ig-registry-entry.mjs, scripts/fix-publication-history-links.mjs, scripts/gen-pages-index.mjs, scripts/install-history-template.mjs, scripts/language-model-check.sh, scripts/merge-publication-webroot.mjs, .... The IG Publisher doesn't run them, but they arrive with every pull: don't run them unless you know what they do. Scripts and programs don't belong in an IG's repository
+WARNING: ImplementationGuide: The IG's repository has 14 scripts or programs in sub-folders: scripts/check-updates.mjs, scripts/convention-check.mjs, scripts/copy-localized-table-backgrounds.sh, scripts/fix-cloud-redirects.mjs, scripts/fix-ig-registry-entry.mjs, scripts/fix-publication-history-links.mjs, scripts/install-history-template.mjs, scripts/language-model-check.sh, scripts/merge-publication-webroot.mjs, scripts/meta-pin-drift.mjs, .... The IG Publisher doesn't run them, but they arrive with every pull: don't run them unless you know what they do. Scripts and programs don't belong in an IG's repository
 ERROR: ImplementationGuide/mii-ig-dokument: This IG is for FHIR version 4.0.1, while the package 'hl7.fhir.uv.subscriptions-backport.r4#1.1.0' is for FHIR version 4.0.0
 WARNING: ImplementationGuide.dependency[2].url: The canonical URL for an Implementation Guide must point directly to the implementation guide resource, not to the Implementation Guide as a whole
 WARNING: ImplementationGuide.id: The Implementation Guide Resource id should be de.medizininformatikinitiative.kerndatensatz.dokument
@@ -678,11 +678,11 @@ INFORMATION: ValueSet/mii-vs-dokument-format-code: ValueSet.language: Reference 
 WARNING: ValueSet/mii-vs-dokument-format-code: ValueSet: Resource has a language (de), and the XHTML has a lang (en), but they differ
 WARNING: Resource: The resource ValueSet/mii-vs-dokument-format-code should have an OID assigned to cater for possible use with OID based terminology systems e.g. CDA usage (OIDs are easy to assign - see https://build.fhir.org/ig/FHIR/ig-guidance/oids.html)
 WARNING: ValueSet.where(id = 'mii-vs-dokument-format-code'): Unable to expand included value set 'http://ihe-d.de/ValueSets/IHEXDSformatCodeDE': Unable to expand included value set 'http://ihe-d.de/ValueSets/IHEXDSformatCodeINTL': Error from http://127.0.0.1:8090/fhir: Error: [83f0a641-8bd4-46a8-b458-63e51c74c22f]: A usable code system with URL urn:dicom:uid could not be resolved.
-Information: X-Request-Id: c1076f02-7dcb-4cb9-ace9-d1ebfe48548e (and Error from http://127.0.0.1:8090/fhir: Error: [075bf421-00c0-4253-aa4e-4e1dd098667f]: A usable code system with URL urn:dicom:uid could not be resolved.
-Information: X-Request-Id: cc3c007d-c78e-41f6-a0f6-827518560441)
+Information: X-Request-Id: ba438ee6-8abe-4c65-a39c-d07fcc209d05 (and Error from http://127.0.0.1:8090/fhir: Error: [855d9041-9370-4756-8fb7-95a1793eb65b]: A usable code system with URL urn:dicom:uid could not be resolved.
+Information: X-Request-Id: f8b1b695-3d19-45b0-af4d-70395988ba85)
 WARNING: ValueSet.where(id = 'mii-vs-dokument-format-code'): Unable to expand included value set 'http://ihe-d.de/ValueSets/IHEXDSformatCodeDE': Unable to expand included value set 'http://ihe-d.de/ValueSets/IHEXDSformatCodeINTL': Error from http://127.0.0.1:8090/fhir: Error: [83f0a641-8bd4-46a8-b458-63e51c74c22f]: A usable code system with URL urn:dicom:uid could not be resolved.
-Information: X-Request-Id: c1076f02-7dcb-4cb9-ace9-d1ebfe48548e (and Error from http://127.0.0.1:8090/fhir: Error: [4e850805-8501-4872-bf84-1161278c3387]: A usable code system with URL urn:dicom:uid could not be resolved.
-Information: X-Request-Id: b5569101-0711-4004-9d5a-b685e651098e)
+Information: X-Request-Id: ba438ee6-8abe-4c65-a39c-d07fcc209d05 (and Error from http://127.0.0.1:8090/fhir: Error: [39a612d3-3139-42cd-a22b-e5a01db25502]: A usable code system with URL urn:dicom:uid could not be resolved.
+Information: X-Request-Id: 1b028929-1955-4430-947f-4ce79f45754d)
 
 
 == fsh-generated/resources/ValueSet-mii-vs-dokument-herkunftsprojekt.json ==

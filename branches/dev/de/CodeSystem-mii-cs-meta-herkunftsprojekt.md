@@ -28,7 +28,7 @@ Dieses CodeSystem wird in der Definition der folgenden ValueSets referenziert:
   "title" : "MII CS Meta Herkunftsprojekt",
   "status" : "active",
   "experimental" : false,
-  "date" : "2026-12-18T05:29:10+00:00",
+  "date" : "2026-12-18T08:28:43+00:00",
   "publisher" : "NUM-DIZ",
   "contact" : [{
     "name" : "NUM-DIZ",
