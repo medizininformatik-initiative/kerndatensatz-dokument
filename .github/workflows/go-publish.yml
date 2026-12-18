@@ -7,8 +7,8 @@
 #            handoff as a reviewable patch — and, ONLY when `publish: true`,
 #            a commit to `gh-pages` plus the GitHub Pages deployment.
 #            Adapted from medizininformatik-initiative/kerndatensatz-basis
-#            `.github/workflows/go-publish.yml` (main), parameterized for a
-#            module created from this template.
+#            `.github/workflows/go-publish.yml` (main), parameterized for
+#            this module.
 #
 # Triggers:  workflow_dispatch ONLY. This workflow never runs automatically.
 #
@@ -62,19 +62,15 @@
 # Removed vs. the reference module: the one-time "import the existing
 #   publication history" machinery — for example kerndatensatz-basis carries a
 #   bootstrap for its own 2026.0.0 release, which is specific to that module.
-#   A fresh module publishes its FIRST
-#   version with `"first": true` in publication-request.json instead; this
-#   workflow seeds `publish-setup.json` for that case. Modules that migrate
-#   pre-existing published history can rebuild that import step from
-#   scripts/install-history-template.mjs + scripts/merge-publication-webroot.mjs
-#   (shipped and tested) plus the reference module's workflow as a model.
+#   A FIRST formal publication (no package-list.json on gh-pages) uses
+#   `"first": true` in publication-request.json instead; this workflow seeds
+#   `publish-setup.json` for that case. No step here runs
+#   scripts/install-history-template.mjs or scripts/merge-publication-webroot.mjs,
+#   the helpers for such an import; only their unit tests run.
 #
 # Prerequisites: the `gh-pages` branch exists (the preview workflow creates it
 #   on the first push) and the CI preview advertised as `ci-build` in
 #   publication-request.json has been deployed.
-#
-# Placeholders to replace when creating a module: dokument,
-#   medizininformatik-initiative, kerndatensatz-dokument (see sushi-config.yaml for the full table).
 # =============================================================================
 name: Publish release with IG Publisher
 
@@ -283,7 +279,7 @@ jobs:
           fi
 
           # Formal publication requires a pinned IG template. This is THIS
-          # template's fixed-versions policy, not an MII-wide rule: for example
+          # repository's fixed-versions policy, not an MII-wide rule: for example
           # kerndatensatz-basis's own ig.ini reads
           # `template = fhir2.base.template#current` (verified against `main` @
           # f6c6878), which the check below would reject. Development, CI-build
@@ -429,9 +425,8 @@ jobs:
         # the repository, so `scripts/*.test.mjs` would also pull in the
         # convention checker and the dependency checker — neither of which has
         # anything to do with publication, and both of which gate PRs already
-        # in convention-check.yml. A glob here is how the scaffold contract
-        # test ended up aborting this workflow once before. Add a line when you
-        # add a publication script; do not widen this back into a glob.
+        # in convention-check.yml. Add a line when you add a publication
+        # script; do not widen this into a glob.
         run: |
           node --test \
             automation/scripts/copy-localized-table-backgrounds.test.mjs \

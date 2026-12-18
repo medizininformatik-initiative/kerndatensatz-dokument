@@ -18,11 +18,6 @@
 # MODULE LITERALS: dokument, Dokument and the version 2027.0.0 (rule
 # version-filled) were template placeholders; bump the version with every
 # release, together with sushi-config.yaml.
-#
-# STARTER: the shipped example profile and its example instance deliberately
-# cannot satisfy the naming rules below. Every rule that checks a name
-# therefore excludes them. Delete those exclusion lines once you have replaced
-# the starters with your own profiles and examples.
 
 - action: parse
   name: parse-fhir-resources
@@ -88,7 +83,7 @@
   predicate: id.matches('^mii-(pr|ex|lm|vs|cs|cm|sm|ns|sp|cps|od|ig|qst|obsdef|msr|exa|param)-dokument')
   error-message: "resource id naming convention mismatch"
   # This rule has no `filter:`, so unlike the three below it also sees example
-  # INSTANCES — hence the second exclusion.
+  # INSTANCES.
   files:
     - /**/*.xml
     - /**/*.json

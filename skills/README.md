@@ -28,7 +28,7 @@ single source of truth:
 | --- | --- | --- |
 | Measure / compare Implementation Guides (read-only statistics, hygiene, maturity) | `fhir-ig-analysis` | `skills/ig-analyze` + `scripts/ig-stats.py` |
 | Produce a guide's translation supplements (translate or harvest) | `fhir-ig-translation` | `skills/ig-translate` + `scripts/ig-translate.sh` |
-| Migrate a Simplifier/Forge-published KDS module onto this scaffold | `mii-ig-migration` | never local |
+| Migrate a Simplifier/Forge-published KDS module onto the module template | `mii-ig-migration` | never local |
 
 This repository keeps **no copies** of them (vendored copies existed until 2026-08-28 — see
 [`RETIRED.md`](RETIRED.md)). Install from the catalog at a pinned release when you need one:

@@ -1,53 +1,48 @@
-# Issue form: bug reports about THIS template repository (scaffold, CI,
-# scripts, docs). Bugs in a module created from the template belong in that
-# module's repo unless the root cause is the template.
+# Issue form: bug reports about the MII KDS module "Dokument" (artifacts, IG
+# pages, package, build).
 name: Bug report
-description: Something in this template repository is broken or wrong.
+description: Something in the module Dokument (artifact, IG page, package or build) is broken or wrong.
 title: "bug: "
 labels: ["bug"]
 body:
   - type: markdown
     attributes:
       value: >-
-        Thanks for the report! Please note: this tracker is for the **template
-        repository itself**. General FHIR/IG questions belong on
-        [chat.fhir.org](https://chat.fhir.org) (stream `german/mi-initiative`).
+        Thanks for the report! **Do not include real patient data** in text,
+        resources, logs or screenshots; issues are public.
+  - type: input
+    id: affected
+    attributes:
+      label: Affected artifact or page
+      description: Name or URL of the profile, extension, ValueSet, CodeSystem, example, IG page or file.
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Module version
+      placeholder: "2027.0.0"
+    validations:
+      required: true
   - type: textarea
     id: what-happened
     attributes:
       label: What happened?
-      description: What went wrong, and what did you expect instead?
-      placeholder: The IG preview build failed with ...; I expected ...
+      description: What is wrong, and what did you expect instead?
     validations:
       required: true
   - type: textarea
     id: reproduction
     attributes:
-      label: Steps to reproduce
-      description: Numbered steps a maintainer can follow. Copy-pasteable commands help most.
-      placeholder: |
-        1. Click "Use this template" ...
-        2. Run ...
-        3. See error ...
+      label: Steps to reproduce, example or validator output
+      description: Steps, a minimal example resource with synthetic data, or the relevant validator messages.
     validations:
       required: true
   - type: textarea
-    id: environment
+    id: context
     attributes:
-      label: Environment
-      description: Where did it fail — CI or locally? If locally, include OS and tool versions.
-      placeholder: |
-        - CI run link, or:
-        - OS: macOS 15
-        - Node: 22.x · Java: 17 · SUSHI: x.y.z · IG Publisher: x.y.z
-    validations:
-      required: false
-  - type: textarea
-    id: logs
-    attributes:
-      label: Relevant log output
-      description: Paste the failing part of the log. It is formatted as code automatically.
-      render: shell
+      label: Additional context
+      description: For example validator or tool versions, or related issues.
     validations:
       required: false
   - type: checkboxes
@@ -57,5 +52,5 @@ body:
       options:
         - label: I searched existing issues for the same problem.
           required: true
-        - label: This is about the template repository, not (only) about a module created from it.
+        - label: This report contains no real patient data.
           required: true

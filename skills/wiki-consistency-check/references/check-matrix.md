@@ -3,10 +3,9 @@
 Two sections. Section 1 is the **hard** module-metadata contract (violations
 fail the run). Section 2 lists the **advisory** wiki-drift checks (reported,
 never failed). The **Applies to** column states whether a row concerns a
-**template repository** (the template package repo `ig-template-mii-kds`, and
-this scaffold repo `mii-kds-module-template` itself) or a **module IG** (a KDS
-module repository created from the scaffold, and the scaffold's starter
-content) — or both.
+**template repository** (the template package repo `ig-template-mii-kds` and
+the module template `mii-kds-module-template`) or a **module IG** (a KDS module
+repository such as this one) — or both.
 
 Section 1 is implemented mechanically and placeholder-aware by
 [`../../../scripts/convention-check.mjs`](../../../scripts/convention-check.mjs) and run in
@@ -39,15 +38,15 @@ pin). Reference values verified against
 | M3 | *wiki* — `name` is Upper_Snake_Case with the `MII_IG_` prefix | `sushi-config.yaml` → `name` | `^MII_IG_[A-Za-z0-9_]+$` | `MII_IG_Base` |
 | M4 | *wiki* — `title` follows the wiki title structure | `sushi-config.yaml` → `title` | Starts with `MII ` and names the module (wiki: `MII <Präfix> <Abkürzung Modulname> <Beschreibung>`) | `MII Implementation Guide Core Dataset Base` |
 | M5 | *wiki* — `canonical` is under the agreed MII path | `sushi-config.yaml` → `canonical` | `^https://www\.medizininformatik-initiative\.de/fhir/(?:(?:ext\|core)/)?<technischer Modulname>$` — the canonical universe has THREE published spaces (measured 2026-08-27: `ext/` ×14, `core/` ×7, bare ×5), all accepted because a canonical is immutable; technical module name per the wiki table in "Namenskonventionen für FHIR‐Ressourcen in der MII" | `https://www.medizininformatik-initiative.de/fhir/modul-base`, `…/fhir/ext/modul-patho`, `…/fhir/core/modul-labor` |
-| M6 | *wiki* — `version` is CalVer | `sushi-config.yaml` → `version` | `^\d{4}\.\d+\.\d+$` (`YYYY.n.n`; modules never use SemVer) | `2026.0.1` |
+| M6 | *wiki* — `version` is CalVer | `sushi-config.yaml` → `version` | `^\d{4}\.\d+\.\d+(-[0-9A-Za-z.-]+)?$` (`YYYY.n.n` with an optional prerelease suffix; modules never use SemVer) | `2026.0.1` |
 | M7 | *local* — no dependency — including the IG template — pinned to a floating label | `sushi-config.yaml` → `dependencies`; `ig.ini` → `template` | No `current`, `#current`, `latest`, `dev`, or `cibuild` anywhere; every dependency and the template use a fixed version | `kerndatensatz-basis` itself floats `template = fhir2.base.template#current` — a known upstream practice this project deliberately does **not** follow. Do not copy it, and do not "correct" a fixed pin back to `#current`. |
-| M8 | *local* — the scaffold's demonstration page does not reach a release | `input/pagecontent/rendering-artifacts.md` | On a `release/**` branch (or `--release`) the page and its generator files must be gone; present = hard fail. In development the row passes with a reminder | The check's failure message enumerates every file to remove |
+| M8 | *local* — the module template's demonstration page does not reach a release | `input/pagecontent/rendering-artifacts.md` | On a `release/**` branch (or `--release`) the page and its generator files must be gone; present = hard fail. In development the row passes with a reminder | The check's failure message enumerates every file to remove |
 
-### Placeholder-aware evaluation (this scaffold)
+### Placeholder-aware evaluation
 
-This scaffold's `sushi-config.yaml` and `ig.ini` are parameterized with
-`{{PLACEHOLDER}}` values that a created module fills in. The mechanical checker
-evaluates Section 1a **placeholder-aware**:
+This module's `sushi-config.yaml` and `ig.ini` carry concrete values. The
+mechanical checker came with the module template, whose files hold
+`{{PLACEHOLDER}}` values, and evaluates Section 1a **placeholder-aware**:
 
 - A value containing a `{{PLACEHOLDER}}` (e.g. `id: mii-ig-{{MODULE_SLUG}}`) is
   treated as **parameterized** — only the surrounding pattern is checked (here:
@@ -62,10 +61,10 @@ evaluates Section 1a **placeholder-aware**:
   re-checks the same label set on `ig.ini` — defence in depth, kept in step by
   hand.
 
-### 1b. Assertions for TEMPLATE PACKAGE repositories (do **not** apply to this scaffold)
+### 1b. Assertions for TEMPLATE PACKAGE repositories (do **not** apply to this module)
 
 Checked in `package/package.json` (the IG-Publisher template package
-manifest). This scaffold has **no** such manifest — the mechanical checker skips
+manifest). This module has **no** such manifest — the mechanical checker skips
 Section 1b when the file is absent; these rows apply to `ig-template-mii-kds`.
 Base-template facts verified against
 [`HL7/ig-template-base2`](https://github.com/HL7/ig-template-base2) on

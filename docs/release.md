@@ -232,7 +232,7 @@ repository is:
   `resource-approvalDate` extension in `sushi-config.yaml`). `crmi.fsh` takes
   the date at the call site, so bumping the rule set is not enough.
 - **The narrative pages** — `index.md`, `changes.md`, `metadata.md` and
-  `version-history.md`, and their English mirrors under
+  `version-history.md`, and their German mirrors under
   `input/translations/de/pagecontent/`, print the version in prose.
 
 > **Why keep the three `sushi-config.yaml` spots in sync:** the metadata

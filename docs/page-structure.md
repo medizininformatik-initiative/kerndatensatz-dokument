@@ -10,14 +10,8 @@
 > core-dataset process". Do not write MII as the acting institution of a
 > present-tense sentence. (Same rule in the IG template's styleguide §6.)
 
-> **Repository links in pages.** Rendered pages link repository files through
-> the `{{GITHUB_ORG}}/{{REPO_NAME}}` placeholders (a created module links its
-> own repository from day one; the template's own demo substitutes the
-> documented self-check values, which name the target organisation — those
-> links resolve only after the move, and the IG Publisher reports them under
-> broken links in `qa.html`; CI deliberately does not gate on that count).
-> Links to `kerndatensatz-meta`/`kerndatensatz-basis` are plain URLs — those
-> repos exist today.
+> **Repository links in pages.** Rendered pages link repository files, and
+> `kerndatensatz-meta`/`kerndatensatz-basis`, through plain URLs.
 
 **Ownership (Option A).** The KDS module IG **page structure** — which pages
 exist and the navigation menu — lives **in the module** (here; it came with
@@ -75,8 +69,12 @@ for the decision checklist and the per-entry removal procedure.
 | — Metadata Overview | 0..1 | `metadata.html` |
 | — Versioning | 1..1 | `version-history.html` |
 
+This module does not ship `researcher-guidance.html` and `operations.html`. It
+adds one entry of its own under *Guidance*: Compatibility with Other
+Specifications → `kompatibilitaet.html`.
+
 Not in the menu but in the `pages:` tree: `translationinfo.md` (linked from the
-translation banner) and `ImplementationGuide-mii-ig-<slug>.md` — the
+translation banner) and `ImplementationGuide-mii-ig-dokument.md` — the
 hand-authored intro of the generated ImplementationGuide resource page
 (dependency table via `{% lang-fragment dependency-table.xhtml %}`,
 cross-version analysis, global profiles, copyright statements — the
@@ -113,8 +111,8 @@ the current tooling; both anchor kinds were tried and rejected:
 Should TF-KDS insist on the literal summary-section target, the durable
 route is upstream: `fhir2.base.template`'s XSLT emitting a build-time named
 anchor per grouping (e.g. `<a name="structures-logical-models">`) — then the
-validator knows it and the QA stays clean. This template must not override
-`scripts/` (styleguide §1), so that fix belongs in the base template.
+validator knows it and the QA stays clean. The IG template must not override
+`scripts/` (its styleguide §1), so that fix belongs in the base template.
 
 **The Conformance cluster → the Meta module (INTERIM meta-wiki links).** The
 KDS-wide conformance rules are maintained centrally in
@@ -153,7 +151,7 @@ the new page set.
 | `profiles-and-extensions.md` | split → `profiles.md` + `extensions.md` |
 | `search-parameters-and-operations.md` | split → `search-parameters.md` + `operations.md` |
 | `terminology.md` | split → `value-sets.md` + `code-systems.md` (SU-TermServ note → Code Systems, expansion note → Value Sets) |
-| `datasets-and-descriptions.md` | page removed → menu **link** to the Artifacts Summary's Logical-Models section (describe the data elements in the Logical Models' own narrative/intros) |
+| `datasets-and-descriptions.md` | page removed → menu **link** to `logical-models.html` (describe the data elements in the Logical Models' own narrative/intros) |
 | `conformance.md` | page removed → menu **link** to the Meta module |
 | `general-requirements.md` | page removed → menu **link** to the Meta module |
 | `must-support.md` | page removed → menu **link** to the Meta module |
