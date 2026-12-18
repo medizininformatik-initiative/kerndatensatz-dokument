@@ -180,11 +180,6 @@ hand-copy the content into the runtime directories.
 
 ## Where the module-lifecycle recipes come from
 
-`docs/` was inherited from `mii-kds-module-template` and kept as this module's
-own documentation. The one-time first-run bootstrap
-(the (completed) first-run setup) has
-already run here; the recipe and
-[`scripts/first-run-bootstrap.sh`](scripts/first-run-bootstrap.sh) stay as the
-record of what it did. Pages that describe creating a *new* module carry an
-"inherited from the template" note — read them as reference, not as work to do
-in this repository.
+`docs/` was inherited from `mii-kds-module-template` and is kept as this
+module's own documentation. The template's one-time first-run setup has already
+run here; its recipe and script are no longer part of this repository.

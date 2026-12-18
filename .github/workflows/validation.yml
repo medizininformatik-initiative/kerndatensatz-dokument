@@ -95,12 +95,7 @@ jobs:
   # ---------------------------------------------------------------------------
   # java-validation — the official HL7 Java validator. The error gate.
   # The reusable workflow renders the validator's `validation.json` in the job
-  # summary; VALIDATION_REPORT_FILTERS drops known findings from that report
-  # (one `filename|messageId|detailsWildcard|location` per line). The two
-  # entries below are meant for the IHE-D eventCodeList findings on the
-  # DocumentReference examples, a known upstream issue, not a defect of this
-  # module (see the module's known-issues note). As written they match
-  # nothing: the second field is compared as an exact messageId.
+  # summary.
   # ---------------------------------------------------------------------------
   java-validation:
     if: ${{ vars.ENABLE_VALIDATION != 'false' }} # toggle: ON by default
@@ -118,9 +113,6 @@ jobs:
       ZTS_ACCEPTED_DOWNLOAD_CONDITIONS: ${{ vars.ZTS_ACCEPTED_DOWNLOAD_CONDITIONS }}
       ZTS_PACKAGES: ${{ vars.ZTS_PACKAGES }}
       VALIDATION_REPORT_INCLUDE: errors # errors|warnings|all
-      VALIDATION_REPORT_FILTERS: |
-        DocumentReference-AmandaAlzheimerOriginalDokument.json|*IHEXDSeventCodeList*
-        DocumentReference-AmandaAlzheimerKlartextDokument.json|*IHEXDSeventCodeList*
     secrets:
       # This repo's names -> the reusable workflow's names (docs/secrets.md).
       CDS_DEV_CLIENT_CERT: ${{ secrets.SU_TERMSERV_CLIENT_CERT }}

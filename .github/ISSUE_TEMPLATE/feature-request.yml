@@ -1,6 +1,6 @@
-# Issue form: feature requests / improvements for THIS template repository.
+# Issue form: feature requests / improvements for the MII KDS module "Dokument".
 name: Feature request
-description: Suggest an improvement to the template scaffold, CI, docs, or skills.
+description: Suggest an improvement to the module Dokument (artifacts, terminology, examples or IG pages).
 title: "feat: "
 labels: ["enhancement"]
 body:
@@ -8,15 +8,14 @@ body:
     id: problem
     attributes:
       label: What problem does this solve?
-      description: Describe the situation where the template falls short. Who hits this — a template maintainer or a module author?
-      placeholder: When creating a new module, I always have to ... manually.
+      description: Describe the use case and where the module falls short. Do not include real patient data.
     validations:
       required: true
   - type: textarea
     id: proposal
     attributes:
       label: Proposed solution
-      description: What should the template do instead? Sketches, examples, or links to prior art welcome.
+      description: What should change, and in which artifact or page? Examples or links to prior art welcome.
     validations:
       required: true
   - type: textarea

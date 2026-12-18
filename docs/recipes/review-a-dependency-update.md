@@ -3,10 +3,8 @@
 **Goal.** Take a proposed dependency bump from "a bump is proposed" to
 "merged — or consciously not".
 
-**Prerequisites.** A Dependabot PR, a checker PR, or a row in the
-`dependencies` tracking issue.
-
-This recipe applies unchanged in a module created from this template.
+**Prerequisites.** A Dependabot PR, or a row in the `dependencies` tracking
+issue.
 
 > **Updates are proposals, never automatic**
 > ([`docs/maintenance.md`](../maintenance.md)). The human in the loop is you.
@@ -29,8 +27,7 @@ Open the linked release notes and answer two questions:
    parameters, profile/terminology behavior, Jekyll/liquid behavior,
    publisher CLI flags)?
 
-If unsure, prefer bumping in a working branch and letting the preview build
-answer.
+If unsure, prefer bumping in a working branch and building there (step 5).
 
 ### 3. Apply the bump in the pin's real location
 
@@ -48,12 +45,17 @@ The two that catch reviewers out (excerpt — the full list is in
 
 | Artifact | Edit here |
 |---|---|
-| IG Publisher | `PUBLISHER_VERSION` **and** the jar SHA-256 (step 4) in all build workflows — `ig-publisher.yml`, `module-release.yml` and `go-publish.yml`; the `env:` blocks must stay identical. Also update the copy-paste download block in `docs/recipes/first-build-in-devcontainer.md` (URL + SHA + prose date) |
+| IG Publisher | `PUBLISHER_VERSION` **and** the jar SHA-256 (step 4) in `go-publish.yml` and `module-release.yml`; the `env:` blocks must stay identical. Also update the copy-paste download block in `docs/recipes/first-build-in-devcontainer.md` (URL + SHA + prose date) |
 | SUSHI / Jekyll | `SUSHI_VERSION` / `JEKYLL_VERSION` in the same `env:` blocks — plus, for SUSHI only, the reusable-validation input in `validation.yml`, the dev-container `postCreateCommand` and the recipe's expected `sushi --version` output. For Jekyll only: recompute `JEKYLL_GEM_SHA256` in `go-publish.yml` (`gem fetch jekyll -v <version> && sha256sum jekyll-<version>.gem`) — no test covers that checksum |
 
-`scripts/toolchain-pins.test.mjs` fails the build when the three `env:` blocks
-(or `validation.yml`'s SUSHI fallback) stop agreeing, so a half-applied bump
-does not reach `dev`.
+`scripts/toolchain-pins.test.mjs` fails when the two `env:` blocks (or
+`validation.yml`'s SUSHI fallback) stop agreeing, so a half-applied bump shows
+up as a red check.
+
+`ig-publisher.yml` has no tool pins of its own. It calls the template's
+`ci_build.yml` at a commit SHA, and the preview build uses the IG Publisher,
+SUSHI and Jekyll pinned there; they move with the Dependabot group
+`mii-kds-module-template`.
 
 ### 4. IG Publisher only: recompute the jar SHA-256
 
@@ -74,12 +76,16 @@ the checksum is there to catch.
 
 ### 5. Build and verify
 
-Run the IG build (the PR CI does the same). The bump is only good if the
-build is clean:
+Run the IG build. The PR preview covers a FHIR package bump, but not a bump of
+the IG Publisher, SUSHI or Jekyll pins, because it builds with the template's
+pins: for those, build locally or run `module-release.yml` by
+`workflow_dispatch` (dry run) on the branch. The bump is only good if the build
+is clean:
 
 - lint/tests for the touched tooling (`node --test scripts/check-updates.test.mjs`
   if you touched the checker),
-- the IG build must succeed with QA errors = 0.
+- the IG build must succeed with no QA errors beyond the known ones listed in
+  the header of `input/ignoreWarnings.txt`.
 
 ### 6. Merge — or document why not
 
@@ -92,7 +98,7 @@ build is clean:
 ## Expected result
 
 The pin is updated everywhere it appears (including any checksum), the build is
-green with QA errors = 0, and the decision is recorded — whether you merged or
+green with no new QA errors, and the decision is recorded — whether you merged or
 declined.
 
 ## Common errors & fixes

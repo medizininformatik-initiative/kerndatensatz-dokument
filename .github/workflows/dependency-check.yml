@@ -8,8 +8,7 @@
 # Purpose:   run scripts/check-updates.mjs and surface version drift as ONE
 #            continuously-updated tracking issue ("Dependency status <YYYYWww>",
 #            label: dependencies). Proposes only — never bumps anything itself.
-#            A module created from this template inherits this workflow
-#            unchanged (see docs/maintenance.md).
+#            See docs/maintenance.md.
 # Triggers:  schedule (Mondays 06:00 UTC) + workflow_dispatch. There is no
 #            "mode" input: only the tracking-issue path exists. A PR-per-drift
 #            path is sketched at the bottom of this file; add the input, the

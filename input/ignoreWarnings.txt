@@ -35,8 +35,8 @@
 #      tx.fhir.org host both; tx.ontoserver.csiro.au and tx.fhir.de do not. A local
 #      input-cache/txcache that has recorded them as not found keeps the errors on any server until
 #      the folder is deleted.
-# CI builds without the certificate (e.g. Dependabot builds) fall back to tx.fhir.de and therefore
-# show the two E250 errors. Builds against tx.ontoserver.csiro.au showed eight more errors (MimeType
+# Without the certificate, module-release.yml and go-publish.yml fall back to tx.fhir.de and therefore
+# show the two E250 errors; previews (e.g. Dependabot builds) fall back to tx.fhir.org. Builds against tx.ontoserver.csiro.au showed eight more errors (MimeType
 # inference for attachment.contentType); whether tx.fhir.de shows them too has not been checked.
 
 # IG Publisher 3.x warns (qa.txt section "n/a") about the scripts git tracks in sub-folders; here

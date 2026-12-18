@@ -1,8 +1,8 @@
 # Secrets & variables — enabling the gated features
 
-This module builds and previews **without any secrets** (it falls back to the
-public terminology server of HL7 Deutschland, `tx.fhir.de`; announcements skip
-cleanly). This page lists the
+This module builds and previews **without any secrets** (it falls back to a
+public terminology server: `tx.fhir.org` for the preview, `tx.fhir.de` for
+`module-release.yml` and `go-publish.yml`; announcements skip cleanly). This page lists the
 optional secrets that turn on the human-gated features, with the exact commands.
 The workflows are already wired — adding the secret is the only step. Replace
 `<owner>/<module-repo>` with this repository. One section is not optional:
@@ -16,8 +16,9 @@ gh variable set NAME --repo <owner>/<module-repo> --body "value"
 
 ## SU-TermServ terminology server (optional)
 
-The IG build/preview and `go-publish` resolve terminology against the public
-server of HL7 Deutschland, `tx.fhir.de`, by default. To use the **MII SU-TermServ**
+Without a certificate, `module-release.yml` and `go-publish.yml` resolve
+terminology against the public server of HL7 Deutschland, `tx.fhir.de`; the
+preview build (the template's `ci_build.yml`) uses `tx.fhir.org`. To use the **MII SU-TermServ**
 (`ontoserver.mii-termserv.de`), which fully expands MII value sets (SNOMED CT,
 ICD-10-GM, OPS, …), supply the client certificate. It is client-certificate-gated
 and granted only to entities in Germany.
@@ -142,10 +143,10 @@ Three traps that each cost a failed CI run — all handled by the helper script:
 ### Rotating or revoking
 
 Re-run the helper with the new certificate — `gh secret set` overwrites. To turn
-the integration off again, delete the three secrets; the preview and publish
-builds fall back to `tx.fhir.de` on the next run with a `::notice`, and the
-HL7 Java validator job **skips** (its upstream workflow has no fallback —
-without the certificate it would fail, not fall back). Note the expiry date: an expired
+the integration off again, delete the three secrets; the next runs fall back with
+a `::notice` (preview: `tx.fhir.org`, release and publication: `tx.fhir.de`), and
+the HL7 Java validator job **fails** (its upstream workflow has no fallback;
+`ENABLE_VALIDATION=false` switches the validation off). Note the expiry date: an expired
 certificate fails the handshake, so rotate before `notAfter`.
 
 ## Simplifier login (the .NET validation job)
@@ -224,11 +225,9 @@ Both gates are *wired and fall back safely*, but until the credential exists the
 summary of the terminology step. Enabled and working writes
 `Terminology: SU-TermServ via client-certificate proxy`
 to the step summary, followed by a green build; not configured writes
-`Terminology: tx.fhir.de fallback (https://tx.fhir.de/fhir)` there, plus a `::notice`
-in the log — `ig-publisher.yml` words it
-`No SU-TermServ client certificate configured — falling back to https://tx.fhir.de/fhir`,
-while `module-release.yml` and `go-publish.yml` word the same notice
-`SU-TermServ client-certificate secrets are not configured; falling back to …`.
+the fallback server there (preview: `Terminology: public HL7 fallback (https://tx.fhir.org)`,
+`module-release.yml` and `go-publish.yml`: `Terminology: tx.fhir.de fallback (https://tx.fhir.de/fhir)`),
+plus a `::notice` in the log.
 If the proxy fails to start, the step fails loudly rather than silently
 mis-expanding value sets — re-check that the cert/key are **base64-encoded** and
 that the key password is correct.

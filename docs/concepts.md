@@ -66,7 +66,7 @@ a tag to a published package.
 The template supplies **presentation and machinery**: the IG template package
 (layout, branding), the CI workflows, the release automation, the convention
 checks and these docs. The module owns **content**: `input/fsh/**`,
-`input/pagecontent/**` and their English mirrors under
+`input/pagecontent/**` and their German mirrors under
 `input/translations/de/**`, the terminology, the examples and the metadata in
 `sushi-config.yaml`.
 

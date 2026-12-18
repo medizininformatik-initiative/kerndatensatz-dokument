@@ -27,7 +27,7 @@ for the step-by-step mapping to the MII wiki's Module Release Workflow.
    sequence year, the approval date), `package.json`, `publication-request.json`,
    the version literals in `input/fsh/common/Version.fsh` and
    `input/fsh/rulesets/meta-profile.fsh`, the `CRMIApprovalDate` call sites, and
-   the narrative pages plus their English mirrors. Do this on a
+   the narrative pages plus their German mirrors. Do this on a
    `release/vYYYY.n.n` branch (e.g. `release/v2027.0.0`) → PR → `dev` — the
    `release/**` name is what makes the convention check run in strict release
    mode (an unresolved placeholder, an undecided optional page or a leftover

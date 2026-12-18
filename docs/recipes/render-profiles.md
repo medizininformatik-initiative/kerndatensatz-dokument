@@ -87,7 +87,7 @@ below each other:
 
     {% raw %}{% include structure-tabs.html artifact="StructureDefinition-<id>" %}{% endraw %}
 
-Pass `lang="en"` in the English mirror page so the tab labels localize. The
+Pass `lang="de"` in the German mirror page so the tab labels localize. The
 four publisher fragments (`-snapshot`, `-diff`, `-xml-html`, `-json-html`)
 must exist for the artifact — check `temp/pages/_includes/` after a build;
 one missing include fails the whole Jekyll run. When the narrative does not

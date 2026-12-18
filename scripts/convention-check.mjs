@@ -246,9 +246,7 @@ export function evaluate({ sushiConfig = null, igIni = null, packageJson = null,
           "the rendering-artifacts.md entry in sushi-config.yaml pages:, " +
           "the menu entry in input/includes/menu.xml and " +
           "input/translations/<lang>/includes/menu.xml, " +
-          "the demo/ directory (its Liquid template), and the generator " +
-          "scripts/gen-rendering-demo.py with its demo-en.md, demo-de.md and " +
-          "rendering-demo-codes.json inputs"
+          "and the demo/ directory (its Liquid template)"
         : "demonstration page present — fine in development; it must be removed before a release",
     );
   }

@@ -1,10 +1,9 @@
 # Recipe: information models — Logical Models vs profiles
 
-**Goal.** Decide which artifact expresses your module's data model, and put it in
+**Goal.** Decide which artifact expresses the module's data model, and put it in
 the right place.
 
-**Prerequisites.** A module that builds (create a new module)
-and an agreed data set to express.
+**Prerequisites.** An agreed data set to express.
 
 ## The distinction
 
@@ -24,17 +23,19 @@ and sign off, the profiles are what implementers build against.
    (`MII_LM_<Module>`):
 
    ```fsh
-   Logical: MII_LM_{{MODULE_NAME}}
-   Title: "MII LM {{MODULE_TITLE}}"
-   Description: "Logisches Modell des Moduls …"
-   * element 1..1 string "Kurzbeschreibung"
+   Logical: MII_LM_Dokument
+   Parent: Element
+   Id: mii-lm-dokument
+   Title: "MII LM Dokument"
+   Description: "MII Logical Model KDS-Modul Dokument"
+   * insert LM_Header($mii-lm-dokument)
+   * Dokument 1..1 BackboneElement "Dokument" "Klinisches Dokument inkl. Metadaten, Inhalt, Erzeugungskontext und Beziehungen"
    ```
 
 2. Describe the elements in prose in the logical model's own narrative — its
    FSH `Description` and, for longer prose, an intro/notes page in
    `input/intro-notes/` (`StructureDefinition-<id>-intro.md`). The menu entry
-   "Datasets and Descriptions" links straight to the Logical-Models section of
-   the generated Artifacts Summary, so that narrative is where reviewers land
+   "Datasets and Descriptions" links to `logical-models.html`
    (see `docs/page-structure.md`).
 3. Link model to profiles: say on the logical-models page which profile realises
    which part of the model, so a reader can cross over.
@@ -50,8 +51,7 @@ years — ship one only if it is reviewed and used.
 ## Expected result
 
 `logical-models.md` lists the module's models, each model's narrative explains
-its elements in domain language (surfaced via the "Datasets and Descriptions"
-menu link into the Artifacts Summary), and profiles are traceable to the model.
+its elements in domain language, and profiles are traceable to the model.
 
 ## Common errors & fixes
 
