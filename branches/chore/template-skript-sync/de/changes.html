@@ -7,7 +7,7 @@
 <html xml:lang="de" xmlns="http://www.w3.org/1999/xhtml" lang="de" dir="ltr">
   <head>
     <meta content="text/html;charset=utf-8" http-equiv="Content-Type"/>
-    <title>Änderungshistorie - MII IG Dokument v2027.0.0</title>
+    <title>Änderungshistorie - MII IG Dokument v2027.0.1</title>
 
     <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
     <meta name="author" content="http://hl7.org/fhir"/>
@@ -167,7 +167,7 @@
         <div id="ig-status" data-fhir="generated">
           <p><span style="font-size:12pt;font-weight:bold">MII IG Dokument</span>
             <br/>
-            <span style="display:inline-block;">2027.0.0 - Release
+            <span style="display:inline-block;">2027.0.1 - Release
 
 
 
@@ -305,7 +305,7 @@ h5:before{color:silver;counter-increment:detail;content:var(--heading-prefix) ".
 h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefix) "." counter(sub-section) "." counter(composite) "." counter(detail) "." counter(more-detail)" ";}
 </style>
 <div class="col-12">
-  <!--ReleaseHeader--><p id="publish-box">MII IG Dokument - Local Development build (v2027.0.0) built by the FHIR (HL7® FHIR® Standard) Build Tools. See the <a href='https://www.medizininformatik-initiative.de/fhir/ext/modul-dokument/history.html'>Directory of published versions</a></p><!--EndReleaseHeader-->
+  <!--ReleaseHeader--><p id="publish-box">MII IG Dokument - Local Development build (v2027.0.1) built by the FHIR (HL7® FHIR® Standard) Build Tools. See the <a href='https://www.medizininformatik-initiative.de/fhir/ext/modul-dokument/history.html'>Directory of published versions</a></p><!--EndReleaseHeader-->
   <h2>Änderungshistorie</h2>
   
 
@@ -331,6 +331,7 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
     <p><!-- white space is critical inside of capture --></p>
 <div class="markdown-toc">
 <ul id="markdown-toc">
+  <li><a href="#version-202701" id="markdown-toc-version-202701">Version 2027.0.1</a></li>
   <li><a href="#version-202700" id="markdown-toc-version-202700">Version 2027.0.0</a></li>
   <li><a href="#version-202700-rc1" id="markdown-toc-version-202700-rc1">Version 2027.0.0-rc.1</a></li>
   <li><a href="#version-202700-ballot2" id="markdown-toc-version-202700-ballot2">Version 2027.0.0-ballot.2</a></li>
@@ -429,6 +430,35 @@ werden können.</p>
 
 <hr />
 
+<h3 id="version-202701">Version 2027.0.1</h3>
+
+<p><strong>Datum</strong> 2026-12-18 · <strong>Status</strong> Release (Release 2027)</p>
+
+<p>Korrigiert das Paket von <a href="#version-202700">2027.0.0</a>. Profile, Extensions,
+ValueSets, CodeSysteme, Beispiele und Abhängigkeiten sind bis auf Version und
+Datum unverändert; Daten, die zu 2027.0.0 konform sind, sind es daher auch zu
+2027.0.1. Ein auf <code class="language-plaintext highlighter-rouge">|2027.0.0</code> festgelegtes <code class="language-plaintext highlighter-rouge">meta.profile</code> ist anzupassen.</p>
+
+<h4 id="behoben">Behoben</h4>
+
+<ul>
+  <li><strong>Paket</strong> — das Paket <code class="language-plaintext highlighter-rouge">2027.0.0</code> auf Simplifier, auf packages.fhir.org und
+im GitHub-Release ist ein Build-Paket: Seine <code class="language-plaintext highlighter-rouge">package.json</code> nennt eine
+<code class="language-plaintext highlighter-rouge">file://</code>-Adresse statt der Adresse dieses Leitfadens und ist als
+<code class="language-plaintext highlighter-rouge">notForPublication</code> markiert. Links, die andere Leitfäden daraus erzeugen,
+können ins Leere führen. Statt <code class="language-plaintext highlighter-rouge">2027.0.0</code> ist <code class="language-plaintext highlighter-rouge">2027.0.1</code> zu verwenden. Das
+Paket <code class="language-plaintext highlighter-rouge">2027.0.0-rc.1</code> hat denselben Fehler; die Pakete auf dieser Website
+haben ihn nicht</li>
+</ul>
+
+<h4 id="bekannte-probleme">Bekannte Probleme</h4>
+
+<ul>
+  <li>Unverändert gegenüber <a href="#version-202700">2027.0.0</a></li>
+</ul>
+
+<hr />
+
 <h3 id="version-202700">Version 2027.0.0</h3>
 
 <p><strong>Datum</strong> 2026-12-18 · <strong>Status</strong> Release (Release 2027)</p>
@@ -480,7 +510,7 @@ begründet unterdrückt (<a href="https://github.com/medizininformatik-initiativ
 (<a href="https://github.com/medizininformatik-initiative/kerndatensatz-dokument/pull/128">#128</a>)</li>
 </ul>
 
-<h4 id="bekannte-probleme">Bekannte Probleme</h4>
+<h4 id="bekannte-probleme-1">Bekannte Probleme</h4>
 
 <ul>
   <li><strong>eventCodeList</strong> — unverändert gegenüber 2027.0.0-rc.1
@@ -666,7 +696,7 @@ Fragmente für ISO 3166-2 und UN M49 bleiben vorerst
 (<a href="https://github.com/medizininformatik-initiative/kerndatensatz-dokument/pull/80">#80</a>)</li>
 </ul>
 
-<h4 id="behoben">Behoben</h4>
+<h4 id="behoben-1">Behoben</h4>
 
 <ul>
   <li><strong>Englische Texte der Ressourcen</strong> — die englischen Seiten von logischem
@@ -680,7 +710,7 @@ dort die deutschen Texte</li>
 Standardsprache; Standardsprache war in diesen Versionen Englisch</li>
 </ul>
 
-<h4 id="bekannte-probleme-1">Bekannte Probleme</h4>
+<h4 id="bekannte-probleme-2">Bekannte Probleme</h4>
 
 <ul>
   <li><strong>Herkunftsprojekt</strong> — das Attribut ist beim NSG eingereicht, der
@@ -825,7 +855,7 @@ referenzieren die International Edition
 <code class="language-plaintext highlighter-rouge">http://snomed.info/sct/900000000000207008/version/20260701</code></li>
 </ul>
 
-<h4 id="behoben-1">Behoben</h4>
+<h4 id="behoben-2">Behoben</h4>
 
 <ul>
   <li><strong>CodeSystem NLP Processing Status</strong>: Definition des Konzepts <code class="language-plaintext highlighter-rouge">surrogated</code>
@@ -859,7 +889,7 @@ siehe
   <li>Update Abhängigkeiten und Beschreibungen auf MII KDS Modulversion 2026</li>
 </ul>
 
-<h4 id="behoben-2">Behoben</h4>
+<h4 id="behoben-3">Behoben</h4>
 
 <ul>
   <li>Korrigiert falschen Display-Name bei Beispielen für Einrichtungskontakt</li>
@@ -903,9 +933,9 @@ siehe
 
 
           IG © 2026+ <a style="color:var(--footer-hyperlink-text-color)" href="https://www.netzwerk-universitaetsmedizin.de">NUM-DIZ</a>.  
-          Package de.medizininformatikinitiative.kerndatensatz.dokument#2027.0.0 basiert auf <a style="color: var(--footer-hyperlink-text-color)" href="http://hl7.org/fhir/R4/">FHIR 4.0.1</a>.
+          Package de.medizininformatikinitiative.kerndatensatz.dokument#2027.0.1 basiert auf <a style="color: var(--footer-hyperlink-text-color)" href="http://hl7.org/fhir/R4/">FHIR 4.0.1</a>.
           Erstellt 
-  <span title="2026-12-18 09:08:00 +0000">
+  <span title="2026-12-18 10:03:00 +0000">
     2026-12-18
   </span>
 

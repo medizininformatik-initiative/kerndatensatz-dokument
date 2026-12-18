@@ -1,4 +1,4 @@
-# Startseite - MII IG Dokument v2027.0.0
+# Startseite - MII IG Dokument v2027.0.1
 
 ## Startseite
 
@@ -15,7 +15,7 @@ Der Kerndatensatz der Medizininformatik-Initiative (MII) dient der standardisier
 | | | |
 | :--- | :--- | :--- |
 | Version | Datum | Status |
-| 2027.0.0 | 2026-12-18 | active |
+| 2027.0.1 | 2026-12-18 | active |
 
 Realm: DE (Jurisdiktion Deutschland). Versionierung nach CalVer `JJJJ.n.n`.
 

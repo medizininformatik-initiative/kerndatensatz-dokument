@@ -1,4 +1,4 @@
-# Logical Models - MII IG Dokument v2027.0.0
+# Logical Models - MII IG Dokument v2027.0.1
 
 ## Logical Models
 

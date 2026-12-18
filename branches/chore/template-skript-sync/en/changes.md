@@ -1,4 +1,4 @@
-# Changelog - MII IG Dokument v2027.0.0
+# Changelog - MII IG Dokument v2027.0.1
 
 ## Changelog
 
@@ -34,6 +34,22 @@ A version section that contains a breaking change is not complete until it answe
 **Link the technical delta.** The IG Publisher's version comparison (`version-comparison` in `sushi-config.yaml`, currently set to 2026.0.1 — see the [Versioning](version-history.md) page for the setup and its prerequisites); it publishes a machine-generated comparison at `comparison-v<previous>/index.html`. Link it from the version section, so the prose explanation and the technical diff sit side by side.
 
 Mark such entries clearly (for example, prefix them with **BREAKING:**) so a reader scanning the section cannot miss them.
+
+-------
+
+### Version 2027.0.1
+
+**Date** 2026-12-18 · **Status** release (release 2027)
+
+Corrects the package of [2027.0.0](#version-202700). Profiles, extensions, value sets, code systems, examples and dependencies are unchanged apart from version and date, so data that conforms to 2027.0.0 also conforms to 2027.0.1. Adjust a `meta.profile` that is pinned to `|2027.0.0`.
+
+#### Fixed
+
+* **Package** — the package `2027.0.0` on Simplifier, on packages.fhir.org and in the GitHub Release is a build package: its `package.json` gives a `file://` address instead of the address of this guide and is marked `notForPublication`. Links that other guides generate from it can be broken. Use `2027.0.1` instead of `2027.0.0`. The package `2027.0.0-rc.1` has the same defect; the packages offered on this website do not
+
+#### Known issues
+
+* Unchanged from [2027.0.0](#version-202700)
 
 -------
 

@@ -1,4 +1,4 @@
-# Änderungshistorie - MII IG Dokument v2027.0.0
+# Änderungshistorie - MII IG Dokument v2027.0.1
 
 ## Änderungshistorie
 
@@ -36,6 +36,22 @@ Ein Versionsabschnitt mit einer Breaking Change ist erst vollständig, wenn er a
 **Verlinken Sie das technische Delta.** Der Versionsvergleich des IG Publishers (`version-comparison` in `sushi-config.yaml`, derzeit auf 2026.0.1 gesetzt — siehe die Seite [Versionierung](version-history.md) zur Einrichtung und ihren Voraussetzungen); er veröffentlicht einen maschinell erzeugten Vergleich unter `comparison-v<Vorversion>/index.html`. Verlinken Sie ihn aus dem Versionsabschnitt, damit die Erläuterung und der technische Diff nebeneinanderstehen.
 
 Kennzeichnen Sie solche Einträge deutlich (zum Beispiel mit dem Präfix **BREAKING:**), damit sie beim Überfliegen des Abschnitts nicht übersehen werden können.
+
+-------
+
+### Version 2027.0.1
+
+**Datum** 2026-12-18 · **Status** Release (Release 2027)
+
+Korrigiert das Paket von [2027.0.0](#version-202700). Profile, Extensions, ValueSets, CodeSysteme, Beispiele und Abhängigkeiten sind bis auf Version und Datum unverändert; Daten, die zu 2027.0.0 konform sind, sind es daher auch zu 2027.0.1. Ein auf `|2027.0.0` festgelegtes `meta.profile` ist anzupassen.
+
+#### Behoben
+
+* **Paket** — das Paket `2027.0.0` auf Simplifier, auf packages.fhir.org und im GitHub-Release ist ein Build-Paket: Seine `package.json` nennt eine `file://`-Adresse statt der Adresse dieses Leitfadens und ist als `notForPublication` markiert. Links, die andere Leitfäden daraus erzeugen, können ins Leere führen. Statt `2027.0.0` ist `2027.0.1` zu verwenden. Das Paket `2027.0.0-rc.1` hat denselben Fehler; die Pakete auf dieser Website haben ihn nicht
+
+#### Bekannte Probleme
+
+* Unverändert gegenüber [2027.0.0](#version-202700)
 
 -------
 

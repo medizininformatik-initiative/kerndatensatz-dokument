@@ -1,4 +1,4 @@
-# MII LM Dokument - MII IG Dokument v2027.0.0
+# MII LM Dokument - MII IG Dokument v2027.0.1
 
 ## Logical Model: MII LM Dokument 
 
@@ -25,11 +25,11 @@ Other representations of profile: [CSV](../StructureDefinition-mii-lm-dokument.c
   "resourceType" : "StructureDefinition",
   "id" : "mii-lm-dokument",
   "url" : "https://www.medizininformatik-initiative.de/fhir/ext/modul-dokument/StructureDefinition/mii-lm-dokument",
-  "version" : "2027.0.0",
+  "version" : "2027.0.1",
   "name" : "MII_LM_Dokument",
   "title" : "MII LM Dokument",
   "status" : "active",
-  "date" : "2026-12-18T09:08:06+00:00",
+  "date" : "2026-12-18T10:03:03+00:00",
   "publisher" : "NUM-DIZ",
   "contact" : [{
     "name" : "NUM-DIZ",

@@ -1,4 +1,4 @@
-# Versorgungsstellenkontakt - MII IG Dokument v2027.0.0
+# Versorgungsstellenkontakt - MII IG Dokument v2027.0.1
 
 ## Example Encounter: Versorgungsstellenkontakt
 

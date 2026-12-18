@@ -1,4 +1,4 @@
-# MII ImplementationGuide Resource - MII IG Dokument v2027.0.0
+# MII ImplementationGuide Resource - MII IG Dokument v2027.0.1
 
 ## MII ImplementationGuide Resource
 
@@ -118,9 +118,9 @@ Expansion parameters are query parameters that can be passed to a `ValueSet` `$e
 * Parameter: default-valueset-version
   * Value: [IHE XDS formatCode v2018-12-14T17:07:12](https://simplifier.net/resolve?scope=de.gematik.isik@6.0.0&canonical=http://ihe-d.de/ValueSets/IHEXDSformatCodeDE)
 * Parameter: system-version
-  * Value: [MII CS Meta Herkunftsprojekt v2027.0.0](CodeSystem-mii-cs-meta-herkunftsprojekt.md)
+  * Value: [MII CS Meta Herkunftsprojekt v2027.0.1](CodeSystem-mii-cs-meta-herkunftsprojekt.md)
 * Parameter: system-version
-  * Value: [MII CS Dokument NLP Processing Status v2027.0.0](CodeSystem-mii-cs-dokument-nlp-processing-status.md)
+  * Value: [MII CS Dokument NLP Processing Status v2027.0.1](CodeSystem-mii-cs-dokument-nlp-processing-status.md)
 * Parameter: default-canonical-version
   * Value: [MII PR Dokument Dokument](StructureDefinition-mii-pr-dokument-dokument.md)
 * Parameter: default-canonical-version
@@ -222,7 +222,7 @@ Expansion parameters are query parameters that can be passed to a `ValueSet` `$e
     },
     {
       "url" : "version",
-      "valueString" : "2027.0.0"
+      "valueString" : "2027.0.1"
     },
     {
       "url" : "uri",
@@ -322,7 +322,7 @@ Expansion parameters are query parameters that can be passed to a `ValueSet` `$e
     }
   }],
   "url" : "https://www.medizininformatik-initiative.de/fhir/ext/modul-dokument/ImplementationGuide/mii-ig-dokument",
-  "version" : "2027.0.0",
+  "version" : "2027.0.1",
   "name" : "MII_IG_Dokument",
   "title" : "MII IG Dokument",
   "status" : "active",
