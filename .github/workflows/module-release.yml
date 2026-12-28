@@ -374,7 +374,7 @@ jobs:
       # file:// url and notForPublication. The publication package of
       # go-publish.yml is attached after the publication (docs/release.md step 9).
       - name: Create the draft GitHub Release
-        uses: softprops/action-gh-release@76df9a0d4636bcedaa4271df5a97749b18adabf5 # v3.0.6
+        uses: softprops/action-gh-release@4b16ca36ffa01f3b44351ceb81325d21f48602d5 # v3.1.1
         with:
           name: "${{ steps.prep.outputs.version }}"
           draft: true
